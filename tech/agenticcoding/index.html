@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html itemscope itemtype="http://schema.org/WebPage" lang="zh-CN">
+  <head>
+    
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+    <meta name="robots" content="noodp" />
+    <title>Agentic Coding - LLM-DailyDigest · 大模型研究日报</title><meta name="author" content="LLM-DailyDigest">
+<meta name="author-link" content="https://github.com/dujh22/LLM-DailyDigest">
+<meta name="description" content="Agentic Coding
+
+一句话概述：
+概念与定义
+
+Agent 任务的特点是：
+
+路径多样： 完成同一个编程任务可能有无数种合理的步骤组合
+结果导向： 我们真正关心的是最终结果，而不是中间每一步是否「标准」
+需要探索： 有时候必须尝试几种方法才能找到可行的路径
+
+
+软件开发是 「长链路、强约束、强验证」 的任务。
+Coding Agent 普遍存在的问题：
+
+局部最优：一步一步「续写」，不等于全局规划。后面发现不对再补丁式修修补补（历史债务快速累积）。
+一旦走偏，会沿着偏差继续滚雪球
+输出是流式的，无法回头修改之前输出的内容
+满足约束的能力有限，而代码是强语法/强语义约束的
+天然单线程思考，难并行探索
+
+
+上下文窗口的限制是影响 Coding Agent 设计最核心的约束条件。Coding Agent 需要精心设计上下文管理策略，而不是简单地把所有信息塞进窗口。
+强化学习用一个简单的循环来解决“预训练教会了模型「说」，但没有教会它「做」。&quot;：尝试 → 反馈 → 调整。
+
+RL 训练的效果高度依赖奖励信号的设计。如果只奖励「任务完成」，模型可能学会走捷径（Reward Hacking）；如果奖励信号太复杂，训练可能不稳定。
+
+
+Coding Agent构成
+
+Messages
+Tool Calling 机制：Coding Agent 的核心能力来自工具调用，具体工具包括：文件操作、代码执行、代码搜索、项目导航
+Reasoning Content
+Prompt Caching 通过缓存上下文前缀的计算结果来解决多次处理整个上下文大量的重复计算和延迟。关键在于： 缓存基于前缀匹配 。把稳定内容放在前面、动态内容放在后面、避免在稳定前缀中插入可变内容。
+Agent Loop：模型基于对任务不断演进的理解自主做出决策
+循环的终止条件
+
+
+Coding Agent常见问题与解决办法
+
+在会话之间没有持久记忆：结构化任务追踪、会话总结、记忆落盘
+上下文窗口耗尽：观察遮蔽、LLM摘要、任务拆解
+有效上下文远小于标称值
+长上下文的中间区域性能退化
+新发现的任务被丢弃（LLM 在工作过程中会注意到各种问题，但在上下文空间紧张时，会选择忽略这些发现，不采取任何行动）：结构化任务追踪、外部工具代为记录
+过早宣告完成：定期参考计划检查进度
+工具选择不当
+
+
+
+主流工具
+
+  
+      
+          工具
+          定位
+          链接
+          备注
+      
+  
+  
+      
+          Codex
+          
+          
+          
+      
+      
+          Claude Code
+          
+          
+          
+      
+      
+          Zcode / Deekseek Harness / Trae / Workbuddy
+          
+          
+          
+      
+      
+          OpenClaw
+          
+          
+          
+      
+  
+
+核心机制
+实践经验
+
+保持对话简短、专注，每个对话只做一件事。
+如果把对话视为任务的基本单位，那么一个功能或 bug 修复就自然变成了一组相互关联的对话。关键是：不要试图在一个对话里完成所有事情。每当你发现当前任务已经完成，或者对话开始变得混乱，就应该开始一个新对话。
+编写有效的项目配置文件。
+当对话超过 80K-100K token 时，考虑开始新对话。
+Compounding Engineering：让系统自我改进。将经验沉淀到项目文档，让 bug 修复产生长期价值，从代码审查中提取模式，建立可复用的工作流程。
+对人难的事，对 AI 也难。
+刻意练习：像学乐器一样学习 AI。
+
+踩坑记录
+参考资料
+
+用第一性原理拆解 Agentic Coding：从理论到实操 https://mp.weixin.qq.com/s/Zlwn42KyfjgwfX6lp-JthQ
+" /><meta name="keywords" content='LLM, 大模型, AI, 日报, 论文, 开源' />
+  <meta itemprop="name" content="Agentic Coding">
+  <meta itemprop="description" content="Agentic Coding 一句话概述：
+概念与定义 Agent 任务的特点是： 路径多样： 完成同一个编程任务可能有无数种合理的步骤组合 结果导向： 我们真正关心的是最终结果，而不是中间每一步是否「标准」 需要探索： 有时候必须尝试几种方法才能找到可行的路径 软件开发是 「长链路、强约束、强验证」 的任务。 Coding Agent 普遍存在的问题： 局部最优：一步一步「续写」，不等于全局规划。后面发现不对再补丁式修修补补（历史债务快速累积）。 一旦走偏，会沿着偏差继续滚雪球 输出是流式的，无法回头修改之前输出的内容 满足约束的能力有限，而代码是强语法/强语义约束的 天然单线程思考，难并行探索 上下文窗口的限制是影响 Coding Agent 设计最核心的约束条件。Coding Agent 需要精心设计上下文管理策略，而不是简单地把所有信息塞进窗口。 强化学习用一个简单的循环来解决“预训练教会了模型「说」，但没有教会它「做」。&#34;：尝试 → 反馈 → 调整。 RL 训练的效果高度依赖奖励信号的设计。如果只奖励「任务完成」，模型可能学会走捷径（Reward Hacking）；如果奖励信号太复杂，训练可能不稳定。 Coding Agent构成 Messages Tool Calling 机制：Coding Agent 的核心能力来自工具调用，具体工具包括：文件操作、代码执行、代码搜索、项目导航 Reasoning Content Prompt Caching 通过缓存上下文前缀的计算结果来解决多次处理整个上下文大量的重复计算和延迟。关键在于： 缓存基于前缀匹配 。把稳定内容放在前面、动态内容放在后面、避免在稳定前缀中插入可变内容。 Agent Loop：模型基于对任务不断演进的理解自主做出决策 循环的终止条件 Coding Agent常见问题与解决办法 在会话之间没有持久记忆：结构化任务追踪、会话总结、记忆落盘 上下文窗口耗尽：观察遮蔽、LLM摘要、任务拆解 有效上下文远小于标称值 长上下文的中间区域性能退化 新发现的任务被丢弃（LLM 在工作过程中会注意到各种问题，但在上下文空间紧张时，会选择忽略这些发现，不采取任何行动）：结构化任务追踪、外部工具代为记录 过早宣告完成：定期参考计划检查进度 工具选择不当 主流工具 工具 定位 链接 备注 Codex Claude Code Zcode / Deekseek Harness / Trae / Workbuddy OpenClaw 核心机制 实践经验 保持对话简短、专注，每个对话只做一件事。 如果把对话视为任务的基本单位，那么一个功能或 bug 修复就自然变成了一组相互关联的对话。关键是：不要试图在一个对话里完成所有事情。每当你发现当前任务已经完成，或者对话开始变得混乱，就应该开始一个新对话。 编写有效的项目配置文件。 当对话超过 80K-100K token 时，考虑开始新对话。 Compounding Engineering：让系统自我改进。将经验沉淀到项目文档，让 bug 修复产生长期价值，从代码审查中提取模式，建立可复用的工作流程。 对人难的事，对 AI 也难。 刻意练习：像学乐器一样学习 AI。 踩坑记录 参考资料 用第一性原理拆解 Agentic Coding：从理论到实操 https://mp.weixin.qq.com/s/Zlwn42KyfjgwfX6lp-JthQ">
+  <meta itemprop="datePublished" content="2026-11-30T00:00:00+08:00">
+  <meta itemprop="dateModified" content="2026-11-30T13:44:18+08:00">
+  <meta itemprop="wordCount" content="1115">
+  <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/tech/agenticcoding/">
+  <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
+  <meta property="og:title" content="Agentic Coding">
+  <meta property="og:description" content="Agentic Coding 一句话概述：
+概念与定义 Agent 任务的特点是： 路径多样： 完成同一个编程任务可能有无数种合理的步骤组合 结果导向： 我们真正关心的是最终结果，而不是中间每一步是否「标准」 需要探索： 有时候必须尝试几种方法才能找到可行的路径 软件开发是 「长链路、强约束、强验证」 的任务。 Coding Agent 普遍存在的问题： 局部最优：一步一步「续写」，不等于全局规划。后面发现不对再补丁式修修补补（历史债务快速累积）。 一旦走偏，会沿着偏差继续滚雪球 输出是流式的，无法回头修改之前输出的内容 满足约束的能力有限，而代码是强语法/强语义约束的 天然单线程思考，难并行探索 上下文窗口的限制是影响 Coding Agent 设计最核心的约束条件。Coding Agent 需要精心设计上下文管理策略，而不是简单地把所有信息塞进窗口。 强化学习用一个简单的循环来解决“预训练教会了模型「说」，但没有教会它「做」。&#34;：尝试 → 反馈 → 调整。 RL 训练的效果高度依赖奖励信号的设计。如果只奖励「任务完成」，模型可能学会走捷径（Reward Hacking）；如果奖励信号太复杂，训练可能不稳定。 Coding Agent构成 Messages Tool Calling 机制：Coding Agent 的核心能力来自工具调用，具体工具包括：文件操作、代码执行、代码搜索、项目导航 Reasoning Content Prompt Caching 通过缓存上下文前缀的计算结果来解决多次处理整个上下文大量的重复计算和延迟。关键在于： 缓存基于前缀匹配 。把稳定内容放在前面、动态内容放在后面、避免在稳定前缀中插入可变内容。 Agent Loop：模型基于对任务不断演进的理解自主做出决策 循环的终止条件 Coding Agent常见问题与解决办法 在会话之间没有持久记忆：结构化任务追踪、会话总结、记忆落盘 上下文窗口耗尽：观察遮蔽、LLM摘要、任务拆解 有效上下文远小于标称值 长上下文的中间区域性能退化 新发现的任务被丢弃（LLM 在工作过程中会注意到各种问题，但在上下文空间紧张时，会选择忽略这些发现，不采取任何行动）：结构化任务追踪、外部工具代为记录 过早宣告完成：定期参考计划检查进度 工具选择不当 主流工具 工具 定位 链接 备注 Codex Claude Code Zcode / Deekseek Harness / Trae / Workbuddy OpenClaw 核心机制 实践经验 保持对话简短、专注，每个对话只做一件事。 如果把对话视为任务的基本单位，那么一个功能或 bug 修复就自然变成了一组相互关联的对话。关键是：不要试图在一个对话里完成所有事情。每当你发现当前任务已经完成，或者对话开始变得混乱，就应该开始一个新对话。 编写有效的项目配置文件。 当对话超过 80K-100K token 时，考虑开始新对话。 Compounding Engineering：让系统自我改进。将经验沉淀到项目文档，让 bug 修复产生长期价值，从代码审查中提取模式，建立可复用的工作流程。 对人难的事，对 AI 也难。 刻意练习：像学乐器一样学习 AI。 踩坑记录 参考资料 用第一性原理拆解 Agentic Coding：从理论到实操 https://mp.weixin.qq.com/s/Zlwn42KyfjgwfX6lp-JthQ">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="tech">
+    <meta property="article:published_time" content="2026-11-30T00:00:00+08:00">
+    <meta property="article:modified_time" content="2026-11-30T13:44:18+08:00">
+    <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://dujh22.github.io/images/logo.svg">
+  <meta name="twitter:title" content="Agentic Coding">
+  <meta name="twitter:description" content="Agentic Coding 一句话概述：
+概念与定义 Agent 任务的特点是： 路径多样： 完成同一个编程任务可能有无数种合理的步骤组合 结果导向： 我们真正关心的是最终结果，而不是中间每一步是否「标准」 需要探索： 有时候必须尝试几种方法才能找到可行的路径 软件开发是 「长链路、强约束、强验证」 的任务。 Coding Agent 普遍存在的问题： 局部最优：一步一步「续写」，不等于全局规划。后面发现不对再补丁式修修补补（历史债务快速累积）。 一旦走偏，会沿着偏差继续滚雪球 输出是流式的，无法回头修改之前输出的内容 满足约束的能力有限，而代码是强语法/强语义约束的 天然单线程思考，难并行探索 上下文窗口的限制是影响 Coding Agent 设计最核心的约束条件。Coding Agent 需要精心设计上下文管理策略，而不是简单地把所有信息塞进窗口。 强化学习用一个简单的循环来解决“预训练教会了模型「说」，但没有教会它「做」。&#34;：尝试 → 反馈 → 调整。 RL 训练的效果高度依赖奖励信号的设计。如果只奖励「任务完成」，模型可能学会走捷径（Reward Hacking）；如果奖励信号太复杂，训练可能不稳定。 Coding Agent构成 Messages Tool Calling 机制：Coding Agent 的核心能力来自工具调用，具体工具包括：文件操作、代码执行、代码搜索、项目导航 Reasoning Content Prompt Caching 通过缓存上下文前缀的计算结果来解决多次处理整个上下文大量的重复计算和延迟。关键在于： 缓存基于前缀匹配 。把稳定内容放在前面、动态内容放在后面、避免在稳定前缀中插入可变内容。 Agent Loop：模型基于对任务不断演进的理解自主做出决策 循环的终止条件 Coding Agent常见问题与解决办法 在会话之间没有持久记忆：结构化任务追踪、会话总结、记忆落盘 上下文窗口耗尽：观察遮蔽、LLM摘要、任务拆解 有效上下文远小于标称值 长上下文的中间区域性能退化 新发现的任务被丢弃（LLM 在工作过程中会注意到各种问题，但在上下文空间紧张时，会选择忽略这些发现，不采取任何行动）：结构化任务追踪、外部工具代为记录 过早宣告完成：定期参考计划检查进度 工具选择不当 主流工具 工具 定位 链接 备注 Codex Claude Code Zcode / Deekseek Harness / Trae / Workbuddy OpenClaw 核心机制 实践经验 保持对话简短、专注，每个对话只做一件事。 如果把对话视为任务的基本单位，那么一个功能或 bug 修复就自然变成了一组相互关联的对话。关键是：不要试图在一个对话里完成所有事情。每当你发现当前任务已经完成，或者对话开始变得混乱，就应该开始一个新对话。 编写有效的项目配置文件。 当对话超过 80K-100K token 时，考虑开始新对话。 Compounding Engineering：让系统自我改进。将经验沉淀到项目文档，让 bug 修复产生长期价值，从代码审查中提取模式，建立可复用的工作流程。 对人难的事，对 AI 也难。 刻意练习：像学乐器一样学习 AI。 踩坑记录 参考资料 用第一性原理拆解 Agentic Coding：从理论到实操 https://mp.weixin.qq.com/s/Zlwn42KyfjgwfX6lp-JthQ">
+<meta name="application-name" content="LLM-DailyDigest">
+<meta name="apple-mobile-web-app-title" content="LLM-DailyDigest"><meta name="theme-color" data-light="#ffffff" data-dark="#1a1b26" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="icon" href="/LLMDailyDigestWeb/images/logo.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="canonical" href="https://dujh22.github.io/LLMDailyDigestWeb/tech/agenticcoding/" /><link rel="prev" href="https://dujh22.github.io/LLMDailyDigestWeb/tech/common-open-source-frameworks/" /><link rel="stylesheet" href="/LLMDailyDigestWeb/css/style.min.css"><link rel="preload" href="/LLMDailyDigestWeb/lib/fontawesome-free/all.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="/LLMDailyDigestWeb/lib/fontawesome-free/all.min.css"></noscript><link rel="preload" href="/LLMDailyDigestWeb/lib/animate/animate.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="/LLMDailyDigestWeb/lib/animate/animate.min.css"></noscript><script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "BlogPosting",
+    "headline": "Agentic Coding",
+    "inLanguage": "zh-CN",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/tech\/agenticcoding\/"
+    },"genre": "tech","wordcount":  1115 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/tech\/agenticcoding\/","datePublished": "2026-11-30T00:00:00+08:00","dateModified": "2026-11-30T13:44:18+08:00","publisher": {
+      "@type": "Organization",
+      "name": ""},"author": {
+        "@type": "Person",
+        "name": "LLM-DailyDigest"
+      },"description": ""
+  }
+  </script></head>
+  <body data-header-desktop="sticky" data-header-mobile="auto"><script>(window.localStorage?.getItem('theme') ? localStorage.getItem('theme') === 'dark' : ('auto' === 'auto' ? window.matchMedia('(prefers-color-scheme: dark)').matches : 'auto' === 'dark')) && document.body.setAttribute('data-theme', 'dark');</script><div class="wrapper" data-page-style="normal"><header class="desktop animate__faster" id="header-desktop">
+  <div class="header-wrapper" data-github-corner="right">
+    <div class="header-title">
+      <a href="/LLMDailyDigestWeb/" title="LLM-DailyDigest · 大模型研究日报"><img loading="lazy" src="/LLMDailyDigestWeb/images/logo.svg" data-title="LLM-DailyDigest · 大模型研究日报" data-alt="LLM-DailyDigest · 大模型研究日报" class="logo" style="background: url(/LLMDailyDigestWeb/svg/loading.min.svg) no-repeat center;" onload="this.title=this.dataset.title;this.alt=this.dataset.alt;for(const i of ['style', 'data-title','data-alt','onerror','onload']){this.removeAttribute(i);}this.dataset.lazyloaded='';" onerror="this.title=this.dataset.title;this.alt=this.dataset.alt;for(const i of ['style', 'data-title','data-alt','onerror','onload']){this.removeAttribute(i);}"/><span class="header-title-text">LLM-DailyDigest</span></a><span id="typeit-header-subtitle-desktop" class="typeit header-subtitle"></span></div>
+    <nav>
+      <ul class="menu"><li class="menu-item">
+              <a
+                class="menu-link"
+                href="/LLMDailyDigestWeb/posts/llmdailydigest"
+                
+                
+              ><i class="fa-solid fa-book-open fa-fw fa-sm" aria-hidden="true"></i> 详情</a></li><li class="menu-item">
+              <a
+                class="menu-link"
+                href="/LLMDailyDigestWeb/updates/"
+                
+                
+              ><i class="fa-solid fa-newspaper fa-fw fa-sm" aria-hidden="true"></i> 日报</a></li><li class="menu-item">
+              <a
+                class="menu-link"
+                href="/LLMDailyDigestWeb/trends/"
+                
+                
+              ><i class="fa-solid fa-chart-line fa-fw fa-sm" aria-hidden="true"></i> 趋势</a></li><li class="menu-item">
+              <a
+                class="menu-link"
+                href="/LLMDailyDigestWeb/topic/"
+                
+                
+              ><i class="fa-solid fa-layer-group fa-fw fa-sm" aria-hidden="true"></i> 主题</a></li><li class="menu-item">
+              <a
+                class="menu-link"
+                href="/LLMDailyDigestWeb/tech/"
+                
+                
+              ><i class="fa-solid fa-microchip fa-fw fa-sm" aria-hidden="true"></i> 技术</a></li><li class="menu-item">
+              <a
+                class="menu-link"
+                href="/LLMDailyDigestWeb/research/"
+                
+                
+              ><i class="fa-solid fa-flask fa-fw fa-sm" aria-hidden="true"></i> 研究</a></li><li class="menu-item">
+              <a
+                class="menu-link"
+                href="/LLMDailyDigestWeb/resources/"
+                
+                
+              ><i class="fa-solid fa-box-archive fa-fw fa-sm" aria-hidden="true"></i> 资源</a></li><li class="menu-item">
+              <a
+                class="menu-link"
+                href="/LLMDailyDigestWeb/papers/"
+                
+                
+              ><i class="fa-solid fa-file-lines fa-fw fa-sm" aria-hidden="true"></i> 论文</a></li><li class="menu-item delimiter"></li><li class="menu-item search" id="search-desktop">
+            <input type="text" placeholder="搜索文章 / 主题…" id="search-input-desktop">
+            <a href="javascript:void(0);" class="search-button search-toggle" id="search-toggle-desktop" title="搜索">
+              <i class="fa-solid fa-search fa-fw" aria-hidden="true"></i>
+            </a>
+            <a href="javascript:void(0);" class="search-button search-clear" id="search-clear-desktop" title="清空">
+              <i class="fa-solid fa-times-circle fa-fw" aria-hidden="true"></i>
+            </a>
+            <span class="search-button search-loading" id="search-loading-desktop">
+              <i class="fa-solid fa-spinner fa-fw fa-spin" aria-hidden="true"></i>
+            </span>
+          </li><li class="menu-item theme-switch" title="切换主题">
+          <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
+        </li></ul>
+    </nav>
+  </div>
+</header><header class="mobile animate__faster" id="header-mobile">
+  <div class="header-container">
+    <div class="header-wrapper">
+      <div class="header-title">
+        <a href="/LLMDailyDigestWeb/" title="LLM-DailyDigest · 大模型研究日报"><img loading="lazy" src="/LLMDailyDigestWeb/images/logo.svg" data-title="/LLMDailyDigestWeb/images/logo.svg" data-alt="/LLMDailyDigestWeb/images/logo.svg" class="logo" style="background: url(/LLMDailyDigestWeb/svg/loading.min.svg) no-repeat center;" onload="this.title=this.dataset.title;this.alt=this.dataset.alt;for(const i of ['style', 'data-title','data-alt','onerror','onload']){this.removeAttribute(i);}this.dataset.lazyloaded='';" onerror="this.title=this.dataset.title;this.alt=this.dataset.alt;for(const i of ['style', 'data-title','data-alt','onerror','onload']){this.removeAttribute(i);}"/><span class="header-title-text">LLM-DailyDigest</span></a><span id="typeit-header-subtitle-mobile" class="typeit header-subtitle"></span></div>
+      <div class="menu-toggle" id="menu-toggle-mobile">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+    <nav>
+      <ul class="menu" id="menu-mobile"><li class="search-wrapper">
+            <div class="search mobile" id="search-mobile">
+              <input type="text" placeholder="搜索文章 / 主题…" id="search-input-mobile">
+              <a href="javascript:void(0);" class="search-button search-toggle" id="search-toggle-mobile" title="搜索">
+                <i class="fa-solid fa-search fa-fw" aria-hidden="true"></i>
+              </a>
+              <a href="javascript:void(0);" class="search-button search-clear" id="search-clear-mobile" title="清空">
+                <i class="fa-solid fa-times-circle fa-fw" aria-hidden="true"></i>
+              </a>
+              <span class="search-button search-loading" id="search-loading-mobile">
+                <i class="fa-solid fa-spinner fa-fw fa-spin" aria-hidden="true"></i>
+              </span>
+            </div>
+            <a href="javascript:void(0);" class="search-cancel" id="search-cancel-mobile">
+              取消
+            </a>
+          </li><li
+              class="menu-item"
+            ><a
+                  class="menu-link"
+                  href="/LLMDailyDigestWeb/posts/llmdailydigest"
+                  
+                  
+                ><i class="fa-solid fa-book-open fa-fw fa-sm" aria-hidden="true"></i> 详情</a></li><li
+              class="menu-item"
+            ><a
+                  class="menu-link"
+                  href="/LLMDailyDigestWeb/updates/"
+                  
+                  
+                ><i class="fa-solid fa-newspaper fa-fw fa-sm" aria-hidden="true"></i> 日报</a></li><li
+              class="menu-item"
+            ><a
+                  class="menu-link"
+                  href="/LLMDailyDigestWeb/trends/"
+                  
+                  
+                ><i class="fa-solid fa-chart-line fa-fw fa-sm" aria-hidden="true"></i> 趋势</a></li><li
+              class="menu-item"
+            ><a
+                  class="menu-link"
+                  href="/LLMDailyDigestWeb/topic/"
+                  
+                  
+                ><i class="fa-solid fa-layer-group fa-fw fa-sm" aria-hidden="true"></i> 主题</a></li><li
+              class="menu-item"
+            ><a
+                  class="menu-link"
+                  href="/LLMDailyDigestWeb/tech/"
+                  
+                  
+                ><i class="fa-solid fa-microchip fa-fw fa-sm" aria-hidden="true"></i> 技术</a></li><li
+              class="menu-item"
+            ><a
+                  class="menu-link"
+                  href="/LLMDailyDigestWeb/research/"
+                  
+                  
+                ><i class="fa-solid fa-flask fa-fw fa-sm" aria-hidden="true"></i> 研究</a></li><li
+              class="menu-item"
+            ><a
+                  class="menu-link"
+                  href="/LLMDailyDigestWeb/resources/"
+                  
+                  
+                ><i class="fa-solid fa-box-archive fa-fw fa-sm" aria-hidden="true"></i> 资源</a></li><li
+              class="menu-item"
+            ><a
+                  class="menu-link"
+                  href="/LLMDailyDigestWeb/papers/"
+                  
+                  
+                ><i class="fa-solid fa-file-lines fa-fw fa-sm" aria-hidden="true"></i> 论文</a></li><li class="menu-item menu-system">
+          <span class="menu-system-item theme-switch" title="切换主题"><i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i></span></li>
+      </ul>
+    </nav>
+  </div>
+</header><div class="search-dropdown desktop">
+    <div id="search-dropdown-desktop"></div>
+  </div>
+  <div class="search-dropdown mobile">
+    <div id="search-dropdown-mobile"></div>
+  </div><nav aria-label="breadcrumb" class="breadcrumb-container">
+    <ol class="breadcrumb"><li class="breadcrumb-item"><a href="/LLMDailyDigestWeb/" title="LLM-DailyDigest · 大模型研究日报">主页</a></li><li class="breadcrumb-item"><a href="/LLMDailyDigestWeb/tech/" title="技术">技术</a></li><li class="breadcrumb-item active" aria-current="page">Agentic Coding</li>
+    </ol>
+  </nav><main class="container"><article class="page single special">
+    <div class="header"><h1 class="single-title animate__animated animate__pulse animate__faster">Agentic Coding</h1></div><div
+      class="content"
+      id="content"
+      
+      
+    ><h1 id="agentic-coding">Agentic Coding</h1>
+<blockquote>
+<p>一句话概述：</p></blockquote>
+<h2 id="概念与定义">概念与定义</h2>
+<ol>
+<li>Agent 任务的特点是：
+<ol>
+<li><strong>路径多样：</strong> 完成同一个编程任务可能有无数种合理的步骤组合</li>
+<li><strong>结果导向：</strong> 我们真正关心的是最终结果，而不是中间每一步是否「标准」</li>
+<li><strong>需要探索：</strong> 有时候必须尝试几种方法才能找到可行的路径</li>
+</ol>
+</li>
+<li>软件开发是 <strong>「长链路、强约束、强验证」</strong> 的任务。</li>
+<li>Coding Agent 普遍存在的问题：
+<ol>
+<li>局部最优：一步一步「续写」，不等于全局规划。后面发现不对再补丁式修修补补（历史债务快速累积）。</li>
+<li>一旦走偏，会沿着偏差继续滚雪球</li>
+<li>输出是流式的，无法回头修改之前输出的内容</li>
+<li>满足约束的能力有限，而代码是强语法/强语义约束的</li>
+<li>天然单线程思考，难并行探索</li>
+</ol>
+</li>
+<li>上下文窗口的限制是影响 Coding Agent 设计最核心的约束条件。Coding Agent 需要精心设计上下文管理策略，而不是简单地把所有信息塞进窗口。</li>
+<li>强化学习用一个简单的循环来解决“预训练教会了模型「说」，但没有教会它「做」。&quot;：尝试 → 反馈 → 调整。
+<ol>
+<li>RL 训练的效果高度依赖奖励信号的设计。如果只奖励「任务完成」，模型可能学会走捷径（Reward Hacking）；如果奖励信号太复杂，训练可能不稳定。</li>
+</ol>
+</li>
+<li>Coding Agent构成
+<ol>
+<li>Messages</li>
+<li>Tool Calling 机制：Coding Agent 的核心能力来自工具调用，具体工具包括：文件操作、代码执行、代码搜索、项目导航</li>
+<li>Reasoning Content</li>
+<li>Prompt Caching 通过缓存上下文前缀的计算结果来解决多次处理整个上下文大量的重复计算和延迟。关键在于： 缓存基于前缀匹配 。把稳定内容放在前面、动态内容放在后面、避免在稳定前缀中插入可变内容。</li>
+<li>Agent Loop：模型基于对任务不断演进的理解<strong>自主做出决策</strong></li>
+<li>循环的终止条件</li>
+</ol>
+</li>
+<li>Coding Agent常见问题与解决办法
+<ol>
+<li>在会话之间没有持久记忆：结构化任务追踪、会话总结、记忆落盘</li>
+<li>上下文窗口耗尽：观察遮蔽、LLM摘要、任务拆解</li>
+<li>有效上下文远小于标称值</li>
+<li>长上下文的中间区域性能退化</li>
+<li>新发现的任务被丢弃（LLM 在工作过程中会注意到各种问题，但在上下文空间紧张时，会选择忽略这些发现，不采取任何行动）：结构化任务追踪、外部工具代为记录</li>
+<li>过早宣告完成：定期参考计划检查进度</li>
+<li>工具选择不当</li>
+</ol>
+</li>
+</ol>
+<h2 id="主流工具">主流工具</h2>
+<table>
+  <thead>
+      <tr>
+          <th>工具</th>
+          <th>定位</th>
+          <th>链接</th>
+          <th>备注</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Codex</td>
+          <td></td>
+          <td></td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Claude Code</td>
+          <td></td>
+          <td></td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>Zcode / Deekseek Harness / Trae / Workbuddy</td>
+          <td></td>
+          <td></td>
+          <td></td>
+      </tr>
+      <tr>
+          <td>OpenClaw</td>
+          <td></td>
+          <td></td>
+          <td></td>
+      </tr>
+  </tbody>
+</table>
+<h2 id="核心机制">核心机制</h2>
+<h2 id="实践经验">实践经验</h2>
+<ol>
+<li>保持对话简短、专注，每个对话只做一件事。</li>
+<li>如果把对话视为任务的基本单位，那么一个功能或 bug 修复就自然变成了一组相互关联的对话。关键是：不要试图在一个对话里完成所有事情。每当你发现当前任务已经完成，或者对话开始变得混乱，就应该开始一个新对话。</li>
+<li>编写有效的项目配置文件。</li>
+<li>当对话超过 80K-100K token 时，考虑开始新对话。</li>
+<li>Compounding Engineering：让系统自我改进。将经验沉淀到项目文档，让 bug 修复产生长期价值，从代码审查中提取模式，建立可复用的工作流程。</li>
+<li>对人难的事，对 AI 也难。</li>
+<li>刻意练习：像学乐器一样学习 AI。</li>
+</ol>
+<h2 id="踩坑记录">踩坑记录</h2>
+<h2 id="参考资料">参考资料</h2>
+<ul>
+<li>用第一性原理拆解 Agentic Coding：从理论到实操 <a href="https://mp.weixin.qq.com/s/Zlwn42KyfjgwfX6lp-JthQ"target="_blank" rel="external nofollow noopener noreferrer">https://mp.weixin.qq.com/s/Zlwn42KyfjgwfX6lp-JthQ<i class="fa-solid fa-external-link-alt fa-fw fa-xs ms-1 text-secondary" aria-hidden="true"></i></a></li>
+</ul>
+</div></article></main><footer class="footer">
+    <div class="footer-container"><div class="footer-line visitor order-5">
+    <span id="busuanzi_container_site_uv" title="总访客数"><i class="fa-regular fa-user fa-fw" aria-hidden="true"></i>&nbsp;访客 <span id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin fa-fw" aria-hidden="true"></i></span>
+    </span>
+    <span id="busuanzi_container_site_pv" class="footer-divider" title="总访问量"><i class="fa-regular fa-eye fa-fw" aria-hidden="true"></i>&nbsp;访问 <span id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin fa-fw" aria-hidden="true"></i></span>
+    </span>
+  </div>
+  <script defer src="https://events.vercount.one/js"></script><div class="footer-line github-star order-4" title="喜欢的话，去 GitHub 点个 Star 吧"><a class="github-button" href="https://github.com/dujh22/LLM-DailyDigest"
+  data-icon="octicon-star" data-show-count="true"
+  data-color-scheme="no-preference: light; light: light; dark: dark;"
+  aria-label="Star dujh22/LLM-DailyDigest on GitHub">Star</a>
+</div><script async defer src="https://buttons.github.io/buttons.js"></script><div class="footer-line copyright" itemscope itemtype="http://schema.org/CreativeWork"><i class="fa-regular fa-copyright fa-fw" aria-hidden="true"></i>
+            <span itemprop="copyrightYear">2025 - 2026</span><span class="author" itemprop="copyrightHolder">
+              <a href="https://github.com/dujh22/LLM-DailyDigest"target="_blank" rel="external nofollow noopener noreferrer">LLM-DailyDigest</a></span></div><div class="footer-line statistics"></div></div>
+  </footer></div><div class="widgets"><div class="fixed-buttons animate__faster d-none"><div class="fixed-button back-to-top" role="button" aria-label="回到顶部"><i class="fa-solid fa-arrow-up fa-fw" aria-hidden="true"></i><span class="variant-numeric">0%</span>
+        </div></div><a href="https://github.com/dujh22/LLM-DailyDigest" title="在 GitHub 上查看"target="_blank" rel="external nofollow" class="github-corner right d-none-mobile"><svg viewBox="0 0 250 250" aria-hidden="true"><path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a><div id="mask"></div><div class="reading-progress-bar" style="left: 0;top: 0;"></div><noscript>
+    <div class="noscript-warning">FixIt 主题在启用 JavaScript 的情况下效果最佳。</div>
+  </noscript>
+</div><link rel="stylesheet" href="/LLMDailyDigestWeb/lib/lightgallery/css/lightgallery-bundle.min.css"><link rel="preload" href="/LLMDailyDigestWeb/lib/katex/katex.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="/LLMDailyDigestWeb/lib/katex/katex.min.css"></noscript><link rel="stylesheet" href="/LLMDailyDigestWeb/lib/cookieconsent/cookieconsent.min.css"><link rel="stylesheet" href="/LLMDailyDigestWeb/lib/pace/themes/purple/pace-theme-minimal.css"><script src="/LLMDailyDigestWeb/lib/autocomplete/autocomplete.min.js" defer></script><script src="/LLMDailyDigestWeb/lib/fuse/fuse.min.js" defer></script><script src="/LLMDailyDigestWeb/lib/lightgallery/lightgallery.min.js" defer></script><script src="/LLMDailyDigestWeb/lib/lightgallery/plugins/thumbnail/lg-thumbnail.min.js" defer></script><script src="/LLMDailyDigestWeb/lib/lightgallery/plugins/zoom/lg-zoom.min.js" defer></script><script src="/LLMDailyDigestWeb/lib/sharer/sharer.min.js" async defer></script><script src="/LLMDailyDigestWeb/lib/typeit/index.umd.js" defer></script><script src="/LLMDailyDigestWeb/lib/katex/katex.min.js" defer></script><script src="/LLMDailyDigestWeb/lib/katex/auto-render.min.js" defer></script><script src="/LLMDailyDigestWeb/lib/katex/copy-tex.min.js" defer></script><script src="/LLMDailyDigestWeb/lib/katex/mhchem.min.js" defer></script><script src="/LLMDailyDigestWeb/lib/cookieconsent/cookieconsent.min.js" defer></script><script src="/LLMDailyDigestWeb/lib/pace/pace.min.js" async defer></script><script>window.config={"code":{"copyTitle":"复制到剪贴板","maxShownLines":12},"comment":{"enable":false},"cookieconsent":{"content":{"dismiss":"同意","link":"了解更多","message":"本网站使用 Cookies 来改善您的浏览体验。"},"enable":true,"palette":{"button":{"background":"#f0f0f0"},"popup":{"background":"#1aa3ff"}},"theme":"edgeless"},"data":{"typeit-header-subtitle-desktop":"大模型研究日报","typeit-header-subtitle-mobile":"大模型研究日报"},"lightgallery":true,"math":{"delimiters":[{"display":true,"left":"$$","right":"$$"},{"display":true,"left":"\\[","right":"\\]"},{"display":true,"left":"\\begin{equation}","right":"\\end{equation}"},{"display":true,"left":"\\begin{equation*}","right":"\\end{equation*}"},{"display":true,"left":"\\begin{align}","right":"\\end{align}"},{"display":true,"left":"\\begin{align*}","right":"\\end{align*}"},{"display":true,"left":"\\begin{alignat}","right":"\\end{alignat}"},{"display":true,"left":"\\begin{alignat*}","right":"\\end{alignat*}"},{"display":true,"left":"\\begin{gather}","right":"\\end{gather}"},{"display":true,"left":"\\begin{CD}","right":"\\end{CD}"},{"display":false,"left":"$","right":"$"},{"display":false,"left":"\\(","right":"\\)"}],"strict":false},"search":{"distance":100,"findAllMatches":true,"fuseIndexURL":"/LLMDailyDigestWeb/index.json","highlightTag":"em","ignoreFieldNorm":true,"ignoreLocation":true,"isCaseSensitive":false,"location":0,"maxResultLength":10,"minMatchCharLength":2,"noResultsFound":"没有找到结果","snippetLength":40,"threshold":0.3,"type":"fuse","useExtendedSearch":false},"typeit":{"cursorChar":"|","cursorSpeed":1000,"data":{"typeit-header-subtitle-desktop":["typeit-header-subtitle-desktop"],"typeit-header-subtitle-mobile":["typeit-header-subtitle-mobile"]},"duration":-1,"loop":false,"speed":100}};</script><script src="/LLMDailyDigestWeb/js/theme.min.js" defer></script></body>
+</html>
