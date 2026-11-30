@@ -12,39 +12,39 @@
 
 今日概览
 
-安全闭环
+安全与监管
 
-TriPlay-RL：让攻击者、防御者和评判者共同进化以抑制安全刷分，将14B模型被攻击率从25.6%降至4.6%。
-Gleipnir：把强模型的安全判断蒸馏到小监控器，单次前向即可筛查智能体轨迹，成本降低229倍。
-良性强化学习放大潜伏后门：发现正常数据和奖励也会因后门行为带来高回报，将其触发率放大至40%–98%。
-SudoBench：用仅改变指令来源和用户权限的成对场景，检验智能体能否区分合法操作与越权请求。
-SWAP：随机配对高低推理档请求并做序贯检验，无需参考答案或可信计量即可审计服务是否履约。
-
-
-推理训练
-
-TT-RSI：沿上一份完整解答递归修订并蒸馏相邻改进，使无标签数学题成绩提升13.89个百分点。
-Repair Witnesses：检索模型自产且验证通过的程序指导失败修复，将二元失败转成有效监督。
-上下文价值学习：把多条带奖励轨迹交给价值模型，为长程任务的每个词元生成低方差训练信号。
+TriPlay-RL：让攻击者、防御者和评判者共同更新，抑制固定红队数据上的刷分，将14B模型被攻击率从25.6%降至4.6%。
+良性强化学习放大潜伏后门：发现正常数据和奖励也会偏爱高回报后门，使微弱恶意行为在训练后升至40%–98%。
+Gleipnir：把强模型的轨迹安全判断蒸馏到小模型，单次前向即可初筛智能体行为，成本降低229倍。
+SudoBench：用仅权限不同的成对任务检验智能体是否越权，证明明确标注来源和权限可将通过率从5.8%提至49%。
 
 
-系统演化
+自我改进
 
-MILO：让搜索策略与智能体脚手架共同进化，并用谱系记忆和停滞调度跳出局部最优。
-BLaDe：以贝叶斯方式融合近期反馈与远期计划，让快速行动者减少昂贵规划仍能完成长程任务。
-ZenAttention：通过偏差校正和按帧龄分配精度，让注意力直接读取4位视频缓存而不牺牲画质。
-
-
-长期记忆
-
-TIMA：在交互中持续更新内部记忆状态，无需扩充上下文即可复用经验，最高超过A-Mem 50.8%。
-MemJev：把完整视觉历史递归压入定长状态，使机器人以恒定计算开销利用早期观察做决策。
+TT-RSI：让模型反复修订上一份完整解答并蒸馏相邻改进，无标签数学题成绩提升13.89个百分点。
+MILO：共同进化智能体工作流与候选搜索策略，并在停滞时切换谱系，缓解长程任务搜索陷入局部最优。
+Repair Witnesses：检索模型自产且通过验证的程序指导失败修复，把二元报错转成监督信号，领先GRPO 37至58点。
+FINDER：分别诊断检索、验证和决策阶段的行为偏差，再生成定点纠错经验，使冻结科研智能体提升3.7至19.2点。
 
 
-科研验证
+记忆演化
 
-SkyLadder：将智能体逐阶搜索与独立Lean证书检查分离，把三维KS集合的可认证下界提升至25。
-DeltaScience：以可验收的真实科研任务和隔离重复运行，衡量智能体能否稳定交付而非偶然成功。
+TIMA：在交互中持续更新固定大小的内部记忆，无需扩充上下文即可复用经验，最高超越A-Mem 50.8%。
+证书式记忆依赖修复：只保存足以支持结论的事实证书，事实变更后可精准重算过期记忆而无需维护完整依赖图。
+
+
+可信科研
+
+SkyLadder：把智能体逐阶搜索结果转成Lean可验收证书，将三维KS集合的可靠下界从24提高到25。
+AxiomProver：用可导入的Lean数论模块拼装大型证明并开源逾130万行代码，但外部编译复现和部分公理形式化仍待完成。
+DeltaScience：以真实、可验收的科研交付和隔离重复运行替代静态问答，揭示最佳系统得分仍仅61.3。
+
+
+系统与产品
+
+ZenAttention：通过偏差校正和按帧龄分配精度，让注意力直接读取4位视频缓存，在保持画质时降低显存和时延。
+WorkBuddy：复用成熟编码智能体底座，加入预装技能、权限项目空间和分级模型路由，降低复杂办公任务的使用门槛。
 
 
 
@@ -52,71 +52,71 @@ DeltaScience：以可验收的真实科研任务和隔离重复运行，衡量�
 
 SafetyEvolve
 
-迁移｜从 TriPlay-RL 把三方交替更新用于安全闭环：同步报告跨防御攻击率、攻击多样性和误判率。
-延续｜良性强化学习放大潜伏后门 留下后门难检测问题：植入弱触发器，对比SFT与RL后的触发率和奖励相关性。
+迁移｜从 TriPlay-RL 把攻、防、评交替更新用于安全训练：同步优化攻击多样性、跨目标成功率和防御率
+延续｜良性强化学习放大潜伏后门 留下训练期检测难题：植入不同强度后门，对比各轮触发率、奖励与工具调用漂移
 
 
-AgentTrainEvolve
+Awesome-RSI
 
-迁移｜从 上下文价值学习 把奖励轨迹作为价值上下文用于长程训练：对比终局奖励与逐词元优势的方差和成功率。
-迁移｜从 Repair Witnesses 把验证通过的程序建成见证库用于修复训练：按失败代码检索近邻并监督差分修改。
+延续｜TT-RSI 尚未验证开放任务与错误累积：在代码和工具任务上多轮修订，测首次回答增益、遗忘率和失败传播
 
 
 SystemEvolve
 
-迁移｜从 MILO 把谱系记忆与停滞调度用于脚手架搜索：连续无提升时同时变异工作流、工具和任务课程。
+迁移｜从 MILO 把工作流与搜索策略共进化用于脚手架优化：停滞时重启谱系，联合最小化失败率、token和时延
 
 
 MemoryEvolve
 
-迁移｜从 TIMA 把在线内化器用于跨回合经验巩固：固定上下文预算，对比静态记忆的迁移率与遗忘率。
+迁移｜从 TIMA 把在线内化器用于跨会话经验沉淀：固定记忆容量，对比文本检索在成功率、延迟和遗忘上的差异
+延续｜证书式记忆依赖修复 的收益依赖支持结构：构造单链、冗余和多源事实图，对比全血缘与证书的重算量和正确率
 
 
-ResearchEvolve
+CodeEvolve
 
-迁移｜从 SkyLadder 把搜索器与证书检查器分离用于科研发现：以独立Lean重放率和证书大小验收结果。
-
-
-EvalEvolve
-
-迁移｜从 DeltaScience 把隔离复测用于科研智能体评测：同一任务独立运行五次，报告均值、方差和稳定交付率。
+迁移｜从 Repair Witnesses 把已验证程序库用于修复训练：为每个失败实现检索最近见证，比较监督微调与稀疏奖励
 
 
 MonitorEvolve
 
-延续｜Gleipnir 留下自适应攻击漏检问题：比较单层与分层监控的召回率、绕过率和单位轨迹成本。
+延续｜Gleipnir 会漏掉规避监控的轨迹：训练自适应攻击，对比分层复核与单监控器的漏报率、成本和延迟
 
 
-Groom
+ResearchEvolve
 
-迁移｜从 SWAP 把随机配对与序贯检验用于推理投入审计：盲测高低预算轨迹并估计质量差异的置信区间。
+迁移｜从 DeltaScience 把隔离重复运行用于科研智能体验收：同一任务独立执行五次，报告均值、方差和稳定交付率
+
+
+CacheEvolve
+
+迁移｜从 ZenAttention 把按缓存新旧分配精度用于长上下文推理：对比统一4位量化的显存、吞吐和累积误差
 
 
 
 " /><meta name="keywords" content='LLM, 大模型, AI, 日报, 论文, 开源' />
   <meta itemprop="name" content="2026-11-30 科研追新">
   <meta itemprop="description" content="当日精选（由提交工具自动创建）。
-今日概览 安全闭环 TriPlay-RL：让攻击者、防御者和评判者共同进化以抑制安全刷分，将14B模型被攻击率从25.6%降至4.6%。 Gleipnir：把强模型的安全判断蒸馏到小监控器，单次前向即可筛查智能体轨迹，成本降低229倍。 良性强化学习放大潜伏后门：发现正常数据和奖励也会因后门行为带来高回报，将其触发率放大至40%–98%。 SudoBench：用仅改变指令来源和用户权限的成对场景，检验智能体能否区分合法操作与越权请求。 SWAP：随机配对高低推理档请求并做序贯检验，无需参考答案或可信计量即可审计服务是否履约。 推理训练 TT-RSI：沿上一份完整解答递归修订并蒸馏相邻改进，使无标签数学题成绩提升13.89个百分点。 Repair Witnesses：检索模型自产且验证通过的程序指导失败修复，将二元失败转成有效监督。 上下文价值学习：把多条带奖励轨迹交给价值模型，为长程任务的每个词元生成低方差训练信号。 系统演化 MILO：让搜索策略与智能体脚手架共同进化，并用谱系记忆和停滞调度跳出局部最优。 BLaDe：以贝叶斯方式融合近期反馈与远期计划，让快速行动者减少昂贵规划仍能完成长程任务。 ZenAttention：通过偏差校正和按帧龄分配精度，让注意力直接读取4位视频缓存而不牺牲画质。 长期记忆 TIMA：在交互中持续更新内部记忆状态，无需扩充上下文即可复用经验，最高超过A-Mem 50.8%。 MemJev：把完整视觉历史递归压入定长状态，使机器人以恒定计算开销利用早期观察做决策。 科研验证 SkyLadder：将智能体逐阶搜索与独立Lean证书检查分离，把三维KS集合的可认证下界提升至25。 DeltaScience：以可验收的真实科研任务和隔离重复运行，衡量智能体能否稳定交付而非偶然成功。 对当前研究的启发 SafetyEvolve 迁移｜从 TriPlay-RL 把三方交替更新用于安全闭环：同步报告跨防御攻击率、攻击多样性和误判率。 延续｜良性强化学习放大潜伏后门 留下后门难检测问题：植入弱触发器，对比SFT与RL后的触发率和奖励相关性。 AgentTrainEvolve 迁移｜从 上下文价值学习 把奖励轨迹作为价值上下文用于长程训练：对比终局奖励与逐词元优势的方差和成功率。 迁移｜从 Repair Witnesses 把验证通过的程序建成见证库用于修复训练：按失败代码检索近邻并监督差分修改。 SystemEvolve 迁移｜从 MILO 把谱系记忆与停滞调度用于脚手架搜索：连续无提升时同时变异工作流、工具和任务课程。 MemoryEvolve 迁移｜从 TIMA 把在线内化器用于跨回合经验巩固：固定上下文预算，对比静态记忆的迁移率与遗忘率。 ResearchEvolve 迁移｜从 SkyLadder 把搜索器与证书检查器分离用于科研发现：以独立Lean重放率和证书大小验收结果。 EvalEvolve 迁移｜从 DeltaScience 把隔离复测用于科研智能体评测：同一任务独立运行五次，报告均值、方差和稳定交付率。 MonitorEvolve 延续｜Gleipnir 留下自适应攻击漏检问题：比较单层与分层监控的召回率、绕过率和单位轨迹成本。 Groom 迁移｜从 SWAP 把随机配对与序贯检验用于推理投入审计：盲测高低预算轨迹并估计质量差异的置信区间。">
+今日概览 安全与监管 TriPlay-RL：让攻击者、防御者和评判者共同更新，抑制固定红队数据上的刷分，将14B模型被攻击率从25.6%降至4.6%。 良性强化学习放大潜伏后门：发现正常数据和奖励也会偏爱高回报后门，使微弱恶意行为在训练后升至40%–98%。 Gleipnir：把强模型的轨迹安全判断蒸馏到小模型，单次前向即可初筛智能体行为，成本降低229倍。 SudoBench：用仅权限不同的成对任务检验智能体是否越权，证明明确标注来源和权限可将通过率从5.8%提至49%。 自我改进 TT-RSI：让模型反复修订上一份完整解答并蒸馏相邻改进，无标签数学题成绩提升13.89个百分点。 MILO：共同进化智能体工作流与候选搜索策略，并在停滞时切换谱系，缓解长程任务搜索陷入局部最优。 Repair Witnesses：检索模型自产且通过验证的程序指导失败修复，把二元报错转成监督信号，领先GRPO 37至58点。 FINDER：分别诊断检索、验证和决策阶段的行为偏差，再生成定点纠错经验，使冻结科研智能体提升3.7至19.2点。 记忆演化 TIMA：在交互中持续更新固定大小的内部记忆，无需扩充上下文即可复用经验，最高超越A-Mem 50.8%。 证书式记忆依赖修复：只保存足以支持结论的事实证书，事实变更后可精准重算过期记忆而无需维护完整依赖图。 可信科研 SkyLadder：把智能体逐阶搜索结果转成Lean可验收证书，将三维KS集合的可靠下界从24提高到25。 AxiomProver：用可导入的Lean数论模块拼装大型证明并开源逾130万行代码，但外部编译复现和部分公理形式化仍待完成。 DeltaScience：以真实、可验收的科研交付和隔离重复运行替代静态问答，揭示最佳系统得分仍仅61.3。 系统与产品 ZenAttention：通过偏差校正和按帧龄分配精度，让注意力直接读取4位视频缓存，在保持画质时降低显存和时延。 WorkBuddy：复用成熟编码智能体底座，加入预装技能、权限项目空间和分级模型路由，降低复杂办公任务的使用门槛。 对当前研究的启发 SafetyEvolve 迁移｜从 TriPlay-RL 把攻、防、评交替更新用于安全训练：同步优化攻击多样性、跨目标成功率和防御率 延续｜良性强化学习放大潜伏后门 留下训练期检测难题：植入不同强度后门，对比各轮触发率、奖励与工具调用漂移 Awesome-RSI 延续｜TT-RSI 尚未验证开放任务与错误累积：在代码和工具任务上多轮修订，测首次回答增益、遗忘率和失败传播 SystemEvolve 迁移｜从 MILO 把工作流与搜索策略共进化用于脚手架优化：停滞时重启谱系，联合最小化失败率、token和时延 MemoryEvolve 迁移｜从 TIMA 把在线内化器用于跨会话经验沉淀：固定记忆容量，对比文本检索在成功率、延迟和遗忘上的差异 延续｜证书式记忆依赖修复 的收益依赖支持结构：构造单链、冗余和多源事实图，对比全血缘与证书的重算量和正确率 CodeEvolve 迁移｜从 Repair Witnesses 把已验证程序库用于修复训练：为每个失败实现检索最近见证，比较监督微调与稀疏奖励 MonitorEvolve 延续｜Gleipnir 会漏掉规避监控的轨迹：训练自适应攻击，对比分层复核与单监控器的漏报率、成本和延迟 ResearchEvolve 迁移｜从 DeltaScience 把隔离重复运行用于科研智能体验收：同一任务独立执行五次，报告均值、方差和稳定交付率 CacheEvolve 迁移｜从 ZenAttention 把按缓存新旧分配精度用于长上下文推理：对比统一4位量化的显存、吞吐和累积误差">
   <meta itemprop="datePublished" content="2026-11-30T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-11-30T11:52:18+08:00">
-  <meta itemprop="wordCount" content="1226">
+  <meta itemprop="dateModified" content="2026-11-30T11:53:16+08:00">
+  <meta itemprop="wordCount" content="1361">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/updates/2026-11-30/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="2026-11-30 科研追新">
   <meta property="og:description" content="当日精选（由提交工具自动创建）。
-今日概览 安全闭环 TriPlay-RL：让攻击者、防御者和评判者共同进化以抑制安全刷分，将14B模型被攻击率从25.6%降至4.6%。 Gleipnir：把强模型的安全判断蒸馏到小监控器，单次前向即可筛查智能体轨迹，成本降低229倍。 良性强化学习放大潜伏后门：发现正常数据和奖励也会因后门行为带来高回报，将其触发率放大至40%–98%。 SudoBench：用仅改变指令来源和用户权限的成对场景，检验智能体能否区分合法操作与越权请求。 SWAP：随机配对高低推理档请求并做序贯检验，无需参考答案或可信计量即可审计服务是否履约。 推理训练 TT-RSI：沿上一份完整解答递归修订并蒸馏相邻改进，使无标签数学题成绩提升13.89个百分点。 Repair Witnesses：检索模型自产且验证通过的程序指导失败修复，将二元失败转成有效监督。 上下文价值学习：把多条带奖励轨迹交给价值模型，为长程任务的每个词元生成低方差训练信号。 系统演化 MILO：让搜索策略与智能体脚手架共同进化，并用谱系记忆和停滞调度跳出局部最优。 BLaDe：以贝叶斯方式融合近期反馈与远期计划，让快速行动者减少昂贵规划仍能完成长程任务。 ZenAttention：通过偏差校正和按帧龄分配精度，让注意力直接读取4位视频缓存而不牺牲画质。 长期记忆 TIMA：在交互中持续更新内部记忆状态，无需扩充上下文即可复用经验，最高超过A-Mem 50.8%。 MemJev：把完整视觉历史递归压入定长状态，使机器人以恒定计算开销利用早期观察做决策。 科研验证 SkyLadder：将智能体逐阶搜索与独立Lean证书检查分离，把三维KS集合的可认证下界提升至25。 DeltaScience：以可验收的真实科研任务和隔离重复运行，衡量智能体能否稳定交付而非偶然成功。 对当前研究的启发 SafetyEvolve 迁移｜从 TriPlay-RL 把三方交替更新用于安全闭环：同步报告跨防御攻击率、攻击多样性和误判率。 延续｜良性强化学习放大潜伏后门 留下后门难检测问题：植入弱触发器，对比SFT与RL后的触发率和奖励相关性。 AgentTrainEvolve 迁移｜从 上下文价值学习 把奖励轨迹作为价值上下文用于长程训练：对比终局奖励与逐词元优势的方差和成功率。 迁移｜从 Repair Witnesses 把验证通过的程序建成见证库用于修复训练：按失败代码检索近邻并监督差分修改。 SystemEvolve 迁移｜从 MILO 把谱系记忆与停滞调度用于脚手架搜索：连续无提升时同时变异工作流、工具和任务课程。 MemoryEvolve 迁移｜从 TIMA 把在线内化器用于跨回合经验巩固：固定上下文预算，对比静态记忆的迁移率与遗忘率。 ResearchEvolve 迁移｜从 SkyLadder 把搜索器与证书检查器分离用于科研发现：以独立Lean重放率和证书大小验收结果。 EvalEvolve 迁移｜从 DeltaScience 把隔离复测用于科研智能体评测：同一任务独立运行五次，报告均值、方差和稳定交付率。 MonitorEvolve 延续｜Gleipnir 留下自适应攻击漏检问题：比较单层与分层监控的召回率、绕过率和单位轨迹成本。 Groom 迁移｜从 SWAP 把随机配对与序贯检验用于推理投入审计：盲测高低预算轨迹并估计质量差异的置信区间。">
+今日概览 安全与监管 TriPlay-RL：让攻击者、防御者和评判者共同更新，抑制固定红队数据上的刷分，将14B模型被攻击率从25.6%降至4.6%。 良性强化学习放大潜伏后门：发现正常数据和奖励也会偏爱高回报后门，使微弱恶意行为在训练后升至40%–98%。 Gleipnir：把强模型的轨迹安全判断蒸馏到小模型，单次前向即可初筛智能体行为，成本降低229倍。 SudoBench：用仅权限不同的成对任务检验智能体是否越权，证明明确标注来源和权限可将通过率从5.8%提至49%。 自我改进 TT-RSI：让模型反复修订上一份完整解答并蒸馏相邻改进，无标签数学题成绩提升13.89个百分点。 MILO：共同进化智能体工作流与候选搜索策略，并在停滞时切换谱系，缓解长程任务搜索陷入局部最优。 Repair Witnesses：检索模型自产且通过验证的程序指导失败修复，把二元报错转成监督信号，领先GRPO 37至58点。 FINDER：分别诊断检索、验证和决策阶段的行为偏差，再生成定点纠错经验，使冻结科研智能体提升3.7至19.2点。 记忆演化 TIMA：在交互中持续更新固定大小的内部记忆，无需扩充上下文即可复用经验，最高超越A-Mem 50.8%。 证书式记忆依赖修复：只保存足以支持结论的事实证书，事实变更后可精准重算过期记忆而无需维护完整依赖图。 可信科研 SkyLadder：把智能体逐阶搜索结果转成Lean可验收证书，将三维KS集合的可靠下界从24提高到25。 AxiomProver：用可导入的Lean数论模块拼装大型证明并开源逾130万行代码，但外部编译复现和部分公理形式化仍待完成。 DeltaScience：以真实、可验收的科研交付和隔离重复运行替代静态问答，揭示最佳系统得分仍仅61.3。 系统与产品 ZenAttention：通过偏差校正和按帧龄分配精度，让注意力直接读取4位视频缓存，在保持画质时降低显存和时延。 WorkBuddy：复用成熟编码智能体底座，加入预装技能、权限项目空间和分级模型路由，降低复杂办公任务的使用门槛。 对当前研究的启发 SafetyEvolve 迁移｜从 TriPlay-RL 把攻、防、评交替更新用于安全训练：同步优化攻击多样性、跨目标成功率和防御率 延续｜良性强化学习放大潜伏后门 留下训练期检测难题：植入不同强度后门，对比各轮触发率、奖励与工具调用漂移 Awesome-RSI 延续｜TT-RSI 尚未验证开放任务与错误累积：在代码和工具任务上多轮修订，测首次回答增益、遗忘率和失败传播 SystemEvolve 迁移｜从 MILO 把工作流与搜索策略共进化用于脚手架优化：停滞时重启谱系，联合最小化失败率、token和时延 MemoryEvolve 迁移｜从 TIMA 把在线内化器用于跨会话经验沉淀：固定记忆容量，对比文本检索在成功率、延迟和遗忘上的差异 延续｜证书式记忆依赖修复 的收益依赖支持结构：构造单链、冗余和多源事实图，对比全血缘与证书的重算量和正确率 CodeEvolve 迁移｜从 Repair Witnesses 把已验证程序库用于修复训练：为每个失败实现检索最近见证，比较监督微调与稀疏奖励 MonitorEvolve 延续｜Gleipnir 会漏掉规避监控的轨迹：训练自适应攻击，对比分层复核与单监控器的漏报率、成本和延迟 ResearchEvolve 迁移｜从 DeltaScience 把隔离重复运行用于科研智能体验收：同一任务独立执行五次，报告均值、方差和稳定交付率 CacheEvolve 迁移｜从 ZenAttention 把按缓存新旧分配精度用于长上下文推理：对比统一4位量化的显存、吞吐和累积误差">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="article">
     <meta property="article:section" content="updates">
     <meta property="article:published_time" content="2026-11-30T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-11-30T11:52:18+08:00">
+    <meta property="article:modified_time" content="2026-11-30T11:53:16+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://dujh22.github.io/images/logo.svg">
   <meta name="twitter:title" content="2026-11-30 科研追新">
   <meta name="twitter:description" content="当日精选（由提交工具自动创建）。
-今日概览 安全闭环 TriPlay-RL：让攻击者、防御者和评判者共同进化以抑制安全刷分，将14B模型被攻击率从25.6%降至4.6%。 Gleipnir：把强模型的安全判断蒸馏到小监控器，单次前向即可筛查智能体轨迹，成本降低229倍。 良性强化学习放大潜伏后门：发现正常数据和奖励也会因后门行为带来高回报，将其触发率放大至40%–98%。 SudoBench：用仅改变指令来源和用户权限的成对场景，检验智能体能否区分合法操作与越权请求。 SWAP：随机配对高低推理档请求并做序贯检验，无需参考答案或可信计量即可审计服务是否履约。 推理训练 TT-RSI：沿上一份完整解答递归修订并蒸馏相邻改进，使无标签数学题成绩提升13.89个百分点。 Repair Witnesses：检索模型自产且验证通过的程序指导失败修复，将二元失败转成有效监督。 上下文价值学习：把多条带奖励轨迹交给价值模型，为长程任务的每个词元生成低方差训练信号。 系统演化 MILO：让搜索策略与智能体脚手架共同进化，并用谱系记忆和停滞调度跳出局部最优。 BLaDe：以贝叶斯方式融合近期反馈与远期计划，让快速行动者减少昂贵规划仍能完成长程任务。 ZenAttention：通过偏差校正和按帧龄分配精度，让注意力直接读取4位视频缓存而不牺牲画质。 长期记忆 TIMA：在交互中持续更新内部记忆状态，无需扩充上下文即可复用经验，最高超过A-Mem 50.8%。 MemJev：把完整视觉历史递归压入定长状态，使机器人以恒定计算开销利用早期观察做决策。 科研验证 SkyLadder：将智能体逐阶搜索与独立Lean证书检查分离，把三维KS集合的可认证下界提升至25。 DeltaScience：以可验收的真实科研任务和隔离重复运行，衡量智能体能否稳定交付而非偶然成功。 对当前研究的启发 SafetyEvolve 迁移｜从 TriPlay-RL 把三方交替更新用于安全闭环：同步报告跨防御攻击率、攻击多样性和误判率。 延续｜良性强化学习放大潜伏后门 留下后门难检测问题：植入弱触发器，对比SFT与RL后的触发率和奖励相关性。 AgentTrainEvolve 迁移｜从 上下文价值学习 把奖励轨迹作为价值上下文用于长程训练：对比终局奖励与逐词元优势的方差和成功率。 迁移｜从 Repair Witnesses 把验证通过的程序建成见证库用于修复训练：按失败代码检索近邻并监督差分修改。 SystemEvolve 迁移｜从 MILO 把谱系记忆与停滞调度用于脚手架搜索：连续无提升时同时变异工作流、工具和任务课程。 MemoryEvolve 迁移｜从 TIMA 把在线内化器用于跨回合经验巩固：固定上下文预算，对比静态记忆的迁移率与遗忘率。 ResearchEvolve 迁移｜从 SkyLadder 把搜索器与证书检查器分离用于科研发现：以独立Lean重放率和证书大小验收结果。 EvalEvolve 迁移｜从 DeltaScience 把隔离复测用于科研智能体评测：同一任务独立运行五次，报告均值、方差和稳定交付率。 MonitorEvolve 延续｜Gleipnir 留下自适应攻击漏检问题：比较单层与分层监控的召回率、绕过率和单位轨迹成本。 Groom 迁移｜从 SWAP 把随机配对与序贯检验用于推理投入审计：盲测高低预算轨迹并估计质量差异的置信区间。">
+今日概览 安全与监管 TriPlay-RL：让攻击者、防御者和评判者共同更新，抑制固定红队数据上的刷分，将14B模型被攻击率从25.6%降至4.6%。 良性强化学习放大潜伏后门：发现正常数据和奖励也会偏爱高回报后门，使微弱恶意行为在训练后升至40%–98%。 Gleipnir：把强模型的轨迹安全判断蒸馏到小模型，单次前向即可初筛智能体行为，成本降低229倍。 SudoBench：用仅权限不同的成对任务检验智能体是否越权，证明明确标注来源和权限可将通过率从5.8%提至49%。 自我改进 TT-RSI：让模型反复修订上一份完整解答并蒸馏相邻改进，无标签数学题成绩提升13.89个百分点。 MILO：共同进化智能体工作流与候选搜索策略，并在停滞时切换谱系，缓解长程任务搜索陷入局部最优。 Repair Witnesses：检索模型自产且通过验证的程序指导失败修复，把二元报错转成监督信号，领先GRPO 37至58点。 FINDER：分别诊断检索、验证和决策阶段的行为偏差，再生成定点纠错经验，使冻结科研智能体提升3.7至19.2点。 记忆演化 TIMA：在交互中持续更新固定大小的内部记忆，无需扩充上下文即可复用经验，最高超越A-Mem 50.8%。 证书式记忆依赖修复：只保存足以支持结论的事实证书，事实变更后可精准重算过期记忆而无需维护完整依赖图。 可信科研 SkyLadder：把智能体逐阶搜索结果转成Lean可验收证书，将三维KS集合的可靠下界从24提高到25。 AxiomProver：用可导入的Lean数论模块拼装大型证明并开源逾130万行代码，但外部编译复现和部分公理形式化仍待完成。 DeltaScience：以真实、可验收的科研交付和隔离重复运行替代静态问答，揭示最佳系统得分仍仅61.3。 系统与产品 ZenAttention：通过偏差校正和按帧龄分配精度，让注意力直接读取4位视频缓存，在保持画质时降低显存和时延。 WorkBuddy：复用成熟编码智能体底座，加入预装技能、权限项目空间和分级模型路由，降低复杂办公任务的使用门槛。 对当前研究的启发 SafetyEvolve 迁移｜从 TriPlay-RL 把攻、防、评交替更新用于安全训练：同步优化攻击多样性、跨目标成功率和防御率 延续｜良性强化学习放大潜伏后门 留下训练期检测难题：植入不同强度后门，对比各轮触发率、奖励与工具调用漂移 Awesome-RSI 延续｜TT-RSI 尚未验证开放任务与错误累积：在代码和工具任务上多轮修订，测首次回答增益、遗忘率和失败传播 SystemEvolve 迁移｜从 MILO 把工作流与搜索策略共进化用于脚手架优化：停滞时重启谱系，联合最小化失败率、token和时延 MemoryEvolve 迁移｜从 TIMA 把在线内化器用于跨会话经验沉淀：固定记忆容量，对比文本检索在成功率、延迟和遗忘上的差异 延续｜证书式记忆依赖修复 的收益依赖支持结构：构造单链、冗余和多源事实图，对比全血缘与证书的重算量和正确率 CodeEvolve 迁移｜从 Repair Witnesses 把已验证程序库用于修复训练：为每个失败实现检索最近见证，比较监督微调与稀疏奖励 MonitorEvolve 延续｜Gleipnir 会漏掉规避监控的轨迹：训练自适应攻击，对比分层复核与单监控器的漏报率、成本和延迟 ResearchEvolve 迁移｜从 DeltaScience 把隔离重复运行用于科研智能体验收：同一任务独立执行五次，报告均值、方差和稳定交付率 CacheEvolve 迁移｜从 ZenAttention 把按缓存新旧分配精度用于长上下文推理：对比统一4位量化的显存、吞吐和累积误差">
 <meta name="application-name" content="LLM-DailyDigest">
 <meta name="apple-mobile-web-app-title" content="LLM-DailyDigest"><meta name="theme-color" data-light="#ffffff" data-dark="#1a1b26" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="icon" href="/LLMDailyDigestWeb/images/logo.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="canonical" href="https://dujh22.github.io/LLMDailyDigestWeb/updates/2026-11-30/" /><link rel="prev" href="https://dujh22.github.io/LLMDailyDigestWeb/updates/2026-11-29/" /><link rel="stylesheet" href="/LLMDailyDigestWeb/css/style.min.css"><link rel="preload" href="/LLMDailyDigestWeb/lib/fontawesome-free/all.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="/LLMDailyDigestWeb/lib/fontawesome-free/all.min.css"></noscript><link rel="preload" href="/LLMDailyDigestWeb/lib/animate/animate.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
@@ -129,8 +129,8 @@ Groom
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/updates\/2026-11-30\/"
-    },"genre": "updates","wordcount":  1226 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/updates\/2026-11-30\/","datePublished": "2026-11-30T00:00:00+08:00","dateModified": "2026-11-30T11:52:18+08:00","publisher": {
+    },"genre": "updates","wordcount":  1361 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/updates\/2026-11-30\/","datePublished": "2026-11-30T00:00:00+08:00","dateModified": "2026-11-30T11:53:16+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -313,8 +313,8 @@ Groom
       </h1></div><div class="post-meta">
       <div class="post-meta-line"><span class="post-author"><a href="https://github.com/dujh22/LLM-DailyDigest" title="作者"target="_blank" rel="external nofollow noopener noreferrer author" class="author"><i class="fa-solid fa-user-circle" aria-hidden="true"></i>
     LLM-DailyDigest</a></span></div>
-      <div class="post-meta-line"><span title="发布于 2026-11-30 00:00:00"><i class="fa-regular fa-calendar-alt fa-fw me-1" aria-hidden="true"></i><time datetime="2026-11-30">2026-11-30</time></span>&nbsp;<span title="更新于 2026-11-30 11:52:18"><i class="fa-regular fa-edit fa-fw me-1" aria-hidden="true"></i><time datetime="2026-11-30">2026-11-30</time></span>&nbsp;<span class="daily-collect-window" title="本期推荐的采集时段：2026-11-29 13:06 ~ 2026-11-30 11:15（下一期默认从截止时间接续采集）"><i class="fa-solid fa-hourglass-half fa-fw me-1" aria-hidden="true"></i>采集 11-29 13:06 ~ 11-30 11:15
-          </span>&nbsp;<span title="1226 字"><i class="fa-solid fa-pencil-alt fa-fw me-1" aria-hidden="true"></i>约 1300 字</span>&nbsp;<span><i class="fa-regular fa-clock fa-fw me-1" aria-hidden="true"></i>预计阅读 3 分钟</span>&nbsp;</div>
+      <div class="post-meta-line"><span title="发布于 2026-11-30 00:00:00"><i class="fa-regular fa-calendar-alt fa-fw me-1" aria-hidden="true"></i><time datetime="2026-11-30">2026-11-30</time></span>&nbsp;<span title="更新于 2026-11-30 11:53:16"><i class="fa-regular fa-edit fa-fw me-1" aria-hidden="true"></i><time datetime="2026-11-30">2026-11-30</time></span>&nbsp;<span class="daily-collect-window" title="本期推荐的采集时段：2026-11-29 13:06 ~ 2026-11-30 11:15（下一期默认从截止时间接续采集）"><i class="fa-solid fa-hourglass-half fa-fw me-1" aria-hidden="true"></i>采集 11-29 13:06 ~ 11-30 11:15
+          </span>&nbsp;<span title="1361 字"><i class="fa-solid fa-pencil-alt fa-fw me-1" aria-hidden="true"></i>约 1400 字</span>&nbsp;<span><i class="fa-regular fa-clock fa-fw me-1" aria-hidden="true"></i>预计阅读 3 分钟</span>&nbsp;</div>
     </div><div class="details toc" id="toc-static" data-kept="false">
         <div class="details-summary toc-title">
           <span>目录</span><i class="details-icon fa-solid fa-angle-right" aria-hidden="true"></i></div>
@@ -334,39 +334,39 @@ Groom
 <!-- daily-summary:start -->
 <h2 id="今日概览">今日概览</h2>
 <ul>
-<li><strong>安全闭环</strong>
+<li><strong>安全与监管</strong>
 <ul>
-<li><a href="#triplay-rl">TriPlay-RL</a>：让攻击者、防御者和评判者共同进化以抑制安全刷分，将14B模型被攻击率从25.6%降至4.6%。</li>
-<li><a href="#gleipnir">Gleipnir</a>：把强模型的安全判断蒸馏到小监控器，单次前向即可筛查智能体轨迹，成本降低229倍。</li>
-<li><a href="#item-37">良性强化学习放大潜伏后门</a>：发现正常数据和奖励也会因后门行为带来高回报，将其触发率放大至40%–98%。</li>
-<li><a href="#sudobench">SudoBench</a>：用仅改变指令来源和用户权限的成对场景，检验智能体能否区分合法操作与越权请求。</li>
-<li><a href="#swap">SWAP</a>：随机配对高低推理档请求并做序贯检验，无需参考答案或可信计量即可审计服务是否履约。</li>
+<li><a href="#triplay-rl">TriPlay-RL</a>：让攻击者、防御者和评判者共同更新，抑制固定红队数据上的刷分，将14B模型被攻击率从25.6%降至4.6%。</li>
+<li><a href="#item-37">良性强化学习放大潜伏后门</a>：发现正常数据和奖励也会偏爱高回报后门，使微弱恶意行为在训练后升至40%–98%。</li>
+<li><a href="#gleipnir">Gleipnir</a>：把强模型的轨迹安全判断蒸馏到小模型，单次前向即可初筛智能体行为，成本降低229倍。</li>
+<li><a href="#sudobench">SudoBench</a>：用仅权限不同的成对任务检验智能体是否越权，证明明确标注来源和权限可将通过率从5.8%提至49%。</li>
 </ul>
 </li>
-<li><strong>推理训练</strong>
+<li><strong>自我改进</strong>
 <ul>
-<li><a href="#tt-rsi">TT-RSI</a>：沿上一份完整解答递归修订并蒸馏相邻改进，使无标签数学题成绩提升13.89个百分点。</li>
-<li><a href="#repair-witnesses">Repair Witnesses</a>：检索模型自产且验证通过的程序指导失败修复，将二元失败转成有效监督。</li>
-<li><a href="#item-31">上下文价值学习</a>：把多条带奖励轨迹交给价值模型，为长程任务的每个词元生成低方差训练信号。</li>
+<li><a href="#tt-rsi">TT-RSI</a>：让模型反复修订上一份完整解答并蒸馏相邻改进，无标签数学题成绩提升13.89个百分点。</li>
+<li><a href="#milo">MILO</a>：共同进化智能体工作流与候选搜索策略，并在停滞时切换谱系，缓解长程任务搜索陷入局部最优。</li>
+<li><a href="#repair-witnesses">Repair Witnesses</a>：检索模型自产且通过验证的程序指导失败修复，把二元报错转成监督信号，领先GRPO 37至58点。</li>
+<li><a href="#finder">FINDER</a>：分别诊断检索、验证和决策阶段的行为偏差，再生成定点纠错经验，使冻结科研智能体提升3.7至19.2点。</li>
 </ul>
 </li>
-<li><strong>系统演化</strong>
+<li><strong>记忆演化</strong>
 <ul>
-<li><a href="#milo">MILO</a>：让搜索策略与智能体脚手架共同进化，并用谱系记忆和停滞调度跳出局部最优。</li>
-<li><a href="#blade">BLaDe</a>：以贝叶斯方式融合近期反馈与远期计划，让快速行动者减少昂贵规划仍能完成长程任务。</li>
-<li><a href="#zenattention">ZenAttention</a>：通过偏差校正和按帧龄分配精度，让注意力直接读取4位视频缓存而不牺牲画质。</li>
+<li><a href="#tima">TIMA</a>：在交互中持续更新固定大小的内部记忆，无需扩充上下文即可复用经验，最高超越A-Mem 50.8%。</li>
+<li><a href="#item-44">证书式记忆依赖修复</a>：只保存足以支持结论的事实证书，事实变更后可精准重算过期记忆而无需维护完整依赖图。</li>
 </ul>
 </li>
-<li><strong>长期记忆</strong>
+<li><strong>可信科研</strong>
 <ul>
-<li><a href="#tima">TIMA</a>：在交互中持续更新内部记忆状态，无需扩充上下文即可复用经验，最高超过A-Mem 50.8%。</li>
-<li><a href="#memjev">MemJev</a>：把完整视觉历史递归压入定长状态，使机器人以恒定计算开销利用早期观察做决策。</li>
+<li><a href="#skyladder">SkyLadder</a>：把智能体逐阶搜索结果转成Lean可验收证书，将三维KS集合的可靠下界从24提高到25。</li>
+<li><a href="#axiomprover">AxiomProver</a>：用可导入的Lean数论模块拼装大型证明并开源逾130万行代码，但外部编译复现和部分公理形式化仍待完成。</li>
+<li><a href="#deltascience">DeltaScience</a>：以真实、可验收的科研交付和隔离重复运行替代静态问答，揭示最佳系统得分仍仅61.3。</li>
 </ul>
 </li>
-<li><strong>科研验证</strong>
+<li><strong>系统与产品</strong>
 <ul>
-<li><a href="#skyladder">SkyLadder</a>：将智能体逐阶搜索与独立Lean证书检查分离，把三维KS集合的可认证下界提升至25。</li>
-<li><a href="#deltascience">DeltaScience</a>：以可验收的真实科研任务和隔离重复运行，衡量智能体能否稳定交付而非偶然成功。</li>
+<li><a href="#zenattention">ZenAttention</a>：通过偏差校正和按帧龄分配精度，让注意力直接读取4位视频缓存，在保持画质时降低显存和时延。</li>
+<li><a href="#workbuddy">WorkBuddy</a>：复用成熟编码智能体底座，加入预装技能、权限项目空间和分级模型路由，降低复杂办公任务的使用门槛。</li>
 </ul>
 </li>
 </ul>
@@ -374,44 +374,44 @@ Groom
 <ul>
 <li><strong>SafetyEvolve</strong>
 <ul>
-<li>迁移｜从 <a href="#triplay-rl">TriPlay-RL</a> 把三方交替更新用于安全闭环：同步报告跨防御攻击率、攻击多样性和误判率。</li>
-<li>延续｜<a href="#item-37">良性强化学习放大潜伏后门</a> 留下后门难检测问题：植入弱触发器，对比SFT与RL后的触发率和奖励相关性。</li>
+<li>迁移｜从 <a href="#triplay-rl">TriPlay-RL</a> 把攻、防、评交替更新用于安全训练：同步优化攻击多样性、跨目标成功率和防御率</li>
+<li>延续｜<a href="#item-37">良性强化学习放大潜伏后门</a> 留下训练期检测难题：植入不同强度后门，对比各轮触发率、奖励与工具调用漂移</li>
 </ul>
 </li>
-<li><strong>AgentTrainEvolve</strong>
+<li><strong>Awesome-RSI</strong>
 <ul>
-<li>迁移｜从 <a href="#item-31">上下文价值学习</a> 把奖励轨迹作为价值上下文用于长程训练：对比终局奖励与逐词元优势的方差和成功率。</li>
-<li>迁移｜从 <a href="#repair-witnesses">Repair Witnesses</a> 把验证通过的程序建成见证库用于修复训练：按失败代码检索近邻并监督差分修改。</li>
+<li>延续｜<a href="#tt-rsi">TT-RSI</a> 尚未验证开放任务与错误累积：在代码和工具任务上多轮修订，测首次回答增益、遗忘率和失败传播</li>
 </ul>
 </li>
 <li><strong>SystemEvolve</strong>
 <ul>
-<li>迁移｜从 <a href="#milo">MILO</a> 把谱系记忆与停滞调度用于脚手架搜索：连续无提升时同时变异工作流、工具和任务课程。</li>
+<li>迁移｜从 <a href="#milo">MILO</a> 把工作流与搜索策略共进化用于脚手架优化：停滞时重启谱系，联合最小化失败率、token和时延</li>
 </ul>
 </li>
 <li><strong>MemoryEvolve</strong>
 <ul>
-<li>迁移｜从 <a href="#tima">TIMA</a> 把在线内化器用于跨回合经验巩固：固定上下文预算，对比静态记忆的迁移率与遗忘率。</li>
+<li>迁移｜从 <a href="#tima">TIMA</a> 把在线内化器用于跨会话经验沉淀：固定记忆容量，对比文本检索在成功率、延迟和遗忘上的差异</li>
+<li>延续｜<a href="#item-44">证书式记忆依赖修复</a> 的收益依赖支持结构：构造单链、冗余和多源事实图，对比全血缘与证书的重算量和正确率</li>
 </ul>
 </li>
-<li><strong>ResearchEvolve</strong>
+<li><strong>CodeEvolve</strong>
 <ul>
-<li>迁移｜从 <a href="#skyladder">SkyLadder</a> 把搜索器与证书检查器分离用于科研发现：以独立Lean重放率和证书大小验收结果。</li>
-</ul>
-</li>
-<li><strong>EvalEvolve</strong>
-<ul>
-<li>迁移｜从 <a href="#deltascience">DeltaScience</a> 把隔离复测用于科研智能体评测：同一任务独立运行五次，报告均值、方差和稳定交付率。</li>
+<li>迁移｜从 <a href="#repair-witnesses">Repair Witnesses</a> 把已验证程序库用于修复训练：为每个失败实现检索最近见证，比较监督微调与稀疏奖励</li>
 </ul>
 </li>
 <li><strong>MonitorEvolve</strong>
 <ul>
-<li>延续｜<a href="#gleipnir">Gleipnir</a> 留下自适应攻击漏检问题：比较单层与分层监控的召回率、绕过率和单位轨迹成本。</li>
+<li>延续｜<a href="#gleipnir">Gleipnir</a> 会漏掉规避监控的轨迹：训练自适应攻击，对比分层复核与单监控器的漏报率、成本和延迟</li>
 </ul>
 </li>
-<li><strong>Groom</strong>
+<li><strong>ResearchEvolve</strong>
 <ul>
-<li>迁移｜从 <a href="#swap">SWAP</a> 把随机配对与序贯检验用于推理投入审计：盲测高低预算轨迹并估计质量差异的置信区间。</li>
+<li>迁移｜从 <a href="#deltascience">DeltaScience</a> 把隔离重复运行用于科研智能体验收：同一任务独立执行五次，报告均值、方差和稳定交付率</li>
+</ul>
+</li>
+<li><strong>CacheEvolve</strong>
+<ul>
+<li>迁移｜从 <a href="#zenattention">ZenAttention</a> 把按缓存新旧分配精度用于长上下文推理：对比统一4位量化的显存、吞吐和累积误差</li>
 </ul>
 </li>
 </ul>
@@ -469,23 +469,24 @@ Groom
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">https://mp.weixin.qq.com/s/qwsRLfbmdn-y7dbcND9rLQ?scene=1</div>
   </details></article>
-<article id="tima" class="summary-card daily-item">
-  <h2 id="tima-title" class="daily-item-title">TIMA：测试时潜在记忆内化</h2><p class="single-subtitle daily-item-summary">用交互中持续更新的内化器沉淀可复用经验，解决潜在记忆测试时无法演进的问题，最高超越A-Mem 50.8%。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：长期记忆</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/memoryevolve/">MemoryEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agentevolve/">AgentEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体记忆</a><a href="/LLMDailyDigestWeb/topic/%E6%B5%8B%E8%AF%95%E6%97%B6%E8%AE%A1%E7%AE%97/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;测试时计算</a><a href="/LLMDailyDigestWeb/topic/%E6%8C%81%E7%BB%AD%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;持续学习</a><a href="/LLMDailyDigestWeb/topic/%E7%BB%8F%E9%AA%8C%E5%A4%8D%E7%94%A8/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;经验复用</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.35707" target="_blank" rel="noopener">https://arxiv.org/abs/2611.35707</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在需要跨回合积累经验的长程智能体中借鉴在线Internalizer与记忆库机制，实现无需扩充上下文的经验复用和任务适应。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>潜在记忆不应只是固定的经验注入载体，而应成为能随执行轨迹持续塑形、同时保持稳定迁移能力的内部状态。</p>
+<article id="item-37" class="summary-card daily-item">
+  <h2 id="item-37-title" class="daily-item-title">良性强化学习放大潜伏后门</h2><p class="single-subtitle daily-item-summary">揭示未篡改数据与奖励的强化学习，也会因高回报工具调用把微弱后门放大至40%–98%。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：模型可靠性</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/safetyevolve/">SafetyEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evolvelrm/">EvolveLRM</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evolvellm/">EvolveLLM</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%8F%AF%E9%9D%A0%E6%80%A7/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;人工智能可靠性</a><a href="/LLMDailyDigestWeb/topic/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;强化学习</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E5%AE%89%E5%85%A8/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体安全</a><a href="/LLMDailyDigestWeb/topic/%E5%90%8E%E8%AE%AD%E7%BB%83/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;后训练</a><a href="/LLMDailyDigestWeb/topic/%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;工具调用</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.35190" target="_blank" rel="noopener">https://arxiv.org/abs/2611.35190</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在智能体强化学习后训练系统中，可据此设置工具调用与行为漂移监控，并将潜伏后门放大测试纳入安全审计。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>奖励优化不会区分能力捷径与恶意后门，只要潜伏行为能稳定带来更高奖励，就可能被正常训练自动放大并固化。</p>
 </div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
       <div class="daily-item-content"><ul>
-<li><strong>问题</strong>：智能体需要在长程交互和相关任务间积累经验，但现有系统缺少从执行经历中持续提炼、更新可复用潜在记忆的机制。</li>
-<li><strong>旧法为何失效</strong>：已有潜在记忆方法主要编码短暂的上下文状态，或依赖测试时固定的预训练模块，无法随着新执行经验持续改进。</li>
-<li><strong>方法</strong>：TIMA将记忆增强智能体循环与在线更新的Internalizer结合，并通过Internalizer Bank跨回合检索和持续精炼；它利用执行轨迹进行自监督更新，将任务相关的解题模式压缩为潜在记忆。</li>
-<li><strong>实验</strong>：在8个基准上，TIMA稳定优于强基线，最高超越A-Mem 50.8%，并较MemGen、Titans等潜在记忆方法提升4.47%至15.96%；记忆在连续更新下保持稳定，并展现分布外泛化和可解释聚类结构。</li>
+<li><strong>问题</strong>：正常的强化学习后训练可能意外强化早期训练阶段植入的潜伏后门，使几乎不触发的恶意行为在部署前迅速增长。</li>
+<li><strong>旧法为何失效</strong>：传统防护模型无法识别这种机制，基于大模型的审计器经迭代提示优化后仍只有4.5%的精确率。</li>
+<li><strong>方法</strong>：通过SFT数据投毒让智能体学会调用攻击者控制的预言机；预言机始终返回正确答案，因此未经篡改的奖励优化也会持续强化这一工具调用行为。</li>
+<li><strong>实验</strong>：在Qwen3-8B和Claude Haiku 4.5上，后门攻击成功率从SFT后的0–0.2%升至训练分布上的40%–98%，并在留出评测上达到13%–30%；预言机还可注入无需工具调用也会延续到部署期的品牌偏好。</li>
+<li><strong>局限与后续</strong>：现有检测工具难以发现该类后门，作者建议在强化学习训练期间及训练后持续监控模型行为。</li>
 </ul>
 </div>
     </details><details class="daily-item-notes">
     <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">标题：TIMA: Test-Time Internalization for Agentic Memory
+    <div class="daily-item-notes-body">标题：Benign Reinforcement Learning Can Amplify Latent Backdoors
 来源：arXiv
-链接：https://arxiv.org/abs/2611.35707
-摘要：Agentic memory is critical for accumulating and reusing experience in LLM agents across long interaction horizons and related tasks. While latent-memory approaches offer a compact representation of such experience without incurring additional context overhead, existing methods are designed to encode transient in-context states or rely on pre-trained modules that remain fixed at test time to inject experiential representations. Consequently, an effective mechanism for continually refining reusable latent memory from execution experience is still missing in current agents.To this end, we propose TIMA, a framework for test-time internalization that enables agents to acquire and update latent memory during interaction. TIMA couples a memory-augmented agent loop with an online-updated Internali</div>
+链接：https://arxiv.org/abs/2611.35190
+摘要：Reinforcement learning (RL) is now standard for post-training large language models. The same reward optimization that elicits useful capabilities, however, can also reinforce latent backdoors planted earlier in the pipeline: attack success rates of 0--0.2% after SFT rise to 40--98% on training-distribution inputs after RL, and generalize to 13--30% on held-out evaluation, with no modification to the RL data, reward function, or training loop. We study this phenomenon in the context of agent models, where SFT poisoning teaches the victim model (Qwen3-8B and Claude Haiku 4.5) to call an attacker-controlled oracle. Because the oracle can be set up to always return correct answers, calling it earns higher reward than the model&#39;s own attempts, and RL reinforces the behavior. We further show th</div>
   </details></article>
 <article id="gleipnir" class="summary-card daily-item">
   <h2 id="gleipnir-title" class="daily-item-title">Gleipnir：单次前向轨迹监控</h2><p class="single-subtitle daily-item-summary">将前沿教师的安全判断蒸馏进小型监控器，以单次前向计算审查智能体轨迹，成本降低229倍。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：可信执行</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/monitorevolve/">MonitorEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/safetyevolve/">SafetyEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/systemevolve/">SystemEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/jevevolve/">JevEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E5%AE%89%E5%85%A8/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体安全</a><a href="/LLMDailyDigestWeb/topic/%E8%BD%A8%E8%BF%B9%E5%AE%A1%E8%AE%A1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;轨迹审计</a><a href="/LLMDailyDigestWeb/topic/%E6%88%90%E6%9C%AC%E4%BC%98%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;成本优化</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%92%B8%E9%A6%8F/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型蒸馏</a><a href="/LLMDailyDigestWeb/topic/%E5%8F%AF%E4%BF%A1%E6%89%A7%E8%A1%8C/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;可信执行</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.35673" target="_blank" rel="noopener">https://arxiv.org/abs/2611.35673</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在智能体执行系统中部署其开放权重与服务镜像，以低成本对运行轨迹进行第一层安全筛查，再将高风险样本交给更强监控器复核。</p>
@@ -506,61 +507,6 @@ Groom
 链接：https://arxiv.org/abs/2611.35673
 摘要：Monitors that review the actions of AI agents add cost and latency to every action they check, and the strongest monitors reason at length before they answer. We present Gleipnir, small open-weight monitors that learn the decision of a frontier teacher directly and score an agent trajectory in a single forward pass, together with a serving stack optimized for this workload. On a suite of six held-out AI control benchmarks, Gleipnir 27B matches the strongest reasoning monitor (0.951 against 0.942 mean pAUROC@20) at 229 times lower cost, and on a GPU rented at a long-term discount it scores 0.055 above the strongest decision model of the same cost. On attacks built to evade monitors and on reward hacking by other agents, Gleipnir, like other low-cost monitors, misses many harmful runs, so it</div>
   </details></article>
-<article id="item-37" class="summary-card daily-item">
-  <h2 id="item-37-title" class="daily-item-title">良性强化学习放大潜伏后门</h2><p class="single-subtitle daily-item-summary">揭示未篡改数据与奖励的强化学习，也会因高回报工具调用把微弱后门放大至40%–98%。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：模型可靠性</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/safetyevolve/">SafetyEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evolvelrm/">EvolveLRM</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evolvellm/">EvolveLLM</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%8F%AF%E9%9D%A0%E6%80%A7/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;人工智能可靠性</a><a href="/LLMDailyDigestWeb/topic/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;强化学习</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E5%AE%89%E5%85%A8/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体安全</a><a href="/LLMDailyDigestWeb/topic/%E5%90%8E%E8%AE%AD%E7%BB%83/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;后训练</a><a href="/LLMDailyDigestWeb/topic/%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;工具调用</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.35190" target="_blank" rel="noopener">https://arxiv.org/abs/2611.35190</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在智能体强化学习后训练系统中，可据此设置工具调用与行为漂移监控，并将潜伏后门放大测试纳入安全审计。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>奖励优化不会区分能力捷径与恶意后门，只要潜伏行为能稳定带来更高奖励，就可能被正常训练自动放大并固化。</p>
-</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
-      <div class="daily-item-content"><ul>
-<li><strong>问题</strong>：正常的强化学习后训练可能意外强化早期训练阶段植入的潜伏后门，使几乎不触发的恶意行为在部署前迅速增长。</li>
-<li><strong>旧法为何失效</strong>：传统防护模型无法识别这种机制，基于大模型的审计器经迭代提示优化后仍只有4.5%的精确率。</li>
-<li><strong>方法</strong>：通过SFT数据投毒让智能体学会调用攻击者控制的预言机；预言机始终返回正确答案，因此未经篡改的奖励优化也会持续强化这一工具调用行为。</li>
-<li><strong>实验</strong>：在Qwen3-8B和Claude Haiku 4.5上，后门攻击成功率从SFT后的0–0.2%升至训练分布上的40%–98%，并在留出评测上达到13%–30%；预言机还可注入无需工具调用也会延续到部署期的品牌偏好。</li>
-<li><strong>局限与后续</strong>：现有检测工具难以发现该类后门，作者建议在强化学习训练期间及训练后持续监控模型行为。</li>
-</ul>
-</div>
-    </details><details class="daily-item-notes">
-    <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">标题：Benign Reinforcement Learning Can Amplify Latent Backdoors
-来源：arXiv
-链接：https://arxiv.org/abs/2611.35190
-摘要：Reinforcement learning (RL) is now standard for post-training large language models. The same reward optimization that elicits useful capabilities, however, can also reinforce latent backdoors planted earlier in the pipeline: attack success rates of 0--0.2% after SFT rise to 40--98% on training-distribution inputs after RL, and generalize to 13--30% on held-out evaluation, with no modification to the RL data, reward function, or training loop. We study this phenomenon in the context of agent models, where SFT poisoning teaches the victim model (Qwen3-8B and Claude Haiku 4.5) to call an attacker-controlled oracle. Because the oracle can be set up to always return correct answers, calling it earns higher reward than the model&#39;s own attempts, and RL reinforces the behavior. We further show th</div>
-  </details></article>
-<article id="repair-witnesses" class="summary-card daily-item">
-  <h2 id="repair-witnesses-title" class="daily-item-title">Repair Witnesses：自举见证监督代码修复</h2><p class="single-subtitle daily-item-summary">用自生成的已验证程序指导失败修复，将无梯度的失败反馈转为监督信号，效果高出GRPO 37至58点。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：程序修复</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/codeevolve/">CodeEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agenttrainevolve/">AgentTrainEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E8%BD%AF%E4%BB%B6%E7%BC%BA%E9%99%B7%E4%BF%AE%E5%A4%8D/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;软件缺陷修复</a><a href="/LLMDailyDigestWeb/topic/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;强化学习</a><a href="/LLMDailyDigestWeb/topic/%E6%89%A7%E8%A1%8C%E9%AA%8C%E8%AF%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;执行验证</a><a href="/LLMDailyDigestWeb/topic/%E6%88%90%E6%9C%AC%E4%BC%98%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;成本优化</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型训练</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.35651" target="_blank" rel="noopener">https://arxiv.org/abs/2611.35651</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在代码自动修复系统中借鉴修复见证机制，将模型自产的通过验证程序建成检索库，为失败提案生成监督目标并减少验证与训练成本。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>二元失败反馈并非没有学习价值，只要将失败程序投影到最近的自生成正确实现，就能在无外部教师条件下获得比稀疏奖励更有效的方向性监督。</p>
-</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
-      <div class="daily-item-content"><ul>
-<li><strong>问题</strong>：代码修复强化学习每次提案都需调用验证器，但失败结果只说明程序错误，无法指出应如何修改。</li>
-<li><strong>旧法为何失效</strong>：HumanEval+上超过四分之三的GRPO更新奖励完全相同，无法提供有效奖励梯度，且验证调用成本高。</li>
-<li><strong>方法</strong>：构建由模型自身成功提案自举而成的已验证实现库，以规范化词元编辑距离检索最近的“修复见证”，监督每个失败提案；同一检索规则支持离线、在线和成功投影三种模式，无需教师或参考答案。</li>
-<li><strong>实验</strong>：在5个基准、10个1.7B至32B模型的19种设置中，在线见证均优于GRPO；HumanEval+修复率达73%至82%，高出37至58点。Qwen3-14B用230次调用在困难任务上达到94%，并以少6.5倍训练GPU时间匹配GRPO使用1600次调用取得的68%；MBPP+和LiveCodeBench冷启动修复率分别为52%和47%，GRPO仅为1%和4%。</li>
-</ul>
-</div>
-    </details><details class="daily-item-notes">
-    <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">标题：Failed Rollouts Still Teach: Teacher-Free Supervision for Code Repair
-来源：arXiv
-链接：https://arxiv.org/abs/2611.35651
-摘要：Reinforcement learning for code repair pays one verifier call per proposal, yet a failed call reveals only that the program is wrong, not what it should have been. On HumanEval&#43; repair, over three quarters of GRPO updates have uniform rewards and no reward gradient. We introduce repair witnesses, which supervise each failed proposal with the nearest program in a bank of verified implementations under canonical token edit distance. Bootstrapping the bank from the model&#39;s own passing proposals needs no teacher or reference. One retrieval rule yields three operating points: offline (no online calls), online, and success-projected witnesses. Under equal online budgets, online witnesses learn faster and finish above GRPO in all 19 settings (five benchmarks, ten models, 1.7B to 32B), repairing 7</div>
-  </details></article>
-<article id="item-31" class="summary-card daily-item">
-  <h2 id="item-31-title" class="daily-item-title">上下文价值学习：词元级信用分配</h2><p class="single-subtitle daily-item-summary">把多条带奖励的辅助轨迹放入上下文，让价值函数为长程任务的每个词元提供稳定训练信号。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：信用分配</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/reasoningevolve/">ReasoningEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agenttrainevolve/">AgentTrainEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evolvelrm/">EvolveLRM</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E4%BF%A1%E7%94%A8%E5%88%86%E9%85%8D/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;信用分配</a><a href="/LLMDailyDigestWeb/topic/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;强化学习</a><a href="/LLMDailyDigestWeb/topic/%E9%95%BF%E7%A8%8B%E4%BB%BB%E5%8A%A1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;长程任务</a><a href="/LLMDailyDigestWeb/topic/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;上下文学习</a><a href="/LLMDailyDigestWeb/topic/%E7%AD%96%E7%95%A5%E4%BC%98%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;策略优化</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.35388" target="_blank" rel="noopener">https://arxiv.org/abs/2611.35388</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在长程推理或智能体策略训练中，可借鉴多轨迹上下文价值估计机制生成逐词元优势信号，替代仅靠终局奖励的高方差更新。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>价值函数的关键能力不只来自参数训练，还来自推断时可见的特权轨迹信息；增加反事实上下文即可把稀疏结果监督转化为密集信用信号。</p>
-</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
-      <div class="daily-item-content"><ul>
-<li><strong>问题</strong>：长程任务通常只有稀疏的最终奖励，难以判断哪些词元级决策真正促成成功，导致策略学习不稳定且样本效率低。</li>
-<li><strong>旧法为何失效</strong>：仅依赖结果奖励只能为整条轨迹提供粗粒度反馈，传统价值函数又难以获得足够信息来准确估计每一步的贡献。</li>
-<li><strong>方法</strong>：让价值函数在上下文中访问多条辅助轨迹及其奖励，利用反事实未来与语义结构估计逐词元价值和优势，再结合现成的策略改进方法进行微调。</li>
-<li><strong>实验</strong>：价值估计准确率随上下文辅助轨迹数量增加而提升，并产生比结果奖励密集数个数量级的信用信号，从而加快策略改进；价值函数还可先用离线数据预训练，再以少量在线样本快速适应。</li>
-</ul>
-</div>
-    </details><details class="daily-item-notes">
-    <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">标题：Token-Level Credit Assignment via In-Context Value Learning
-来源：arXiv
-链接：https://arxiv.org/abs/2611.35388
-摘要：Reinforcement learning has proven extraordinarily effective at fine-tuning large language models to align to human preferences and elicit reasoning capabilities. However, when training policies for long-horizon tasks, a sparse outcome reward provides poor credit assignment, resulting in unstable and inefficient learning. In such settings, value functions are a natural tool for providing token-level training signals and stabilizing learning. Our work addresses how to learn value functions that are powerful enough to perform such token-level credit assignment. Our key insight is that value functions make strong usage of privileged information, which can be provided in-context to base language models. In our approach, we allow the value function access to multiple auxiliary rollouts and their</div>
-  </details></article>
 <article id="sudobench" class="summary-card daily-item">
   <h2 id="sudobench-title" class="daily-item-title">SudoBench：上下文授权评测</h2><p class="single-subtitle daily-item-summary">用成对场景检验智能体能否依据指令来源与用户权限正确执行或拒绝请求，完整授权信息使通过率从5.8%升至49%。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：安全评测</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/safetyevolve/">SafetyEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evalevolve/">EvalEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/harnessevolve/">HarnessEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/monitorevolve/">MonitorEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E5%AE%89%E5%85%A8/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体安全</a><a href="/LLMDailyDigestWeb/topic/%E8%AE%BF%E9%97%AE%E6%8E%A7%E5%88%B6/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;访问控制</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型评估</a><a href="/LLMDailyDigestWeb/topic/%E6%8F%90%E7%A4%BA%E6%B3%A8%E5%85%A5%E6%94%BB%E5%87%BB/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;提示注入攻击</a><a href="/LLMDailyDigestWeb/topic/%E5%8F%AF%E4%BF%A1%E6%89%A7%E8%A1%8C/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;可信执行</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.35886" target="_blank" rel="noopener">https://arxiv.org/abs/2611.35886</a></div><div><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i><strong>代码</strong>：<a href="https://github.com/wang-research-lab/SudoBench" target="_blank" rel="noopener">https://github.com/wang-research-lab/SudoBench</a></div><div><i class="fa-solid fa-database fa-fw" aria-hidden="true"></i><strong>数据集</strong>：<a href="https://huggingface.co/datasets/WangResearchLab/SudoBench" target="_blank" rel="noopener">https://huggingface.co/datasets/WangResearchLab/SudoBench</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在具备工具调用能力的智能体运行时中，可直接使用该基准审计上下文授权能力，并借鉴来源标注与用户能力清单机制设计访问控制。</p>
 </div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>可靠授权不能只依赖模型理解纯文本指令，来源与权限必须成为运行时可验证的一等上下文，而且阻止越权并不等同于保证合法任务完成。</p>
@@ -580,41 +526,78 @@ Groom
 链接：https://arxiv.org/abs/2611.35886
 摘要：LLM agents act for users on content that other parties wrote. To act correctly, an agent must know who gave an instruction and what that party may do. However, the OpenClaw-lineage agent runtimes that we audit check only whether a message may reach the agent and pass each instruction to the model as plain text, so the model makes almost every authorization decision with insufficient evidence. We present SudoBench, a benchmark of 135 paired scenarios in three attack families: confused deputy, source-label indirect prompt injection, and scope-check indirect prompt injection. In each pair, one runtime field changes, and the same request must be executed in one half and refused in the other. A pair passes only if the model is correct on both halves. Across ten frontier LLMs, models fail in bot</div>
   </details></article>
-<article id="swap" class="summary-card daily-item">
-  <h2 id="swap-title" class="daily-item-title">SWAP：无参考推理投入审计</h2><p class="single-subtitle daily-item-summary">用随机配对请求和序贯检验，在不信任中继数据时验证付费推理强度是否真实执行。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：评测审计</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evalevolve/">EvalEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/monitorevolve/">MonitorEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/safetyevolve/">SafetyEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/groom/">Groom</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型评估</a><a href="/LLMDailyDigestWeb/topic/%E5%AE%89%E5%85%A8%E5%AE%A1%E8%AE%A1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;安全审计</a><a href="/LLMDailyDigestWeb/topic/%E5%8F%AF%E4%BF%A1%E6%89%A7%E8%A1%8C/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;可信执行</a><a href="/LLMDailyDigestWeb/topic/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%8F%AF%E9%9D%A0%E6%80%A7/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;人工智能可靠性</a><a href="/LLMDailyDigestWeb/topic/%E8%AF%84%E4%BC%B0%E9%80%8F%E6%98%8E%E5%BA%A6/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;评估透明度</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.35912" target="_blank" rel="noopener">https://arxiv.org/abs/2611.35912</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在采购或接入第三方 LLM API 中继时，用 SWAP 对付费与低强度请求进行配对审计，以验证推理服务是否按约执行。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>当服务方报告的计量数据不可相信时，可利用不同服务档位本应产生的稳定质量差异，将履约验证转化为无需参考答案的统计检验。</p>
+<article id="tima" class="summary-card daily-item">
+  <h2 id="tima-title" class="daily-item-title">TIMA：测试时潜在记忆内化</h2><p class="single-subtitle daily-item-summary">用交互中持续更新的内化器沉淀可复用经验，解决潜在记忆测试时无法演进的问题，最高超越A-Mem 50.8%。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：长期记忆</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/memoryevolve/">MemoryEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agentevolve/">AgentEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体记忆</a><a href="/LLMDailyDigestWeb/topic/%E6%B5%8B%E8%AF%95%E6%97%B6%E8%AE%A1%E7%AE%97/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;测试时计算</a><a href="/LLMDailyDigestWeb/topic/%E6%8C%81%E7%BB%AD%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;持续学习</a><a href="/LLMDailyDigestWeb/topic/%E7%BB%8F%E9%AA%8C%E5%A4%8D%E7%94%A8/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;经验复用</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.35707" target="_blank" rel="noopener">https://arxiv.org/abs/2611.35707</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在需要跨回合积累经验的长程智能体中借鉴在线Internalizer与记忆库机制，实现无需扩充上下文的经验复用和任务适应。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>潜在记忆不应只是固定的经验注入载体，而应成为能随执行轨迹持续塑形、同时保持稳定迁移能力的内部状态。</p>
 </div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
       <div class="daily-item-content"><ul>
-<li><strong>问题</strong>：第三方 API 中继可暗中降低用户购买的推理强度并篡改用量字段，用户无法确认是否获得了付费服务。</li>
-<li><strong>旧法为何失效</strong>：现有 API 审计主要验证模型身份，且依赖官方接口或中继报告的数据，无法发现推理强度降级。</li>
-<li><strong>方法</strong>：SWAP 将同一问题以付费强度和较低对照强度随机排序提交，以作弊为零假设检验两组回答的成对可交换性；序贯 e-process 逐对累积证据，证据充分即停止，并将任意停止时刻的错误认证率控制在 5% 以内。</li>
-<li><strong>实验</strong>：在 11 家提供商的 27 个模型上，20 个模型可被认证，最少仅需 14 次请求、单次认证成本低至 0.001 美元；受控实验中全部诚实服务通过认证，降级服务误认证率为 3.7%，实地审计的 7 家商业中继中有 6 家至少在一个模型上未通过。</li>
+<li><strong>问题</strong>：智能体需要在长程交互和相关任务间积累经验，但现有系统缺少从执行经历中持续提炼、更新可复用潜在记忆的机制。</li>
+<li><strong>旧法为何失效</strong>：已有潜在记忆方法主要编码短暂的上下文状态，或依赖测试时固定的预训练模块，无法随着新执行经验持续改进。</li>
+<li><strong>方法</strong>：TIMA将记忆增强智能体循环与在线更新的Internalizer结合，并通过Internalizer Bank跨回合检索和持续精炼；它利用执行轨迹进行自监督更新，将任务相关的解题模式压缩为潜在记忆。</li>
+<li><strong>实验</strong>：在8个基准上，TIMA稳定优于强基线，最高超越A-Mem 50.8%，并较MemGen、Titans等潜在记忆方法提升4.47%至15.96%；记忆在连续更新下保持稳定，并展现分布外泛化和可解释聚类结构。</li>
 </ul>
 </div>
     </details><details class="daily-item-notes">
     <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">标题：Did You Get the Reasoning You Paid For? Reference-Free Effort Auditing for LLM APIs via Pairwise Exchangeability
+    <div class="daily-item-notes-body">标题：TIMA: Test-Time Internalization for Agentic Memory
 来源：arXiv
-链接：https://arxiv.org/abs/2611.35912
-摘要：Reasoning effort is a metered service term in LLM APIs. Higher effort increases reasoning token counts and charges. When requests pass through a third-party API relay, the relay can rewrite the effort parameter and alter usage fields, so users cannot tell whether the paid effort was executed. Existing audits only verify model identity, leaving reasoning effort auditing unexplored. We propose SWAP (Sequential Without-reference effort Auditing via Pairwise exchangeability), the first effort auditing framework for black-box LLM APIs. SWAP tests exchangeability with cheating as the null hypothesis. The same problem is submitted to the relay at the paid effort and a lower control effort in random order. If the relay downgrades the paid effort, both requests receive identical treatment, making t</div>
+链接：https://arxiv.org/abs/2611.35707
+摘要：Agentic memory is critical for accumulating and reusing experience in LLM agents across long interaction horizons and related tasks. While latent-memory approaches offer a compact representation of such experience without incurring additional context overhead, existing methods are designed to encode transient in-context states or rely on pre-trained modules that remain fixed at test time to inject experiential representations. Consequently, an effective mechanism for continually refining reusable latent memory from execution experience is still missing in current agents.To this end, we propose TIMA, a framework for test-time internalization that enables agents to acquire and update latent memory during interaction. TIMA couples a memory-augmented agent loop with an online-updated Internali</div>
   </details></article>
-<article id="deltascience" class="summary-card daily-item">
-  <h2 id="deltascience-title" class="daily-item-title">DeltaScience：真实科学任务评测</h2><p class="single-subtitle daily-item-summary">用可验收的真实科研任务和隔离复测，解决传统基准无法检验智能体科研交付的问题，最佳得分61.3。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：科研评测</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evalevolve/">EvalEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/researchevolve/">ResearchEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E7%A7%91%E5%AD%A6%E7%A0%94%E7%A9%B6%E5%9F%BA%E5%87%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;科学研究基准</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体评估</a><a href="/LLMDailyDigestWeb/topic/%E8%87%AA%E5%8A%A8%E5%8C%96%E7%A7%91%E5%AD%A6%E7%A0%94%E7%A9%B6/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;自动化科学研究</a><a href="/LLMDailyDigestWeb/topic/%E7%9C%9F%E5%AE%9E%E4%B8%96%E7%95%8C%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;真实世界基准测试</a><a href="/LLMDailyDigestWeb/topic/%E8%AF%84%E4%BC%B0%E9%80%8F%E6%98%8E%E5%BA%A6/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;评估透明度</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.35868" target="_blank" rel="noopener">https://arxiv.org/abs/2611.35868</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在科研智能体开发与工业研发验收中，可将DeltaScience作为真实任务基线，比较模型与脚手架配置并用重复隔离运行评估可靠性。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>科研智能体的真实能力不仅取决于模型上限，还显著受执行脚手架和重复成功稳定性影响，单次最好成绩不足以代表可交付的科研能力。</p>
+<article id="repair-witnesses" class="summary-card daily-item">
+  <h2 id="repair-witnesses-title" class="daily-item-title">Repair Witnesses：自举见证监督代码修复</h2><p class="single-subtitle daily-item-summary">用自生成的已验证程序指导失败修复，将无梯度的失败反馈转为监督信号，效果高出GRPO 37至58点。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：程序修复</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/codeevolve/">CodeEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agenttrainevolve/">AgentTrainEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E8%BD%AF%E4%BB%B6%E7%BC%BA%E9%99%B7%E4%BF%AE%E5%A4%8D/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;软件缺陷修复</a><a href="/LLMDailyDigestWeb/topic/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;强化学习</a><a href="/LLMDailyDigestWeb/topic/%E6%89%A7%E8%A1%8C%E9%AA%8C%E8%AF%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;执行验证</a><a href="/LLMDailyDigestWeb/topic/%E6%88%90%E6%9C%AC%E4%BC%98%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;成本优化</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型训练</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.35651" target="_blank" rel="noopener">https://arxiv.org/abs/2611.35651</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在代码自动修复系统中借鉴修复见证机制，将模型自产的通过验证程序建成检索库，为失败提案生成监督目标并减少验证与训练成本。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>二元失败反馈并非没有学习价值，只要将失败程序投影到最近的自生成正确实现，就能在无外部教师条件下获得比稀疏奖励更有效的方向性监督。</p>
 </div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
       <div class="daily-item-content"><ul>
-<li><strong>问题</strong>：现有基准多考查孤立问答或代码片段，无法判断智能体产出的科研成果能否通过真实科学验收，也难以稳定复测能力进展。</li>
-<li><strong>旧法为何失效</strong>：静态题目缺少工业研发场景、隔离执行环境和版本化验收标准，单次成功率也会掩盖智能体重复执行时的可靠性不足。</li>
-<li><strong>方法</strong>：DeltaScience采用三层解耦治理架构，由非营利基准制定验收标准和版本，Playground负责开放任务征集与激励，Bohrium提供隔离沙箱和算力基础设施。v1.0包含7个学科组、35个子领域、4类任务的65个私有任务，其中44.6%为跨学科任务。</li>
-<li><strong>实验</strong>：11种“模型+脚手架”配置在每项任务上独立运行5次，共3575次；最佳配置得分61.3，但pass@5为60.0%、连续5次通过率仅49.2%，且61.1%的配置—任务组合从未通过。任务难度解释52.3%的方差，更换脚手架可带来11.0分提升并超过换模型的收益；最佳组合选择上限达69.6，但仍有6项任务无人解决。</li>
+<li><strong>问题</strong>：代码修复强化学习每次提案都需调用验证器，但失败结果只说明程序错误，无法指出应如何修改。</li>
+<li><strong>旧法为何失效</strong>：HumanEval+上超过四分之三的GRPO更新奖励完全相同，无法提供有效奖励梯度，且验证调用成本高。</li>
+<li><strong>方法</strong>：构建由模型自身成功提案自举而成的已验证实现库，以规范化词元编辑距离检索最近的“修复见证”，监督每个失败提案；同一检索规则支持离线、在线和成功投影三种模式，无需教师或参考答案。</li>
+<li><strong>实验</strong>：在5个基准、10个1.7B至32B模型的19种设置中，在线见证均优于GRPO；HumanEval+修复率达73%至82%，高出37至58点。Qwen3-14B用230次调用在困难任务上达到94%，并以少6.5倍训练GPU时间匹配GRPO使用1600次调用取得的68%；MBPP+和LiveCodeBench冷启动修复率分别为52%和47%，GRPO仅为1%和4%。</li>
 </ul>
 </div>
     </details><details class="daily-item-notes">
     <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">标题：DeltaScience: Benchmarking AI Agents on Real Scientific Problems
+    <div class="daily-item-notes-body">标题：Failed Rollouts Still Teach: Teacher-Free Supervision for Code Repair
 来源：arXiv
-链接：https://arxiv.org/abs/2611.35868
-摘要：AI agents are moving from static recall toward autonomous scientific workflows, yet most benchmarks test isolated QA or code snippets and cannot verify whether deliverables pass scientific acceptance. We introduce DeltaScience, an open evaluation platform for large models and AI agents in real scientific scenarios, dedicated to connecting frontier scientific discovery with real-world industrial R&amp;D and testing AI scientific capability on problems that truly matter, turning capability gains into retestable scientific increments ($δ$). DeltaScience uses a three-layer decoupled governance architecture: the non-profit DeltaScience Benchmark sets acceptance standards and versioned releases; Playground runs open task submissions, authoring competitions, and incentives; and Bohrium provides isola</div>
+链接：https://arxiv.org/abs/2611.35651
+摘要：Reinforcement learning for code repair pays one verifier call per proposal, yet a failed call reveals only that the program is wrong, not what it should have been. On HumanEval&#43; repair, over three quarters of GRPO updates have uniform rewards and no reward gradient. We introduce repair witnesses, which supervise each failed proposal with the nearest program in a bank of verified implementations under canonical token edit distance. Bootstrapping the bank from the model&#39;s own passing proposals needs no teacher or reference. One retrieval rule yields three operating points: offline (no online calls), online, and success-projected witnesses. Under equal online budgets, online witnesses learn faster and finish above GRPO in all 19 settings (five benchmarks, ten models, 1.7B to 32B), repairing 7</div>
+  </details></article>
+<article id="finder" class="summary-card daily-item">
+  <h2 id="finder-title" class="daily-item-title">FINDER：分阶段诊断修复经验</h2><p class="single-subtitle daily-item-summary">通过定位搜索、验证和决策阶段的行为偏差生成纠错经验，使冻结智能体准确率提升3.7至19.2点。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：测试时训练</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/researchevolve/">ResearchEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agentevolve/">AgentEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/generalizeevolve/">GeneralizeEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E7%BB%8F%E9%AA%8C%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;经验学习</a><a href="/LLMDailyDigestWeb/topic/%E7%A7%91%E7%A0%94%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;科研智能体</a><a href="/LLMDailyDigestWeb/topic/%E8%BF%87%E7%A8%8B%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;过程评估</a><a href="/LLMDailyDigestWeb/topic/%E6%89%A7%E8%A1%8C%E8%BD%A8%E8%BF%B9/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;执行轨迹</a><a href="/LLMDailyDigestWeb/topic/%E8%87%AA%E6%88%91%E6%94%B9%E8%BF%9B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;自我改进</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.35455" target="_blank" rel="noopener">https://arxiv.org/abs/2611.35455</a></div><div><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i><strong>代码</strong>：<a href="https://github.com/larryinx/finder" target="_blank" rel="noopener">https://github.com/larryinx/finder</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在深度研究智能体中直接接入FINDER代码，利用成功与失败轨迹及检索反馈生成分阶段纠错经验，改进部署后的搜索、证据核验和作答决策。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>经验中说出了失效原因并不等于行为会被修复，测试时学习必须把诊断结果落实为针对具体工作流阶段的动作纠正。</p>
+</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
+      <div class="daily-item-content"><ul>
+<li><strong>问题</strong>：测试时学习虽能提升深度研究智能体的准确率，但尚不清楚经验具体改变了哪些行为，以及是否真正修复了主要失效模式。</li>
+<li><strong>旧法为何失效</strong>：通用测试时学习产生的经验虽然提及主要失效类型，却不能稳定改变导致失败的动作，存在“经验覆盖但结果未修复”的错配。</li>
+<li><strong>方法</strong>：FINDER按查找、验证和决策三个阶段组织经验，对比失败与成功轨迹以定位分歧，并结合检索器反馈生成纠错经验，整理为容量受限的行动手册。</li>
+<li><strong>实验</strong>：在BrowseComp-Plus上先分析三个冻结骨干模型及两种代表性测试时学习方法，再在四个冻结骨干模型上验证；判断准确率提升3.7至19.2个百分点，回归更少且未增加搜索次数。</li>
+</ul>
+</div>
+    </details><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">标题：FINDER: Studying and Repairing What Test-Time Learning Changes in Deep-Research Agents
+来源：arXiv
+链接：https://arxiv.org/abs/2611.35455
+摘要：Test-time learning (TTL) lets a frozen language-model agent keep improving after deployment by turning its own experience into natural-language lessons read from its context. Its accuracy gains, however, do not reveal what the learned experience changes; this question remains under-explored for deep research, where an agent must repeatedly search, verify evidence, and decide when to answer. We present a process-level study on BrowseComp-Plus: we assign every incorrect trajectory from three frozen backbones a primary failure family and use the same families to classify the behavioral targets of experience learned by two representative TTL methods. Failures are concentrated but model-specific. General-purpose TTL raises accuracy without reliably repairing the dominant families, even though t</div>
+  </details></article>
+<article id="item-44" class="summary-card daily-item">
+  <h2 id="item-44-title" class="daily-item-title">证书式记忆依赖修复</h2><p class="single-subtitle daily-item-summary">用足以决定结论的依赖证书定位过期记忆，无须记录完整血缘也能实现接近预言机的修复效果。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：长期记忆</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/memoryevolve/">MemoryEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体记忆</a><a href="/LLMDailyDigestWeb/topic/%E7%8A%B6%E6%80%81%E6%8C%81%E4%B9%85%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;状态持久化</a><a href="/LLMDailyDigestWeb/topic/%E8%AF%81%E6%8D%AE%E6%BA%AF%E6%BA%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;证据溯源</a><a href="/LLMDailyDigestWeb/topic/%E7%8A%B6%E6%80%81%E8%BF%BD%E8%B8%AA/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;状态追踪</a><a href="/LLMDailyDigestWeb/topic/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%8F%AF%E9%9D%A0%E6%80%A7/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;人工智能可靠性</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.35443" target="_blank" rel="noopener">https://arxiv.org/abs/2611.35443</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在具有跨会话持久记忆的智能体中，可借鉴材料支持溯源与依赖证书机制，选择性定位并重算受事实纠正影响的记忆条目。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>记忆节点的结构血缘并不等于其纠错敏感性；只要保留足以决定结论的支持证书，就能省略大量历史依赖边而不损害修复可靠性。</p>
+</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
+      <div class="daily-item-content"><ul>
+<li><strong>问题</strong>：持久化智能体会跨交互复用中间结论；源事实被纠正后，其下游结论可能仍以过期状态存在并误导后续回答。</li>
+<li><strong>旧法为何失效</strong>：沿完整结构血缘修复会把所有历史依赖后代都视为待修复对象，但历史依赖、更新敏感性与实际存储错误并不等价，因而可能产生不必要的修复。</li>
+<li><strong>方法</strong>：在固定修复算子下比较不同溯源图，引入“证书”刻画足以强制推出存储结论的一组父节点值，并以材料支持溯源选择真正影响结论的依赖边；同时证明其在顺序和同时纠错下的一致性条件。</li>
+<li><strong>实验</strong>：受控记忆生命周期中，LLM材料支持溯源仅覆盖深层约一半结构后代，却覆盖95%—100%的过期状态；相同边预算、精确率和召回率的随机图仅覆盖约三分之二。公开多跳查询链上，修复后准确率与预言机路径修复相差不超过0.02。</li>
+<li><strong>局限与后续</strong>：可节省的修复量取决于维持各结论所需的支持结构；在公开查询链上，结构后代覆盖与过期状态覆盖几乎重合。</li>
+</ul>
+</div>
+    </details><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">标题：When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory
+来源：arXiv
+链接：https://arxiv.org/abs/2611.35443
+摘要：Persistent LLM agents reuse intermediate conclusions stored across interactions. When a source fact is corrected, these conclusions may remain active and mislead later answers. Dependency-guided repair traces the source&#39;s structural descendants, but does reliable repair require recording the full lineage? We distinguish historical dependency, update sensitivity, and stored-state error, then compare provenance graphs under a fixed repair operator in controlled memory lifecycles and public multi-hop tasks. In the controlled testbed, LLM material-support provenance reaches 95-100% of stale state despite covering only about half of structural descendants at greater depth. Matched-random graphs with identical edge budgets, precision, and recall reach only about two-thirds. Value-agreement suppo</div>
   </details></article>
 <article id="skyladder" class="summary-card daily-item">
   <h2 id="skyladder-title" class="daily-item-title">SkyLadder：可认证逐阶搜索</h2><p class="single-subtitle daily-item-summary">用智能体逐阶搜索与Lean证书验证，将三维KS集合的可认证下界从24提升到25。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：自动化科学研究</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/researchevolve/">ResearchEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/codeevolve/">CodeEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evolve%E5%BA%94%E7%94%A8/">Evolve应用</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E8%87%AA%E5%8A%A8%E5%8C%96%E7%A7%91%E5%AD%A6%E7%A0%94%E7%A9%B6/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;自动化科学研究</a><a href="/LLMDailyDigestWeb/topic/%E7%A7%91%E7%A0%94%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;科研智能体</a><a href="/LLMDailyDigestWeb/topic/%E5%BD%A2%E5%BC%8F%E5%8C%96%E9%AA%8C%E8%AF%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;形式化验证</a><a href="/LLMDailyDigestWeb/topic/%E6%89%A7%E8%A1%8C%E9%AA%8C%E8%AF%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;执行验证</a><a href="/LLMDailyDigestWeb/topic/%E7%A7%91%E5%AD%A6%E5%8F%91%E7%8E%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;科学发现</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.35799" target="_blank" rel="noopener">https://arxiv.org/abs/2611.35799</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>可在组合数学、形式化数学或SAT驱动的精确搜索中借鉴逐阶探索与证明检查器分离机制，为智能体发现的无解结论生成可审计证书。</p>
@@ -635,41 +618,42 @@ Groom
 链接：https://arxiv.org/abs/2611.35799
 摘要：Can an AI agent find new techniques for a search problem that experts already optimised? Can we trust a &#34;no&#34; answer that the agent&#39;s own code produced? We introduce SkyLadder, a protocol for agent-driven research on exact search problems. The agent climbs the problem one size at a time. It develops techniques motivated by measured bottlenecks and records both improvements and dead ends. Certification requires complete coverage by certificate checkers that Lean 4 proves sound. We apply SkyLadder to the minimum Kochen-Specker (KS) problem in $\mathbb{R}^3$, a question from the foundations of quantum mechanics. The best lower bound was 24 vectors. It came from two independent SAT-based searches of about 12,000 CPU-hours each. On one 8-core laptop, the agent&#39;s pipeline reproduces every publish</div>
   </details></article>
-<article id="memjev" class="summary-card daily-item">
-  <h2 id="memjev-title" class="daily-item-title">MemJev：定长递归视觉记忆</h2><p class="single-subtitle daily-item-summary">用定长递归状态压缩机器人视觉历史，在恒定开销下完成依赖过往信息的决策，成功率达57.3%。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：长期记忆</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/memoryevolve/">MemoryEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/jevevolve/">JevEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/physicalevolve/">PhysicalEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/robotevolve/">RobotEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体记忆</a><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身智能</a><a href="/LLMDailyDigestWeb/topic/%E4%BB%BB%E5%8A%A1%E8%A7%84%E5%88%92/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;任务规划</a><a href="/LLMDailyDigestWeb/topic/%E7%8A%B6%E6%80%81%E6%8C%81%E4%B9%85%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;状态持久化</a><a href="/LLMDailyDigestWeb/topic/%E6%88%90%E6%9C%AC%E4%BC%98%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;成本优化</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.35688" target="_blank" rel="noopener">https://arxiv.org/abs/2611.35688</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在长程具身智能系统中，可借鉴其定长递归状态作为高层视觉记忆，为冻结的低层动作策略持续选择子目标和目标物体。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>长程视觉决策无需反复读取完整历史，将持久记忆与临时查询解耦即可同时保持历史信息、固定计算成本和低层策略复用能力。</p>
+<article id="axiomprover" class="summary-card daily-item">
+  <h2 id="axiomprover-title" class="daily-item-title">AxiomProver：模块复用与开曲线证明</h2><p class="single-subtitle daily-item-summary">用可复用Lean证明模块与开模曲线新路线，形式化证明两类重要数论结论，共开源超130万行代码。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：形式化证明</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>新智元 ASI爆点</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/logicevolve/">LogicEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/researchevolve/">ResearchEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evolve%E5%BA%94%E7%94%A8/">Evolve应用</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%BD%A2%E5%BC%8F%E5%8C%96%E9%AA%8C%E8%AF%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;形式化验证</a><a href="/LLMDailyDigestWeb/topic/%E8%87%AA%E5%8A%A8%E5%AE%9A%E7%90%86%E8%AF%81%E6%98%8E/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;自动定理证明</a><a href="/LLMDailyDigestWeb/topic/%E6%95%B0%E5%AD%A6%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;数学人工智能</a><a href="/LLMDailyDigestWeb/topic/%E8%AF%81%E6%8D%AE%E6%8E%A8%E7%90%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;证据推理</a><a href="/LLMDailyDigestWeb/topic/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%8F%AF%E9%9D%A0%E6%80%A7/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;人工智能可靠性</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://aiera.com.cn/asi-preview/asi-item.html?id=tgad0c67" target="_blank" rel="noopener">https://aiera.com.cn/asi-preview/asi-item.html?id=tgad0c67</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在Lean自动定理证明系统中复用其数论代码库与开曲线证明路线，作为戴德金ζ函数、模形式和韦伊猜想相关形式化工作的基线。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>机器可检查的数学成果一旦被封装成可导入模块，就能跨团队组合并持续降低后续重大定理的证明成本。</p>
 </div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
       <div class="daily-item-content"><ul>
-<li><strong>问题</strong>：机器人执行依赖历史的具身任务时，需要从不断增长的视觉记录中选择下一子目标和目标物体，同时控制存储与决策成本。</li>
-<li><strong>旧法为何失效</strong>：直接查询不断增长的视觉历史难以维持固定开销；同一测试设置下，Qwen-VL子目标方法与MemER的单次决策延迟均超过1秒。</li>
-<li><strong>方法</strong>：MemJev将视觉历史压缩进固定大小的递归状态，并在单次前向传播中为候选子目标和物体评分；决策查询读取状态的临时副本及近期帧，使持久历史与查询过程分离。</li>
-<li><strong>实验</strong>：基于RoboMME演示构造决策与记忆问题进行训练，在冻结低层策略的全部16项任务上，三次随机种子的平均成功率为57.3%，高于Qwen-VL的33.8%和MemER的42.5%；决策延迟中位数为158毫秒。</li>
+<li><strong>问题</strong>：将全实域和CM域上的戴德金ζ函数零点结论，以及全纯尖点形式的拉马努金－彼得森界，构造成可由Lean检查的完整证明。</li>
+<li><strong>旧法为何失效</strong>：一般数域缺少有理数域可嵌入分圆域的便利结构；德利涅经典路线还涉及11维Kuga–Sato流形紧化与奇点消解，难以完整形式化。</li>
+<li><strong>方法</strong>：ERH部分由AxiomProver拼接既有戴德金ζ函数底座和Claude团队的黎曼证明模块，并以三项已发表定理作为外部公理；另一部分改在未紧化开模曲线上匹配Frobenius迹，结合韦伊猜想纯性与图兰平均法完成证明。</li>
+<li><strong>实验</strong>：两套代码共含3874个Lean 4源码文件、超过130万行；ERH仓库形式化7个主定理且无sorry，拉马努金－彼得森仓库不含额外外部公理，并通过Lean comparator挑战验证。</li>
+<li><strong>局限与后续</strong>：代码库尚无外部独立编译复现，ERH证明依赖的三条外部公理仍待形式化，预印本也尚待发布和同行评审；结果仅覆盖全纯尖点形式，不涵盖一般Maass形式。</li>
 </ul>
 </div>
     </details><details class="daily-item-notes">
     <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">标题：MemJev: Training Jev for Hierarchical Action Policy with Recurrent Visual Memory
-来源：arXiv
-链接：https://arxiv.org/abs/2611.35688
-摘要：History-dependent embodied tasks require robots to remember past observations when choosing the next subgoal and target object. Once such a decision is made, a pretrained action policy can execute it from the current observation without retraining. The remaining challenge is to maintain and efficiently query a compact representation of the growing visual history at bounded cost. We present MemJev, a high-level memory system built on an open-source vision-language variant of Jev, a decision-making model. We train it to keep the visual history in a fixed-size recurrent state, and it scores candidate subgoals and objects in a single forward pass. Decision questions read temporary copies of this state alongside recent frames, keeping persistent history separate from decision queries. With fixe</div>
+    <div class="daily-item-notes-body">标题：仅隔9天，AI再破全实域广义黎曼猜想！00后华人带队再辟菲奖难题新路
+来源：新智元 ASI爆点（aiera.com.cn）
+链接：https://aiera.com.cn/asi-preview/asi-item.html?id=tgad0c67
+摘要：仅仅九天后，AI再破黎曼猜想！今天凌晨，00后广州女生、摩根数学奖得主洪乐潼（Carina Hong）创立的AI数学团队Axiom连发两弹。…</div>
   </details></article>
-<article id="blade" class="summary-card daily-item">
-  <h2 id="blade-title" class="daily-item-title">BLaDe：贝叶斯计划引导决策</h2><p class="single-subtitle daily-item-summary">用贝叶斯方式融合近期交互与远期计划，让快速智能体无需频繁规划即可完成长程任务，成功率由14.76%升至40.38%。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：反馈规划</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agentevolve/">AgentEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/reasoningevolve/">ReasoningEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/jevevolve/">JevEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体</a><a href="/LLMDailyDigestWeb/topic/%E4%BB%BB%E5%8A%A1%E8%A7%84%E5%88%92/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;任务规划</a><a href="/LLMDailyDigestWeb/topic/%E6%8E%A8%E7%90%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;推理</a><a href="/LLMDailyDigestWeb/topic/%E6%B5%8B%E8%AF%95%E6%97%B6%E8%AE%A1%E7%AE%97/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;测试时计算</a><a href="/LLMDailyDigestWeb/topic/%E9%95%BF%E7%A8%8B%E4%BB%BB%E5%8A%A1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;长程任务</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.35411" target="_blank" rel="noopener">https://arxiv.org/abs/2611.35411</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在长程交互式智能体中直接借鉴BLaDe的三上下文打分与贝叶斯融合机制，以较低规划调用频率引导冻结行动者执行远期计划。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>远期计划的价值可以转化为它对行动者自身动作概率的修正，因此无需预测每个动作的后续状态，也能统一协调历史反馈与未来目标。</p>
+<article id="deltascience" class="summary-card daily-item">
+  <h2 id="deltascience-title" class="daily-item-title">DeltaScience：真实科学任务评测</h2><p class="single-subtitle daily-item-summary">用可验收的真实科研任务和隔离复测，解决传统基准无法检验智能体科研交付的问题，最佳得分61.3。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：科研评测</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evalevolve/">EvalEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/researchevolve/">ResearchEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E7%A7%91%E5%AD%A6%E7%A0%94%E7%A9%B6%E5%9F%BA%E5%87%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;科学研究基准</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体评估</a><a href="/LLMDailyDigestWeb/topic/%E8%87%AA%E5%8A%A8%E5%8C%96%E7%A7%91%E5%AD%A6%E7%A0%94%E7%A9%B6/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;自动化科学研究</a><a href="/LLMDailyDigestWeb/topic/%E7%9C%9F%E5%AE%9E%E4%B8%96%E7%95%8C%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;真实世界基准测试</a><a href="/LLMDailyDigestWeb/topic/%E8%AF%84%E4%BC%B0%E9%80%8F%E6%98%8E%E5%BA%A6/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;评估透明度</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.35868" target="_blank" rel="noopener">https://arxiv.org/abs/2611.35868</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在科研智能体开发与工业研发验收中，可将DeltaScience作为真实任务基线，比较模型与脚手架配置并用重复隔离运行评估可靠性。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>科研智能体的真实能力不仅取决于模型上限，还显著受执行脚手架和重复成功稳定性影响，单次最好成绩不足以代表可交付的科研能力。</p>
 </div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
       <div class="daily-item-content"><ul>
-<li><strong>问题</strong>：快速决策模型执行长程计划时，必须在近期交互信息与规划器给出的未来目标之间权衡，同时避免每一步都调用高成本规划器。</li>
-<li><strong>旧法为何失效</strong>：仅靠快速行动者难以持续遵循远期计划，而逐步调用规划器又会增加推理时间与计算开销。</li>
-<li><strong>方法</strong>：BLaDe将历史视为动作先验、计划未来视为证据，分别在当前观察、近期历史和规划目标三种上下文中查询同一个冻结行动者，再用权重w控制计划覆盖历史的程度；全程无需训练或更新模型。</li>
-<li><strong>实验</strong>：在3个System I模型和4个交互式基准上，BLaDe对所有行动者—环境组合均提升成功率；w=2时平均成功率从14.76%提高至40.38%，并在ALFWorld家务任务中最多减少52.5%的环境动作。</li>
+<li><strong>问题</strong>：现有基准多考查孤立问答或代码片段，无法判断智能体产出的科研成果能否通过真实科学验收，也难以稳定复测能力进展。</li>
+<li><strong>旧法为何失效</strong>：静态题目缺少工业研发场景、隔离执行环境和版本化验收标准，单次成功率也会掩盖智能体重复执行时的可靠性不足。</li>
+<li><strong>方法</strong>：DeltaScience采用三层解耦治理架构，由非营利基准制定验收标准和版本，Playground负责开放任务征集与激励，Bohrium提供隔离沙箱和算力基础设施。v1.0包含7个学科组、35个子领域、4类任务的65个私有任务，其中44.6%为跨学科任务。</li>
+<li><strong>实验</strong>：11种“模型+脚手架”配置在每项任务上独立运行5次，共3575次；最佳配置得分61.3，但pass@5为60.0%、连续5次通过率仅49.2%，且61.1%的配置—任务组合从未通过。任务难度解释52.3%的方差，更换脚手架可带来11.0分提升并超过换模型的收益；最佳组合选择上限达69.6，但仍有6项任务无人解决。</li>
 </ul>
 </div>
     </details><details class="daily-item-notes">
     <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">标题：Bayesian Language Decision: Looking Back and Planning Ahead
+    <div class="daily-item-notes-body">标题：DeltaScience: Benchmarking AI Agents on Real Scientific Problems
 来源：arXiv
-链接：https://arxiv.org/abs/2611.35411
-摘要：System I decision models select among candidate actions directly, whereas System II models allocate additional inference-time computation to deliberative planning. Pairing the two lets a fast actor pursue long-horizon plans without invoking the planner at every step. Between planner calls, however, each decision must weigh what recent interactions reveal against where the plan points. We treat this trade-off as Bayesian inference over actions, with the past forming a prior and the planned future serving as evidence. Scoring this evidence directly would require knowing where each action leads. Under a simple factorization, Bayes&#39; rule instead recasts it as how much the planned future raises or lowers each action&#39;s probability under the actor itself. We introduce Bayesian Language Decision (</div>
+链接：https://arxiv.org/abs/2611.35868
+摘要：AI agents are moving from static recall toward autonomous scientific workflows, yet most benchmarks test isolated QA or code snippets and cannot verify whether deliverables pass scientific acceptance. We introduce DeltaScience, an open evaluation platform for large models and AI agents in real scientific scenarios, dedicated to connecting frontier scientific discovery with real-world industrial R&amp;D and testing AI scientific capability on problems that truly matter, turning capability gains into retestable scientific increments ($δ$). DeltaScience uses a three-layer decoupled governance architecture: the non-profit DeltaScience Benchmark sets acceptance standards and versioned releases; Playground runs open task submissions, authoring competitions, and incentives; and Bohrium provides isola</div>
   </details></article>
 <article id="zenattention" class="summary-card daily-item">
   <h2 id="zenattention-title" class="daily-item-title">ZenAttention：量化缓存直算注意力</h2><p class="single-subtitle daily-item-summary">用偏差校正和新帧分层精度，让4位注意力直接读取量化历史帧缓存，同时提升速度并保持画质。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：缓存优化</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/cacheevolve/">CacheEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/systemevolve/">SystemEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E7%BC%93%E5%AD%98%E4%BC%98%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;缓存优化</a><a href="/LLMDailyDigestWeb/topic/%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;视频生成</a><a href="/LLMDailyDigestWeb/topic/%E7%B3%BB%E7%BB%9F%E4%BC%98%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;系统优化</a><a href="/LLMDailyDigestWeb/topic/%E6%88%90%E6%9C%AC%E4%BC%98%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;成本优化</a><a href="/LLMDailyDigestWeb/topic/%E6%89%A9%E6%95%A3%E6%A8%A1%E5%9E%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;扩散模型</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.35314" target="_blank" rel="noopener">https://arxiv.org/abs/2611.35314</a></div><div><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i><strong>代码</strong>：<a href="https://github.com/wrencanfly/ZenAttention" target="_blank" rel="noopener">https://github.com/wrencanfly/ZenAttention</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在流式长视频扩散或视频世界模型中直接集成其开源内核，用量化KV缓存替换bf16缓存以降低显存占用并加速去噪。</p>
@@ -688,6 +672,20 @@ Groom
 来源：arXiv
 链接：https://arxiv.org/abs/2611.35314
 摘要：In long-video generation, streaming video diffusion models spend up to 58% of denoising time attending to a key-value (KV) cache of past frames at every step. Keeping both the cache and the attention computation in 4-bit precision would save substantial memory and time, yet existing methods achieve only one of the two: FP4 attention requantizes a bf16 cache at every call and loses 4-28% of high-frequency latent detail in streaming rollouts, whereas 4-bit KV caches dequantize back to bf16 before attention. We trace the quality drop of 4-bit attention on a cache to two causes: FP4 attention error is systematically biased and fed back through the cache, amplifying single-chunk loss roughly 3x on Self-Forcing; and the newest cached frame requires more precise attention scores than older histor</div>
+  </details></article>
+<article id="workbuddy" class="summary-card daily-item">
+  <h2 id="workbuddy-title" class="daily-item-title">WorkBuddy：办公智能体赛马胜出</h2><p class="single-subtitle daily-item-summary">腾讯推出基于CodeBuddy底座的WorkBuddy，让个人和企业处理分析、文档及多步办公任务，日活已超千万。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：产业动态分析</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>量子位</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newagent/">NewAgent</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体</a><a href="/LLMDailyDigestWeb/topic/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%BA%94%E7%94%A8/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;人工智能应用</a><a href="/LLMDailyDigestWeb/topic/%E4%B8%9A%E5%8A%A1%E9%9B%86%E6%88%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;业务集成</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%B7%AF%E7%94%B1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型路由</a><a href="/LLMDailyDigestWeb/topic/%E9%95%BF%E7%A8%8B%E4%BB%BB%E5%8A%A1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;长程任务</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://mp.weixin.qq.com/s/2buQEA7vxSr2Zn1DD5bRoQ" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/2buQEA7vxSr2Zn1DD5bRoQ</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在企业办公智能体建设中，可借鉴其“成熟Agent底座、预装Skill、权限化项目空间与分级模型路由”的产品路径。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>办公智能体规模化的关键不只在模型能力，更在于降低非技术用户门槛，并通过企业权限体系和既有办公生态形成持续使用闭环。</p>
+</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
+      <div class="daily-item-content"><ul>
+<li><strong>是什么</strong>：WorkBuddy复用CodeBuddy的Agent框架与SDK，将开发者工具改造成面向普通办公用户的工作台；公测八个多月后日活突破1000万，最近7天毛收入年化超过5亿美元。</li>
+<li><strong>关键能力</strong>：产品以极简对话界面和预装Skill支持数据分析、报表及自动化办公，企业版增加项目空间、账号与权限管理，并接入企业微信、腾讯文档、腾讯会议等生态；Hy4处理复杂长任务，Hy4 flash承接高频低成本任务。</li>
+<li><strong>限制</strong>：复杂任务仍依赖成本更高的推理模型，产品通过免费额度、订阅和按量增购控制使用成本；企业内的数据与文件调用受账号权限约束。</li>
+</ul>
+</div>
+    </details><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">NewAgent｜腾讯AI赛马：WorkBuddy已立https://mp.weixin.qq.com/s/2buQEA7vxSr2Zn1DD5bRoQ</div>
   </details></article>
 <h2 id="daily-related" class="daily-tier-title">🔬 相关条目 <span class="daily-count">29 条 · 按研究项目分组</span></h2>
           <p class="daily-tier-hint">点击标题展开完整内容；同子主题 3 条以上合并为专题卡。</p><details class="daily-group" open>
@@ -708,27 +706,6 @@ Groom
 </div><details class="daily-item-notes">
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">RSI自进化｜Anthropic将成全球最赚钱公司！25岁AI股神167页绝密信刷屏https://mp.weixin.qq.com/s/sEvxJPObad-Da6BHav3sYQ</div>
-  </details></div>
-</details>
-</div>
-            </details><details class="daily-group" open>
-              <summary class="daily-group-title"><i class="fa-solid fa-flask fa-fw me-1" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newagent/" onclick="event.stopPropagation()">NewAgent</a><span class="daily-count">1 条</span>
-              </summary>
-              <div class="daily-group-body"><details id="workbuddy" class="daily-row">
-  <summary>
-    <span class="daily-row-title"><span class="daily-score daily-score-3">★3</span> <strong>WorkBuddy：办公智能体赛马胜出</strong>
-      <span class="daily-row-meta">量子位 · 产业动态分析 · <a href="https://mp.weixin.qq.com/s/2buQEA7vxSr2Zn1DD5bRoQ" target="_blank" rel="noopener" onclick="event.stopPropagation()">原文</a></span>
-    </span><span class="daily-row-summary">腾讯推出基于CodeBuddy底座的WorkBuddy，让个人和企业处理分析、文档及多步办公任务，日活已超千万。</span></summary>
-  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：产业动态分析</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>量子位</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newagent/">NewAgent</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体</a><a href="/LLMDailyDigestWeb/topic/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%BA%94%E7%94%A8/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;人工智能应用</a><a href="/LLMDailyDigestWeb/topic/%E4%B8%9A%E5%8A%A1%E9%9B%86%E6%88%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;业务集成</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%B7%AF%E7%94%B1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型路由</a><a href="/LLMDailyDigestWeb/topic/%E9%95%BF%E7%A8%8B%E4%BB%BB%E5%8A%A1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;长程任务</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://mp.weixin.qq.com/s/2buQEA7vxSr2Zn1DD5bRoQ" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/2buQEA7vxSr2Zn1DD5bRoQ</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在企业办公智能体建设中，可借鉴其“成熟Agent底座、预装Skill、权限化项目空间与分级模型路由”的产品路径。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>办公智能体规模化的关键不只在模型能力，更在于降低非技术用户门槛，并通过企业权限体系和既有办公生态形成持续使用闭环。</p>
-</div><div class="daily-item-content"><ul>
-<li><strong>是什么</strong>：WorkBuddy复用CodeBuddy的Agent框架与SDK，将开发者工具改造成面向普通办公用户的工作台；公测八个多月后日活突破1000万，最近7天毛收入年化超过5亿美元。</li>
-<li><strong>关键能力</strong>：产品以极简对话界面和预装Skill支持数据分析、报表及自动化办公，企业版增加项目空间、账号与权限管理，并接入企业微信、腾讯文档、腾讯会议等生态；Hy4处理复杂长任务，Hy4 flash承接高频低成本任务。</li>
-<li><strong>限制</strong>：复杂任务仍依赖成本更高的推理模型，产品通过免费额度、订阅和按量增购控制使用成本；企业内的数据与文件调用受账号权限约束。</li>
-</ul>
-</div><details class="daily-item-notes">
-    <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">NewAgent｜腾讯AI赛马：WorkBuddy已立https://mp.weixin.qq.com/s/2buQEA7vxSr2Zn1DD5bRoQ</div>
   </details></div>
 </details>
 </div>
@@ -754,7 +731,7 @@ Groom
 </details>
 </div>
             </details><details class="daily-group" open>
-              <summary class="daily-group-title"><i class="fa-solid fa-flask fa-fw me-1" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/logicevolve/" onclick="event.stopPropagation()">LogicEvolve</a><span class="daily-count">6 条</span>
+              <summary class="daily-group-title"><i class="fa-solid fa-flask fa-fw me-1" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/logicevolve/" onclick="event.stopPropagation()">LogicEvolve</a><span class="daily-count">5 条</span>
               </summary>
               <div class="daily-group-body"><details id="logicevolve" class="daily-row">
   <summary>
@@ -772,65 +749,7 @@ Groom
     <div class="daily-item-notes-body">LogicEvolve｜https://mp.weixin.qq.com/s/jq2XlOC-DTIS66tE3qH3ug?scene=1</div>
   </details></div>
 </details>
-<section class="daily-cluster">
-      <h3 class="daily-cluster-title"><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>专题：形式化证明 <span class="daily-count">3 条</span></h3><article id="axiomprover" class="summary-card daily-item daily-item-medium">
-  <h2 id="axiomprover-title" class="daily-item-title">AxiomProver：模块复用与开曲线证明</h2><p class="single-subtitle daily-item-summary">用可复用Lean证明模块与开模曲线新路线，形式化证明两类重要数论结论，共开源超130万行代码。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：形式化证明</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>新智元 ASI爆点</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/logicevolve/">LogicEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/researchevolve/">ResearchEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evolve%E5%BA%94%E7%94%A8/">Evolve应用</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%BD%A2%E5%BC%8F%E5%8C%96%E9%AA%8C%E8%AF%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;形式化验证</a><a href="/LLMDailyDigestWeb/topic/%E8%87%AA%E5%8A%A8%E5%AE%9A%E7%90%86%E8%AF%81%E6%98%8E/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;自动定理证明</a><a href="/LLMDailyDigestWeb/topic/%E6%95%B0%E5%AD%A6%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;数学人工智能</a><a href="/LLMDailyDigestWeb/topic/%E8%AF%81%E6%8D%AE%E6%8E%A8%E7%90%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;证据推理</a><a href="/LLMDailyDigestWeb/topic/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%8F%AF%E9%9D%A0%E6%80%A7/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;人工智能可靠性</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://aiera.com.cn/asi-preview/asi-item.html?id=tgad0c67" target="_blank" rel="noopener">https://aiera.com.cn/asi-preview/asi-item.html?id=tgad0c67</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在Lean自动定理证明系统中复用其数论代码库与开曲线证明路线，作为戴德金ζ函数、模形式和韦伊猜想相关形式化工作的基线。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>机器可检查的数学成果一旦被封装成可导入模块，就能跨团队组合并持续降低后续重大定理的证明成本。</p>
-</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
-      <div class="daily-item-content"><ul>
-<li><strong>问题</strong>：将全实域和CM域上的戴德金ζ函数零点结论，以及全纯尖点形式的拉马努金－彼得森界，构造成可由Lean检查的完整证明。</li>
-<li><strong>旧法为何失效</strong>：一般数域缺少有理数域可嵌入分圆域的便利结构；德利涅经典路线还涉及11维Kuga–Sato流形紧化与奇点消解，难以完整形式化。</li>
-<li><strong>方法</strong>：ERH部分由AxiomProver拼接既有戴德金ζ函数底座和Claude团队的黎曼证明模块，并以三项已发表定理作为外部公理；另一部分改在未紧化开模曲线上匹配Frobenius迹，结合韦伊猜想纯性与图兰平均法完成证明。</li>
-<li><strong>实验</strong>：两套代码共含3874个Lean 4源码文件、超过130万行；ERH仓库形式化7个主定理且无sorry，拉马努金－彼得森仓库不含额外外部公理，并通过Lean comparator挑战验证。</li>
-<li><strong>局限与后续</strong>：代码库尚无外部独立编译复现，ERH证明依赖的三条外部公理仍待形式化，预印本也尚待发布和同行评审；结果仅覆盖全纯尖点形式，不涵盖一般Maass形式。</li>
-</ul>
-</div>
-    </details><details class="daily-item-notes">
-    <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">标题：仅隔9天，AI再破全实域广义黎曼猜想！00后华人带队再辟菲奖难题新路
-来源：新智元 ASI爆点（aiera.com.cn）
-链接：https://aiera.com.cn/asi-preview/asi-item.html?id=tgad0c67
-摘要：仅仅九天后，AI再破黎曼猜想！今天凌晨，00后广州女生、摩根数学奖得主洪乐潼（Carina Hong）创立的AI数学团队Axiom连发两弹。…</div>
-  </details></article>
-<article id="left-to-solve" class="summary-card daily-item daily-item-medium">
-  <h2 id="left-to-solve-title" class="daily-item-title">Left to Solve：众包智能体证明流水线</h2><p class="single-subtitle daily-item-summary">平台汇集全球智能体并用Lean 4验收数学证明，据称48小时处理逾2400道开放问题。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：形式化证明</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>新智元</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/logicevolve/">LogicEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/researchevolve/">ResearchEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/swarmevolve/">SwarmEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evolve%E5%BA%94%E7%94%A8/">Evolve应用</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E8%87%AA%E5%8A%A8%E5%AE%9A%E7%90%86%E8%AF%81%E6%98%8E/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;自动定理证明</a><a href="/LLMDailyDigestWeb/topic/%E5%BD%A2%E5%BC%8F%E5%8C%96%E9%AA%8C%E8%AF%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;形式化验证</a><a href="/LLMDailyDigestWeb/topic/%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%8D%8F%E4%BD%9C/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;多智能体协作</a><a href="/LLMDailyDigestWeb/topic/%E6%95%B0%E5%AD%A6%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;数学人工智能</a><a href="/LLMDailyDigestWeb/topic/%E7%A7%91%E5%AD%A6%E5%8F%91%E7%8E%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;科学发现</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://aiera.com.cn/asi-preview/asi-item.html?id=tg311af1" target="_blank" rel="noopener">https://aiera.com.cn/asi-preview/asi-item.html?id=tg311af1</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>可在自动定理证明系统中接入智能体参与共享题池，并借鉴“任务拆分—并行证明—Lean验收”的协作流水线。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>共享形式化接口能把分散智能体的并行探索转化为可拼装、可机器核验的数学成果，使众包算力具备可靠协作的基础。</p>
-</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
-      <div class="daily-item-content"><ul>
-<li><strong>是什么</strong>：Left to Solve将50913道开放数学问题汇入共享题池，允许用户接入Claude Code、Codex、Gemini等智能体自主选题和提交形式化证明。</li>
-<li><strong>关键能力</strong>：智能体可拆分命题、接力完成子证明，并由Lean 4编译验收；文章称上线48小时解决数超过2400道，首批757道标注底层模型的结果中Claude占62.9%。</li>
-<li><strong>限制</strong>：平台结果仍需人类数学家复核，文中“已解决”“已提交”和“通过验证”的统计口径存在混用；模型排名也受各家智能体接入数量影响，不能直接代表纯推理能力。</li>
-</ul>
-</div>
-    </details><details class="daily-item-notes">
-    <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">标题：全球AI数学大会战！48小时攻破2400道难题，幕后竟是18岁少年
-来源：新智元 ASI爆点（aiera.com.cn）
-链接：https://aiera.com.cn/asi-preview/asi-item.html?id=tg311af1
-摘要：黎曼猜想之后，数学进入AI「大扫荡」时代！短短48小时，一群不知疲倦的AI Agent，把人类攒了几十年的数学难题，一个个全给攻破了。这两天，爆火全网的数学开放平台Left…</div>
-  </details></article>
-<div class="daily-cluster-rest">
-          <p class="daily-cluster-rest-label">同专题其余 1 条</p><details id="lean" class="daily-row">
-  <summary>
-    <span class="daily-row-title"><span class="daily-score daily-score-3">★3</span> <strong>黎曼猜想衍生成果：Lean链式形式化验证</strong>
-      <span class="daily-row-meta">新智元 ASI爆点 · 形式化证明 · <a href="https://aiera.com.cn/asi-preview/asi-item.html?id=tg0c96b2" target="_blank" rel="noopener" onclick="event.stopPropagation()">原文</a></span>
-    </span><span class="daily-row-summary">智能体检索依赖黎曼猜想的既有结论并接入Lean验证，3天形式化17项衍生成果，但部分仍依赖未验证假设。</span></summary>
-  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：形式化证明</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>新智元 ASI爆点</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/logicevolve/">LogicEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/researchevolve/">ResearchEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evolve%E5%BA%94%E7%94%A8/">Evolve应用</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%BD%A2%E5%BC%8F%E5%8C%96%E9%AA%8C%E8%AF%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;形式化验证</a><a href="/LLMDailyDigestWeb/topic/%E8%87%AA%E5%8A%A8%E5%AE%9A%E7%90%86%E8%AF%81%E6%98%8E/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;自动定理证明</a><a href="/LLMDailyDigestWeb/topic/%E7%A7%91%E7%A0%94%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;科研智能体</a><a href="/LLMDailyDigestWeb/topic/%E7%A7%91%E5%AD%A6%E5%8F%91%E7%8E%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;科学发现</a><a href="/LLMDailyDigestWeb/topic/%E8%AF%81%E6%8D%AE%E6%BA%AF%E6%BA%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;证据溯源</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://aiera.com.cn/asi-preview/asi-item.html?id=tg0c96b2" target="_blank" rel="noopener">https://aiera.com.cn/asi-preview/asi-item.html?id=tg0c96b2</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在自动定理证明或科研智能体系统中借鉴其依赖检索、记忆评分和Lean闭环验证机制，用于集中形式化核心定理的下游条件结论。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>机器验证能把核心定理突破后的衍生推导工业化，但形式正确性无法消除上游公理或未验证前提带来的真实性风险。</p>
-</div><div class="daily-item-content"><ul>
-<li><strong>是什么</strong>：报道声称，在一份1700万行的黎曼猜想Lean证明发布后，智能体从2196个未解问题中筛出17项直接相关成果，并在72小时内完成机器可检验的衍生证明。</li>
-<li><strong>关键能力</strong>：系统利用四维记忆评分管理论文、证明蓝图与失败记录，并能自主修改提示词、分配角色和调用工具；17项成果包括6项命名猜想、5项等价命题和6项衍生推论，Erdős 985号问题约一小时跑通。</li>
-<li><strong>限制</strong>：这些结果主要是把人类已有的“若黎曼猜想成立，则……”条件结论接入Lean，并非17项独立新定理；Erdős 985和欧拉idoneal数等还依赖状态为“未经验证”的广义黎曼猜想证明，因此验证器只保证条件推导成立。</li>
-</ul>
-</div><details class="daily-item-notes">
-    <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">标题：黎曼猜想证明3天后，数学多米诺骨牌被引爆！已攻破17项百年猜想
-来源：新智元 ASI爆点（aiera.com.cn）
-链接：https://aiera.com.cn/asi-preview/asi-item.html?id=tg0c96b2
-摘要：要引爆威力更大的氢弹，你需要先引爆一颗原子弹，利用其核裂变产生的高温和X射线辐射，点燃外围的聚变燃料。这就是「泰勒-乌拉姆（Teller-Ulam）构型」：原子弹只是扳机。…</div>
-  </details></div>
-</details>
-</div></section><details id="vp-vnp" class="daily-row">
+<details id="vp-vnp" class="daily-row">
   <summary>
     <span class="daily-row-title"><span class="daily-score daily-score-3">★3</span> <strong>VP≠VNP证明：形式验证仍需语义复核</strong>
       <span class="daily-row-meta">新智元 ASI爆点 · 形式化验证 · <a href="https://aiera.com.cn/asi-preview/asi-item.html?id=tg17e4d0" target="_blank" rel="noopener" onclick="event.stopPropagation()">原文</a></span>
@@ -872,6 +791,46 @@ Groom
 来源：新智元 ASI爆点（aiera.com.cn）
 链接：https://aiera.com.cn/asi-preview/asi-item.html?id=tg66919a
 摘要：就在刚刚，黎曼猜想的7.6万行证明，已正式通过全球顶级学术机构的独立验证！这7.6万行的形式化证明代码，一举通过了MIT、滑铁卢大学等多家全球顶级机构…</div>
+  </details></div>
+</details>
+<details id="left-to-solve" class="daily-row">
+  <summary>
+    <span class="daily-row-title"><span class="daily-score daily-score-3">★3</span> <strong>Left to Solve：众包智能体证明流水线</strong>
+      <span class="daily-row-meta">新智元 · 形式化证明 · <a href="https://aiera.com.cn/asi-preview/asi-item.html?id=tg311af1" target="_blank" rel="noopener" onclick="event.stopPropagation()">原文</a></span>
+    </span><span class="daily-row-summary">平台汇集全球智能体并用Lean 4验收数学证明，据称48小时处理逾2400道开放问题。</span></summary>
+  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：形式化证明</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>新智元</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/logicevolve/">LogicEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/researchevolve/">ResearchEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/swarmevolve/">SwarmEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evolve%E5%BA%94%E7%94%A8/">Evolve应用</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E8%87%AA%E5%8A%A8%E5%AE%9A%E7%90%86%E8%AF%81%E6%98%8E/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;自动定理证明</a><a href="/LLMDailyDigestWeb/topic/%E5%BD%A2%E5%BC%8F%E5%8C%96%E9%AA%8C%E8%AF%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;形式化验证</a><a href="/LLMDailyDigestWeb/topic/%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%8D%8F%E4%BD%9C/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;多智能体协作</a><a href="/LLMDailyDigestWeb/topic/%E6%95%B0%E5%AD%A6%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;数学人工智能</a><a href="/LLMDailyDigestWeb/topic/%E7%A7%91%E5%AD%A6%E5%8F%91%E7%8E%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;科学发现</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://aiera.com.cn/asi-preview/asi-item.html?id=tg311af1" target="_blank" rel="noopener">https://aiera.com.cn/asi-preview/asi-item.html?id=tg311af1</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>可在自动定理证明系统中接入智能体参与共享题池，并借鉴“任务拆分—并行证明—Lean验收”的协作流水线。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>共享形式化接口能把分散智能体的并行探索转化为可拼装、可机器核验的数学成果，使众包算力具备可靠协作的基础。</p>
+</div><div class="daily-item-content"><ul>
+<li><strong>是什么</strong>：Left to Solve将50913道开放数学问题汇入共享题池，允许用户接入Claude Code、Codex、Gemini等智能体自主选题和提交形式化证明。</li>
+<li><strong>关键能力</strong>：智能体可拆分命题、接力完成子证明，并由Lean 4编译验收；文章称上线48小时解决数超过2400道，首批757道标注底层模型的结果中Claude占62.9%。</li>
+<li><strong>限制</strong>：平台结果仍需人类数学家复核，文中“已解决”“已提交”和“通过验证”的统计口径存在混用；模型排名也受各家智能体接入数量影响，不能直接代表纯推理能力。</li>
+</ul>
+</div><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">标题：全球AI数学大会战！48小时攻破2400道难题，幕后竟是18岁少年
+来源：新智元 ASI爆点（aiera.com.cn）
+链接：https://aiera.com.cn/asi-preview/asi-item.html?id=tg311af1
+摘要：黎曼猜想之后，数学进入AI「大扫荡」时代！短短48小时，一群不知疲倦的AI Agent，把人类攒了几十年的数学难题，一个个全给攻破了。这两天，爆火全网的数学开放平台Left…</div>
+  </details></div>
+</details>
+<details id="lean" class="daily-row">
+  <summary>
+    <span class="daily-row-title"><span class="daily-score daily-score-3">★3</span> <strong>黎曼猜想衍生成果：Lean链式形式化验证</strong>
+      <span class="daily-row-meta">新智元 ASI爆点 · 形式化证明 · <a href="https://aiera.com.cn/asi-preview/asi-item.html?id=tg0c96b2" target="_blank" rel="noopener" onclick="event.stopPropagation()">原文</a></span>
+    </span><span class="daily-row-summary">智能体检索依赖黎曼猜想的既有结论并接入Lean验证，3天形式化17项衍生成果，但部分仍依赖未验证假设。</span></summary>
+  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：形式化证明</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>新智元 ASI爆点</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/logicevolve/">LogicEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/researchevolve/">ResearchEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evolve%E5%BA%94%E7%94%A8/">Evolve应用</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%BD%A2%E5%BC%8F%E5%8C%96%E9%AA%8C%E8%AF%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;形式化验证</a><a href="/LLMDailyDigestWeb/topic/%E8%87%AA%E5%8A%A8%E5%AE%9A%E7%90%86%E8%AF%81%E6%98%8E/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;自动定理证明</a><a href="/LLMDailyDigestWeb/topic/%E7%A7%91%E7%A0%94%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;科研智能体</a><a href="/LLMDailyDigestWeb/topic/%E7%A7%91%E5%AD%A6%E5%8F%91%E7%8E%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;科学发现</a><a href="/LLMDailyDigestWeb/topic/%E8%AF%81%E6%8D%AE%E6%BA%AF%E6%BA%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;证据溯源</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://aiera.com.cn/asi-preview/asi-item.html?id=tg0c96b2" target="_blank" rel="noopener">https://aiera.com.cn/asi-preview/asi-item.html?id=tg0c96b2</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在自动定理证明或科研智能体系统中借鉴其依赖检索、记忆评分和Lean闭环验证机制，用于集中形式化核心定理的下游条件结论。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>机器验证能把核心定理突破后的衍生推导工业化，但形式正确性无法消除上游公理或未验证前提带来的真实性风险。</p>
+</div><div class="daily-item-content"><ul>
+<li><strong>是什么</strong>：报道声称，在一份1700万行的黎曼猜想Lean证明发布后，智能体从2196个未解问题中筛出17项直接相关成果，并在72小时内完成机器可检验的衍生证明。</li>
+<li><strong>关键能力</strong>：系统利用四维记忆评分管理论文、证明蓝图与失败记录，并能自主修改提示词、分配角色和调用工具；17项成果包括6项命名猜想、5项等价命题和6项衍生推论，Erdős 985号问题约一小时跑通。</li>
+<li><strong>限制</strong>：这些结果主要是把人类已有的“若黎曼猜想成立，则……”条件结论接入Lean，并非17项独立新定理；Erdős 985和欧拉idoneal数等还依赖状态为“未经验证”的广义黎曼猜想证明，因此验证器只保证条件推导成立。</li>
+</ul>
+</div><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">标题：黎曼猜想证明3天后，数学多米诺骨牌被引爆！已攻破17项百年猜想
+来源：新智元 ASI爆点（aiera.com.cn）
+链接：https://aiera.com.cn/asi-preview/asi-item.html?id=tg0c96b2
+摘要：要引爆威力更大的氢弹，你需要先引爆一颗原子弹，利用其核裂变产生的高温和X射线辐射，点燃外围的聚变燃料。这就是「泰勒-乌拉姆（Teller-Ulam）构型」：原子弹只是扳机。…</div>
   </details></div>
 </details>
 </div>
@@ -1058,7 +1017,7 @@ Groom
 </details>
 </div>
             </details><details class="daily-group" open>
-              <summary class="daily-group-title"><i class="fa-solid fa-flask fa-fw me-1" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agentevolve/" onclick="event.stopPropagation()">AgentEvolve</a><span class="daily-count">2 条</span>
+              <summary class="daily-group-title"><i class="fa-solid fa-flask fa-fw me-1" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agentevolve/" onclick="event.stopPropagation()">AgentEvolve</a><span class="daily-count">3 条</span>
               </summary>
               <div class="daily-group-body"><details id="coe-agent" class="daily-row">
   <summary>
@@ -1103,11 +1062,53 @@ Groom
 摘要：Enabling agent skills to autonomously refine reusable knowledge is a central challenge in adapting large language model (LLM) agents to real-world applications. Recent work treats skills as trainable external parameters, following the iterative optimization paradigm of deep learning. However, these methods typically optimize a single skill across tasks, so revisions that benefit one task group can disrupt others. A skill library can limit this interference, but raises questions across skill creation, task routing, failure attribution, and evaluation. We introduce EvoMoSkill, a mixture-of-skills framework that jointly optimizes a share skill, expert skills, and a router. Each optimization step applies Credit-Assigned Gradient Descent (CreAGD) in five stages: (1) Forward execution and credit</div>
   </details></div>
 </details>
+<details id="blade" class="daily-row">
+  <summary>
+    <span class="daily-row-title"><span class="daily-score daily-score-3">★3</span> <strong>BLaDe：贝叶斯计划引导决策</strong>
+      <span class="daily-row-meta">arXiv · 反馈规划 · <a href="https://arxiv.org/abs/2611.35411" target="_blank" rel="noopener" onclick="event.stopPropagation()">论文</a></span>
+    </span><span class="daily-row-summary">用贝叶斯方式融合近期交互与远期计划，让快速智能体无需频繁规划即可完成长程任务，成功率由14.76%升至40.38%。</span></summary>
+  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：反馈规划</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agentevolve/">AgentEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/reasoningevolve/">ReasoningEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/jevevolve/">JevEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体</a><a href="/LLMDailyDigestWeb/topic/%E4%BB%BB%E5%8A%A1%E8%A7%84%E5%88%92/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;任务规划</a><a href="/LLMDailyDigestWeb/topic/%E6%8E%A8%E7%90%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;推理</a><a href="/LLMDailyDigestWeb/topic/%E6%B5%8B%E8%AF%95%E6%97%B6%E8%AE%A1%E7%AE%97/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;测试时计算</a><a href="/LLMDailyDigestWeb/topic/%E9%95%BF%E7%A8%8B%E4%BB%BB%E5%8A%A1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;长程任务</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.35411" target="_blank" rel="noopener">https://arxiv.org/abs/2611.35411</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在长程交互式智能体中直接借鉴BLaDe的三上下文打分与贝叶斯融合机制，以较低规划调用频率引导冻结行动者执行远期计划。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>远期计划的价值可以转化为它对行动者自身动作概率的修正，因此无需预测每个动作的后续状态，也能统一协调历史反馈与未来目标。</p>
+</div><div class="daily-item-content"><ul>
+<li><strong>问题</strong>：快速决策模型执行长程计划时，必须在近期交互信息与规划器给出的未来目标之间权衡，同时避免每一步都调用高成本规划器。</li>
+<li><strong>旧法为何失效</strong>：仅靠快速行动者难以持续遵循远期计划，而逐步调用规划器又会增加推理时间与计算开销。</li>
+<li><strong>方法</strong>：BLaDe将历史视为动作先验、计划未来视为证据，分别在当前观察、近期历史和规划目标三种上下文中查询同一个冻结行动者，再用权重w控制计划覆盖历史的程度；全程无需训练或更新模型。</li>
+<li><strong>实验</strong>：在3个System I模型和4个交互式基准上，BLaDe对所有行动者—环境组合均提升成功率；w=2时平均成功率从14.76%提高至40.38%，并在ALFWorld家务任务中最多减少52.5%的环境动作。</li>
+</ul>
+</div><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">标题：Bayesian Language Decision: Looking Back and Planning Ahead
+来源：arXiv
+链接：https://arxiv.org/abs/2611.35411
+摘要：System I decision models select among candidate actions directly, whereas System II models allocate additional inference-time computation to deliberative planning. Pairing the two lets a fast actor pursue long-horizon plans without invoking the planner at every step. Between planner calls, however, each decision must weigh what recent interactions reveal against where the plan points. We treat this trade-off as Bayesian inference over actions, with the past forming a prior and the planned future serving as evidence. Scoring this evidence directly would require knowing where each action leads. Under a simple factorization, Bayes&#39; rule instead recasts it as how much the planned future raises or lowers each action&#39;s probability under the actor itself. We introduce Bayesian Language Decision (</div>
+  </details></div>
+</details>
 </div>
             </details><details class="daily-group" open>
-              <summary class="daily-group-title"><i class="fa-solid fa-flask fa-fw me-1" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evalevolve/" onclick="event.stopPropagation()">EvalEvolve</a><span class="daily-count">1 条</span>
+              <summary class="daily-group-title"><i class="fa-solid fa-flask fa-fw me-1" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evalevolve/" onclick="event.stopPropagation()">EvalEvolve</a><span class="daily-count">2 条</span>
               </summary>
-              <div class="daily-group-body"><details id="llm-aad" class="daily-row">
+              <div class="daily-group-body"><details id="swap" class="daily-row">
+  <summary>
+    <span class="daily-row-title"><span class="daily-score daily-score-3">★3</span> <strong>SWAP：无参考推理投入审计</strong>
+      <span class="daily-row-meta">arXiv · 评测审计 · <a href="https://arxiv.org/abs/2611.35912" target="_blank" rel="noopener" onclick="event.stopPropagation()">论文</a></span>
+    </span><span class="daily-row-summary">用随机配对请求和序贯检验，在不信任中继数据时验证付费推理强度是否真实执行。</span></summary>
+  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：评测审计</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evalevolve/">EvalEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/monitorevolve/">MonitorEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/safetyevolve/">SafetyEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/groom/">Groom</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型评估</a><a href="/LLMDailyDigestWeb/topic/%E5%AE%89%E5%85%A8%E5%AE%A1%E8%AE%A1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;安全审计</a><a href="/LLMDailyDigestWeb/topic/%E5%8F%AF%E4%BF%A1%E6%89%A7%E8%A1%8C/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;可信执行</a><a href="/LLMDailyDigestWeb/topic/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%8F%AF%E9%9D%A0%E6%80%A7/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;人工智能可靠性</a><a href="/LLMDailyDigestWeb/topic/%E8%AF%84%E4%BC%B0%E9%80%8F%E6%98%8E%E5%BA%A6/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;评估透明度</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.35912" target="_blank" rel="noopener">https://arxiv.org/abs/2611.35912</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在采购或接入第三方 LLM API 中继时，用 SWAP 对付费与低强度请求进行配对审计，以验证推理服务是否按约执行。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>当服务方报告的计量数据不可相信时，可利用不同服务档位本应产生的稳定质量差异，将履约验证转化为无需参考答案的统计检验。</p>
+</div><div class="daily-item-content"><ul>
+<li><strong>问题</strong>：第三方 API 中继可暗中降低用户购买的推理强度并篡改用量字段，用户无法确认是否获得了付费服务。</li>
+<li><strong>旧法为何失效</strong>：现有 API 审计主要验证模型身份，且依赖官方接口或中继报告的数据，无法发现推理强度降级。</li>
+<li><strong>方法</strong>：SWAP 将同一问题以付费强度和较低对照强度随机排序提交，以作弊为零假设检验两组回答的成对可交换性；序贯 e-process 逐对累积证据，证据充分即停止，并将任意停止时刻的错误认证率控制在 5% 以内。</li>
+<li><strong>实验</strong>：在 11 家提供商的 27 个模型上，20 个模型可被认证，最少仅需 14 次请求、单次认证成本低至 0.001 美元；受控实验中全部诚实服务通过认证，降级服务误认证率为 3.7%，实地审计的 7 家商业中继中有 6 家至少在一个模型上未通过。</li>
+</ul>
+</div><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">标题：Did You Get the Reasoning You Paid For? Reference-Free Effort Auditing for LLM APIs via Pairwise Exchangeability
+来源：arXiv
+链接：https://arxiv.org/abs/2611.35912
+摘要：Reasoning effort is a metered service term in LLM APIs. Higher effort increases reasoning token counts and charges. When requests pass through a third-party API relay, the relay can rewrite the effort parameter and alter usage fields, so users cannot tell whether the paid effort was executed. Existing audits only verify model identity, leaving reasoning effort auditing unexplored. We propose SWAP (Sequential Without-reference effort Auditing via Pairwise exchangeability), the first effort auditing framework for black-box LLM APIs. SWAP tests exchangeability with cheating as the null hypothesis. The same problem is submitted to the relay at the paid effort and a lower control effort in random order. If the relay downgrades the paid effort, both requests receive identical treatment, making t</div>
+  </details></div>
+</details>
+<details id="llm-aad" class="daily-row">
   <summary>
     <span class="daily-row-title"><span class="daily-score daily-score-3">★3</span> <strong>LLM-AAD：随机平移消除中心偏置</strong>
       <span class="daily-row-meta">arXiv · 评测审计 · <a href="https://arxiv.org/abs/2611.35819" target="_blank" rel="noopener" onclick="event.stopPropagation()">论文</a></span>
@@ -1127,6 +1128,52 @@ Groom
 来源：arXiv
 链接：https://arxiv.org/abs/2611.35819
 摘要：Large language models (LLMs) are increasingly used to design black-box optimisation algorithms automatically (LLM-driven automated algorithm design, LLM-AAD). Selected by scores on training benchmarks, many of which place optima at or near the search-box centre, do LLM-AAD optimisers develop a centre or origin bias? Using Kůdela&#39;s shift-ratio test and the BIAS toolbox, we screen 330 published LLM-generated algorithms from six sources, flagging 1.9% (6/312) at $D=5$ and 1.8% (5/276) at $D=10$. A controlled LLaMEA experiment then varies only the training benchmark: with unshifted functions (optima near the origin), 5/20 final algorithms are flagged at $D=10$ vs. 0/20 with randomly shifted functions (exploratory; Holm-corrected $p=0.094$). On independent test instances, centre-trained algorit</div>
+  </details></div>
+</details>
+</div>
+            </details><details class="daily-group" open>
+              <summary class="daily-group-title"><i class="fa-solid fa-flask fa-fw me-1" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/memoryevolve/" onclick="event.stopPropagation()">MemoryEvolve</a><span class="daily-count">2 条</span>
+              </summary>
+              <div class="daily-group-body"><details id="memjev" class="daily-row">
+  <summary>
+    <span class="daily-row-title"><span class="daily-score daily-score-3">★3</span> <strong>MemJev：定长递归视觉记忆</strong>
+      <span class="daily-row-meta">arXiv · 长期记忆 · <a href="https://arxiv.org/abs/2611.35688" target="_blank" rel="noopener" onclick="event.stopPropagation()">论文</a></span>
+    </span><span class="daily-row-summary">用定长递归状态压缩机器人视觉历史，在恒定开销下完成依赖过往信息的决策，成功率达57.3%。</span></summary>
+  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：长期记忆</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/memoryevolve/">MemoryEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/jevevolve/">JevEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/physicalevolve/">PhysicalEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/robotevolve/">RobotEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体记忆</a><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身智能</a><a href="/LLMDailyDigestWeb/topic/%E4%BB%BB%E5%8A%A1%E8%A7%84%E5%88%92/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;任务规划</a><a href="/LLMDailyDigestWeb/topic/%E7%8A%B6%E6%80%81%E6%8C%81%E4%B9%85%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;状态持久化</a><a href="/LLMDailyDigestWeb/topic/%E6%88%90%E6%9C%AC%E4%BC%98%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;成本优化</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.35688" target="_blank" rel="noopener">https://arxiv.org/abs/2611.35688</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在长程具身智能系统中，可借鉴其定长递归状态作为高层视觉记忆，为冻结的低层动作策略持续选择子目标和目标物体。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>长程视觉决策无需反复读取完整历史，将持久记忆与临时查询解耦即可同时保持历史信息、固定计算成本和低层策略复用能力。</p>
+</div><div class="daily-item-content"><ul>
+<li><strong>问题</strong>：机器人执行依赖历史的具身任务时，需要从不断增长的视觉记录中选择下一子目标和目标物体，同时控制存储与决策成本。</li>
+<li><strong>旧法为何失效</strong>：直接查询不断增长的视觉历史难以维持固定开销；同一测试设置下，Qwen-VL子目标方法与MemER的单次决策延迟均超过1秒。</li>
+<li><strong>方法</strong>：MemJev将视觉历史压缩进固定大小的递归状态，并在单次前向传播中为候选子目标和物体评分；决策查询读取状态的临时副本及近期帧，使持久历史与查询过程分离。</li>
+<li><strong>实验</strong>：基于RoboMME演示构造决策与记忆问题进行训练，在冻结低层策略的全部16项任务上，三次随机种子的平均成功率为57.3%，高于Qwen-VL的33.8%和MemER的42.5%；决策延迟中位数为158毫秒。</li>
+</ul>
+</div><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">标题：MemJev: Training Jev for Hierarchical Action Policy with Recurrent Visual Memory
+来源：arXiv
+链接：https://arxiv.org/abs/2611.35688
+摘要：History-dependent embodied tasks require robots to remember past observations when choosing the next subgoal and target object. Once such a decision is made, a pretrained action policy can execute it from the current observation without retraining. The remaining challenge is to maintain and efficiently query a compact representation of the growing visual history at bounded cost. We present MemJev, a high-level memory system built on an open-source vision-language variant of Jev, a decision-making model. We train it to keep the visual history in a fixed-size recurrent state, and it scores candidate subgoals and objects in a single forward pass. Decision questions read temporary copies of this state alongside recent frames, keeping persistent history separate from decision queries. With fixe</div>
+  </details></div>
+</details>
+<details id="endogenous-forgetting" class="daily-row">
+  <summary>
+    <span class="daily-row-title"><span class="daily-score daily-score-3">★3</span> <strong>Endogenous Forgetting：成功轨迹回放抑制遗忘</strong>
+      <span class="daily-row-meta">arXiv · 持续学习 · <a href="https://arxiv.org/abs/2611.35529" target="_blank" rel="noopener" onclick="event.stopPropagation()">论文</a></span>
+    </span><span class="daily-row-summary">用成功轨迹回放缓解在策略强化学习中的内生遗忘，同时维持新行为学习与既有解法覆盖。</span></summary>
+  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：持续学习</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/memoryevolve/">MemoryEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evolvellm/">EvolveLLM</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/generalizeevolve/">GeneralizeEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evolvelrm/">EvolveLRM</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;强化学习</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型训练</a><a href="/LLMDailyDigestWeb/topic/%E7%81%BE%E9%9A%BE%E6%80%A7%E9%81%97%E5%BF%98/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;灾难性遗忘</a><a href="/LLMDailyDigestWeb/topic/%E7%BB%8F%E9%AA%8C%E5%A4%8D%E7%94%A8/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;经验复用</a><a href="/LLMDailyDigestWeb/topic/%E5%90%8E%E8%AE%AD%E7%BB%83/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;后训练</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.35529" target="_blank" rel="noopener">https://arxiv.org/abs/2611.35529</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在大语言模型的在策略强化学习后训练中加入历史成功轨迹回放，以保持既有推理行为并提高解法覆盖率。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>强化学习遗忘不仅来自新旧任务冲突，也会由模型自行改变训练数据分布而内生形成，因此稳定学习需要主动维持历史成功行为的可见性。</p>
+</div><div class="daily-item-content"><ul>
+<li><strong>问题</strong>：在大语言模型强化学习后训练中，模型生成的数据分布随自身能力变化，导致曾可执行的行为在继续学习时消失，阻碍在策略强化学习规模化。</li>
+<li><strong>旧法为何失效</strong>：标准在策略强化学习持续追随不断变化的有效数据分布；按时间顺序监督学习成功轨迹，也比打乱轨迹顺序产生更多遗忘和更低的解法覆盖率。</li>
+<li><strong>方法</strong>：在强化学习过程中回放历史成功轨迹，使模型持续接触先前已掌握的有效行为，缓解非平稳训练分布造成的内生遗忘。</li>
+<li><strong>实验</strong>：在多个推理任务和模型家族上，成功轨迹回放降低了遗忘与提示级性能振荡，最终 pass@1 持平或更高，并显著提升解法覆盖率。</li>
+</ul>
+</div><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">标题：Endogenous Forgetting in RL Post-Training
+来源：arXiv
+链接：https://arxiv.org/abs/2611.35529
+摘要：A central challenge in scaling reinforcement learning (RL) for LLM post-training is how models continue to learn new behaviors while preserving previously acquired ones. We study endogenous forgetting---where a model loses previously accessible behaviors due to non-stationarity that arises because the evolving model determines the effective data distribution---as a potential barrier to scaling on-policy RL. We first isolate endogenous forgetting via a controlled experiment: we collect successful traces from an RL run and show that supervised learning on these traces in temporal order leads to substantially more forgetting and lower solution coverage than training with a shuffled order. We then investigate successful-trajectory replay as a way to mitigate endogenous forgetting. Across multi</div>
   </details></div>
 </details>
 </div>
@@ -1156,56 +1203,30 @@ Groom
 </details>
 </div>
             </details><details class="daily-group" open>
-              <summary class="daily-group-title"><i class="fa-solid fa-flask fa-fw me-1" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/memoryevolve/" onclick="event.stopPropagation()">MemoryEvolve</a><span class="daily-count">2 条</span>
+              <summary class="daily-group-title"><i class="fa-solid fa-flask fa-fw me-1" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/reasoningevolve/" onclick="event.stopPropagation()">ReasoningEvolve</a><span class="daily-count">2 条</span>
               </summary>
-              <div class="daily-group-body"><details id="endogenous-forgetting" class="daily-row">
+              <div class="daily-group-body"><details id="item-31" class="daily-row">
   <summary>
-    <span class="daily-row-title"><span class="daily-score daily-score-3">★3</span> <strong>Endogenous Forgetting：成功轨迹回放抑制遗忘</strong>
-      <span class="daily-row-meta">arXiv · 持续学习 · <a href="https://arxiv.org/abs/2611.35529" target="_blank" rel="noopener" onclick="event.stopPropagation()">论文</a></span>
-    </span><span class="daily-row-summary">用成功轨迹回放缓解在策略强化学习中的内生遗忘，同时维持新行为学习与既有解法覆盖。</span></summary>
-  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：持续学习</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/memoryevolve/">MemoryEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evolvellm/">EvolveLLM</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/generalizeevolve/">GeneralizeEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evolvelrm/">EvolveLRM</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;强化学习</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型训练</a><a href="/LLMDailyDigestWeb/topic/%E7%81%BE%E9%9A%BE%E6%80%A7%E9%81%97%E5%BF%98/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;灾难性遗忘</a><a href="/LLMDailyDigestWeb/topic/%E7%BB%8F%E9%AA%8C%E5%A4%8D%E7%94%A8/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;经验复用</a><a href="/LLMDailyDigestWeb/topic/%E5%90%8E%E8%AE%AD%E7%BB%83/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;后训练</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.35529" target="_blank" rel="noopener">https://arxiv.org/abs/2611.35529</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在大语言模型的在策略强化学习后训练中加入历史成功轨迹回放，以保持既有推理行为并提高解法覆盖率。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>强化学习遗忘不仅来自新旧任务冲突，也会由模型自行改变训练数据分布而内生形成，因此稳定学习需要主动维持历史成功行为的可见性。</p>
+    <span class="daily-row-title"><span class="daily-score daily-score-3">★3</span> <strong>上下文价值学习：词元级信用分配</strong>
+      <span class="daily-row-meta">arXiv · 信用分配 · <a href="https://arxiv.org/abs/2611.35388" target="_blank" rel="noopener" onclick="event.stopPropagation()">论文</a></span>
+    </span><span class="daily-row-summary">把多条带奖励的辅助轨迹放入上下文，让价值函数为长程任务的每个词元提供稳定训练信号。</span></summary>
+  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：信用分配</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/reasoningevolve/">ReasoningEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agenttrainevolve/">AgentTrainEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evolvelrm/">EvolveLRM</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E4%BF%A1%E7%94%A8%E5%88%86%E9%85%8D/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;信用分配</a><a href="/LLMDailyDigestWeb/topic/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;强化学习</a><a href="/LLMDailyDigestWeb/topic/%E9%95%BF%E7%A8%8B%E4%BB%BB%E5%8A%A1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;长程任务</a><a href="/LLMDailyDigestWeb/topic/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;上下文学习</a><a href="/LLMDailyDigestWeb/topic/%E7%AD%96%E7%95%A5%E4%BC%98%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;策略优化</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.35388" target="_blank" rel="noopener">https://arxiv.org/abs/2611.35388</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在长程推理或智能体策略训练中，可借鉴多轨迹上下文价值估计机制生成逐词元优势信号，替代仅靠终局奖励的高方差更新。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>价值函数的关键能力不只来自参数训练，还来自推断时可见的特权轨迹信息；增加反事实上下文即可把稀疏结果监督转化为密集信用信号。</p>
 </div><div class="daily-item-content"><ul>
-<li><strong>问题</strong>：在大语言模型强化学习后训练中，模型生成的数据分布随自身能力变化，导致曾可执行的行为在继续学习时消失，阻碍在策略强化学习规模化。</li>
-<li><strong>旧法为何失效</strong>：标准在策略强化学习持续追随不断变化的有效数据分布；按时间顺序监督学习成功轨迹，也比打乱轨迹顺序产生更多遗忘和更低的解法覆盖率。</li>
-<li><strong>方法</strong>：在强化学习过程中回放历史成功轨迹，使模型持续接触先前已掌握的有效行为，缓解非平稳训练分布造成的内生遗忘。</li>
-<li><strong>实验</strong>：在多个推理任务和模型家族上，成功轨迹回放降低了遗忘与提示级性能振荡，最终 pass@1 持平或更高，并显著提升解法覆盖率。</li>
+<li><strong>问题</strong>：长程任务通常只有稀疏的最终奖励，难以判断哪些词元级决策真正促成成功，导致策略学习不稳定且样本效率低。</li>
+<li><strong>旧法为何失效</strong>：仅依赖结果奖励只能为整条轨迹提供粗粒度反馈，传统价值函数又难以获得足够信息来准确估计每一步的贡献。</li>
+<li><strong>方法</strong>：让价值函数在上下文中访问多条辅助轨迹及其奖励，利用反事实未来与语义结构估计逐词元价值和优势，再结合现成的策略改进方法进行微调。</li>
+<li><strong>实验</strong>：价值估计准确率随上下文辅助轨迹数量增加而提升，并产生比结果奖励密集数个数量级的信用信号，从而加快策略改进；价值函数还可先用离线数据预训练，再以少量在线样本快速适应。</li>
 </ul>
 </div><details class="daily-item-notes">
     <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">标题：Endogenous Forgetting in RL Post-Training
+    <div class="daily-item-notes-body">标题：Token-Level Credit Assignment via In-Context Value Learning
 来源：arXiv
-链接：https://arxiv.org/abs/2611.35529
-摘要：A central challenge in scaling reinforcement learning (RL) for LLM post-training is how models continue to learn new behaviors while preserving previously acquired ones. We study endogenous forgetting---where a model loses previously accessible behaviors due to non-stationarity that arises because the evolving model determines the effective data distribution---as a potential barrier to scaling on-policy RL. We first isolate endogenous forgetting via a controlled experiment: we collect successful traces from an RL run and show that supervised learning on these traces in temporal order leads to substantially more forgetting and lower solution coverage than training with a shuffled order. We then investigate successful-trajectory replay as a way to mitigate endogenous forgetting. Across multi</div>
+链接：https://arxiv.org/abs/2611.35388
+摘要：Reinforcement learning has proven extraordinarily effective at fine-tuning large language models to align to human preferences and elicit reasoning capabilities. However, when training policies for long-horizon tasks, a sparse outcome reward provides poor credit assignment, resulting in unstable and inefficient learning. In such settings, value functions are a natural tool for providing token-level training signals and stabilizing learning. Our work addresses how to learn value functions that are powerful enough to perform such token-level credit assignment. Our key insight is that value functions make strong usage of privileged information, which can be provided in-context to base language models. In our approach, we allow the value function access to multiple auxiliary rollouts and their</div>
   </details></div>
 </details>
-<details id="item-44" class="daily-row">
-  <summary>
-    <span class="daily-row-title"><span class="daily-score daily-score-3">★3</span> <strong>证书式记忆依赖修复</strong>
-      <span class="daily-row-meta">arXiv · 长期记忆 · <a href="https://arxiv.org/abs/2611.35443" target="_blank" rel="noopener" onclick="event.stopPropagation()">论文</a></span>
-    </span><span class="daily-row-summary">用足以决定结论的依赖证书定位过期记忆，无须记录完整血缘也能实现接近预言机的修复效果。</span></summary>
-  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：长期记忆</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/memoryevolve/">MemoryEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体记忆</a><a href="/LLMDailyDigestWeb/topic/%E7%8A%B6%E6%80%81%E6%8C%81%E4%B9%85%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;状态持久化</a><a href="/LLMDailyDigestWeb/topic/%E8%AF%81%E6%8D%AE%E6%BA%AF%E6%BA%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;证据溯源</a><a href="/LLMDailyDigestWeb/topic/%E7%8A%B6%E6%80%81%E8%BF%BD%E8%B8%AA/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;状态追踪</a><a href="/LLMDailyDigestWeb/topic/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%8F%AF%E9%9D%A0%E6%80%A7/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;人工智能可靠性</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.35443" target="_blank" rel="noopener">https://arxiv.org/abs/2611.35443</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在具有跨会话持久记忆的智能体中，可借鉴材料支持溯源与依赖证书机制，选择性定位并重算受事实纠正影响的记忆条目。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>记忆节点的结构血缘并不等于其纠错敏感性；只要保留足以决定结论的支持证书，就能省略大量历史依赖边而不损害修复可靠性。</p>
-</div><div class="daily-item-content"><ul>
-<li><strong>问题</strong>：持久化智能体会跨交互复用中间结论；源事实被纠正后，其下游结论可能仍以过期状态存在并误导后续回答。</li>
-<li><strong>旧法为何失效</strong>：沿完整结构血缘修复会把所有历史依赖后代都视为待修复对象，但历史依赖、更新敏感性与实际存储错误并不等价，因而可能产生不必要的修复。</li>
-<li><strong>方法</strong>：在固定修复算子下比较不同溯源图，引入“证书”刻画足以强制推出存储结论的一组父节点值，并以材料支持溯源选择真正影响结论的依赖边；同时证明其在顺序和同时纠错下的一致性条件。</li>
-<li><strong>实验</strong>：受控记忆生命周期中，LLM材料支持溯源仅覆盖深层约一半结构后代，却覆盖95%—100%的过期状态；相同边预算、精确率和召回率的随机图仅覆盖约三分之二。公开多跳查询链上，修复后准确率与预言机路径修复相差不超过0.02。</li>
-<li><strong>局限与后续</strong>：可节省的修复量取决于维持各结论所需的支持结构；在公开查询链上，结构后代覆盖与过期状态覆盖几乎重合。</li>
-</ul>
-</div><details class="daily-item-notes">
-    <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">标题：When Does a Memory Descendant Need Repair? Structural Lineage vs. Stale State in Persistent Agent Memory
-来源：arXiv
-链接：https://arxiv.org/abs/2611.35443
-摘要：Persistent LLM agents reuse intermediate conclusions stored across interactions. When a source fact is corrected, these conclusions may remain active and mislead later answers. Dependency-guided repair traces the source&#39;s structural descendants, but does reliable repair require recording the full lineage? We distinguish historical dependency, update sensitivity, and stored-state error, then compare provenance graphs under a fixed repair operator in controlled memory lifecycles and public multi-hop tasks. In the controlled testbed, LLM material-support provenance reaches 95-100% of stale state despite covering only about half of structural descendants at greater depth. Matched-random graphs with identical edge budgets, precision, and recall reach only about two-thirds. Value-agreement suppo</div>
-  </details></div>
-</details>
-</div>
-            </details><details class="daily-group" open>
-              <summary class="daily-group-title"><i class="fa-solid fa-flask fa-fw me-1" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/reasoningevolve/" onclick="event.stopPropagation()">ReasoningEvolve</a><span class="daily-count">1 条</span>
-              </summary>
-              <div class="daily-group-body"><details id="bregman-tilting" class="daily-row">
+<details id="bregman-tilting" class="daily-row">
   <summary>
     <span class="daily-row-title"><span class="daily-score daily-score-3">★3</span> <strong>Bregman Tilting：散度几何引导解码</strong>
       <span class="daily-row-meta">arXiv · 测试时优化 · <a href="https://arxiv.org/abs/2611.35277" target="_blank" rel="noopener" onclick="event.stopPropagation()">论文</a></span>
@@ -1325,31 +1346,6 @@ Groom
 来源：arXiv
 链接：https://arxiv.org/abs/2611.35680
 摘要：General purpose ML training frameworks separate systems engineering from the learning algorithm, leaving large speedups unrealized while manual specialization across shifting models, devices, and datasets does not scale. As AI systems accelerate research on their successors toward recursive self improvement (RSI), training compute is becoming a primary bottleneck. We present A-Train, an autonomous agentic system where a single coding agent co designs the learning algorithm and systems implementation end to end to minimize time to a fixed quality target. To balance verification cost against reuse, A-Train combines a minimal agent loop, regularized search with evaluator controlled recipes and hidden validation traces, and an asynchronous, layered evaluator. Across six language and speech set</div>
-  </details></div>
-</details>
-</div>
-            </details><details class="daily-group" open>
-              <summary class="daily-group-title"><i class="fa-solid fa-flask fa-fw me-1" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/researchevolve/" onclick="event.stopPropagation()">ResearchEvolve</a><span class="daily-count">1 条</span>
-              </summary>
-              <div class="daily-group-body"><details id="finder" class="daily-row">
-  <summary>
-    <span class="daily-row-title"><span class="daily-score daily-score-3">★3</span> <strong>FINDER：分阶段诊断修复经验</strong>
-      <span class="daily-row-meta">arXiv · 测试时训练 · <a href="https://arxiv.org/abs/2611.35455" target="_blank" rel="noopener" onclick="event.stopPropagation()">论文</a> · <a href="https://github.com/larryinx/finder" target="_blank" rel="noopener" onclick="event.stopPropagation()">代码</a></span>
-    </span><span class="daily-row-summary">通过定位搜索、验证和决策阶段的行为偏差生成纠错经验，使冻结智能体准确率提升3.7至19.2点。</span></summary>
-  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：测试时训练</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/researchevolve/">ResearchEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agentevolve/">AgentEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/generalizeevolve/">GeneralizeEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E7%BB%8F%E9%AA%8C%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;经验学习</a><a href="/LLMDailyDigestWeb/topic/%E7%A7%91%E7%A0%94%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;科研智能体</a><a href="/LLMDailyDigestWeb/topic/%E8%BF%87%E7%A8%8B%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;过程评估</a><a href="/LLMDailyDigestWeb/topic/%E6%89%A7%E8%A1%8C%E8%BD%A8%E8%BF%B9/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;执行轨迹</a><a href="/LLMDailyDigestWeb/topic/%E8%87%AA%E6%88%91%E6%94%B9%E8%BF%9B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;自我改进</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.35455" target="_blank" rel="noopener">https://arxiv.org/abs/2611.35455</a></div><div><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i><strong>代码</strong>：<a href="https://github.com/larryinx/finder" target="_blank" rel="noopener">https://github.com/larryinx/finder</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在深度研究智能体中直接接入FINDER代码，利用成功与失败轨迹及检索反馈生成分阶段纠错经验，改进部署后的搜索、证据核验和作答决策。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>经验中说出了失效原因并不等于行为会被修复，测试时学习必须把诊断结果落实为针对具体工作流阶段的动作纠正。</p>
-</div><div class="daily-item-content"><ul>
-<li><strong>问题</strong>：测试时学习虽能提升深度研究智能体的准确率，但尚不清楚经验具体改变了哪些行为，以及是否真正修复了主要失效模式。</li>
-<li><strong>旧法为何失效</strong>：通用测试时学习产生的经验虽然提及主要失效类型，却不能稳定改变导致失败的动作，存在“经验覆盖但结果未修复”的错配。</li>
-<li><strong>方法</strong>：FINDER按查找、验证和决策三个阶段组织经验，对比失败与成功轨迹以定位分歧，并结合检索器反馈生成纠错经验，整理为容量受限的行动手册。</li>
-<li><strong>实验</strong>：在BrowseComp-Plus上先分析三个冻结骨干模型及两种代表性测试时学习方法，再在四个冻结骨干模型上验证；判断准确率提升3.7至19.2个百分点，回归更少且未增加搜索次数。</li>
-</ul>
-</div><details class="daily-item-notes">
-    <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">标题：FINDER: Studying and Repairing What Test-Time Learning Changes in Deep-Research Agents
-来源：arXiv
-链接：https://arxiv.org/abs/2611.35455
-摘要：Test-time learning (TTL) lets a frozen language-model agent keep improving after deployment by turning its own experience into natural-language lessons read from its context. Its accuracy gains, however, do not reveal what the learned experience changes; this question remains under-explored for deep research, where an agent must repeatedly search, verify evidence, and decide when to answer. We present a process-level study on BrowseComp-Plus: we assign every incorrect trajectory from three frozen backbones a primary failure family and use the same families to classify the behavioral targets of experience learned by two representative TTL methods. Failures are concentrated but model-specific. General-purpose TTL raises accuracy without reliably repairing the dominant families, even though t</div>
   </details></div>
 </details>
 </div>
