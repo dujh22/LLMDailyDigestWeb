@@ -16,8 +16,8 @@
   <meta itemprop="description" content="CodeEvolve 研究方向：代码自进化——以代码为载体的自进化：进化式程序搜索与算法发现、自改进编码 Agent、以及软件工程 Agent 的自训练闭环。
 研究范畴 代码自进化（code self-evolution）把&#34;代码&#34;同时视为自进化的对象与手段：一方面，LLM 驱动的进化式程序搜索（FunSearch、AlphaEvolve、ShinkaEvolve、OpenEvolve、CodeEvolve）在可自动验证的问题上发现新算法与更优实现；另一方面，编码 Agent 可以修改自身的脚手架与工具（Self-Improving Coding Agent、Darwin Gödel Machine、Live-SWE-agent），形成&#34;写代码的 Agent 改进写代码的 Agent&#34;的递归闭环；再一方面，软件工程 Agent 的训练数据与环境本身也在自动生成与规模化（SWE-smith、SWE-Gym、R2E-Gym、SWE-RL 从开源演化历史学习）。本方向涵盖：自调试与自修复、流程工程（AlphaCodium）、进化式代码优化与算法发现、自改进编码 Agent 的档案与择优策略、可验证奖励下的代码 RL、以及软件工程环境的程序化合成。代码天然具备可执行、可测试、可度量的特点，是自进化闭环最易闭合也最易被作弊的领域，社区关注的核心问题包括：测试用例被&#34;针对性通过&#34;而非真正正确、进化出的代码可读性与可维护性、自修改 Agent 的安全边界，以及从竞赛题到真实仓库级任务的泛化。">
   <meta itemprop="datePublished" content="2026-10-18T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-11-28T18:58:36+08:00">
-  <meta itemprop="wordCount" content="5498">
+  <meta itemprop="dateModified" content="2026-11-30T11:49:45+08:00">
+  <meta itemprop="wordCount" content="5634">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/codeevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="CodeEvolve">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-18T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-11-28T18:58:36+08:00">
+    <meta property="article:modified_time" content="2026-11-30T11:49:45+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/codeevolve\/"
-    },"genre": "research","wordcount":  5498 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/codeevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-11-28T18:58:36+08:00","publisher": {
+    },"genre": "research","wordcount":  5634 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/codeevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-11-30T11:49:45+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -291,8 +291,9 @@
 <li><a href="../../updates/2026-11-06/#serverbench-llm">ServerBench：编码智能体设计专用 LLM 服务系统的评测基准</a> · 2026-11-06</li>
 </ul>
 </li>
-<li><strong>证据边界校准</strong>：代码评判不能只看单一参考、模型分或可执行性；应按任务校准规格、测试、实现与产品质量维度的证据边界，并检查错误通过、泄漏、越权和过度规定。
+<li><strong>证据边界校准</strong>：代码评判不能只看单一参考、模型分或可执行性；应校准规格、测试、实现与产品质量证据，随机化坐标等无关因素，并检查误过、泄漏、越权、过度规定和隐蔽捷径。
 <ul>
+<li><a href="../../updates/2026-11-30/#llm-aad">LLM-AAD：随机平移消除中心偏置</a> · 2026-11-30</li>
 <li><a href="../../updates/2026-11-28/#gameanything">GameAnything：灵感驱动可玩世界生成</a> · 2026-11-28</li>
 <li><a href="../../updates/2026-11-27/#play2evolve">Play2Evolve：趣味反馈驱动游戏演化</a> · 2026-11-27</li>
 <li><a href="../../updates/2026-11-25/#swe-gym-verified">SWE-Gym-Verified：执行证据式数据审计</a> · 2026-11-25</li>
@@ -309,6 +310,7 @@
 </li>
 <li><strong>目标硬件闭环</strong>：系统性能搜索须闭环到目标硬件实测；跨后端迁移还需显式建模硬件能力、栈级依赖与成本。
 <ul>
+<li><a href="../../updates/2026-11-30/#rsa-896-ai-gpu">RSA-896：AI移植GPU格筛</a> · 2026-11-30</li>
 <li><a href="../../updates/2026-11-19/#ppa">芯片PPA优化：模型挖掘成熟设计余量</a> · 2026-11-19</li>
 <li><a href="../../updates/2026-11-18/#embedgym">EmbedGym：虚拟硬件闭环调试</a> · 2026-11-18</li>
 <li><a href="../../updates/2026-11-18/#accelerate-bench">Accelerate Bench：应用级程序优化评测</a> · 2026-11-18</li>
@@ -358,6 +360,7 @@
 </li>
 <li><strong>群体保多样性</strong>：固定单智能体容易陷入局部最优；并行群体、动态重组与经验共享可维持候选多样性并扩大搜索边界。
 <ul>
+<li><a href="../../updates/2026-11-30/#minimax">MiniMax内部评估：多智能体逆向重构</a> · 2026-11-30</li>
 <li><a href="../../updates/2026-11-27/#tabbyml">TabbyML多智能体团队：契约驱动系统优化</a> · 2026-11-27</li>
 <li><a href="../../updates/2026-11-25/#pde">PDE元求解器：多智能体帕累托演化</a> · 2026-11-25</li>
 <li><a href="../../updates/2026-11-25/#mosaic">MOSAIC：记忆组织式反模仿搜索</a> · 2026-11-25</li>
@@ -375,8 +378,9 @@
 <li><a href="../../updates/2026-11-03/#seaflow">SeaFlow：基于语义任务分解的自演化智能体工作流</a> · 2026-11-03</li>
 </ul>
 </li>
-<li><strong>执行轨迹自训练</strong>：轨迹自训练不必依赖同题群组比较；可从高价值检查点分支，或提取单条执行轨迹的直接反馈，将失败现场和恢复示范转为训练信号。
+<li><strong>执行轨迹自训练</strong>：轨迹自训练不必依赖同题群组比较；可从高价值检查点分支、提取单轨迹反馈，或把失败程序投影到自生成的已验证见证，将失败现场转为方向性监督。
 <ul>
+<li><a href="../../updates/2026-11-30/#repair-witnesses">Repair Witnesses：自举见证监督代码修复</a> · 2026-11-30</li>
 <li><a href="../../updates/2026-11-28/#dfpo">DFPO：单轨迹直接反馈优化</a> · 2026-11-28</li>
 <li><a href="../../updates/2026-11-04/#swe-trail">SWE-Trail：历史引导的编码智能体轨迹收集</a> · 2026-11-04</li>
 <li><a href="../../updates/2026-11-04/#reterm-code-agent">ReTerm：让Code Agent从失败恢复中递归自我改进</a> · 2026-11-04</li>
@@ -427,6 +431,7 @@
 </li>
 <li><strong>机制引导搜索</strong>：用机制假设定位少量可干预结构，并以领域语言、方向性问题、层级知识或结构化反例约束搜索，比在任意代码或权重空间试错更省预算且便于迁移。
 <ul>
+<li><a href="../../updates/2026-11-30/#evoscore">EvoScore：进化装箱评分规则</a> · 2026-11-30</li>
 <li><a href="../../updates/2026-11-28/#kolpona">Kolpona：无梯度神经元编程</a> · 2026-11-28</li>
 <li><a href="../../updates/2026-11-25/#leannext">LeanNeXt：假设驱动架构发现</a> · 2026-11-25</li>
 <li><a href="../../updates/2026-11-20/#dsl">量子纠错解码：DSL语法进化</a> · 2026-11-20</li>
@@ -452,6 +457,7 @@
 </li>
 <li><strong>证明携带代码</strong>：高风险或昂贵难执行的生成代码，应携带机器可复核的等价性、安全或最优性证书，并明确形式化覆盖；部分验证不可外推整体可信，重大主张还须独立复核。
 <ul>
+<li><a href="../../updates/2026-11-30/#skyladder">SkyLadder：可认证逐阶搜索</a> · 2026-11-30</li>
 <li><a href="../../updates/2026-11-26/#openai-math-ai">OpenAI Math：AI批量生成数学证明</a> · 2026-11-26</li>
 <li><a href="../../updates/2026-11-24/#lean">量子算法智能体：Lean验证式电路优化</a> · 2026-11-24</li>
 <li><a href="../../updates/2026-11-21/#sailsearch">SailSearch：双智能体辅助算法发现</a> · 2026-11-21</li>
@@ -471,7 +477,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-11-21/formalfixer-rtl 2026-11-21/sailsearch 2026-11-23/claude 2026-11-23/edagoat-eda-gpu 2026-11-23/grok-bot 2026-11-23/item-10 2026-11-23/splitbench 2026-11-23/zhulong-se 2026-11-24/dive 2026-11-24/hoh 2026-11-24/lean 2026-11-24/shirudo-ebpf 2026-11-25/autoseco 2026-11-25/detection-gap 2026-11-25/fgl 2026-11-25/leannext 2026-11-25/margin 2026-11-25/mosaic 2026-11-25/notary 2026-11-25/online-environment-repair 2026-11-25/pde 2026-11-25/stcg 2026-11-25/swe-gym-verified 2026-11-25/wactorz 2026-11-26/3dcodefactory-3d 2026-11-26/autorlbench-rl 2026-11-26/dots 2026-11-26/fwsp 2026-11-26/openai-math-ai 2026-11-26/pax 2026-11-26/precept 2026-11-26/transharness 2026-11-27/play2evolve 2026-11-27/tabbyml 2026-11-28/dfpo 2026-11-28/gameanything 2026-11-28/kolpona 2026-11-28/ooas -->
+<!-- experience-seen: 2026-11-23/claude 2026-11-23/edagoat-eda-gpu 2026-11-23/grok-bot 2026-11-23/item-10 2026-11-23/splitbench 2026-11-23/zhulong-se 2026-11-24/dive 2026-11-24/hoh 2026-11-24/lean 2026-11-24/shirudo-ebpf 2026-11-25/autoseco 2026-11-25/detection-gap 2026-11-25/fgl 2026-11-25/leannext 2026-11-25/margin 2026-11-25/mosaic 2026-11-25/notary 2026-11-25/online-environment-repair 2026-11-25/pde 2026-11-25/stcg 2026-11-25/swe-gym-verified 2026-11-25/wactorz 2026-11-26/3dcodefactory-3d 2026-11-26/autorlbench-rl 2026-11-26/dots 2026-11-26/fwsp 2026-11-26/openai-math-ai 2026-11-26/pax 2026-11-26/precept 2026-11-26/transharness 2026-11-27/play2evolve 2026-11-27/tabbyml 2026-11-28/dfpo 2026-11-28/gameanything 2026-11-28/kolpona 2026-11-28/ooas 2026-11-30/evoscore 2026-11-30/llm-aad 2026-11-30/minimax 2026-11-30/repair-witnesses 2026-11-30/rsa-896-ai-gpu 2026-11-30/skyladder -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>

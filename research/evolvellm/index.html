@@ -13,8 +13,8 @@
   <meta itemprop="name" content="EvolveLLM">
   <meta itemprop="description" content="EvolveLLM 研究方向：大语言模型（LLM）的自我进化 / 自我改进——在尽量少依赖人工标注的前提下，让基础模型持续提升自身能力。与聚焦&#34;推理&#34;的 [[EvolveLRM]] 互补，覆盖更通用的基础模型自进化。">
   <meta itemprop="datePublished" content="2026-08-12T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-11-29T13:08:35+08:00">
-  <meta itemprop="wordCount" content="4413">
+  <meta itemprop="dateModified" content="2026-11-30T11:49:45+08:00">
+  <meta itemprop="wordCount" content="4469">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/evolvellm/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="EvolveLLM">
@@ -23,7 +23,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-08-12T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-11-29T13:08:35+08:00">
+    <meta property="article:modified_time" content="2026-11-30T11:49:45+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -42,8 +42,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/evolvellm\/"
-    },"genre": "research","wordcount":  4413 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/evolvellm\/","datePublished": "2026-08-12T00:00:00+08:00","dateModified": "2026-11-29T13:08:35+08:00","publisher": {
+    },"genre": "research","wordcount":  4469 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/evolvellm\/","datePublished": "2026-08-12T00:00:00+08:00","dateModified": "2026-11-30T11:49:45+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -298,8 +298,9 @@
 <li><a href="../../updates/2026-10-31/#a-rsi">A-RSI：零数据多模态递归自我改进的自适应任务刷新</a> · 2026-10-31</li>
 </ul>
 </li>
-<li><strong>奖励准则共演化</strong>：开放任务中固定或仅看结果的奖励容易失真；应让准则随策略演化，用独立标签校准置信度，并审计类别盲点与中间错误固化。
+<li><strong>奖励准则共演化</strong>：开放任务中固定或仅看结果的奖励容易失真，并放大高回报捷径或潜伏后门；应让准则随策略演化，用独立标签校准并持续审计异常行为。
 <ul>
+<li><a href="../../updates/2026-11-30/#item-37">良性强化学习放大潜伏后门</a> · 2026-11-30</li>
 <li><a href="../../updates/2026-11-28/#step-grm">STEP-GRM：监督生成式奖励评估过程</a> · 2026-11-28</li>
 <li><a href="../../updates/2026-11-24/#sro">SRO：保真度诊断与投影解耦</a> · 2026-11-24</li>
 <li><a href="../../updates/2026-11-23/#item-49">自幻觉记忆：后训练固化错误事实</a> · 2026-11-23</li>
@@ -322,8 +323,9 @@
 <li><a href="../../updates/2026-10-29/#callm">CaLLM：基于非参数适配器路由的持续适应</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>巩固与能力回放</strong>：持续更新前后要用多接口区分读出错配与真实遗忘：行为可快速受抑，表征往往缓慢漂移；以低曲率更新、历史预测或基础回放约束晋升。
+<li><strong>巩固与能力回放</strong>：持续更新要区分读出错配与真实遗忘；遗忘也可源于在策略数据分布自变，应回放历史成功轨迹，并以低曲率更新约束晋升。
 <ul>
+<li><a href="../../updates/2026-11-30/#endogenous-forgetting">Endogenous Forgetting：成功轨迹回放抑制遗忘</a> · 2026-11-30</li>
 <li><a href="../../updates/2026-11-28/#item-21">双时间尺度遗忘：行为快抑制、表征慢漂移</a> · 2026-11-28</li>
 <li><a href="../../updates/2026-11-26/#shift-adapter">Shift Adapter：逐层恒定偏移适配</a> · 2026-11-26</li>
 <li><a href="../../updates/2026-11-26/#item-34">增益保留联合调参</a> · 2026-11-26</li>
@@ -350,8 +352,9 @@
 <li><a href="../../updates/2026-10-30/#item-52">重新审视合成数据预预训练</a> · 2026-10-30</li>
 </ul>
 </li>
-<li><strong>选择性轨迹蒸馏</strong>：蒸馏与自主后训练宜只监督可教前缀、显著分歧或高质量决策，并用技能上下文过滤成功轨迹中的坏习惯；全量语义对齐未必最优，仍需能力回放。
+<li><strong>选择性轨迹蒸馏</strong>：蒸馏宜按与学生交互后的可验证收益选教师，只监督可教前缀、显著分歧或高质量决策；强教师直出未必最优，仍需能力回放。
 <ul>
+<li><a href="../../updates/2026-11-30/#it-rft">IT-RFT：推理时弱到强蒸馏</a> · 2026-11-30</li>
 <li><a href="../../updates/2026-11-20/#automaster">AutoMaster：技能引导式自主后训练</a> · 2026-11-20</li>
 <li><a href="../../updates/2026-11-19/#rsi-prime">RSI-Prime：决策级损失掩码训练</a> · 2026-11-19</li>
 <li><a href="../../updates/2026-11-17/#b-opsd">B-OPSD：自生成简报蒸馏</a> · 2026-11-17</li>
@@ -375,8 +378,9 @@
 <li><a href="../../updates/2026-10-29/#select-ttt">Select-TTT：查询条件化的选择性快速权重更新</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>验证驱动测试扩展</strong>：测试时扩展不能把多数共识或口述置信度等同正确性；错误检测常比修复更受限，应优先用独立检查器或校正奖励，并继承已验证推理。
+<li><strong>验证驱动测试扩展</strong>：测试时扩展不能把多数共识或口述置信度等同正确性；应以独立检查器或校正奖励验证，并约束反馈引发的分布位移。
 <ul>
+<li><a href="../../updates/2026-11-30/#bregman-tilting">Bregman Tilting：散度几何引导解码</a> · 2026-11-30</li>
 <li><a href="../../updates/2026-11-28/#item-28">置信度注入揭示自监控失效</a> · 2026-11-28</li>
 <li><a href="../../updates/2026-11-25/#tt-rsi">TT-RSI：测试时递归自我改进</a> · 2026-11-25</li>
 <li><a href="../../updates/2026-11-17/#stone">STONE：踏脚石式无标签自蒸馏</a> · 2026-11-17</li>
@@ -443,7 +447,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-11-23/coevobench 2026-11-23/item-49 2026-11-23/openai-ai 2026-11-23/structure-over-scale 2026-11-23/weight-space-programming-icl 2026-11-24/dive 2026-11-24/finevo 2026-11-24/pbpt 2026-11-24/self-wsp 2026-11-24/sro 2026-11-25/cspd 2026-11-25/e2l 2026-11-25/elgo 2026-11-25/glm-5-5-rsi 2026-11-25/instructreplay 2026-11-25/item-109 2026-11-25/item-90 2026-11-25/selfwrite 2026-11-25/tt-rsi 2026-11-25/weight-coding 2026-11-26/fwsp 2026-11-26/item-34 2026-11-26/scalpel-and-brush 2026-11-26/shift-adapter 2026-11-26/swgdn 2026-11-26/vfr 2026-11-28/item-21 2026-11-28/item-23 2026-11-28/item-28 2026-11-28/stable-gated-deltanet-2 2026-11-28/step-grm 2026-11-29/801 -->
+<!-- experience-seen: 2026-11-23/coevobench 2026-11-23/item-49 2026-11-23/openai-ai 2026-11-23/structure-over-scale 2026-11-23/weight-space-programming-icl 2026-11-24/dive 2026-11-24/finevo 2026-11-24/pbpt 2026-11-24/self-wsp 2026-11-24/sro 2026-11-25/cspd 2026-11-25/e2l 2026-11-25/elgo 2026-11-25/glm-5-5-rsi 2026-11-25/instructreplay 2026-11-25/item-109 2026-11-25/item-90 2026-11-25/selfwrite 2026-11-25/tt-rsi 2026-11-25/weight-coding 2026-11-26/fwsp 2026-11-26/item-34 2026-11-26/scalpel-and-brush 2026-11-26/shift-adapter 2026-11-26/swgdn 2026-11-26/vfr 2026-11-28/item-21 2026-11-28/item-23 2026-11-28/item-28 2026-11-28/stable-gated-deltanet-2 2026-11-28/step-grm 2026-11-29/801 2026-11-30/bregman-tilting 2026-11-30/deepmind-rsi 2026-11-30/endogenous-forgetting 2026-11-30/it-rft 2026-11-30/item-37 -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架 / 资源仓库</strong></p>

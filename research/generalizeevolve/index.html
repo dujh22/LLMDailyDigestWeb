@@ -16,8 +16,8 @@
   <meta itemprop="description" content="GeneralizeEvolve 研究方向：自进化中的泛化——自进化带来的提升能否跨任务、跨分布迁移而非基准过拟合，以及测试时学习与持续学习如何不遗忘。
 研究范畴 自进化中的泛化（generalization in self-evolution）追问一个核心问题：模型 / Agent 通过自迭代获得的能力，究竟是真实的能力扩展，还是对训练分布与评测基准的记忆与过拟合。本方向涵盖：SFT 与 RL 后训练的泛化差异（“SFT 记忆、RL 泛化”）、RLVR 是否扩展了基座模型的推理边界、在线 RL 为何遗忘更少、无外部奖励的自信号学习（Intuitor 类）、测试时训练与自适应（TTT、SEAL 自生成微调数据）、测试时记忆与长上下文架构（Titans）、持续学习与灾难性遗忘、弱到强泛化，以及 ARC-AGI 类强调流体智能而非知识回忆的评测。社区关注的核心问题包括：如何在自进化闭环中设计分布外（OOD）与组合泛化的检验、如何区分&#34;学到的算法&#34;与&#34;记住的模式&#34;（grokking 现象）、持续自进化下能力增益与遗忘的权衡，以及测试时计算与测试时学习在多大程度上能替代参数规模。">
   <meta itemprop="datePublished" content="2026-10-18T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-11-28T17:43:37+08:00">
-  <meta itemprop="wordCount" content="4609">
+  <meta itemprop="dateModified" content="2026-11-30T11:49:45+08:00">
+  <meta itemprop="wordCount" content="4683">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/generalizeevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="GeneralizeEvolve">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-18T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-11-28T17:43:37+08:00">
+    <meta property="article:modified_time" content="2026-11-30T11:49:45+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/generalizeevolve\/"
-    },"genre": "research","wordcount":  4609 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/generalizeevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-11-28T17:43:37+08:00","publisher": {
+    },"genre": "research","wordcount":  4683 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/generalizeevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-11-30T11:49:45+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -288,6 +288,7 @@
 </li>
 <li><strong>经验保留不等于迁移</strong>：经验能解题不等于可迁移或适合训练；应以重置、未见任务及对当前优化的边际贡献筛选，并回测旧任务终局质量。
 <ul>
+<li><a href="../../updates/2026-11-30/#it-rft">IT-RFT：推理时弱到强蒸馏</a> · 2026-11-30</li>
 <li><a href="../../updates/2026-11-25/#stun-bench">STUN-Bench：真未见工具路由评测</a> · 2026-11-25</li>
 <li><a href="../../updates/2026-11-25/#e2l">E2L：梯度对齐经验演化</a> · 2026-11-25</li>
 <li><a href="../../updates/2026-11-25/#autoseco">AutoSECO：可迁移求解技能演化</a> · 2026-11-25</li>
@@ -315,6 +316,7 @@
 </li>
 <li><strong>更新前控险后巩固</strong>：持续更新前先界定行为变化及覆盖风险，更新中以增益—保留联合选参并约束参数几何，更新后用教师或回放巩固；晋升须验收域外累积能力。
 <ul>
+<li><a href="../../updates/2026-11-30/#endogenous-forgetting">Endogenous Forgetting：成功轨迹回放抑制遗忘</a> · 2026-11-30</li>
 <li><a href="../../updates/2026-11-28/#rsi-2026">RSI 2026：自我进化效果验证</a> · 2026-11-28</li>
 <li><a href="../../updates/2026-11-26/#item-34">增益保留联合调参</a> · 2026-11-26</li>
 <li><a href="../../updates/2026-11-25/#instructreplay">InstructReplay：自答回放保留通用能力</a> · 2026-11-25</li>
@@ -382,6 +384,7 @@
 </li>
 <li><strong>核验推理机制泛化</strong>：高分可能来自数据污染、验证器暴露、文本捷径或检索复用；应用污染校正、标准盲化、过程证据核验、模态消融和难度外推确认迁移机制。
 <ul>
+<li><a href="../../updates/2026-11-30/#llm-aad">LLM-AAD：随机平移消除中心偏置</a> · 2026-11-30</li>
 <li><a href="../../updates/2026-11-26/#vfr">VFR：验证式失败驱动修复</a> · 2026-11-26</li>
 <li><a href="../../updates/2026-11-25/#item-63">多玩家社交游戏：可验证社会智能训练</a> · 2026-11-25</li>
 <li><a href="../../updates/2026-11-24/#rdqa">RDQA：原始证据轨迹核验</a> · 2026-11-24</li>
@@ -410,6 +413,7 @@
 </li>
 <li><strong>合成循环需外源刷新</strong>：递归使用模型生成数据会侵蚀稀有知识并传递隐性偏好；须持续注入独立核验信息，并以稀有知识和分布形态等多指标监测。
 <ul>
+<li><a href="../../updates/2026-11-30/#sre">SRE：单反馈锚定探索</a> · 2026-11-30</li>
 <li><a href="../../updates/2026-11-13/#item-14">视觉语言模型中的潜意识学习与隐性偏好迁移</a> · 2026-11-13</li>
 <li><a href="../../updates/2026-11-12/#r-nyi">自训练中的有序 Rényi 熵交叉：丰富度不等于均匀度</a> · 2026-11-12</li>
 <li><a href="../../updates/2026-11-08/#item-46">批量生成具有意外副作用的训练数据</a> · 2026-11-08</li>
@@ -455,7 +459,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-11-21/gemini-4-hydrogen-token 2026-11-23/from-acting-to-learning 2026-11-23/item-25 2026-11-23/item-53 2026-11-23/loco-wam 2026-11-23/navttt 2026-11-23/orion 2026-11-23/structure-over-scale 2026-11-24/agrimanager 2026-11-24/rdqa 2026-11-24/rlm-27b 2026-11-24/rottt 2026-11-25/autoseco 2026-11-25/cspd 2026-11-25/e2l 2026-11-25/gemini-4-neon 2026-11-25/grokking 2026-11-25/instructreplay 2026-11-25/item-105 2026-11-25/item-109 2026-11-25/item-63 2026-11-25/p-tap 2026-11-25/sleep 2026-11-25/stun-bench 2026-11-25/vla 2026-11-25/wasp 2026-11-25/xmind 2026-11-26/grokking 2026-11-26/irtiqa 2026-11-26/item-34 2026-11-26/omniact 2026-11-26/prior 2026-11-26/shift-adapter 2026-11-26/transharness 2026-11-26/vfr 2026-11-27/i2vt 2026-11-28/adaptrouter 2026-11-28/dose 2026-11-28/item-21 2026-11-28/rsi-2026 2026-11-28/sft-jepa -->
+<!-- experience-seen: 2026-11-23/from-acting-to-learning 2026-11-23/item-25 2026-11-23/item-53 2026-11-23/loco-wam 2026-11-23/navttt 2026-11-23/orion 2026-11-23/structure-over-scale 2026-11-24/agrimanager 2026-11-24/rdqa 2026-11-24/rlm-27b 2026-11-24/rottt 2026-11-25/autoseco 2026-11-25/cspd 2026-11-25/e2l 2026-11-25/gemini-4-neon 2026-11-25/grokking 2026-11-25/instructreplay 2026-11-25/item-105 2026-11-25/item-109 2026-11-25/item-63 2026-11-25/p-tap 2026-11-25/sleep 2026-11-25/stun-bench 2026-11-25/vla 2026-11-25/wasp 2026-11-25/xmind 2026-11-26/grokking 2026-11-26/irtiqa 2026-11-26/item-34 2026-11-26/omniact 2026-11-26/prior 2026-11-26/shift-adapter 2026-11-26/transharness 2026-11-26/vfr 2026-11-27/i2vt 2026-11-28/adaptrouter 2026-11-28/dose 2026-11-28/item-21 2026-11-28/rsi-2026 2026-11-28/sft-jepa 2026-11-30/endogenous-forgetting 2026-11-30/it-rft 2026-11-30/llm-aad 2026-11-30/sre -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
