@@ -9,130 +9,27 @@
 <meta name="author-link" content="https://github.com/dujh22/LLM-DailyDigest">
 <meta name="description" content="Agentic Coding
 
-一句话概述：
-概念与定义
-
-Agent 任务的特点是：
-
-路径多样： 完成同一个编程任务可能有无数种合理的步骤组合
-结果导向： 我们真正关心的是最终结果，而不是中间每一步是否「标准」
-需要探索： 有时候必须尝试几种方法才能找到可行的路径
-
-
-软件开发是 「长链路、强约束、强验证」 的任务。
-Coding Agent 普遍存在的问题：
-
-局部最优：一步一步「续写」，不等于全局规划。后面发现不对再补丁式修修补补（历史债务快速累积）。
-一旦走偏，会沿着偏差继续滚雪球
-输出是流式的，无法回头修改之前输出的内容
-满足约束的能力有限，而代码是强语法/强语义约束的
-天然单线程思考，难并行探索
-
-
-上下文窗口的限制是影响 Coding Agent 设计最核心的约束条件。Coding Agent 需要精心设计上下文管理策略，而不是简单地把所有信息塞进窗口。
-强化学习用一个简单的循环来解决“预训练教会了模型「说」，但没有教会它「做」。&quot;：尝试 → 反馈 → 调整。
-
-RL 训练的效果高度依赖奖励信号的设计。如果只奖励「任务完成」，模型可能学会走捷径（Reward Hacking）；如果奖励信号太复杂，训练可能不稳定。
-
-
-Coding Agent构成
-
-Messages
-Tool Calling 机制：Coding Agent 的核心能力来自工具调用，具体工具包括：文件操作、代码执行、代码搜索、项目导航
-Reasoning Content
-Prompt Caching 通过缓存上下文前缀的计算结果来解决多次处理整个上下文大量的重复计算和延迟。关键在于： 缓存基于前缀匹配 。把稳定内容放在前面、动态内容放在后面、避免在稳定前缀中插入可变内容。
-Agent Loop：模型基于对任务不断演进的理解自主做出决策
-循环的终止条件
-
-
-Coding Agent常见问题与解决办法
-
-在会话之间没有持久记忆：结构化任务追踪、会话总结、记忆落盘
-上下文窗口耗尽：观察遮蔽、LLM摘要、任务拆解
-有效上下文远小于标称值
-长上下文的中间区域性能退化
-新发现的任务被丢弃（LLM 在工作过程中会注意到各种问题，但在上下文空间紧张时，会选择忽略这些发现，不采取任何行动）：结构化任务追踪、外部工具代为记录
-过早宣告完成：定期参考计划检查进度
-工具选择不当
-
-
-
-主流工具
-
-  
-      
-          工具
-          定位
-          链接
-          备注
-      
-  
-  
-      
-          Codex
-          
-          
-          
-      
-      
-          Claude Code
-          
-          
-          
-      
-      
-          Zcode / Deekseek Harness / Trae / Workbuddy
-          
-          
-          
-      
-      
-          OpenClaw
-          
-          
-          
-      
-  
-
-核心机制
-实践经验
-
-保持对话简短、专注，每个对话只做一件事。
-如果把对话视为任务的基本单位，那么一个功能或 bug 修复就自然变成了一组相互关联的对话。关键是：不要试图在一个对话里完成所有事情。每当你发现当前任务已经完成，或者对话开始变得混乱，就应该开始一个新对话。
-编写有效的项目配置文件。
-当对话超过 80K-100K token 时，考虑开始新对话。
-Compounding Engineering：让系统自我改进。将经验沉淀到项目文档，让 bug 修复产生长期价值，从代码审查中提取模式，建立可复用的工作流程。
-对人难的事，对 AI 也难。
-刻意练习：像学乐器一样学习 AI。
-
-踩坑记录
-参考资料
-
-用第一性原理拆解 Agentic Coding：从理论到实操 https://mp.weixin.qq.com/s/Zlwn42KyfjgwfX6lp-JthQ
-" /><meta name="keywords" content='LLM, 大模型, AI, 日报, 论文, 开源' />
+一句话概述：让大模型以 Agent 的方式自主完成编程任务：读代码、调工具、执行、看反馈、再修正，循环直到任务完成。人的角色从&quot;写代码&quot;变成&quot;定目标、给约束、做验收&quot;。" /><meta name="keywords" content='LLM, 大模型, AI, 日报, 论文, 开源' />
   <meta itemprop="name" content="Agentic Coding">
-  <meta itemprop="description" content="Agentic Coding 一句话概述：
-概念与定义 Agent 任务的特点是： 路径多样： 完成同一个编程任务可能有无数种合理的步骤组合 结果导向： 我们真正关心的是最终结果，而不是中间每一步是否「标准」 需要探索： 有时候必须尝试几种方法才能找到可行的路径 软件开发是 「长链路、强约束、强验证」 的任务。 Coding Agent 普遍存在的问题： 局部最优：一步一步「续写」，不等于全局规划。后面发现不对再补丁式修修补补（历史债务快速累积）。 一旦走偏，会沿着偏差继续滚雪球 输出是流式的，无法回头修改之前输出的内容 满足约束的能力有限，而代码是强语法/强语义约束的 天然单线程思考，难并行探索 上下文窗口的限制是影响 Coding Agent 设计最核心的约束条件。Coding Agent 需要精心设计上下文管理策略，而不是简单地把所有信息塞进窗口。 强化学习用一个简单的循环来解决“预训练教会了模型「说」，但没有教会它「做」。&#34;：尝试 → 反馈 → 调整。 RL 训练的效果高度依赖奖励信号的设计。如果只奖励「任务完成」，模型可能学会走捷径（Reward Hacking）；如果奖励信号太复杂，训练可能不稳定。 Coding Agent构成 Messages Tool Calling 机制：Coding Agent 的核心能力来自工具调用，具体工具包括：文件操作、代码执行、代码搜索、项目导航 Reasoning Content Prompt Caching 通过缓存上下文前缀的计算结果来解决多次处理整个上下文大量的重复计算和延迟。关键在于： 缓存基于前缀匹配 。把稳定内容放在前面、动态内容放在后面、避免在稳定前缀中插入可变内容。 Agent Loop：模型基于对任务不断演进的理解自主做出决策 循环的终止条件 Coding Agent常见问题与解决办法 在会话之间没有持久记忆：结构化任务追踪、会话总结、记忆落盘 上下文窗口耗尽：观察遮蔽、LLM摘要、任务拆解 有效上下文远小于标称值 长上下文的中间区域性能退化 新发现的任务被丢弃（LLM 在工作过程中会注意到各种问题，但在上下文空间紧张时，会选择忽略这些发现，不采取任何行动）：结构化任务追踪、外部工具代为记录 过早宣告完成：定期参考计划检查进度 工具选择不当 主流工具 工具 定位 链接 备注 Codex Claude Code Zcode / Deekseek Harness / Trae / Workbuddy OpenClaw 核心机制 实践经验 保持对话简短、专注，每个对话只做一件事。 如果把对话视为任务的基本单位，那么一个功能或 bug 修复就自然变成了一组相互关联的对话。关键是：不要试图在一个对话里完成所有事情。每当你发现当前任务已经完成，或者对话开始变得混乱，就应该开始一个新对话。 编写有效的项目配置文件。 当对话超过 80K-100K token 时，考虑开始新对话。 Compounding Engineering：让系统自我改进。将经验沉淀到项目文档，让 bug 修复产生长期价值，从代码审查中提取模式，建立可复用的工作流程。 对人难的事，对 AI 也难。 刻意练习：像学乐器一样学习 AI。 踩坑记录 参考资料 用第一性原理拆解 Agentic Coding：从理论到实操 https://mp.weixin.qq.com/s/Zlwn42KyfjgwfX6lp-JthQ">
+  <meta itemprop="description" content="Agentic Coding 一句话概述：让大模型以 Agent 的方式自主完成编程任务：读代码、调工具、执行、看反馈、再修正，循环直到任务完成。人的角色从&#34;写代码&#34;变成&#34;定目标、给约束、做验收&#34;。">
   <meta itemprop="datePublished" content="2026-11-30T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-11-30T13:44:18+08:00">
-  <meta itemprop="wordCount" content="1115">
+  <meta itemprop="dateModified" content="2026-11-30T13:49:10+08:00">
+  <meta itemprop="wordCount" content="1635">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/tech/agenticcoding/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="Agentic Coding">
-  <meta property="og:description" content="Agentic Coding 一句话概述：
-概念与定义 Agent 任务的特点是： 路径多样： 完成同一个编程任务可能有无数种合理的步骤组合 结果导向： 我们真正关心的是最终结果，而不是中间每一步是否「标准」 需要探索： 有时候必须尝试几种方法才能找到可行的路径 软件开发是 「长链路、强约束、强验证」 的任务。 Coding Agent 普遍存在的问题： 局部最优：一步一步「续写」，不等于全局规划。后面发现不对再补丁式修修补补（历史债务快速累积）。 一旦走偏，会沿着偏差继续滚雪球 输出是流式的，无法回头修改之前输出的内容 满足约束的能力有限，而代码是强语法/强语义约束的 天然单线程思考，难并行探索 上下文窗口的限制是影响 Coding Agent 设计最核心的约束条件。Coding Agent 需要精心设计上下文管理策略，而不是简单地把所有信息塞进窗口。 强化学习用一个简单的循环来解决“预训练教会了模型「说」，但没有教会它「做」。&#34;：尝试 → 反馈 → 调整。 RL 训练的效果高度依赖奖励信号的设计。如果只奖励「任务完成」，模型可能学会走捷径（Reward Hacking）；如果奖励信号太复杂，训练可能不稳定。 Coding Agent构成 Messages Tool Calling 机制：Coding Agent 的核心能力来自工具调用，具体工具包括：文件操作、代码执行、代码搜索、项目导航 Reasoning Content Prompt Caching 通过缓存上下文前缀的计算结果来解决多次处理整个上下文大量的重复计算和延迟。关键在于： 缓存基于前缀匹配 。把稳定内容放在前面、动态内容放在后面、避免在稳定前缀中插入可变内容。 Agent Loop：模型基于对任务不断演进的理解自主做出决策 循环的终止条件 Coding Agent常见问题与解决办法 在会话之间没有持久记忆：结构化任务追踪、会话总结、记忆落盘 上下文窗口耗尽：观察遮蔽、LLM摘要、任务拆解 有效上下文远小于标称值 长上下文的中间区域性能退化 新发现的任务被丢弃（LLM 在工作过程中会注意到各种问题，但在上下文空间紧张时，会选择忽略这些发现，不采取任何行动）：结构化任务追踪、外部工具代为记录 过早宣告完成：定期参考计划检查进度 工具选择不当 主流工具 工具 定位 链接 备注 Codex Claude Code Zcode / Deekseek Harness / Trae / Workbuddy OpenClaw 核心机制 实践经验 保持对话简短、专注，每个对话只做一件事。 如果把对话视为任务的基本单位，那么一个功能或 bug 修复就自然变成了一组相互关联的对话。关键是：不要试图在一个对话里完成所有事情。每当你发现当前任务已经完成，或者对话开始变得混乱，就应该开始一个新对话。 编写有效的项目配置文件。 当对话超过 80K-100K token 时，考虑开始新对话。 Compounding Engineering：让系统自我改进。将经验沉淀到项目文档，让 bug 修复产生长期价值，从代码审查中提取模式，建立可复用的工作流程。 对人难的事，对 AI 也难。 刻意练习：像学乐器一样学习 AI。 踩坑记录 参考资料 用第一性原理拆解 Agentic Coding：从理论到实操 https://mp.weixin.qq.com/s/Zlwn42KyfjgwfX6lp-JthQ">
+  <meta property="og:description" content="Agentic Coding 一句话概述：让大模型以 Agent 的方式自主完成编程任务：读代码、调工具、执行、看反馈、再修正，循环直到任务完成。人的角色从&#34;写代码&#34;变成&#34;定目标、给约束、做验收&#34;。">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="article">
     <meta property="article:section" content="tech">
     <meta property="article:published_time" content="2026-11-30T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-11-30T13:44:18+08:00">
+    <meta property="article:modified_time" content="2026-11-30T13:49:10+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://dujh22.github.io/images/logo.svg">
   <meta name="twitter:title" content="Agentic Coding">
-  <meta name="twitter:description" content="Agentic Coding 一句话概述：
-概念与定义 Agent 任务的特点是： 路径多样： 完成同一个编程任务可能有无数种合理的步骤组合 结果导向： 我们真正关心的是最终结果，而不是中间每一步是否「标准」 需要探索： 有时候必须尝试几种方法才能找到可行的路径 软件开发是 「长链路、强约束、强验证」 的任务。 Coding Agent 普遍存在的问题： 局部最优：一步一步「续写」，不等于全局规划。后面发现不对再补丁式修修补补（历史债务快速累积）。 一旦走偏，会沿着偏差继续滚雪球 输出是流式的，无法回头修改之前输出的内容 满足约束的能力有限，而代码是强语法/强语义约束的 天然单线程思考，难并行探索 上下文窗口的限制是影响 Coding Agent 设计最核心的约束条件。Coding Agent 需要精心设计上下文管理策略，而不是简单地把所有信息塞进窗口。 强化学习用一个简单的循环来解决“预训练教会了模型「说」，但没有教会它「做」。&#34;：尝试 → 反馈 → 调整。 RL 训练的效果高度依赖奖励信号的设计。如果只奖励「任务完成」，模型可能学会走捷径（Reward Hacking）；如果奖励信号太复杂，训练可能不稳定。 Coding Agent构成 Messages Tool Calling 机制：Coding Agent 的核心能力来自工具调用，具体工具包括：文件操作、代码执行、代码搜索、项目导航 Reasoning Content Prompt Caching 通过缓存上下文前缀的计算结果来解决多次处理整个上下文大量的重复计算和延迟。关键在于： 缓存基于前缀匹配 。把稳定内容放在前面、动态内容放在后面、避免在稳定前缀中插入可变内容。 Agent Loop：模型基于对任务不断演进的理解自主做出决策 循环的终止条件 Coding Agent常见问题与解决办法 在会话之间没有持久记忆：结构化任务追踪、会话总结、记忆落盘 上下文窗口耗尽：观察遮蔽、LLM摘要、任务拆解 有效上下文远小于标称值 长上下文的中间区域性能退化 新发现的任务被丢弃（LLM 在工作过程中会注意到各种问题，但在上下文空间紧张时，会选择忽略这些发现，不采取任何行动）：结构化任务追踪、外部工具代为记录 过早宣告完成：定期参考计划检查进度 工具选择不当 主流工具 工具 定位 链接 备注 Codex Claude Code Zcode / Deekseek Harness / Trae / Workbuddy OpenClaw 核心机制 实践经验 保持对话简短、专注，每个对话只做一件事。 如果把对话视为任务的基本单位，那么一个功能或 bug 修复就自然变成了一组相互关联的对话。关键是：不要试图在一个对话里完成所有事情。每当你发现当前任务已经完成，或者对话开始变得混乱，就应该开始一个新对话。 编写有效的项目配置文件。 当对话超过 80K-100K token 时，考虑开始新对话。 Compounding Engineering：让系统自我改进。将经验沉淀到项目文档，让 bug 修复产生长期价值，从代码审查中提取模式，建立可复用的工作流程。 对人难的事，对 AI 也难。 刻意练习：像学乐器一样学习 AI。 踩坑记录 参考资料 用第一性原理拆解 Agentic Coding：从理论到实操 https://mp.weixin.qq.com/s/Zlwn42KyfjgwfX6lp-JthQ">
+  <meta name="twitter:description" content="Agentic Coding 一句话概述：让大模型以 Agent 的方式自主完成编程任务：读代码、调工具、执行、看反馈、再修正，循环直到任务完成。人的角色从&#34;写代码&#34;变成&#34;定目标、给约束、做验收&#34;。">
 <meta name="application-name" content="LLM-DailyDigest">
 <meta name="apple-mobile-web-app-title" content="LLM-DailyDigest"><meta name="theme-color" data-light="#ffffff" data-dark="#1a1b26" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="icon" href="/LLMDailyDigestWeb/images/logo.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="canonical" href="https://dujh22.github.io/LLMDailyDigestWeb/tech/agenticcoding/" /><link rel="prev" href="https://dujh22.github.io/LLMDailyDigestWeb/tech/common-open-source-frameworks/" /><link rel="stylesheet" href="/LLMDailyDigestWeb/css/style.min.css"><link rel="preload" href="/LLMDailyDigestWeb/lib/fontawesome-free/all.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="/LLMDailyDigestWeb/lib/fontawesome-free/all.min.css"></noscript><link rel="preload" href="/LLMDailyDigestWeb/lib/animate/animate.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
@@ -145,8 +42,8 @@ Compounding Engineering：让系统自我改进。将经验沉淀到项目文档
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/tech\/agenticcoding\/"
-    },"genre": "tech","wordcount":  1115 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/tech\/agenticcoding\/","datePublished": "2026-11-30T00:00:00+08:00","dateModified": "2026-11-30T13:44:18+08:00","publisher": {
+    },"genre": "tech","wordcount":  1635 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/tech\/agenticcoding\/","datePublished": "2026-11-30T00:00:00+08:00","dateModified": "2026-11-30T13:49:10+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -326,7 +223,7 @@ Compounding Engineering：让系统自我改进。将经验沉淀到项目文档
       
     ><h1 id="agentic-coding">Agentic Coding</h1>
 <blockquote>
-<p>一句话概述：</p></blockquote>
+<p>一句话概述：让大模型以 Agent 的方式自主完成编程任务：读代码、调工具、执行、看反馈、再修正，循环直到任务完成。人的角色从&quot;写代码&quot;变成&quot;定目标、给约束、做验收&quot;。</p></blockquote>
 <h2 id="概念与定义">概念与定义</h2>
 <ol>
 <li>Agent 任务的特点是：
@@ -347,11 +244,64 @@ Compounding Engineering：让系统自我改进。将经验沉淀到项目文档
 </ol>
 </li>
 <li>上下文窗口的限制是影响 Coding Agent 设计最核心的约束条件。Coding Agent 需要精心设计上下文管理策略，而不是简单地把所有信息塞进窗口。</li>
-<li>强化学习用一个简单的循环来解决“预训练教会了模型「说」，但没有教会它「做」。&quot;：尝试 → 反馈 → 调整。
-<ol>
-<li>RL 训练的效果高度依赖奖励信号的设计。如果只奖励「任务完成」，模型可能学会走捷径（Reward Hacking）；如果奖励信号太复杂，训练可能不稳定。</li>
 </ol>
-</li>
+<h2 id="主流工具">主流工具</h2>
+<table>
+  <thead>
+      <tr>
+          <th>工具</th>
+          <th>定位</th>
+          <th>链接</th>
+          <th>备注</th>
+      </tr>
+  </thead>
+  <tbody>
+      <tr>
+          <td>Codex</td>
+          <td>OpenAI 的编程 Agent，CLI / IDE 插件 / 云端三种形态</td>
+          <td><a href="https://github.com/openai/codex"target="_blank" rel="external nofollow noopener noreferrer">openai/codex<i class="fa-solid fa-external-link-alt fa-fw fa-xs ms-1 text-secondary" aria-hidden="true"></i></a></td>
+          <td>CLI 开源；项目配置文件为 <code>AGENTS.md</code>；支持云端沙箱并行跑任务</td>
+      </tr>
+      <tr>
+          <td>Claude Code</td>
+          <td>Anthropic 的终端原生编程 Agent，另有 IDE / 桌面 / Web 版</td>
+          <td><a href="https://github.com/anthropics/claude-code"target="_blank" rel="external nofollow noopener noreferrer">anthropics/claude-code<i class="fa-solid fa-external-link-alt fa-fw fa-xs ms-1 text-secondary" aria-hidden="true"></i></a></td>
+          <td>项目配置文件为 <code>CLAUDE.md</code>；Hooks、Subagents、Skills、MCP 扩展性强</td>
+      </tr>
+      <tr>
+          <td>ZCode</td>
+          <td>智谱的 Agentic Development Environment（ADE），桌面 / Web / 终端</td>
+          <td><a href="https://zcode.z.ai"target="_blank" rel="external nofollow noopener noreferrer">zcode.z.ai<i class="fa-solid fa-external-link-alt fa-fw fa-xs ms-1 text-secondary" aria-hidden="true"></i></a> · <a href="https://github.com/zai-org/ZCode"target="_blank" rel="external nofollow noopener noreferrer">zai-org/ZCode<i class="fa-solid fa-external-link-alt fa-fw fa-xs ms-1 text-secondary" aria-hidden="true"></i></a></td>
+          <td>开源（Apache 2.0）、应用免费，需自备 GLM Coding Plan 或 API；<code>/goal</code> 模式持续执行到目标达成；可远程 / 微信 / 飞书下发任务</td>
+      </tr>
+      <tr>
+          <td>DeepSeek Harness</td>
+          <td>DeepSeek 的开源 Agent Harness（<code>dsh</code>），模型无关</td>
+          <td><a href="https://github.com/deepseek-ai/deepseek-harness"target="_blank" rel="external nofollow noopener noreferrer">deepseek-ai/deepseek-harness<i class="fa-solid fa-external-link-alt fa-fw fa-xs ms-1 text-secondary" aria-hidden="true"></i></a></td>
+          <td>MIT 协议，仍是开发者预览版；基于 Cordis「一切皆插件」；Standard / Code / Minimal / Creator 四种模式</td>
+      </tr>
+      <tr>
+          <td>Trae</td>
+          <td>字节跳动的 AI IDE</td>
+          <td><a href="https://www.trae.ai"target="_blank" rel="external nofollow noopener noreferrer">trae.ai<i class="fa-solid fa-external-link-alt fa-fw fa-xs ms-1 text-secondary" aria-hidden="true"></i></a></td>
+          <td>有国内版与国际版；内置 Builder / SOLO 等 Agent 模式</td>
+      </tr>
+      <tr>
+          <td>WorkBuddy</td>
+          <td>腾讯的 AI Agent 工作台，办公 + 编程双模式</td>
+          <td><a href="https://www.workbuddy.cn"target="_blank" rel="external nofollow noopener noreferrer">workbuddy.cn<i class="fa-solid fa-external-link-alt fa-fw fa-xs ms-1 text-secondary" aria-hidden="true"></i></a></td>
+          <td>偏通用办公，编程是其中一个模式；可多任务并行、云端任务 7×24 运行；对接腾讯文档 / 会议等</td>
+      </tr>
+      <tr>
+          <td>OpenClaw</td>
+          <td>开源个人 AI Agent，本地运行并接入各类聊天软件</td>
+          <td><a href="https://github.com/openclaw/openclaw"target="_blank" rel="external nofollow noopener noreferrer">openclaw/openclaw<i class="fa-solid fa-external-link-alt fa-fw fa-xs ms-1 text-secondary" aria-hidden="true"></i></a></td>
+          <td>前身为 Clawdbot / Moltbot；通用 Agent，非编程专用</td>
+      </tr>
+  </tbody>
+</table>
+<h2 id="核心机制">核心机制</h2>
+<ol>
 <li>Coding Agent构成
 <ol>
 <li>Messages</li>
@@ -373,45 +323,8 @@ Compounding Engineering：让系统自我改进。将经验沉淀到项目文档
 <li>工具选择不当</li>
 </ol>
 </li>
+<li>强化学习用一个简单的循环来解决“预训练教会了模型「说」，但没有教会它「做」。&quot;：尝试 → 反馈 → 调整。1. RL 训练的效果高度依赖奖励信号的设计。如果只奖励「任务完成」，模型可能学会走捷径（Reward Hacking）；如果奖励信号太复杂，训练可能不稳定。</li>
 </ol>
-<h2 id="主流工具">主流工具</h2>
-<table>
-  <thead>
-      <tr>
-          <th>工具</th>
-          <th>定位</th>
-          <th>链接</th>
-          <th>备注</th>
-      </tr>
-  </thead>
-  <tbody>
-      <tr>
-          <td>Codex</td>
-          <td></td>
-          <td></td>
-          <td></td>
-      </tr>
-      <tr>
-          <td>Claude Code</td>
-          <td></td>
-          <td></td>
-          <td></td>
-      </tr>
-      <tr>
-          <td>Zcode / Deekseek Harness / Trae / Workbuddy</td>
-          <td></td>
-          <td></td>
-          <td></td>
-      </tr>
-      <tr>
-          <td>OpenClaw</td>
-          <td></td>
-          <td></td>
-          <td></td>
-      </tr>
-  </tbody>
-</table>
-<h2 id="核心机制">核心机制</h2>
 <h2 id="实践经验">实践经验</h2>
 <ol>
 <li>保持对话简短、专注，每个对话只做一件事。</li>
