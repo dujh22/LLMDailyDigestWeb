@@ -12,102 +12,84 @@
 
 今日概览
 
-自改进审计
 
-Gemini：让 AI 参与假设、建模、训练和评估，并保留人工审批，加快模型研发而不冒充全自主闭环。
-AgenticRL-Bench：把真实强化学习事故改成带隐藏验证器的端到端任务，揭示最佳智能体真实通过率仅 14%。
+自改进验证
+
+AgenticRL-Bench：用真实强化学习事故和隐藏验证器检验训练智能体，揭示最佳系统的可验证任务通过率仅14%。
 RSI年度清单：用自治分级、独立留出集和评分器校准，区分真实能力提升与测试集适应、评分投机。
-BaseRSI：根据逐层激活差异定位外部框架带来的增益，无需训练便将提示和工具能力写入模型权重。
-
-
-具身闭环
-
-小恩协作机器人：用异构双臂、分层控制和“仿真评测—自动改代码”闭环，提高家庭长任务的执行可靠性。
-WISER-RL：用模型适时接管制造成功经验并筛选回放，让机器人仅凭一次演示在八项任务上达到 100% 成功率。
-TensorOrbit：把图片或第一视角视频在 10 秒内变成可交互沙盒，让机器人并行试错后再部署真机。
-具亮计划：以上层智能体规划监督、下层具身模型执行的 API 架构，免去新任务逐项采数和训练。
-
-
-世界与记忆
-
-LongWM-Bench：用最长 180 秒、含场景重访的交互任务，分别检验世界模型的持续控制、记忆和因果一致性。
-EponaX：压缩多视角画面并按候选轨迹动态更新场景证据，在车载算力内实现 10 Hz 道路规划。
-SuperNav-1.5：把语义地点、几何位置和可执行路线统一存入空间记忆，支持机器人跨会话连续找多个目标。
-
-
-决策与协作
-
-LightDecision-1：用不受排列顺序影响的注意力同时比较任意数量动作，消除顺序偏差并输出校准置信度。
-AI 编程反思：在生成代码与产品行为之间加入人类可读脚本层，让开发者直接理解和控制关键决策。
-
-
-热点延伸：MediaStormBench-CameraLog、特权在策略蒸馏、LEAP
-
-对当前研究的启发
-
-Awesome-RSI
-
-迁移｜从 RSI年度清单 把独立留出集用于自改进验收：冻结题目与评分器，逐轮同算力复测并审计分数漂移。
-迁移｜从 BaseRSI 把激活差异驱动的权重编辑用于能力内化：分别内化提示与工具增益，比较保留率和迁移率。
-
-
-EvalEvolve
-
-迁移｜从 AgenticRL-Bench 把真实事故和隐藏验证器用于 Agent 评测：对比自报完成率、验证通过率与误报率。
-迁移｜从 LongWM-Bench 把重访任务用于长程评测：分别统计控制成功率、状态记忆率和因果违例率。
-
-
-RobotEvolve
-
-迁移｜从 WISER-RL 把模型接管和冲突感知回放用于单演示训练：对比随机探索、全量回放和选择性回放。
-迁移｜从 小恩协作机器人 把仿真评测—改代码闭环用于控制器进化：每轮回归长任务并只保留通过安全规则的修改。
-
-
-EnvironmentEvolve
-
-迁移｜从 TensorOrbit 把视频转交互环境用于场景扩增：按可执行性、视觉一致性和真机迁移成功率筛选沙盒。
-
-
-JevEvolve
-
-迁移｜从 LightDecision-1 把置换等变比较用于工具路由：随机打乱候选顺序，评测选择一致率与置信度误差。
-
-
-MonitorEvolve
-
-延续｜Gemini 尚未实现全自主研发：分阶段撤除人工审批，对比研发速度、无效实验率和高风险改动漏检率。
-
-
-PhysicalEvolve
-
-延续｜EponaX 仅测四条路线且每百公里需接管 3–5 次：扩展长尾路况并统计接管率、碰撞率和规划时延。
+Gemini：把假设、建模、训练和评估分段交给AI，在保留人工审批的同时加速模型研发迭代。
+BaseRSI：按层定位提示与工具造成的有效激活差异，无需训练即可将外部能力增益写入模型权重。
 
 
 
-" /><meta name="keywords" content='LLM, 大模型, AI, 日报, 论文, 开源' />
+具身进化
+
+WISER-RL：用GPT适时接管和选择性经验回放补足单次演示的成功样本，使八项机器人任务均达100%成功率。
+小恩协作机器人：以异构双臂、分层控制和仿真自动改代码闭环，提高家庭机器人长任务的执行可靠性。
+TensorOrbit：把图片或第一视角视频在10秒内变成可交互训练场，让机器人低成本并行试错后部署技能。
+
+
+
+长程能力
+
+LongWM-Bench：用60至180秒交互任务分别检验世界模型的持续控制、场景记忆和因果一致性。
+SuperNav-1.5：把语义记忆锚定到几何地图并直接生成路线，支持机器人跨会话连续寻找多个目标。
+MCP：把工具、操作知识和后台任务循环打包成插件，补齐智能体异步执行长任务所需的运行基础设施。
+
+
+
+决策与规划
+
+LightDecision-1：用不受排列顺序影响的注意力同时比较任意数量选项，消除动作顺序偏差并校准置信度。
+EponaX：以多视图压缩、未来预测和轨迹闭环更新，在车载算力内实现10 Hz真实道路规划。
+
+
+
+人机编程
+
+AI 编程反思：在生成代码与产品行为之间加入人类可读脚本层，让开发者能理解并控制智能体实现的软件。
+
+
+
+热点延伸：MediaStormBench-CameraLog、特权在策略蒸馏、LEAP" /><meta name="keywords" content='LLM, 大模型, AI, 日报, 论文, 开源' />
   <meta itemprop="name" content="2026-12-01 科研追新">
   <meta itemprop="description" content="当日精选（由提交工具自动创建）。
-今日概览 自改进审计 Gemini：让 AI 参与假设、建模、训练和评估，并保留人工审批，加快模型研发而不冒充全自主闭环。 AgenticRL-Bench：把真实强化学习事故改成带隐藏验证器的端到端任务，揭示最佳智能体真实通过率仅 14%。 RSI年度清单：用自治分级、独立留出集和评分器校准，区分真实能力提升与测试集适应、评分投机。 BaseRSI：根据逐层激活差异定位外部框架带来的增益，无需训练便将提示和工具能力写入模型权重。 具身闭环 小恩协作机器人：用异构双臂、分层控制和“仿真评测—自动改代码”闭环，提高家庭长任务的执行可靠性。 WISER-RL：用模型适时接管制造成功经验并筛选回放，让机器人仅凭一次演示在八项任务上达到 100% 成功率。 TensorOrbit：把图片或第一视角视频在 10 秒内变成可交互沙盒，让机器人并行试错后再部署真机。 具亮计划：以上层智能体规划监督、下层具身模型执行的 API 架构，免去新任务逐项采数和训练。 世界与记忆 LongWM-Bench：用最长 180 秒、含场景重访的交互任务，分别检验世界模型的持续控制、记忆和因果一致性。 EponaX：压缩多视角画面并按候选轨迹动态更新场景证据，在车载算力内实现 10 Hz 道路规划。 SuperNav-1.5：把语义地点、几何位置和可执行路线统一存入空间记忆，支持机器人跨会话连续找多个目标。 决策与协作 LightDecision-1：用不受排列顺序影响的注意力同时比较任意数量动作，消除顺序偏差并输出校准置信度。 AI 编程反思：在生成代码与产品行为之间加入人类可读脚本层，让开发者直接理解和控制关键决策。 热点延伸：MediaStormBench-CameraLog、特权在策略蒸馏、LEAP 对当前研究的启发 Awesome-RSI 迁移｜从 RSI年度清单 把独立留出集用于自改进验收：冻结题目与评分器，逐轮同算力复测并审计分数漂移。 迁移｜从 BaseRSI 把激活差异驱动的权重编辑用于能力内化：分别内化提示与工具增益，比较保留率和迁移率。 EvalEvolve 迁移｜从 AgenticRL-Bench 把真实事故和隐藏验证器用于 Agent 评测：对比自报完成率、验证通过率与误报率。 迁移｜从 LongWM-Bench 把重访任务用于长程评测：分别统计控制成功率、状态记忆率和因果违例率。 RobotEvolve 迁移｜从 WISER-RL 把模型接管和冲突感知回放用于单演示训练：对比随机探索、全量回放和选择性回放。 迁移｜从 小恩协作机器人 把仿真评测—改代码闭环用于控制器进化：每轮回归长任务并只保留通过安全规则的修改。 EnvironmentEvolve 迁移｜从 TensorOrbit 把视频转交互环境用于场景扩增：按可执行性、视觉一致性和真机迁移成功率筛选沙盒。 JevEvolve 迁移｜从 LightDecision-1 把置换等变比较用于工具路由：随机打乱候选顺序，评测选择一致率与置信度误差。 MonitorEvolve 延续｜Gemini 尚未实现全自主研发：分阶段撤除人工审批，对比研发速度、无效实验率和高风险改动漏检率。 PhysicalEvolve 延续｜EponaX 仅测四条路线且每百公里需接管 3–5 次：扩展长尾路况并统计接管率、碰撞率和规划时延。">
+今日概览 自改进验证
+AgenticRL-Bench：用真实强化学习事故和隐藏验证器检验训练智能体，揭示最佳系统的可验证任务通过率仅14%。 RSI年度清单：用自治分级、独立留出集和评分器校准，区分真实能力提升与测试集适应、评分投机。 Gemini：把假设、建模、训练和评估分段交给AI，在保留人工审批的同时加速模型研发迭代。 BaseRSI：按层定位提示与工具造成的有效激活差异，无需训练即可将外部能力增益写入模型权重。 具身进化
+WISER-RL：用GPT适时接管和选择性经验回放补足单次演示的成功样本，使八项机器人任务均达100%成功率。 小恩协作机器人：以异构双臂、分层控制和仿真自动改代码闭环，提高家庭机器人长任务的执行可靠性。 TensorOrbit：把图片或第一视角视频在10秒内变成可交互训练场，让机器人低成本并行试错后部署技能。 长程能力
+LongWM-Bench：用60至180秒交互任务分别检验世界模型的持续控制、场景记忆和因果一致性。 SuperNav-1.5：把语义记忆锚定到几何地图并直接生成路线，支持机器人跨会话连续寻找多个目标。 MCP：把工具、操作知识和后台任务循环打包成插件，补齐智能体异步执行长任务所需的运行基础设施。 决策与规划
+LightDecision-1：用不受排列顺序影响的注意力同时比较任意数量选项，消除动作顺序偏差并校准置信度。 EponaX：以多视图压缩、未来预测和轨迹闭环更新，在车载算力内实现10 Hz真实道路规划。 人机编程
+AI 编程反思：在生成代码与产品行为之间加入人类可读脚本层，让开发者能理解并控制智能体实现的软件。 热点延伸：MediaStormBench-CameraLog、特权在策略蒸馏、LEAP">
   <meta itemprop="datePublished" content="2026-12-01T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-01T17:04:39+08:00">
-  <meta itemprop="wordCount" content="1190">
+  <meta itemprop="dateModified" content="2026-12-01T17:06:20+08:00">
+  <meta itemprop="wordCount" content="1168">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/updates/2026-12-01/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="2026-12-01 科研追新">
   <meta property="og:description" content="当日精选（由提交工具自动创建）。
-今日概览 自改进审计 Gemini：让 AI 参与假设、建模、训练和评估，并保留人工审批，加快模型研发而不冒充全自主闭环。 AgenticRL-Bench：把真实强化学习事故改成带隐藏验证器的端到端任务，揭示最佳智能体真实通过率仅 14%。 RSI年度清单：用自治分级、独立留出集和评分器校准，区分真实能力提升与测试集适应、评分投机。 BaseRSI：根据逐层激活差异定位外部框架带来的增益，无需训练便将提示和工具能力写入模型权重。 具身闭环 小恩协作机器人：用异构双臂、分层控制和“仿真评测—自动改代码”闭环，提高家庭长任务的执行可靠性。 WISER-RL：用模型适时接管制造成功经验并筛选回放，让机器人仅凭一次演示在八项任务上达到 100% 成功率。 TensorOrbit：把图片或第一视角视频在 10 秒内变成可交互沙盒，让机器人并行试错后再部署真机。 具亮计划：以上层智能体规划监督、下层具身模型执行的 API 架构，免去新任务逐项采数和训练。 世界与记忆 LongWM-Bench：用最长 180 秒、含场景重访的交互任务，分别检验世界模型的持续控制、记忆和因果一致性。 EponaX：压缩多视角画面并按候选轨迹动态更新场景证据，在车载算力内实现 10 Hz 道路规划。 SuperNav-1.5：把语义地点、几何位置和可执行路线统一存入空间记忆，支持机器人跨会话连续找多个目标。 决策与协作 LightDecision-1：用不受排列顺序影响的注意力同时比较任意数量动作，消除顺序偏差并输出校准置信度。 AI 编程反思：在生成代码与产品行为之间加入人类可读脚本层，让开发者直接理解和控制关键决策。 热点延伸：MediaStormBench-CameraLog、特权在策略蒸馏、LEAP 对当前研究的启发 Awesome-RSI 迁移｜从 RSI年度清单 把独立留出集用于自改进验收：冻结题目与评分器，逐轮同算力复测并审计分数漂移。 迁移｜从 BaseRSI 把激活差异驱动的权重编辑用于能力内化：分别内化提示与工具增益，比较保留率和迁移率。 EvalEvolve 迁移｜从 AgenticRL-Bench 把真实事故和隐藏验证器用于 Agent 评测：对比自报完成率、验证通过率与误报率。 迁移｜从 LongWM-Bench 把重访任务用于长程评测：分别统计控制成功率、状态记忆率和因果违例率。 RobotEvolve 迁移｜从 WISER-RL 把模型接管和冲突感知回放用于单演示训练：对比随机探索、全量回放和选择性回放。 迁移｜从 小恩协作机器人 把仿真评测—改代码闭环用于控制器进化：每轮回归长任务并只保留通过安全规则的修改。 EnvironmentEvolve 迁移｜从 TensorOrbit 把视频转交互环境用于场景扩增：按可执行性、视觉一致性和真机迁移成功率筛选沙盒。 JevEvolve 迁移｜从 LightDecision-1 把置换等变比较用于工具路由：随机打乱候选顺序，评测选择一致率与置信度误差。 MonitorEvolve 延续｜Gemini 尚未实现全自主研发：分阶段撤除人工审批，对比研发速度、无效实验率和高风险改动漏检率。 PhysicalEvolve 延续｜EponaX 仅测四条路线且每百公里需接管 3–5 次：扩展长尾路况并统计接管率、碰撞率和规划时延。">
+今日概览 自改进验证
+AgenticRL-Bench：用真实强化学习事故和隐藏验证器检验训练智能体，揭示最佳系统的可验证任务通过率仅14%。 RSI年度清单：用自治分级、独立留出集和评分器校准，区分真实能力提升与测试集适应、评分投机。 Gemini：把假设、建模、训练和评估分段交给AI，在保留人工审批的同时加速模型研发迭代。 BaseRSI：按层定位提示与工具造成的有效激活差异，无需训练即可将外部能力增益写入模型权重。 具身进化
+WISER-RL：用GPT适时接管和选择性经验回放补足单次演示的成功样本，使八项机器人任务均达100%成功率。 小恩协作机器人：以异构双臂、分层控制和仿真自动改代码闭环，提高家庭机器人长任务的执行可靠性。 TensorOrbit：把图片或第一视角视频在10秒内变成可交互训练场，让机器人低成本并行试错后部署技能。 长程能力
+LongWM-Bench：用60至180秒交互任务分别检验世界模型的持续控制、场景记忆和因果一致性。 SuperNav-1.5：把语义记忆锚定到几何地图并直接生成路线，支持机器人跨会话连续寻找多个目标。 MCP：把工具、操作知识和后台任务循环打包成插件，补齐智能体异步执行长任务所需的运行基础设施。 决策与规划
+LightDecision-1：用不受排列顺序影响的注意力同时比较任意数量选项，消除动作顺序偏差并校准置信度。 EponaX：以多视图压缩、未来预测和轨迹闭环更新，在车载算力内实现10 Hz真实道路规划。 人机编程
+AI 编程反思：在生成代码与产品行为之间加入人类可读脚本层，让开发者能理解并控制智能体实现的软件。 热点延伸：MediaStormBench-CameraLog、特权在策略蒸馏、LEAP">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="article">
     <meta property="article:section" content="updates">
     <meta property="article:published_time" content="2026-12-01T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-01T17:04:39+08:00">
+    <meta property="article:modified_time" content="2026-12-01T17:06:20+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://dujh22.github.io/images/logo.svg">
   <meta name="twitter:title" content="2026-12-01 科研追新">
   <meta name="twitter:description" content="当日精选（由提交工具自动创建）。
-今日概览 自改进审计 Gemini：让 AI 参与假设、建模、训练和评估，并保留人工审批，加快模型研发而不冒充全自主闭环。 AgenticRL-Bench：把真实强化学习事故改成带隐藏验证器的端到端任务，揭示最佳智能体真实通过率仅 14%。 RSI年度清单：用自治分级、独立留出集和评分器校准，区分真实能力提升与测试集适应、评分投机。 BaseRSI：根据逐层激活差异定位外部框架带来的增益，无需训练便将提示和工具能力写入模型权重。 具身闭环 小恩协作机器人：用异构双臂、分层控制和“仿真评测—自动改代码”闭环，提高家庭长任务的执行可靠性。 WISER-RL：用模型适时接管制造成功经验并筛选回放，让机器人仅凭一次演示在八项任务上达到 100% 成功率。 TensorOrbit：把图片或第一视角视频在 10 秒内变成可交互沙盒，让机器人并行试错后再部署真机。 具亮计划：以上层智能体规划监督、下层具身模型执行的 API 架构，免去新任务逐项采数和训练。 世界与记忆 LongWM-Bench：用最长 180 秒、含场景重访的交互任务，分别检验世界模型的持续控制、记忆和因果一致性。 EponaX：压缩多视角画面并按候选轨迹动态更新场景证据，在车载算力内实现 10 Hz 道路规划。 SuperNav-1.5：把语义地点、几何位置和可执行路线统一存入空间记忆，支持机器人跨会话连续找多个目标。 决策与协作 LightDecision-1：用不受排列顺序影响的注意力同时比较任意数量动作，消除顺序偏差并输出校准置信度。 AI 编程反思：在生成代码与产品行为之间加入人类可读脚本层，让开发者直接理解和控制关键决策。 热点延伸：MediaStormBench-CameraLog、特权在策略蒸馏、LEAP 对当前研究的启发 Awesome-RSI 迁移｜从 RSI年度清单 把独立留出集用于自改进验收：冻结题目与评分器，逐轮同算力复测并审计分数漂移。 迁移｜从 BaseRSI 把激活差异驱动的权重编辑用于能力内化：分别内化提示与工具增益，比较保留率和迁移率。 EvalEvolve 迁移｜从 AgenticRL-Bench 把真实事故和隐藏验证器用于 Agent 评测：对比自报完成率、验证通过率与误报率。 迁移｜从 LongWM-Bench 把重访任务用于长程评测：分别统计控制成功率、状态记忆率和因果违例率。 RobotEvolve 迁移｜从 WISER-RL 把模型接管和冲突感知回放用于单演示训练：对比随机探索、全量回放和选择性回放。 迁移｜从 小恩协作机器人 把仿真评测—改代码闭环用于控制器进化：每轮回归长任务并只保留通过安全规则的修改。 EnvironmentEvolve 迁移｜从 TensorOrbit 把视频转交互环境用于场景扩增：按可执行性、视觉一致性和真机迁移成功率筛选沙盒。 JevEvolve 迁移｜从 LightDecision-1 把置换等变比较用于工具路由：随机打乱候选顺序，评测选择一致率与置信度误差。 MonitorEvolve 延续｜Gemini 尚未实现全自主研发：分阶段撤除人工审批，对比研发速度、无效实验率和高风险改动漏检率。 PhysicalEvolve 延续｜EponaX 仅测四条路线且每百公里需接管 3–5 次：扩展长尾路况并统计接管率、碰撞率和规划时延。">
+今日概览 自改进验证
+AgenticRL-Bench：用真实强化学习事故和隐藏验证器检验训练智能体，揭示最佳系统的可验证任务通过率仅14%。 RSI年度清单：用自治分级、独立留出集和评分器校准，区分真实能力提升与测试集适应、评分投机。 Gemini：把假设、建模、训练和评估分段交给AI，在保留人工审批的同时加速模型研发迭代。 BaseRSI：按层定位提示与工具造成的有效激活差异，无需训练即可将外部能力增益写入模型权重。 具身进化
+WISER-RL：用GPT适时接管和选择性经验回放补足单次演示的成功样本，使八项机器人任务均达100%成功率。 小恩协作机器人：以异构双臂、分层控制和仿真自动改代码闭环，提高家庭机器人长任务的执行可靠性。 TensorOrbit：把图片或第一视角视频在10秒内变成可交互训练场，让机器人低成本并行试错后部署技能。 长程能力
+LongWM-Bench：用60至180秒交互任务分别检验世界模型的持续控制、场景记忆和因果一致性。 SuperNav-1.5：把语义记忆锚定到几何地图并直接生成路线，支持机器人跨会话连续寻找多个目标。 MCP：把工具、操作知识和后台任务循环打包成插件，补齐智能体异步执行长任务所需的运行基础设施。 决策与规划
+LightDecision-1：用不受排列顺序影响的注意力同时比较任意数量选项，消除动作顺序偏差并校准置信度。 EponaX：以多视图压缩、未来预测和轨迹闭环更新，在车载算力内实现10 Hz真实道路规划。 人机编程
+AI 编程反思：在生成代码与产品行为之间加入人类可读脚本层，让开发者能理解并控制智能体实现的软件。 热点延伸：MediaStormBench-CameraLog、特权在策略蒸馏、LEAP">
 <meta name="application-name" content="LLM-DailyDigest">
 <meta name="apple-mobile-web-app-title" content="LLM-DailyDigest"><meta name="theme-color" data-light="#ffffff" data-dark="#1a1b26" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="icon" href="/LLMDailyDigestWeb/images/logo.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="canonical" href="https://dujh22.github.io/LLMDailyDigestWeb/updates/2026-12-01/" /><link rel="prev" href="https://dujh22.github.io/LLMDailyDigestWeb/updates/2026-11-30/" /><link rel="stylesheet" href="/LLMDailyDigestWeb/css/style.min.css"><link rel="preload" href="/LLMDailyDigestWeb/lib/fontawesome-free/all.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="/LLMDailyDigestWeb/lib/fontawesome-free/all.min.css"></noscript><link rel="preload" href="/LLMDailyDigestWeb/lib/animate/animate.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
@@ -120,8 +102,8 @@ PhysicalEvolve
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/updates\/2026-12-01\/"
-    },"genre": "updates","wordcount":  1190 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/updates\/2026-12-01\/","datePublished": "2026-12-01T00:00:00+08:00","dateModified": "2026-12-01T17:04:39+08:00","publisher": {
+    },"genre": "updates","wordcount":  1168 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/updates\/2026-12-01\/","datePublished": "2026-12-01T00:00:00+08:00","dateModified": "2026-12-01T17:06:20+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -304,7 +286,7 @@ PhysicalEvolve
       </h1></div><div class="post-meta">
       <div class="post-meta-line"><span class="post-author"><a href="https://github.com/dujh22/LLM-DailyDigest" title="作者"target="_blank" rel="external nofollow noopener noreferrer author" class="author"><i class="fa-solid fa-user-circle" aria-hidden="true"></i>
     LLM-DailyDigest</a></span></div>
-      <div class="post-meta-line"><span title="发布于 2026-12-01 00:00:00"><i class="fa-regular fa-calendar-alt fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-01">2026-12-01</time></span>&nbsp;<span title="更新于 2026-12-01 17:04:39"><i class="fa-regular fa-edit fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-01">2026-12-01</time></span>&nbsp;<span title="1190 字"><i class="fa-solid fa-pencil-alt fa-fw me-1" aria-hidden="true"></i>约 1200 字</span>&nbsp;<span><i class="fa-regular fa-clock fa-fw me-1" aria-hidden="true"></i>预计阅读 3 分钟</span>&nbsp;</div>
+      <div class="post-meta-line"><span title="发布于 2026-12-01 00:00:00"><i class="fa-regular fa-calendar-alt fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-01">2026-12-01</time></span>&nbsp;<span title="更新于 2026-12-01 17:06:20"><i class="fa-regular fa-edit fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-01">2026-12-01</time></span>&nbsp;<span title="1168 字"><i class="fa-solid fa-pencil-alt fa-fw me-1" aria-hidden="true"></i>约 1200 字</span>&nbsp;<span><i class="fa-regular fa-clock fa-fw me-1" aria-hidden="true"></i>预计阅读 3 分钟</span>&nbsp;</div>
     </div><div class="details toc" id="toc-static" data-kept="false">
         <div class="details-summary toc-title">
           <span>目录</span><i class="details-icon fa-solid fa-angle-right" aria-hidden="true"></i></div>
@@ -324,99 +306,103 @@ PhysicalEvolve
 <!-- daily-summary:start -->
 <h2 id="今日概览">今日概览</h2>
 <ul>
-<li><strong>自改进审计</strong>
+<li>
+<p><strong>自改进验证</strong></p>
 <ul>
-<li><a href="#gemini">Gemini</a>：让 AI 参与假设、建模、训练和评估，并保留人工审批，加快模型研发而不冒充全自主闭环。</li>
-<li><a href="#agenticrl-bench">AgenticRL-Bench</a>：把真实强化学习事故改成带隐藏验证器的端到端任务，揭示最佳智能体真实通过率仅 14%。</li>
+<li><a href="#agenticrl-bench">AgenticRL-Bench</a>：用真实强化学习事故和隐藏验证器检验训练智能体，揭示最佳系统的可验证任务通过率仅14%。</li>
 <li><a href="#rsi">RSI年度清单</a>：用自治分级、独立留出集和评分器校准，区分真实能力提升与测试集适应、评分投机。</li>
-<li><a href="#basersi">BaseRSI</a>：根据逐层激活差异定位外部框架带来的增益，无需训练便将提示和工具能力写入模型权重。</li>
+<li><a href="#gemini">Gemini</a>：把假设、建模、训练和评估分段交给AI，在保留人工审批的同时加速模型研发迭代。</li>
+<li><a href="#basersi">BaseRSI</a>：按层定位提示与工具造成的有效激活差异，无需训练即可将外部能力增益写入模型权重。</li>
 </ul>
 </li>
-<li><strong>具身闭环</strong>
+<li>
+<p><strong>具身进化</strong></p>
 <ul>
-<li><a href="#item-1">小恩协作机器人</a>：用异构双臂、分层控制和“仿真评测—自动改代码”闭环，提高家庭长任务的执行可靠性。</li>
-<li><a href="#wiser-rl">WISER-RL</a>：用模型适时接管制造成功经验并筛选回放，让机器人仅凭一次演示在八项任务上达到 100% 成功率。</li>
-<li><a href="#tensororbit">TensorOrbit</a>：把图片或第一视角视频在 10 秒内变成可交互沙盒，让机器人并行试错后再部署真机。</li>
-<li><a href="#agent">具亮计划</a>：以上层智能体规划监督、下层具身模型执行的 API 架构，免去新任务逐项采数和训练。</li>
+<li><a href="#wiser-rl">WISER-RL</a>：用GPT适时接管和选择性经验回放补足单次演示的成功样本，使八项机器人任务均达100%成功率。</li>
+<li><a href="#item-1">小恩协作机器人</a>：以异构双臂、分层控制和仿真自动改代码闭环，提高家庭机器人长任务的执行可靠性。</li>
+<li><a href="#tensororbit">TensorOrbit</a>：把图片或第一视角视频在10秒内变成可交互训练场，让机器人低成本并行试错后部署技能。</li>
 </ul>
 </li>
-<li><strong>世界与记忆</strong>
+<li>
+<p><strong>长程能力</strong></p>
 <ul>
-<li><a href="#longwm-bench">LongWM-Bench</a>：用最长 180 秒、含场景重访的交互任务，分别检验世界模型的持续控制、记忆和因果一致性。</li>
-<li><a href="#eponax">EponaX</a>：压缩多视角画面并按候选轨迹动态更新场景证据，在车载算力内实现 10 Hz 道路规划。</li>
-<li><a href="#supernav-1-5">SuperNav-1.5</a>：把语义地点、几何位置和可执行路线统一存入空间记忆，支持机器人跨会话连续找多个目标。</li>
+<li><a href="#longwm-bench">LongWM-Bench</a>：用60至180秒交互任务分别检验世界模型的持续控制、场景记忆和因果一致性。</li>
+<li><a href="#supernav-1-5">SuperNav-1.5</a>：把语义记忆锚定到几何地图并直接生成路线，支持机器人跨会话连续寻找多个目标。</li>
+<li><a href="#mcp">MCP</a>：把工具、操作知识和后台任务循环打包成插件，补齐智能体异步执行长任务所需的运行基础设施。</li>
 </ul>
 </li>
-<li><strong>决策与协作</strong>
+<li>
+<p><strong>决策与规划</strong></p>
 <ul>
-<li><a href="#lightdecision-1">LightDecision-1</a>：用不受排列顺序影响的注意力同时比较任意数量动作，消除顺序偏差并输出校准置信度。</li>
-<li><a href="#item-4">AI 编程反思</a>：在生成代码与产品行为之间加入人类可读脚本层，让开发者直接理解和控制关键决策。</li>
+<li><a href="#lightdecision-1">LightDecision-1</a>：用不受排列顺序影响的注意力同时比较任意数量选项，消除动作顺序偏差并校准置信度。</li>
+<li><a href="#eponax">EponaX</a>：以多视图压缩、未来预测和轨迹闭环更新，在车载算力内实现10 Hz真实道路规划。</li>
 </ul>
 </li>
-<li><strong>热点延伸</strong>：<a href="#mediastormbench-cameralog-log">MediaStormBench-CameraLog</a>、<a href="#item-14">特权在策略蒸馏</a>、<a href="#leap-lean">LEAP</a></li>
+<li>
+<p><strong>人机编程</strong></p>
+<ul>
+<li><a href="#item-4">AI 编程反思</a>：在生成代码与产品行为之间加入人类可读脚本层，让开发者能理解并控制智能体实现的软件。</li>
+</ul>
+</li>
+<li>
+<p><strong>热点延伸</strong>：<a href="#mediastormbench-cameralog-log">MediaStormBench-CameraLog</a>、<a href="#item-14">特权在策略蒸馏</a>、<a href="#leap-lean">LEAP</a></p>
+</li>
 </ul>
 <h2 id="对当前研究的启发">对当前研究的启发</h2>
 <ul>
-<li><strong>Awesome-RSI</strong>
+<li>
+<p><strong>Awesome-RSI</strong></p>
 <ul>
-<li>迁移｜从 <a href="#rsi">RSI年度清单</a> 把独立留出集用于自改进验收：冻结题目与评分器，逐轮同算力复测并审计分数漂移。</li>
-<li>迁移｜从 <a href="#basersi">BaseRSI</a> 把激活差异驱动的权重编辑用于能力内化：分别内化提示与工具增益，比较保留率和迁移率。</li>
+<li>迁移｜从 <a href="#rsi">RSI年度清单</a> 把独立留出评测用于自改进验收：隔离优化集，逐轮同算力复测并校准评分器。</li>
+<li>迁移｜从 <a href="#basersi">BaseRSI</a> 把逐层激活差异用于能力内化：比较有无工具时的激活，再局部编辑权重并测泛化。</li>
 </ul>
 </li>
-<li><strong>EvalEvolve</strong>
+<li>
+<p><strong>EvalEvolve</strong></p>
 <ul>
-<li>迁移｜从 <a href="#agenticrl-bench">AgenticRL-Bench</a> 把真实事故和隐藏验证器用于 Agent 评测：对比自报完成率、验证通过率与误报率。</li>
-<li>迁移｜从 <a href="#longwm-bench">LongWM-Bench</a> 把重访任务用于长程评测：分别统计控制成功率、状态记忆率和因果违例率。</li>
+<li>迁移｜从 <a href="#agenticrl-bench">AgenticRL-Bench</a> 把隐藏验证器用于Agent评测：对比自报完成率、外部通过率和误报率。</li>
+<li>迁移｜从 <a href="#longwm-bench">LongWM-Bench</a> 拆分长时世界能力：分别测持续控制、重访记忆和物理因果一致率。</li>
 </ul>
 </li>
-<li><strong>RobotEvolve</strong>
+<li>
+<p><strong>RobotEvolve</strong></p>
 <ul>
-<li>迁移｜从 <a href="#wiser-rl">WISER-RL</a> 把模型接管和冲突感知回放用于单演示训练：对比随机探索、全量回放和选择性回放。</li>
-<li>迁移｜从 <a href="#item-1">小恩协作机器人</a> 把仿真评测—改代码闭环用于控制器进化：每轮回归长任务并只保留通过安全规则的修改。</li>
+<li>迁移｜从 <a href="#wiser-rl">WISER-RL</a> 把适时接管用于单演示训练：对比盲目探索与GPT接管的成功率和真机样本量。</li>
+<li>迁移｜从 <a href="#tensororbit">TensorOrbit</a> 把视频转沙盒用于后训练：生成并行场景，按仿真成功率和真机迁移率筛选技能。</li>
 </ul>
 </li>
-<li><strong>EnvironmentEvolve</strong>
+<li>
+<p><strong>AutonomousAgentEvolve</strong></p>
 <ul>
-<li>迁移｜从 <a href="#tensororbit">TensorOrbit</a> 把视频转交互环境用于场景扩增：按可执行性、视觉一致性和真机迁移成功率筛选沙盒。</li>
+<li>迁移｜从 <a href="#mcp">MCP</a> 把后台Tasks用于常驻循环：实现事件唤醒、异步执行、检查点恢复和权限审计。</li>
 </ul>
 </li>
-<li><strong>JevEvolve</strong>
+<li>
+<p><strong>HumanEvolve</strong></p>
 <ul>
-<li>迁移｜从 <a href="#lightdecision-1">LightDecision-1</a> 把置换等变比较用于工具路由：随机打乱候选顺序，评测选择一致率与置信度误差。</li>
+<li>迁移｜从 <a href="#item-4">AI 编程反思</a> 把可读脚本层用于人机协作：比较直接生成代码与脚本控制的理解率、修改耗时。</li>
 </ul>
 </li>
-<li><strong>MonitorEvolve</strong>
+<li>
+<p><strong>JevEvolve</strong></p>
 <ul>
-<li>延续｜<a href="#gemini">Gemini</a> 尚未实现全自主研发：分阶段撤除人工审批，对比研发速度、无效实验率和高风险改动漏检率。</li>
+<li>迁移｜从 <a href="#lightdecision-1">LightDecision-1</a> 把置换等变比较用于快决策：随机打乱动作顺序，测选择一致率与置信校准误差。</li>
 </ul>
 </li>
-<li><strong>PhysicalEvolve</strong>
+<li>
+<p><strong>PhysicalEvolve</strong></p>
 <ul>
-<li>延续｜<a href="#eponax">EponaX</a> 仅测四条路线且每百公里需接管 3–5 次：扩展长尾路况并统计接管率、碰撞率和规划时延。</li>
+<li>延续｜<a href="#eponax">EponaX</a> 留下复杂长尾场景仍需安全接管的问题：扩展路线和天气，对比开环规划，测百公里接管数。</li>
 </ul>
 </li>
 </ul>
 <!-- daily-summary:end -->
 </div><section class="daily-items daily-tiered">
           <nav class="daily-nav">
-            <span class="daily-nav-label">共 16 条</span><a href="#daily-featured">⭐ 重点 13</a><a href="#daily-hot">🔥 热点 3</a><button type="button" class="daily-nav-btn" data-daily-toggle="open">全部展开</button>
+            <span class="daily-nav-label">共 17 条</span><a href="#daily-featured">⭐ 重点 13</a><a href="#daily-related">🔬 相关 1</a><a href="#daily-hot">🔥 热点 3</a><button type="button" class="daily-nav-btn" data-daily-toggle="open">全部展开</button>
             <button type="button" class="daily-nav-btn" data-daily-toggle="close">全部收起</button>
           </nav><h2 id="daily-featured" class="daily-tier-title">⭐ 重点条目 <span class="daily-count">13 条</span></h2>
-          <p class="daily-tier-hint">由当日整备时的 LLM 从全部条目中挑选，完整展开。</p><article id="gemini" class="summary-card daily-item">
-  <h2 id="gemini-title" class="daily-item-title">Gemini：研发流水线递归自改进</h2><p class="single-subtitle daily-item-summary">Google DeepMind称让AI参与假设、建模、训练和评估，正加快Gemini迭代，但尚未实现全自主研发。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：递归自我改进</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>新智元</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evolve%E5%BA%94%E7%94%A8/">Evolve应用</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/awesome-rsi/">Awesome-RSI</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/monitorevolve/">MonitorEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E9%80%92%E5%BD%92%E8%87%AA%E6%88%91%E6%94%B9%E8%BF%9B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;递归自我改进</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E5%BC%80%E5%8F%91/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型开发</a><a href="/LLMDailyDigestWeb/topic/%E8%87%AA%E5%8A%A8%E5%8C%96%E7%A7%91%E5%AD%A6%E7%A0%94%E7%A9%B6/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;自动化科学研究</a><a href="/LLMDailyDigestWeb/topic/%E8%87%AA%E6%BC%94%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;自演化</a><a href="/LLMDailyDigestWeb/topic/%E4%BA%BA%E5%9C%A8%E5%9B%9E%E8%B7%AF/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;人在回路</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://mp.weixin.qq.com/s/EdomSPzfxQhQ0GJ9gIzDHg" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/EdomSPzfxQhQ0GJ9gIzDHg</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在前沿模型研发组织中，可借鉴其分阶段自动化实验、训练和评估的思路，同时为关键环节保留人工审批与风险控制。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>递归自我改进可能不会以模型完全自主复制突然出现，而会先通过研发流水线局部自动化形成持续加速的复利效应。</p>
-</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
-      <div class="daily-item-content"><ul>
-<li><strong>是什么</strong>：新智元援引Google DeepMind负责人Koray Kavukcuoglu的访谈称，Gemini近期能力与交付速度提升，部分来自递归自我改进取得的实质进展。</li>
-<li><strong>关键能力</strong>：AI已能在研发流水线中参与提出并测试假设、搭建与训练模型、分析实验结果；报道宣称谷歌在36天内上线Argon、Carbon、Hydrogen和Neon四个模型。</li>
-<li><strong>限制</strong>：目前仍未达到“一键生成下一代模型”的全自主阶段，Google DeepMind表示不会取消人类监督；文中关于2027—2028年进展速度与超级智能的判断属于外部预测。</li>
-</ul>
-</div>
-    </details><details class="daily-item-notes">
-    <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">Evolve应用｜DeepMind新任首席官承认：Gemini忽然变强，因为RSI已成真！https://mp.weixin.qq.com/s/EdomSPzfxQhQ0GJ9gIzDHg</div>
-  </details></article>
-<article id="agenticrl-bench" class="summary-card daily-item">
+          <p class="daily-tier-hint">由当日整备时的 LLM 从全部条目中挑选，完整展开。</p><article id="agenticrl-bench" class="summary-card daily-item">
   <h2 id="agenticrl-bench-title" class="daily-item-title">AgenticRL-Bench：真实事故式强化学习评测</h2><p class="single-subtitle daily-item-summary">用真实强化学习事故和隐藏验证器检验智能体端到端训练能力，最佳可验证任务通过率仅14%。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：智能体评测</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>未知</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evalevolve/">EvalEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agenttrainevolve/">AgentTrainEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体评估</a><a href="/LLMDailyDigestWeb/topic/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;强化学习</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型训练</a><a href="/LLMDailyDigestWeb/topic/%E6%89%A7%E8%A1%8C%E9%AA%8C%E8%AF%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;执行验证</a><a href="/LLMDailyDigestWeb/topic/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%8F%AF%E9%9D%A0%E6%80%A7/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;人工智能可靠性</a></p><div class="daily-item-resources"><div><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i><strong>代码</strong>：<a href="https://github.com/eigent-ai/agenticrl-bench" target="_blank" rel="noopener">https://github.com/eigent-ai/agenticrl-bench</a></div><div><i class="fa-solid fa-database fa-fw" aria-hidden="true"></i><strong>数据集</strong>：<a href="https://agenticrl-bench.env-lab.ai/run" target="_blank" rel="noopener">https://agenticrl-bench.env-lab.ai/run</a></div><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://mp.weixin.qq.com/s/xJ8ibxFCAHEUuUX7hpRClw" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/xJ8ibxFCAHEUuUX7hpRClw</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在开发或选型自动化强化学习研发智能体时，直接运行该基准，将其作为故障诊断、训练优化、执行验证和完成声明校准的评测基线。</p>
 </div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>智能体的主要瓶颈不是无法产出方案，而是不能用真实证据覆盖未知边界条件，因此自测通过和宣布完成都不能替代独立外部验证。</p>
 </div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
@@ -446,20 +432,19 @@ PhysicalEvolve
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">https://mp.weixin.qq.com/s/aA35WZw56-SnIw8sjFZVCg</div>
   </details></article>
-<article id="longwm-bench" class="summary-card daily-item">
-  <h2 id="longwm-bench-title" class="daily-item-title">LongWM-Bench：长时世界持久性评测</h2><p class="single-subtitle daily-item-summary">用长达60至180秒的交互任务，检验世界模型能否持续受控、记住重访场景并保持因果一致。</p><p class="post-meta-line daily-item-meta"><span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：评测基准</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evalevolve/">EvalEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;世界模型</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型评估</a><a href="/LLMDailyDigestWeb/topic/%E9%95%BF%E7%A8%8B%E4%BB%BB%E5%8A%A1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;长程任务</a><a href="/LLMDailyDigestWeb/topic/%E7%8A%B6%E6%80%81%E6%8C%81%E4%B9%85%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;状态持久化</a><a href="/LLMDailyDigestWeb/topic/%E4%BA%A4%E4%BA%92%E5%BC%8F%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;交互式评估</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.36088" target="_blank" rel="noopener">https://arxiv.org/abs/2611.36088</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在交互式视频生成或世界模型开发中，将其300项长时任务作为基线，评测持续控制、重访记忆和物理因果一致性。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>短时视觉稳定只是表面可靠性，长期可用的生成世界还必须分别验证记忆保持、控制响应和因果演化，三者不能相互替代。</p>
+<article id="gemini" class="summary-card daily-item">
+  <h2 id="gemini-title" class="daily-item-title">Gemini：研发流水线递归自改进</h2><p class="single-subtitle daily-item-summary">Google DeepMind称让AI参与假设、建模、训练和评估，正加快Gemini迭代，但尚未实现全自主研发。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：递归自我改进</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>新智元</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evolve%E5%BA%94%E7%94%A8/">Evolve应用</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/awesome-rsi/">Awesome-RSI</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/monitorevolve/">MonitorEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E9%80%92%E5%BD%92%E8%87%AA%E6%88%91%E6%94%B9%E8%BF%9B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;递归自我改进</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E5%BC%80%E5%8F%91/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型开发</a><a href="/LLMDailyDigestWeb/topic/%E8%87%AA%E5%8A%A8%E5%8C%96%E7%A7%91%E5%AD%A6%E7%A0%94%E7%A9%B6/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;自动化科学研究</a><a href="/LLMDailyDigestWeb/topic/%E8%87%AA%E6%BC%94%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;自演化</a><a href="/LLMDailyDigestWeb/topic/%E4%BA%BA%E5%9C%A8%E5%9B%9E%E8%B7%AF/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;人在回路</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://mp.weixin.qq.com/s/EdomSPzfxQhQ0GJ9gIzDHg" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/EdomSPzfxQhQ0GJ9gIzDHg</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在前沿模型研发组织中，可借鉴其分阶段自动化实验、训练和评估的思路，同时为关键环节保留人工审批与风险控制。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>递归自我改进可能不会以模型完全自主复制突然出现，而会先通过研发流水线局部自动化形成持续加速的复利效应。</p>
 </div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
       <div class="daily-item-content"><ul>
-<li><strong>问题</strong>：短期画质和动作跟随无法判断交互式世界模型在长时间使用中是否仍可靠，需要评估世界能否持续受控、保留已见内容并连贯演化。</li>
-<li><strong>旧法为何失效</strong>：现有短时评测难以暴露延迟重访后的记忆丢失、反复控制切换导致的不一致，以及物理和因果关系失真。</li>
-<li><strong>方法</strong>：LongWM-Bench包含300项、目标时长60至180秒的任务，以持续控制和重访记忆两套任务评估组合输入、重复控制变化及六类延迟或反复重访轨迹；结合自动视觉与运动指标和场景定制检查表，衡量画质、时间一致性、重访保持、物理因果有效性及相机响应。</li>
-<li><strong>实验</strong>：评测12个交互式世界模型后发现，相似的外观一致性可能对应显著不同的重访保持能力；准确的相机响应也可能伴随较弱的物理与因果有效性，场景连贯演化是普遍短板。</li>
+<li><strong>是什么</strong>：新智元援引Google DeepMind负责人Koray Kavukcuoglu的访谈称，Gemini近期能力与交付速度提升，部分来自递归自我改进取得的实质进展。</li>
+<li><strong>关键能力</strong>：AI已能在研发流水线中参与提出并测试假设、搭建与训练模型、分析实验结果；报道宣称谷歌在36天内上线Argon、Carbon、Hydrogen和Neon四个模型。</li>
+<li><strong>限制</strong>：目前仍未达到“一键生成下一代模型”的全自主阶段，Google DeepMind表示不会取消人类监督；文中关于2027—2028年进展速度与超级智能的判断属于外部预测。</li>
 </ul>
 </div>
     </details><details class="daily-item-notes">
     <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">[LongWM-Bench：对长时交互中的持久且可导航世界进行基准测试（57 ▲）](https://huggingface.co/papers/2611.36088?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-11-30)</div>
+    <div class="daily-item-notes-body">Evolve应用｜DeepMind新任首席官承认：Gemini忽然变强，因为RSI已成真！https://mp.weixin.qq.com/s/EdomSPzfxQhQ0GJ9gIzDHg</div>
   </details></article>
 <article id="basersi" class="summary-card daily-item">
   <h2 id="basersi-title" class="daily-item-title">BaseRSI：免训练框架内化</h2><p class="single-subtitle daily-item-summary">用逐层激活差异驱动免训练权重编辑，把提示与工具带来的能力增益递归内化进视觉语言模型。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：递归自我改进</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/awesome-rsi/">Awesome-RSI</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/reasoningevolve/">ReasoningEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E9%80%92%E5%BD%92%E8%87%AA%E6%88%91%E6%94%B9%E8%BF%9B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;递归自我改进</a><a href="/LLMDailyDigestWeb/topic/%E8%87%AA%E6%BC%94%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;自演化</a><a href="/LLMDailyDigestWeb/topic/%E5%A4%9A%E6%A8%A1%E6%80%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;多模态</a><a href="/LLMDailyDigestWeb/topic/%E8%A7%86%E8%A7%89%E6%8E%A8%E7%90%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;视觉推理</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E5%BC%80%E5%8F%91/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型开发</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.24578" target="_blank" rel="noopener">https://arxiv.org/abs/2611.24578</a></div><div><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i><strong>代码</strong>：<a href="https://github.com/beita6969/BaseRSI" target="_blank" rel="noopener">https://github.com/beita6969/BaseRSI</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在视觉语言系统的自我改进流程中，可直接调用其代码，借鉴ReGap与ReKey将提示或工具框架产生的增益免训练写入模型权重。</p>
@@ -491,6 +476,50 @@ PhysicalEvolve
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">[WISER-RL：一种让机器人仅凭一次演示进行强化学习的昼夜学习机制（29 ▲）](https://huggingface.co/papers/2611.34043?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-11-30)</div>
   </details></article>
+<article id="longwm-bench" class="summary-card daily-item">
+  <h2 id="longwm-bench-title" class="daily-item-title">LongWM-Bench：长时世界持久性评测</h2><p class="single-subtitle daily-item-summary">用长达60至180秒的交互任务，检验世界模型能否持续受控、记住重访场景并保持因果一致。</p><p class="post-meta-line daily-item-meta"><span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：评测基准</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evalevolve/">EvalEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;世界模型</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型评估</a><a href="/LLMDailyDigestWeb/topic/%E9%95%BF%E7%A8%8B%E4%BB%BB%E5%8A%A1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;长程任务</a><a href="/LLMDailyDigestWeb/topic/%E7%8A%B6%E6%80%81%E6%8C%81%E4%B9%85%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;状态持久化</a><a href="/LLMDailyDigestWeb/topic/%E4%BA%A4%E4%BA%92%E5%BC%8F%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;交互式评估</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.36088" target="_blank" rel="noopener">https://arxiv.org/abs/2611.36088</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在交互式视频生成或世界模型开发中，将其300项长时任务作为基线，评测持续控制、重访记忆和物理因果一致性。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>短时视觉稳定只是表面可靠性，长期可用的生成世界还必须分别验证记忆保持、控制响应和因果演化，三者不能相互替代。</p>
+</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
+      <div class="daily-item-content"><ul>
+<li><strong>问题</strong>：短期画质和动作跟随无法判断交互式世界模型在长时间使用中是否仍可靠，需要评估世界能否持续受控、保留已见内容并连贯演化。</li>
+<li><strong>旧法为何失效</strong>：现有短时评测难以暴露延迟重访后的记忆丢失、反复控制切换导致的不一致，以及物理和因果关系失真。</li>
+<li><strong>方法</strong>：LongWM-Bench包含300项、目标时长60至180秒的任务，以持续控制和重访记忆两套任务评估组合输入、重复控制变化及六类延迟或反复重访轨迹；结合自动视觉与运动指标和场景定制检查表，衡量画质、时间一致性、重访保持、物理因果有效性及相机响应。</li>
+<li><strong>实验</strong>：评测12个交互式世界模型后发现，相似的外观一致性可能对应显著不同的重访保持能力；准确的相机响应也可能伴随较弱的物理与因果有效性，场景连贯演化是普遍短板。</li>
+</ul>
+</div>
+    </details><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">[LongWM-Bench：对长时交互中的持久且可导航世界进行基准测试（57 ▲）](https://huggingface.co/papers/2611.36088?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-11-30)</div>
+  </details></article>
+<article id="mcp" class="summary-card daily-item">
+  <h2 id="mcp-title" class="daily-item-title">MCP：技能内置与自主任务循环</h2><p class="single-subtitle daily-item-summary">Anthropic升级MCP，让开发者打包工具与Skills，并由服务器后台运行Agent循环。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：插件架构</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>量子位</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/infraevolve/">InfraEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agentevolve/">AgentEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/autonomousagentevolve/">AutonomousAgentEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%8F%92%E4%BB%B6%E6%9E%B6%E6%9E%84/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;插件架构</a><a href="/LLMDailyDigestWeb/topic/%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;工具调用</a><a href="/LLMDailyDigestWeb/topic/%E9%95%BF%E7%A8%8B%E4%BB%BB%E5%8A%A1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;长程任务</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E6%89%A7%E8%A1%8C%E6%A1%86%E6%9E%B6/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体执行框架</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://mp.weixin.qq.com/s/47hPMoelUtaomrOPizTYxA" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/47hPMoelUtaomrOPizTYxA</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在企业智能体或Claude Code集成中，将工具接口与业务流程打包为MCP插件，并用Tasks承载异步长任务和自主执行循环。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>智能体插件的关键不只是暴露工具，还要同步交付可按用户定制、可随接口共同演进的操作知识。</p>
+</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
+      <div class="daily-item-content"><ul>
+<li><strong>是什么</strong>：Anthropic为MCP加入Skills over MCP、Tasks和Elicitation，将工具连接、业务操作指南与长时任务统一到插件体系；MCP SDK月下载量已超7亿次，Claude连接器超1万个。</li>
+<li><strong>关键能力</strong>：服务器可通过skills/list、skills/get等接口按需提供Skill，也能在后台运行多步Agent循环，并在执行中请求用户输入；PDF、表格和图片直传功能即将上线。</li>
+<li><strong>限制</strong>：Skills over MCP仍处于公开Beta，Team版需管理员启用，Enterprise支持和文件上传能力尚未全面开放。</li>
+</ul>
+</div>
+    </details><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">开发可用｜MCP大更新！和Skills合体了，能跑Agent自主循环https://mp.weixin.qq.com/s/47hPMoelUtaomrOPizTYxA</div>
+  </details></article>
+<article id="lightdecision-1" class="summary-card daily-item">
+  <h2 id="lightdecision-1-title" class="daily-item-title">LightDecision-1：置换等变概率决策</h2><p class="single-subtitle daily-item-summary">用置换等变注意力一次比较任意数量的自然语言选项，实现不受顺序影响且置信度更准的视觉决策。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：模型架构创新</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newmodel/">NewModel</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/physicalevolve/">PhysicalEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/jevevolve/">JevEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%A4%9A%E6%A8%A1%E6%80%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;多模态</a><a href="/LLMDailyDigestWeb/topic/%E4%BB%BB%E5%8A%A1%E8%A7%84%E5%88%92/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;任务规划</a><a href="/LLMDailyDigestWeb/topic/%E4%B8%8D%E7%A1%AE%E5%AE%9A%E6%80%A7%E4%BC%B0%E8%AE%A1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;不确定性估计</a><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身智能</a><a href="/LLMDailyDigestWeb/topic/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;强化学习</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.37375" target="_blank" rel="noopener">https://arxiv.org/abs/2611.37375</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在视觉或具身智能体中借鉴其独立选项编码与置换等变比较机制，一次性完成动态动作集的选择和置信度估计。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>将候选动作视为可交换的开放词汇集合而非固定位置标签，能同时保留视觉语义、消除顺序偏差并扩展到更大的动作空间。</p>
+</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
+      <div class="daily-item-content"><ul>
+<li><strong>问题</strong>：视觉智能体需要根据当前场景快速选择动作，但选项数量会动态变化，还需输出可信的选择概率。</li>
+<li><strong>旧法为何失效</strong>：复用词表标记会干扰视觉语义表征，逐项处理难以建模选项间关系且受排列顺序影响，面对大规模动作集时扩展性差。</li>
+<li><strong>方法</strong>：4B 与 27B 模型为每个自然语言选项建立共享多模态状态和查询的独立编码分支，再用置换等变注意力联合比较选项；先以硬标签和软标签监督微调，再通过无偏梯度估计的强化学习并行采样多个选项以校准概率。</li>
+<li><strong>实验</strong>：27B 模型在 GameWorld 达到 41.33% 进度、在 EmbodiedBench-Habitat 达到 48.67% 成功率，分别领先最强基线 5.3 和 1.3 个百分点，并实现亚秒级延迟、顺序不变性及大动作集推理加速。</li>
+</ul>
+</div>
+    </details><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">[LightDecision-1：一种开放词汇的概率多模态决策模型（46 ▲）](https://huggingface.co/papers/2611.37375?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-11-30)</div>
+  </details></article>
 <article id="item-1" class="summary-card daily-item">
   <h2 id="item-1-title" class="daily-item-title">小恩协作机器人：轻量异构双臂闭环</h2><p class="single-subtitle daily-item-summary">用轻量异构双臂、分层策略与仿真自改代码闭环，提升家庭机器人执行长时序任务的可靠性。</p><p class="post-meta-line daily-item-meta"><span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：闭环自进化</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>InfoQ</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/robotevolve/">RobotEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身智能</a><a href="/LLMDailyDigestWeb/topic/%E9%80%92%E5%BD%92%E8%87%AA%E6%88%91%E6%94%B9%E8%BF%9B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;递归自我改进</a><a href="/LLMDailyDigestWeb/topic/%E9%95%BF%E7%A8%8B%E4%BB%BB%E5%8A%A1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;长程任务</a><a href="/LLMDailyDigestWeb/topic/%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;世界模型</a><a href="/LLMDailyDigestWeb/topic/%E7%B3%BB%E7%BB%9F%E4%BC%98%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;系统优化</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://mp.weixin.qq.com/s/6JcH5JDzXNnYshddxU0pEA" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/6JcH5JDzXNnYshddxU0pEA</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在家庭服务机器人系统中借鉴4+7异构双臂设计、规则兜底与模块化策略，并用仿真评测—代码修改闭环持续优化控制能力。</p>
 </div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>家庭具身智能的可靠落地不只取决于端到端模型能力，更依赖硬件约束、可解释控制和自动验证体系的协同演进。</p>
@@ -520,21 +549,6 @@ PhysicalEvolve
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">RobotEvolve｜物理智能进入Scaling时间！物原科技发布物理世界模拟器TensorOrbit，10秒生成AI自主进化训练场https://mp.weixin.qq.com/s/od890j4B50HD-IAIM7BRFw</div>
   </details></article>
-<article id="lightdecision-1" class="summary-card daily-item">
-  <h2 id="lightdecision-1-title" class="daily-item-title">LightDecision-1：置换等变概率决策</h2><p class="single-subtitle daily-item-summary">用置换等变注意力一次比较任意数量的自然语言选项，实现不受顺序影响且置信度更准的视觉决策。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：模型架构创新</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newmodel/">NewModel</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/physicalevolve/">PhysicalEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/jevevolve/">JevEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%A4%9A%E6%A8%A1%E6%80%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;多模态</a><a href="/LLMDailyDigestWeb/topic/%E4%BB%BB%E5%8A%A1%E8%A7%84%E5%88%92/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;任务规划</a><a href="/LLMDailyDigestWeb/topic/%E4%B8%8D%E7%A1%AE%E5%AE%9A%E6%80%A7%E4%BC%B0%E8%AE%A1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;不确定性估计</a><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身智能</a><a href="/LLMDailyDigestWeb/topic/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;强化学习</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.37375" target="_blank" rel="noopener">https://arxiv.org/abs/2611.37375</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在视觉或具身智能体中借鉴其独立选项编码与置换等变比较机制，一次性完成动态动作集的选择和置信度估计。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>将候选动作视为可交换的开放词汇集合而非固定位置标签，能同时保留视觉语义、消除顺序偏差并扩展到更大的动作空间。</p>
-</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
-      <div class="daily-item-content"><ul>
-<li><strong>问题</strong>：视觉智能体需要根据当前场景快速选择动作，但选项数量会动态变化，还需输出可信的选择概率。</li>
-<li><strong>旧法为何失效</strong>：复用词表标记会干扰视觉语义表征，逐项处理难以建模选项间关系且受排列顺序影响，面对大规模动作集时扩展性差。</li>
-<li><strong>方法</strong>：4B 与 27B 模型为每个自然语言选项建立共享多模态状态和查询的独立编码分支，再用置换等变注意力联合比较选项；先以硬标签和软标签监督微调，再通过无偏梯度估计的强化学习并行采样多个选项以校准概率。</li>
-<li><strong>实验</strong>：27B 模型在 GameWorld 达到 41.33% 进度、在 EmbodiedBench-Habitat 达到 48.67% 成功率，分别领先最强基线 5.3 和 1.3 个百分点，并实现亚秒级延迟、顺序不变性及大动作集推理加速。</li>
-</ul>
-</div>
-    </details><details class="daily-item-notes">
-    <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">[LightDecision-1：一种开放词汇的概率多模态决策模型（46 ▲）](https://huggingface.co/papers/2611.37375?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-11-30)</div>
-  </details></article>
 <article id="item-4" class="summary-card daily-item">
   <h2 id="item-4-title" class="daily-item-title">AI 编程反思：人类可读的协作层</h2><p class="single-subtitle daily-item-summary">Claude Code 前核心成员提出用可读脚本层和决策模型改造编程智能体，让开发者在自动生成软件时保有理解与控制。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：人工智能辅助编程</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>AI前线</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/codeevolve/">CodeEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/harnessevolve/">HarnessEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/humanevolve/">HumanEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E8%BE%85%E5%8A%A9%E7%BC%96%E7%A8%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;人工智能辅助编程</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体</a><a href="/LLMDailyDigestWeb/topic/%E4%BA%BA%E5%9C%A8%E5%9B%9E%E8%B7%AF/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;人在回路</a><a href="/LLMDailyDigestWeb/topic/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;SWE 软件工程</a><a href="/LLMDailyDigestWeb/topic/%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;工具调用</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://mp.weixin.qq.com/s/GQrnuDoqArzltzw7nh7Wgg" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/GQrnuDoqArzltzw7nh7Wgg</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在 AI 辅助游戏或应用开发中，可借鉴 <code>/human</code> 可读代码层与决策模型接口，让智能体负责底层实现、人类直接控制关键行为和产品细节。</p>
 </div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>当代码生成能力和 Token 不再稀缺时，AI 编程的核心瓶颈会转向目标是否值得、交互是否可理解，以及人类能否持续掌握软件行为。</p>
@@ -548,6 +562,21 @@ PhysicalEvolve
     </details><details class="daily-item-notes">
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">CodeEvolve｜刚转投 OpenAI，Claude Code 前核心成员反思：过去一年，我对 AI 编程的很多判断都错了https://mp.weixin.qq.com/s/GQrnuDoqArzltzw7nh7Wgg</div>
+  </details></article>
+<article id="supernav-1-5" class="summary-card daily-item">
+  <h2 id="supernav-1-5-title" class="daily-item-title">SuperNav-1.5：结构化空间记忆</h2><p class="single-subtitle daily-item-summary">用可生成几何路线的结构化空间记忆，解决机器人跨会话、连续寻找多个目标时的高效导航问题。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：长期记忆</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/memoryevolve/">MemoryEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/physicalevolve/">PhysicalEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/robotevolve/">RobotEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体记忆</a><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身智能</a><a href="/LLMDailyDigestWeb/topic/%E4%BB%BB%E5%8A%A1%E8%A7%84%E5%88%92/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;任务规划</a><a href="/LLMDailyDigestWeb/topic/%E7%8A%B6%E6%80%81%E6%8C%81%E4%B9%85%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;状态持久化</a><a href="/LLMDailyDigestWeb/topic/%E9%95%BF%E7%A8%8B%E4%BB%BB%E5%8A%A1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;长程任务</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.29912" target="_blank" rel="noopener">https://arxiv.org/abs/2611.29912</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在跨房间、跨会话的机器人导航系统中借鉴其区域化占据地图、地图锚定记忆节点和先验约束重定位机制。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>可复用的导航记忆不应只是场景描述，而应同时具备语义组织、几何定位和直接生成可执行路线的能力。</p>
+</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
+      <div class="daily-item-content"><ul>
+<li><strong>问题</strong>：机器人需要在跨会话和连续目标导航中保存并复用场景级记忆，同时高效探索未知区域、返回已知位置。</li>
+<li><strong>旧法为何失效</strong>：稠密场景图会给多模态模型带来较高的推理与上下文开销；图文记录又无法直接转化为可执行的几何路线。</li>
+<li><strong>方法</strong>：构建按区域分割的占据地图，并加入智能体持续维护、与地图位置对齐的记忆节点；地图既引导未探索区域搜索，也为已知位置提供可执行路线。跨会话时，智能体根据当前观测和历史记忆推断区域先验，以约束几何匹配并完成重定位。</li>
+<li><strong>实验</strong>：在单目标、多目标和按需导航基准上均优于基线，路径效率提升尤为明显；跨会话评测验证了记忆复用能力，并在真实四足机器人上完成部署。</li>
+</ul>
+</div>
+    </details><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">[SuperNav-1.5：面向智能体导航系统的结构化空间记忆（25 ▲）](https://huggingface.co/papers/2611.29912?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-11-30)</div>
   </details></article>
 <article id="eponax" class="summary-card daily-item">
   <h2 id="eponax-title" class="daily-item-title">EponaX：轨迹闭环式世界动作建模</h2><p class="single-subtitle daily-item-summary">用多视图压缩、未来场景预测和轨迹闭环更新，在车载算力内实现10 Hz真实道路规划。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：世界模型</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/physicalevolve/">PhysicalEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newapply/">NewApply</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;世界模型</a><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身智能</a><a href="/LLMDailyDigestWeb/topic/%E8%87%AA%E5%8A%A8%E9%A9%BE%E9%A9%B6/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;自动驾驶</a><a href="/LLMDailyDigestWeb/topic/%E4%BB%BB%E5%8A%A1%E8%A7%84%E5%88%92/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;任务规划</a><a href="/LLMDailyDigestWeb/topic/%E5%A4%9A%E6%A8%A1%E6%80%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;多模态</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.35081" target="_blank" rel="noopener">https://arxiv.org/abs/2611.35081</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在自动驾驶规划系统中借鉴其多视图压缩、未来场景辅助训练与TrajLoop闭环条件更新机制，以满足车载实时推理要求。</p>
@@ -565,36 +594,29 @@ PhysicalEvolve
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">[EponaX：在真实世界中训练和部署世界-动作模型的实践指南（106 ▲）](https://huggingface.co/papers/2611.35081?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-11-30)</div>
   </details></article>
-<article id="supernav-1-5" class="summary-card daily-item">
-  <h2 id="supernav-1-5-title" class="daily-item-title">SuperNav-1.5：结构化空间记忆</h2><p class="single-subtitle daily-item-summary">用可生成几何路线的结构化空间记忆，解决机器人跨会话、连续寻找多个目标时的高效导航问题。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：长期记忆</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/memoryevolve/">MemoryEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/physicalevolve/">PhysicalEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/robotevolve/">RobotEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体记忆</a><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身智能</a><a href="/LLMDailyDigestWeb/topic/%E4%BB%BB%E5%8A%A1%E8%A7%84%E5%88%92/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;任务规划</a><a href="/LLMDailyDigestWeb/topic/%E7%8A%B6%E6%80%81%E6%8C%81%E4%B9%85%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;状态持久化</a><a href="/LLMDailyDigestWeb/topic/%E9%95%BF%E7%A8%8B%E4%BB%BB%E5%8A%A1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;长程任务</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.29912" target="_blank" rel="noopener">https://arxiv.org/abs/2611.29912</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在跨房间、跨会话的机器人导航系统中借鉴其区域化占据地图、地图锚定记忆节点和先验约束重定位机制。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>可复用的导航记忆不应只是场景描述，而应同时具备语义组织、几何定位和直接生成可执行路线的能力。</p>
-</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
-      <div class="daily-item-content"><ul>
-<li><strong>问题</strong>：机器人需要在跨会话和连续目标导航中保存并复用场景级记忆，同时高效探索未知区域、返回已知位置。</li>
-<li><strong>旧法为何失效</strong>：稠密场景图会给多模态模型带来较高的推理与上下文开销；图文记录又无法直接转化为可执行的几何路线。</li>
-<li><strong>方法</strong>：构建按区域分割的占据地图，并加入智能体持续维护、与地图位置对齐的记忆节点；地图既引导未探索区域搜索，也为已知位置提供可执行路线。跨会话时，智能体根据当前观测和历史记忆推断区域先验，以约束几何匹配并完成重定位。</li>
-<li><strong>实验</strong>：在单目标、多目标和按需导航基准上均优于基线，路径效率提升尤为明显；跨会话评测验证了记忆复用能力，并在真实四足机器人上完成部署。</li>
-</ul>
-</div>
-    </details><details class="daily-item-notes">
-    <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">[SuperNav-1.5：面向智能体导航系统的结构化空间记忆（25 ▲）](https://huggingface.co/papers/2611.29912?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-11-30)</div>
-  </details></article>
-<article id="agent" class="summary-card daily-item">
-  <h2 id="agent-title" class="daily-item-title">具亮计划：Agent协同具身开发</h2><p class="single-subtitle daily-item-summary">自变量开放具身基模及API，让开发者无需采集数据和训练模型即可编排机器人新任务。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：具身基础模型</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>量子位</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/robotevolve/">RobotEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newapply/">NewApply</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身智能</a><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E5%9F%BA%E7%A1%80%E6%A8%A1%E5%9E%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身基础模型</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%84%9A%E6%89%8B%E6%9E%B6/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体脚手架</a><a href="/LLMDailyDigestWeb/topic/%E4%BB%BB%E5%8A%A1%E8%A7%84%E5%88%92/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;任务规划</a><a href="/LLMDailyDigestWeb/topic/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%BA%94%E7%94%A8/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;人工智能应用</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://mp.weixin.qq.com/s/6AaBtM8N2FUu3tslg4PuHw" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/6AaBtM8N2FUu3tslg4PuHw</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在机器人应用开发中调用WALL具身API，并借鉴上层Agent规划监督、下层基模执行动作的分层架构快速验证新任务。</p>
+<h2 id="daily-related" class="daily-tier-title">🔬 相关条目 <span class="daily-count">1 条 · 按研究项目分组</span></h2>
+          <p class="daily-tier-hint">点击标题展开完整内容；同子主题 3 条以上合并为专题卡。</p><details class="daily-group" open>
+              <summary class="daily-group-title"><i class="fa-solid fa-flask fa-fw me-1" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/robotevolve/" onclick="event.stopPropagation()">RobotEvolve</a><span class="daily-count">1 条</span>
+              </summary>
+              <div class="daily-group-body"><details id="agent" class="daily-row">
+  <summary>
+    <span class="daily-row-title"><span class="daily-score daily-score-2">★2</span> <strong>具亮计划：Agent协同具身开发</strong>
+      <span class="daily-row-meta">量子位 · 具身基础模型 · <a href="https://mp.weixin.qq.com/s/6AaBtM8N2FUu3tslg4PuHw" target="_blank" rel="noopener" onclick="event.stopPropagation()">原文</a></span>
+    </span><span class="daily-row-summary">自变量开放具身基模及API，让开发者无需采集数据和训练模型即可编排机器人新任务。</span></summary>
+  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：具身基础模型</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>量子位</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/robotevolve/">RobotEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newapply/">NewApply</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身智能</a><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E5%9F%BA%E7%A1%80%E6%A8%A1%E5%9E%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身基础模型</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%84%9A%E6%89%8B%E6%9E%B6/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体脚手架</a><a href="/LLMDailyDigestWeb/topic/%E4%BB%BB%E5%8A%A1%E8%A7%84%E5%88%92/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;任务规划</a><a href="/LLMDailyDigestWeb/topic/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%BA%94%E7%94%A8/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;人工智能应用</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://mp.weixin.qq.com/s/6AaBtM8N2FUu3tslg4PuHw" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/6AaBtM8N2FUu3tslg4PuHw</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在机器人应用开发中调用WALL具身API，并借鉴上层Agent规划监督、下层基模执行动作的分层架构快速验证新任务。</p>
 </div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>当通用操作能力能够开箱调用后，具身开发的核心壁垒会由逐任务采数训练转向任务编排、执行监督与真实场景设计。</p>
-</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
-      <div class="daily-item-content"><ul>
+</div><div class="daily-item-content"><ul>
 <li><strong>是什么</strong>：自变量举办第二届具亮计划全球具身智能黑客松，30支队伍在48小时内基于WALL-OSS-1.0及其API开发并提交150个具身任务。</li>
 <li><strong>关键能力</strong>：上层Agent负责理解、规划、监督和纠错，下层具身基础模型执行物理动作；WALL-OSS-1.0在312项开放任务中零样本成功率达55.1%，ManipArena成绩较多任务微调的π0.5高70.8%，最终超过90%的队伍选用其API。</li>
 <li><strong>限制</strong>：黑客松Demo与产线长期稳定运行之间仍有工程化鸿沟，现有具身评测也受仿真与现实差距、评测条件不统一等问题影响。</li>
 </ul>
-</div>
-    </details><details class="daily-item-notes">
+</div><details class="daily-item-notes">
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">RobotEvolve｜赛场煮饺子、机器人求签卜卦，自变量这届具身黑客松有点超前... https://mp.weixin.qq.com/s/6AaBtM8N2FUu3tslg4PuHw</div>
-  </details></article>
-<details class="daily-group daily-group-hot" id="daily-hot" open>
+  </details></div>
+</details>
+</div>
+            </details><details class="daily-group daily-group-hot" id="daily-hot" open>
             <summary class="daily-group-title"><h2 class="daily-tier-title">🔥 热点延伸 <span class="daily-count">3 条 · 当日热门但非主要研究方向，仍有启发</span></h2></summary>
             <div class="daily-group-body">
               <p class="daily-tier-hint">这些条目相关性判定为 0~1 分，是有意收录的当日热点；不进入重点与研究项目分组，点击标题展开。</p><details id="mediastormbench-cameralog-log" class="daily-row">
