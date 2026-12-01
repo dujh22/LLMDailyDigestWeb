@@ -16,8 +16,8 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
   <meta itemprop="description" content="AgentTrainEvolve 研究方向：Agent 训练侧自进化——通过多轮 Agentic RL、自博弈与自生成课程，让 Agent 的参数在与环境交互中持续进化。
 研究范畴 Agent 训练侧自进化（training-time agent self-evolution）关注如何把 Agent 在环境中的交互经验稳定地转化为参数更新：从早期的轨迹蒸馏 / 指令微调（AgentTuning），走向多轮、长程、带工具调用的 Agentic 强化学习，再到由 Agent 自己提出任务、构造课程、合成经验并自我博弈的零数据训练范式（Absolute Zero、SPIRAL、WebRL 的自进化在线课程）。本方向涵盖：面向 Agent 的 RL 训练框架与基础设施（verl、SkyRL、rLLM、Agent Lightning）、多轮交互下的信用分配与回合级奖励、自博弈与对抗式课程生成、经验合成与模拟环境放大（DreamGym 类）、训练-评测环境生态（AgentGym），以及 Agent RL 中的自进化动力学诊断（RAGEN 揭示的&#34;回声陷阱&#34;等失败模式）。社区关注的核心问题包括：长程稀疏奖励下训练是否稳定、自生成任务的难度与多样性如何自适应、训练出的能力能否跨环境迁移、以及 Agent RL 的算力与环境吞吐瓶颈如何突破。">
   <meta itemprop="datePublished" content="2026-10-18T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-01T17:04:39+08:00">
-  <meta itemprop="wordCount" content="6479">
+  <meta itemprop="dateModified" content="2026-12-01T17:31:30+08:00">
+  <meta itemprop="wordCount" content="7003">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/agenttrainevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="AgentTrainEvolve">
@@ -27,7 +27,7 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-18T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-01T17:04:39+08:00">
+    <meta property="article:modified_time" content="2026-12-01T17:31:30+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/agenttrainevolve\/"
-    },"genre": "research","wordcount":  6479 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/agenttrainevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-01T17:04:39+08:00","publisher": {
+    },"genre": "research","wordcount":  7003 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/agenttrainevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-01T17:31:30+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -276,6 +276,9 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
 <ol>
 <li><strong>可验证环境闭环</strong>：扩展训练任务前，先保证环境可执行，并用反事实实例或执行证据验证语义、自动修复缺陷；否则规模只会放大奖励巧合与噪声。
 <ul>
+<li><a href="../../updates/2026-12-01/#stateforge">StateForge：状态变化监督合成长程数据</a> · 2026-12-01</li>
+<li><a href="../../updates/2026-12-01/#signed-rl-environments">Signed RL Environments：签名轨迹保障奖励完整性</a> · 2026-12-01</li>
+<li><a href="../../updates/2026-12-01/#envopt">EnvOpt：闭环环境优化</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-26/#cf-reward">CF Reward：反事实执行防奖励作弊</a> · 2026-11-26</li>
 <li><a href="../../updates/2026-11-25/#vade">VADE：专业源可验证任务合成</a> · 2026-11-25</li>
 <li><a href="../../updates/2026-11-25/#swe-gym-verified">SWE-Gym-Verified：执行证据式数据审计</a> · 2026-11-25</li>
@@ -297,8 +300,12 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
 <li><a href="../../updates/2026-10-29/#the-trinity">The Trinity：能力驱动的多模态智能体递归自我改进</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>环境结构扩展</strong>：数据扩展应优先增加工具、任务与环境覆盖，并保持跨服务实体、状态依赖及真实搜索和停止选择；重复轨迹或无结构堆量易造成泄漏和浅交互。
+<li><strong>环境结构扩展</strong>：数据扩展应优先增加可测量的行为、工具、任务与环境覆盖，并保持实体、状态依赖及真实搜索和停止选择；重复轨迹或场景堆量易造成浅交互。
 <ul>
+<li><a href="../../updates/2026-12-01/#tensororbit">TensorOrbit：十秒生成具身训练场</a> · 2026-12-01</li>
+<li><a href="../../updates/2026-12-01/#seed-evolve-x">Seed-Evolve-X：多策略演化任务合成</a> · 2026-12-01</li>
+<li><a href="../../updates/2026-12-01/#origent">OriGent：可执行硬件环境合成</a> · 2026-12-01</li>
+<li><a href="../../updates/2026-12-01/#behaviorpilot">BehaviorPilot：行为引导式工具数据合成</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-25/#item-20">智能体强化学习：三轴数据缩放定律</a> · 2026-11-25</li>
 <li><a href="../../updates/2026-11-21/#silicongym-eda">SiliconGym：跨工具链EDA强化学习环境</a> · 2026-11-21</li>
 <li><a href="../../updates/2026-11-19/#crossenv">CrossEnv：跨环境可验证任务合成</a> · 2026-11-19</li>
@@ -315,6 +322,7 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
 </li>
 <li><strong>信息增益课程</strong>：优先采样能力边界、低覆盖或仍可能改变结果的任务，并为弱能力保留机会配额；从关键状态分支，用中间进度定位瓶颈，同时监测价值排序与表征多样性退化。
 <ul>
+<li><a href="../../updates/2026-12-01/#frontiersd">FrontierSD：前沿对齐式自蒸馏</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-26/#feast">FEAST：公平高效自适应采样</a> · 2026-11-26</li>
 <li><a href="../../updates/2026-11-25/#refocus">ReFocus：进度引导式瓶颈加练</a> · 2026-11-25</li>
 <li><a href="../../updates/2026-11-23/#weir">WEIR：分水岭探索与前缀收缩</a> · 2026-11-23</li>
@@ -340,8 +348,12 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
 <li><a href="../../updates/2026-10-29/#concal">ConCal：通过续程共享校准长程智能体动作价值</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>长程信用细化</strong>：终局奖励应借内部状态提示、执行反馈、语义阶段或责任模块下沉到关键动作；可靠的单轨迹反馈可免去同题群组比较。全局失败时，用策略续跑估值并以过程或反事实校准。
+<li><strong>长程信用细化</strong>：终局奖励应借内部状态、执行反馈、可信里程碑或责任模块下沉到关键动作，并将进展与合规分开归因；全局失败时，用策略续跑、后缀兼容性或反事实校准。
 <ul>
+<li><a href="../../updates/2026-12-01/#suffice">SuffiCE：后缀兼容性稠密监督</a> · 2026-12-01</li>
+<li><a href="../../updates/2026-12-01/#procap">ProCAP：多维行为信用分配</a> · 2026-12-01</li>
+<li><a href="../../updates/2026-12-01/#mira">MiRA：子目标里程碑奖励</a> · 2026-12-01</li>
+<li><a href="../../updates/2026-12-01/#atpo">ATPO：树采样双层信用分配</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-30/#item-31">上下文价值学习：词元级信用分配</a> · 2026-11-30</li>
 <li><a href="../../updates/2026-11-28/#ooas">OOAS：聚合反馈驱动的动态转向</a> · 2026-11-28</li>
 <li><a href="../../updates/2026-11-28/#dfpo">DFPO：单轨迹直接反馈优化</a> · 2026-11-28</li>
@@ -375,6 +387,9 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
 </li>
 <li><strong>训练要素共演</strong>：开放式任务中，观测、数据、奖励与脚手架应随策略能力共演；分解目标发现与奖励实现，并门控失活信号，避免固定结构耗尽优化空间。
 <ul>
+<li><a href="../../updates/2026-12-01/#teachrsi">TeachRSI²：师导双环视觉关系学习</a> · 2026-12-01</li>
+<li><a href="../../updates/2026-12-01/#memrsi">MemRSI：递归策略脚手架共演</a> · 2026-12-01</li>
+<li><a href="../../updates/2026-12-01/#epga">EPGA：像素驱动开放世界策略学习</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-26/#sports-agent">Sports Agent：反馈驱动闭环自进化</a> · 2026-11-26</li>
 <li><a href="../../updates/2026-11-25/#habitats">Habitats：开放式智能体目标演化</a> · 2026-11-25</li>
 <li><a href="../../updates/2026-11-20/#sage-evolve-preview">Sage-Evolve-Preview：自适应观测驱动持续改进</a> · 2026-11-20</li>
@@ -401,6 +416,7 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
 </li>
 <li><strong>失败恢复训练</strong>：多轮RL的主要增益常是错误恢复而非单步知识；应把失败现场、恢复示范和续跑结果显式纳入训练。
 <ul>
+<li><a href="../../updates/2026-12-01/#item-214">失败成本：错误历史的持续代价</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-30/#repair-witnesses">Repair Witnesses：自举见证监督代码修复</a> · 2026-11-30</li>
 <li><a href="../../updates/2026-11-26/#splice">SPLICE：学习者条件选项拼接</a> · 2026-11-26</li>
 <li><a href="../../updates/2026-11-17/#deloop">DeLoop：重复动作自监督脱环</a> · 2026-11-17</li>
@@ -412,15 +428,19 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
 <li><a href="../../updates/2026-11-04/#reterm-code-agent">ReTerm：让Code Agent从失败恢复中递归自我改进</a> · 2026-11-04</li>
 </ul>
 </li>
-<li><strong>预算混合训练</strong>：长程或跨域策略要混合交互预算与渐进式rollout范围，并按领域和掌握程度配额梯度与探索样本；单一预算或强域主导会损害部署稳健性。
+<li><strong>会话预算混合</strong>：长程或跨域策略要混合交互预算、渐进式rollout范围与无重置连续会话，并按领域和掌握度配额样本；只在重置单题上训练会忽略经验复用与干扰控制。
 <ul>
+<li><a href="../../updates/2026-12-01/#no-reset">No Reset：无重置序列强化学习</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-26/#maco-rl">Maco-RL：配额调度与三缓冲采样</a> · 2026-11-26</li>
 <li><a href="../../updates/2026-11-05/#llm-3">多轮强化学习究竟提升了 LLM 智能体的什么能力？</a> · 2026-11-05</li>
 <li><a href="../../updates/2026-10-30/#gui-rollout">GUI 智能体的高效自适应训练：学习位置与 rollout 范围联合优化</a> · 2026-10-30</li>
 </ul>
 </li>
-<li><strong>在策略经验蒸馏</strong>：蒸馏应在学生实际访问的状态上，以执行证据校准动作或自然语言监督，并确保轨迹只依赖部署可见信息；无需复制隐藏思维链，逐词拟合教师反而会掩盖退化。
+<li><strong>在策略经验蒸馏</strong>：蒸馏应在学生实际访问的状态上，以执行证据和下游进展校准监督强度，并只依赖部署可见信息；无需复制隐藏思维链，缺失推理可由历史与目标动作反推。
 <ul>
+<li><a href="../../updates/2026-12-01/#lookaheadopd">LookAheadOPD：进度引导式在策略蒸馏</a> · 2026-12-01</li>
+<li><a href="../../updates/2026-12-01/#h-search">H-Search：状态化搜索与决策训练</a> · 2026-12-01</li>
+<li><a href="../../updates/2026-12-01/#cot-factory">CoT-Factory：动作条件式思维链补全</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-30/#oear">OEAR：在策略经验蒸馏</a> · 2026-11-30</li>
 <li><a href="../../updates/2026-11-26/#cot-proxy">CoT-Proxy：跨格式长程策略蒸馏</a> · 2026-11-26</li>
 <li><a href="../../updates/2026-11-26/#care-opd">CARE-OPD：覆盖采集与证据回放</a> · 2026-11-26</li>
@@ -456,8 +476,12 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
 <li><a href="../../updates/2026-10-29/#workfactory">WorkFactory：将职业意图转化为可执行任务以规模化训练智能体</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>递归更新审计</strong>：每轮更新前后应审计能力骤降、表征多样性、验证器盲区及训练—执行错位；异常时由专门化监督验证并回滚或收缩更新，按不确定性调组规模。
+<li><strong>递归更新审计</strong>：每轮更新前后应以隔离考试审计真实迁移、能力骤降、表征多样性、验证器盲区及训练—执行错位；优先复核会改变优势信号的错误，异常时回滚或收缩更新。
 <ul>
+<li><a href="../../updates/2026-12-01/#sampler-replay">Sampler Replay：采样器状态重放</a> · 2026-12-01</li>
+<li><a href="../../updates/2026-12-01/#rfpo">RFPO：无比率稳健策略优化</a> · 2026-12-01</li>
+<li><a href="../../updates/2026-12-01/#item-72">可执行环境持续学习：执行验证式技能积累</a> · 2026-12-01</li>
+<li><a href="../../updates/2026-12-01/#item-175">优势变化查询：按学习信号筛查错误</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#agenticrl-bench">AgenticRL-Bench：真实事故式强化学习评测</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-28/#autorl">AutoRL：多智能体自治强化学习</a> · 2026-11-28</li>
 <li><a href="../../updates/2026-11-26/#u-statistics-powered-llm-reasoning">U-Statistics-Powered LLM Reasoning：悲观估计自适应组规模</a> · 2026-11-26</li>
@@ -496,6 +520,8 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
 </li>
 <li><strong>部署经验飞轮</strong>：将真实执行与用户反馈按后续轨迹增益及对当前优化的边际贡献策展，经技能验证、修复和分阶段再训练形成飞轮；仅内化验证通过且梯度方向有益的经验。
 <ul>
+<li><a href="../../updates/2026-12-01/#sleep-time-training">Sleep-Time Training：睡眠期经验内化</a> · 2026-12-01</li>
+<li><a href="../../updates/2026-12-01/#g-skill">G-Skill：图驱动技能演化</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-30/#sre">SRE：单反馈锚定探索</a> · 2026-11-30</li>
 <li><a href="../../updates/2026-11-26/#vsft">vSFT：语言监督式测试时调优</a> · 2026-11-26</li>
 <li><a href="../../updates/2026-11-25/#e2l">E2L：梯度对齐经验演化</a> · 2026-11-25</li>
@@ -513,7 +539,7 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-11-24/adapt 2026-11-24/agrimanager 2026-11-24/duopra 2026-11-24/stride 2026-11-24/tool-to-self 2026-11-25/avalon-m1 2026-11-25/cgsi 2026-11-25/co-graft 2026-11-25/e2l 2026-11-25/epro 2026-11-25/fgl 2026-11-25/habitats 2026-11-25/harness-rehearsal 2026-11-25/item-20 2026-11-25/item-63 2026-11-25/jko-grpo-wasserstein 2026-11-25/mspo 2026-11-25/online-environment-repair 2026-11-25/refocus 2026-11-25/rlvb 2026-11-25/swe-gym-verified 2026-11-25/vade 2026-11-26/care-opd 2026-11-26/cf-reward 2026-11-26/cot-proxy 2026-11-26/feast 2026-11-26/maco-rl 2026-11-26/prior 2026-11-26/prove 2026-11-26/splice 2026-11-26/sports-agent 2026-11-26/u-statistics-powered-llm-reasoning 2026-11-26/vsft 2026-11-28/autorl 2026-11-28/dfpo 2026-11-28/gremlin 2026-11-28/ooas 2026-11-30/item-31 2026-11-30/oear 2026-11-30/repair-witnesses 2026-11-30/sre 2026-12-01/agenticrl-bench -->
+<!-- experience-seen: 2026-11-24/adapt 2026-11-24/agrimanager 2026-11-24/duopra 2026-11-24/stride 2026-11-24/tool-to-self 2026-11-25/avalon-m1 2026-11-25/cgsi 2026-11-25/co-graft 2026-11-25/e2l 2026-11-25/epro 2026-11-25/fgl 2026-11-25/habitats 2026-11-25/harness-rehearsal 2026-11-25/item-20 2026-11-25/item-63 2026-11-25/jko-grpo-wasserstein 2026-11-25/mspo 2026-11-25/online-environment-repair 2026-11-25/refocus 2026-11-25/rlvb 2026-11-25/swe-gym-verified 2026-11-25/vade 2026-11-26/care-opd 2026-11-26/cf-reward 2026-11-26/cot-proxy 2026-11-26/feast 2026-11-26/maco-rl 2026-11-26/prior 2026-11-26/prove 2026-11-26/splice 2026-11-26/sports-agent 2026-11-26/u-statistics-powered-llm-reasoning 2026-11-26/vsft 2026-11-28/autorl 2026-11-28/dfpo 2026-11-28/gremlin 2026-11-28/ooas 2026-11-30/item-31 2026-11-30/oear 2026-11-30/repair-witnesses 2026-11-30/sre 2026-12-01/agenticrl-bench 2026-12-01/atpo 2026-12-01/behaviorpilot 2026-12-01/cot-factory 2026-12-01/envopt 2026-12-01/epga 2026-12-01/frontiersd 2026-12-01/g-skill 2026-12-01/h-search 2026-12-01/item-175 2026-12-01/item-214 2026-12-01/item-72 2026-12-01/lookaheadopd 2026-12-01/memrsi 2026-12-01/mira 2026-12-01/no-reset 2026-12-01/origent 2026-12-01/procap 2026-12-01/rfpo 2026-12-01/sampler-replay 2026-12-01/seed-evolve-x 2026-12-01/signed-rl-environments 2026-12-01/sleep-time-training 2026-12-01/stateforge 2026-12-01/suffice 2026-12-01/teachrsi 2026-12-01/tensororbit 2026-12-01/venture -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>

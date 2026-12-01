@@ -16,8 +16,8 @@
   <meta itemprop="description" content="GeneralizeEvolve 研究方向：自进化中的泛化——自进化带来的提升能否跨任务、跨分布迁移而非基准过拟合，以及测试时学习与持续学习如何不遗忘。
 研究范畴 自进化中的泛化（generalization in self-evolution）追问一个核心问题：模型 / Agent 通过自迭代获得的能力，究竟是真实的能力扩展，还是对训练分布与评测基准的记忆与过拟合。本方向涵盖：SFT 与 RL 后训练的泛化差异（“SFT 记忆、RL 泛化”）、RLVR 是否扩展了基座模型的推理边界、在线 RL 为何遗忘更少、无外部奖励的自信号学习（Intuitor 类）、测试时训练与自适应（TTT、SEAL 自生成微调数据）、测试时记忆与长上下文架构（Titans）、持续学习与灾难性遗忘、弱到强泛化，以及 ARC-AGI 类强调流体智能而非知识回忆的评测。社区关注的核心问题包括：如何在自进化闭环中设计分布外（OOD）与组合泛化的检验、如何区分&#34;学到的算法&#34;与&#34;记住的模式&#34;（grokking 现象）、持续自进化下能力增益与遗忘的权衡，以及测试时计算与测试时学习在多大程度上能替代参数规模。">
   <meta itemprop="datePublished" content="2026-10-18T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-01T17:04:39+08:00">
-  <meta itemprop="wordCount" content="4721">
+  <meta itemprop="dateModified" content="2026-12-01T17:31:30+08:00">
+  <meta itemprop="wordCount" content="5030">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/generalizeevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="GeneralizeEvolve">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-18T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-01T17:04:39+08:00">
+    <meta property="article:modified_time" content="2026-12-01T17:31:30+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/generalizeevolve\/"
-    },"genre": "research","wordcount":  4721 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/generalizeevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-01T17:04:39+08:00","publisher": {
+    },"genre": "research","wordcount":  5030 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/generalizeevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-01T17:31:30+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -274,8 +274,9 @@
 <h2 id="研究经验">研究经验</h2>
 <!-- research-experience:start｜随日报整备自动更新：每条经验是面向整个研究社区的洞察或方法论，后附支撑它的具体工作。可人工修订，下次自动更新会在此基础上增量合并 -->
 <ol>
-<li><strong>持续学习四维评测</strong>：持续学习不能只看末轮均值；应分时测行为与表征，并沿适应过程评估可塑性、保持、干扰和迁移，用域外任务及不同读出区分真遗忘与暂时错配。
+<li><strong>持续学习四维评测</strong>：持续学习不能只看末轮均值；应分时测行为与表征，沿过程评估可塑性、保持、干扰和迁移，并用充足样本、顺序互换、域外任务及多读出区分真遗忘与错配。
 <ul>
+<li><a href="../../updates/2026-12-01/#resolution-blind-spot">Resolution Blind Spot：代理评测盲区审计</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-28/#item-21">双时间尺度遗忘：行为快抑制、表征慢漂移</a> · 2026-11-28</li>
 <li><a href="../../updates/2026-11-25/#vla">预训练VLA持续学习：分布外遗忘诊断</a> · 2026-11-25</li>
 <li><a href="../../updates/2026-11-25/#item-109">三接口持续学习诊断</a> · 2026-11-25</li>
@@ -288,6 +289,9 @@
 </li>
 <li><strong>经验保留不等于迁移</strong>：经验能解题不等于可迁移或适合训练；应以重置、未见任务及对当前优化的边际贡献筛选，并回测旧任务终局质量。
 <ul>
+<li><a href="../../updates/2026-12-01/#item-72">可执行环境持续学习：执行验证式技能积累</a> · 2026-12-01</li>
+<li><a href="../../updates/2026-12-01/#item-217">机器人学习迁移综述：双轴分类与证据分级</a> · 2026-12-01</li>
+<li><a href="../../updates/2026-12-01/#item-125">跨任务共享动作修正</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-30/#it-rft">IT-RFT：推理时弱到强蒸馏</a> · 2026-11-30</li>
 <li><a href="../../updates/2026-11-25/#stun-bench">STUN-Bench：真未见工具路由评测</a> · 2026-11-25</li>
 <li><a href="../../updates/2026-11-25/#e2l">E2L：梯度对齐经验演化</a> · 2026-11-25</li>
@@ -300,8 +304,10 @@
 <li><a href="../../updates/2026-11-06/#continual-autoresearch">Continual AutoResearch：智能体能否跨任务持续学习</a> · 2026-11-06</li>
 </ul>
 </li>
-<li><strong>路由隔离任务干扰</strong>：任务规模扩大或域持续漂移时，按原型、任务簇或域归属路由隔离适配器、提示、记忆与在线统计，比共享状态连续更新更稳；独立模块仍须验证接口兼容性。
+<li><strong>路由隔离任务干扰</strong>：任务规模扩大或域漂移时，按原型、任务簇、域归属或在线可靠性路由隔离适配器、提示、记忆与统计，比共享状态更新更稳；须验接口兼容，并在不确定时回退基座。
 <ul>
+<li><a href="../../updates/2026-12-01/#dynamic-duos">Dynamic Duos：无标签可靠性动态门控</a> · 2026-12-01</li>
+<li><a href="../../updates/2026-12-01/#crest">CREST：共享子空间流路由</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-28/#dose">DOSE：概率域推断加权适应</a> · 2026-11-28</li>
 <li><a href="../../updates/2026-11-28/#adaptrouter">AdaptRouter：演化任务自适应路由</a> · 2026-11-28</li>
 <li><a href="../../updates/2026-11-25/#item-105">独立蒸馏记忆检索策略</a> · 2026-11-25</li>
@@ -314,8 +320,11 @@
 <li><a href="../../updates/2026-10-29/#callm">CaLLM：基于非参数适配器路由的持续适应</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>更新前控险后巩固</strong>：持续更新前先界定行为变化及覆盖风险，更新中以增益—保留联合选参并约束参数几何，更新后用教师或回放巩固；晋升须验收域外累积能力。
+<li><strong>更新前控险后巩固</strong>：持续更新前先界定行为变化及覆盖风险，更新中以增益—保留联合选参并约束参数与激活几何，更新后用教师或回放巩固；晋升须验收域外累积能力。
 <ul>
+<li><a href="../../updates/2026-12-01/#retention-probe">RETENTION PROBE：后训练鲁棒性的几何选择性</a> · 2026-12-01</li>
+<li><a href="../../updates/2026-12-01/#macr">MACR：能力保持式世界模型适配</a> · 2026-12-01</li>
+<li><a href="../../updates/2026-12-01/#kunekune">kunekune：曲率匹配保持塑性</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-30/#endogenous-forgetting">Endogenous Forgetting：成功轨迹回放抑制遗忘</a> · 2026-11-30</li>
 <li><a href="../../updates/2026-11-28/#rsi-2026">RSI 2026：自我进化效果验证</a> · 2026-11-28</li>
 <li><a href="../../updates/2026-11-26/#item-34">增益保留联合调参</a> · 2026-11-26</li>
@@ -331,8 +340,9 @@
 <li><a href="../../updates/2026-10-30/#google">Google 为大模型引入「睡眠」机制，缓解灾难性遗忘</a> · 2026-10-30</li>
 </ul>
 </li>
-<li><strong>选择性测试时适应</strong>：测试时更新须筛查样本、伪标签及会话历史的可靠性与恶意操纵，并核验代理目标对齐最终指标；优先用可控监督，在收益或安全性转负前停止。
+<li><strong>选择性测试时适应</strong>：测试时更新须筛查样本、伪标签及历史可靠性，显式维护类别对应与判别间隔，并核验代理目标；优先可控监督，在收益或安全转负前停止。
 <ul>
+<li><a href="../../updates/2026-12-01/#classrest">ClassReST：空间令牌类别恢复</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-25/#p-tap">P-TAP：会话适配器渐进投毒</a> · 2026-11-25</li>
 <li><a href="../../updates/2026-11-24/#rottt">RoTTT：旋转监督式测试时训练</a> · 2026-11-24</li>
 <li><a href="../../updates/2026-11-19/#normal-only-tta">Normal-Only TTA：正常更新不保证检测增益</a> · 2026-11-19</li>
@@ -349,6 +359,7 @@
 </li>
 <li><strong>相关记忆选择修订</strong>：在线记忆应按任务状态、效用及误差复现性决定写入层级、强度和持久性，并用结果或反事实修订；诊断须绑定失效阶段并转为动作纠正，且管理版本、期限与衰减。
 <ul>
+<li><a href="../../updates/2026-12-01/#epga">EPGA：像素驱动开放世界策略学习</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-30/#finder">FINDER：分阶段诊断修复经验</a> · 2026-11-30</li>
 <li><a href="../../updates/2026-11-28/#sft-jepa">sft-JEPA：快慢分治测试时训练</a> · 2026-11-28</li>
 <li><a href="../../updates/2026-11-25/#xmind">XMind：跨记忆反事实复核</a> · 2026-11-25</li>
@@ -376,16 +387,19 @@
 <li><a href="../../updates/2026-11-06/#resi-math">ReSI-Math：探索可恢复能力边界以高效提升数学推理</a> · 2026-11-06</li>
 </ul>
 </li>
-<li><strong>同时报告采样曲线</strong>：RLVR提升pass@1可能伴随覆盖坍缩和pass@k反转；应报告完整采样曲线，并用难度自适应正则或周期重置KL参考策略保持覆盖。
+<li><strong>同时报告采样曲线</strong>：RLVR提升pass@1可能伴随覆盖坍缩和pass@k反转；应报告完整采样曲线，并用适当评分、难度自适应正则或周期重置KL参考策略保持覆盖。
 <ul>
+<li><a href="../../updates/2026-12-01/#beyond-sharpening">Beyond Sharpening：适当评分策略优化</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-12/#item-64">后训练策略优化理论：覆盖坍缩与参考策略重置</a> · 2026-11-12</li>
 <li><a href="../../updates/2026-11-06/#kappo-llm">KAPPO：控制 LLM 后训练中的策略锐化</a> · 2026-11-06</li>
 <li><a href="../../updates/2026-10-30/#rlvr-pass-1-pass-k">RLVR 无免费午餐：pass@1 提升必付出 pass@k 代价</a> · 2026-10-30</li>
 </ul>
 </li>
-<li><strong>核验推理机制泛化</strong>：高分可能来自数据污染、验证器暴露、文本捷径或检索复用；应用污染校正、标准盲化、过程证据核验、模态消融和难度外推确认迁移机制。
+<li><strong>核验推理机制泛化</strong>：高分可能来自数据污染、验证器暴露、文本捷径、检索复用或解除输出障碍；应用污染校正、标准盲化、过程核验、模态消融、解码可达性和难度外推确认机制迁移。
 <ul>
+<li><a href="../../updates/2026-12-01/#wsp">WSP：无梯度权重编辑</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#rsi">RSI年度清单：自改进真实性验证</a> · 2026-12-01</li>
+<li><a href="../../updates/2026-12-01/#beyond-reach-test">Beyond-Reach Test：解码可达性审计</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-30/#llm-aad">LLM-AAD：随机平移消除中心偏置</a> · 2026-11-30</li>
 <li><a href="../../updates/2026-11-26/#vfr">VFR：验证式失败驱动修复</a> · 2026-11-26</li>
 <li><a href="../../updates/2026-11-25/#item-63">多玩家社交游戏：可验证社会智能训练</a> · 2026-11-25</li>
@@ -400,6 +414,7 @@
 </li>
 <li><strong>后训练泛化看数据</strong>：“SFT记忆、RL泛化”并非定律；对齐预算后，数据来源、规模、解法与输出结构及评判器类别偏差更关键，窄域优化还须回放未奖励能力。
 <ul>
+<li><a href="../../updates/2026-12-01/#item-136">不可约监督驱动组合泛化</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-26/#prior">PRIOR：调用前推理保留工具能力</a> · 2026-11-26</li>
 <li><a href="../../updates/2026-11-26/#irtiqa">IRTIQA：自进化跨语言迁移评测</a> · 2026-11-26</li>
 <li><a href="../../updates/2026-11-23/#item-53">强化学习解耦推理形式与功能</a> · 2026-11-23</li>
@@ -439,6 +454,7 @@
 </li>
 <li><strong>增益归因控制成本</strong>：开发集增益应扣除选择噪声及额外交互、词元、时延与能耗，并区分加速收敛和提高上限；高分近饱和时优先比较单位任务成本。
 <ul>
+<li><a href="../../updates/2026-12-01/#measure-then-revise">Measure Then Revise：实测修订预算路由</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-25/#sleep">Sleep：循环前向提升上下文适应</a> · 2026-11-25</li>
 <li><a href="../../updates/2026-11-25/#gemini-4-neon">Gemini 4 Neon：低成本高分推理</a> · 2026-11-25</li>
 <li><a href="../../updates/2026-11-21/#gemini-4-hydrogen-token">Gemini 4 Hydrogen：半量Token高分推理</a> · 2026-11-21</li>
@@ -461,7 +477,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-11-24/agrimanager 2026-11-24/rdqa 2026-11-24/rlm-27b 2026-11-24/rottt 2026-11-25/autoseco 2026-11-25/cspd 2026-11-25/e2l 2026-11-25/gemini-4-neon 2026-11-25/grokking 2026-11-25/instructreplay 2026-11-25/item-105 2026-11-25/item-109 2026-11-25/item-63 2026-11-25/p-tap 2026-11-25/sleep 2026-11-25/stun-bench 2026-11-25/vla 2026-11-25/wasp 2026-11-25/xmind 2026-11-26/grokking 2026-11-26/irtiqa 2026-11-26/item-34 2026-11-26/omniact 2026-11-26/prior 2026-11-26/shift-adapter 2026-11-26/transharness 2026-11-26/vfr 2026-11-27/i2vt 2026-11-28/adaptrouter 2026-11-28/dose 2026-11-28/item-21 2026-11-28/rsi-2026 2026-11-28/sft-jepa 2026-11-30/endogenous-forgetting 2026-11-30/finder 2026-11-30/it-rft 2026-11-30/llm-aad 2026-11-30/sre 2026-12-01/rsi -->
+<!-- experience-seen: 2026-11-24/agrimanager 2026-11-24/rdqa 2026-11-24/rlm-27b 2026-11-24/rottt 2026-11-25/autoseco 2026-11-25/cspd 2026-11-25/e2l 2026-11-25/gemini-4-neon 2026-11-25/grokking 2026-11-25/instructreplay 2026-11-25/item-105 2026-11-25/item-109 2026-11-25/item-63 2026-11-25/p-tap 2026-11-25/sleep 2026-11-25/stun-bench 2026-11-25/vla 2026-11-25/wasp 2026-11-25/xmind 2026-11-26/grokking 2026-11-26/irtiqa 2026-11-26/item-34 2026-11-26/omniact 2026-11-26/prior 2026-11-26/shift-adapter 2026-11-26/transharness 2026-11-26/vfr 2026-11-27/i2vt 2026-11-28/adaptrouter 2026-11-28/dose 2026-11-28/item-21 2026-11-28/rsi-2026 2026-11-28/sft-jepa 2026-11-30/endogenous-forgetting 2026-11-30/finder 2026-11-30/it-rft 2026-11-30/llm-aad 2026-11-30/sre 2026-12-01/beyond-reach-test 2026-12-01/beyond-sharpening 2026-12-01/classrest 2026-12-01/crest 2026-12-01/dynamic-duos 2026-12-01/epga 2026-12-01/item-125 2026-12-01/item-136 2026-12-01/item-217 2026-12-01/item-72 2026-12-01/kunekune 2026-12-01/macr 2026-12-01/measure-then-revise 2026-12-01/resolution-blind-spot 2026-12-01/retention-probe 2026-12-01/rsi 2026-12-01/train-once-transfer-where 2026-12-01/when-less-memory-helps 2026-12-01/wsp -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>

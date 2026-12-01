@@ -16,8 +16,8 @@
   <meta itemprop="description" content="PersonalEvolve 研究方向：个性化 AI 的自主进化——为单个用户定制的模型 / Agent 依据个人数据与交互持续自我改进，而非依赖全网反馈的统一进化。
 研究范畴 个性化自进化（personalized self-evolution）研究&#34;为一个人服务的 AI&#34;如何自主变强：系统从单个用户的对话、偏好、示范、纠正与行为轨迹中学习，把经验沉淀为长期记忆、用户画像、个性化技能与参数适配，使模型对齐的粒度从&#34;全人类平均偏好&#34;下沉到&#34;这一个用户&#34;。本方向涵盖：个人 Agent 的长期记忆与画像进化、用户行为轨迹转训练信号（行为监督、轨迹蒸馏）、个性化偏好学习与 RLHF 变体、从少量样本推断用户价值与个性（persona / value inference）、用户级技能归纳与复用、个性化与通用能力的权衡（catastrophic personalization）、以及个性化带来的过拟合、谄媚、隐私与越权边界。社区关注的核心问题包括：如何在不污染通用能力的前提下做用户级适配、个人数据稀缺且含噪时如何稳健学习、个性化的长期效应如何度量、以及&#34;懂你&#34;与&#34;讨好你&#34;“替你决定&#34;之间的边界。">
   <meta itemprop="datePublished" content="2026-10-18T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-11-30T11:49:45+08:00">
-  <meta itemprop="wordCount" content="3537">
+  <meta itemprop="dateModified" content="2026-12-01T17:31:30+08:00">
+  <meta itemprop="wordCount" content="3687">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/personalevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="PersonalEvolve">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-18T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-11-30T11:49:45+08:00">
+    <meta property="article:modified_time" content="2026-12-01T17:31:30+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/personalevolve\/"
-    },"genre": "research","wordcount":  3537 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/personalevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-11-30T11:49:45+08:00","publisher": {
+    },"genre": "research","wordcount":  3687 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/personalevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-01T17:31:30+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -276,8 +276,9 @@
 <h2 id="研究经验">研究经验</h2>
 <!-- research-experience:start｜随日报整备自动更新：每条经验是面向整个研究社区的洞察或方法论，后附支撑它的具体工作。可人工修订，下次自动更新会在此基础上增量合并 -->
 <ol>
-<li><strong>可迁移演化画像</strong>：长期画像不要压成静态事实或绑定某代模型；应由用户掌控关系层，显式记录关系、时间、偏好转变及策略效果，并分离变更检测和内容修复。
+<li><strong>可迁移演化画像</strong>：长期画像不要压成静态事实或绑定某代模型；应由用户掌控关系层，与智能体策略记忆分离共演，并显式记录关系、时间、偏好转变及策略效果，分开检测与修复变更。
 <ul>
+<li><a href="../../updates/2026-12-01/#prism">PRISM：个性化双记忆自进化</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-28/#merit">MERIT：经验引导的个性化说服记忆</a> · 2026-11-28</li>
 <li><a href="../../updates/2026-11-20/#habitusmem">HabitusMem：信念式动态偏好记忆</a> · 2026-11-20</li>
 <li><a href="../../updates/2026-11-19/#item-1">认知共生体：关系可迁移的终身增强</a> · 2026-11-19</li>
@@ -302,8 +303,9 @@
 <li><a href="../../updates/2026-10-29/#habit-bench">HABIT-Bench：评估智能体从长期弱证据中归纳用户习惯</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>证据保真记忆</strong>：长期记忆应保留事实的局部语境与原始证据，并按实体、事件、情感、时间等视图组织；先优化记忆构建边界，再按查询动态分配检索预算与语义轴。
+<li><strong>证据保真记忆</strong>：长期记忆应保留局部语境与原始证据，并按实体、事件、情感、时间等视图组织；容量受限时按权限、错误代价和工作流影响决定留存，再按查询动态分配检索预算。
 <ul>
+<li><a href="../../updates/2026-12-01/#situated-memory">Situated Memory：情境价值驱动的记忆留存</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-28/#contextfact">ContextFact：事实上下文记忆</a> · 2026-11-28</li>
 <li><a href="../../updates/2026-11-26/#procedure-memory">Procedure Memory：情节驱动的程序记忆</a> · 2026-11-26</li>
 <li><a href="../../updates/2026-11-20/#stark">STARK：事件作边的双图记忆</a> · 2026-11-20</li>
@@ -313,8 +315,9 @@
 <li><a href="../../updates/2026-10-29/#etamem">ETAMem：面向长期对话智能体的异构记忆解耦与对齐</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>历史自监督</strong>：无标注历史与运行轨迹应转成带证据问答或可迁移中间经验，而非单一奖励；终局反馈再拆为逐步、逐用户信用，先优化记忆链路，再谨慎蒸馏进策略。
+<li><strong>历史自监督</strong>：无标注或失败轨迹应经环境验证，转成带证据问答、局部修复对比或可迁移经验，而非单一奖励。终局反馈应拆为逐步、逐用户信用，先优化记忆再谨慎蒸馏。
 <ul>
+<li><a href="../../updates/2026-12-01/#sleep-time-training">Sleep-Time Training：睡眠期经验内化</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-30/#oear">OEAR：在策略经验蒸馏</a> · 2026-11-30</li>
 <li><a href="../../updates/2026-11-12/#pmr">PMR：面向用户个性化记忆更新的细粒度信用分配</a> · 2026-11-12</li>
 <li><a href="../../updates/2026-10-30/#memsteer">MemSteer：从用户历史生成监督信号以优化智能体记忆</a> · 2026-10-30</li>
@@ -331,8 +334,9 @@
 <li><a href="../../updates/2026-11-12/#decision-context">Decision Context：智能体持久化行为学习</a> · 2026-11-12</li>
 </ul>
 </li>
-<li><strong>有界递归改进</strong>：自我改进应限定可修改组件，用失败轨迹修补记忆与脚手架；候选更新须经独立或跨模型回归测试，失败默认拒绝并可回滚。
+<li><strong>有界递归改进</strong>：自我改进应限定可修改组件，并让记忆策略与训练脚手架针对新失效模式共演；候选更新须经独立或跨模型回归测试，失败默认拒绝并可回滚。
 <ul>
+<li><a href="../../updates/2026-12-01/#memrsi">MemRSI：递归策略脚手架共演</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-19/#safe-personal-rsi">Safe Personal RSI：回滚修复式安全更新</a> · 2026-11-19</li>
 <li><a href="../../updates/2026-11-08/#item-53">长程角色扮演对话的递归自我改进</a> · 2026-11-08</li>
 <li><a href="../../updates/2026-11-05/#reglos">Reglos：递归自我改进的自演化个人记忆智能体</a> · 2026-11-05</li>
@@ -363,8 +367,9 @@
 <li><a href="../../updates/2026-11-05/#processprefbench">ProcessPrefBench：个体过程偏好的跨任务迁移评测</a> · 2026-11-05</li>
 </ul>
 </li>
-<li><strong>轻量适配优先</strong>：单用户数据少时先用偏好方向、规则、技能或共享生成的脚手架；流式参数更新可由紧凑状态生成，但仅在预注册曲线稳定胜过简单基线后采用。
+<li><strong>轻量适配优先</strong>：单用户数据少时先用随任务状态动态注入的偏好、规则、技能或脚手架；流式参数更新可由紧凑状态生成，但仅在预注册曲线稳定胜过简单基线后采用。
 <ul>
+<li><a href="../../updates/2026-12-01/#autopersona">AutoPersona：持续个性化注入</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-25/#wasp">WASP：流式权重个性化</a> · 2026-11-25</li>
 <li><a href="../../updates/2026-11-24/#hyperharness">HyperHarness：历史驱动的个性化脚手架生成</a> · 2026-11-24</li>
 <li><a href="../../updates/2026-11-18/#train-after-you-measure">Train After You Measure：预注册个性化微调曲线</a> · 2026-11-18</li>
@@ -379,8 +384,9 @@
 <li><a href="../../updates/2026-11-03/#wefair">WeFair：基于反馈保真度的短视频个性化查询改写</a> · 2026-11-03</li>
 </ul>
 </li>
-<li><strong>谱系化隐私治理</strong>：个人原始上下文优先端侧保留；跨用户只共享按范围分级提炼的经验，撤回时须沿谱系清除提示、技能与学习状态并验证不可再用。
+<li><strong>谱系化隐私治理</strong>：个人原始上下文优先端侧保留；跨用户只共享按范围分级提炼的经验，偏好协作应共享排序而非奖励值；撤回须沿谱系清除并验证不可再用。
 <ul>
+<li><a href="../../updates/2026-12-01/#btn">BTN²：近邻协作式测试时个性化</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-26/#p-fedskill">P-FedSkill：个性化联邦技能学习</a> · 2026-11-26</li>
 <li><a href="../../updates/2026-11-23/#item-45">跨载体隐私记忆治理</a> · 2026-11-23</li>
 <li><a href="../../updates/2026-11-12/#mixua">MixUA：面向多用户多智能体交互的多粒度记忆提取</a> · 2026-11-12</li>
@@ -398,7 +404,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-11-23/item-45 2026-11-24/ai-twin 2026-11-24/hyperharness 2026-11-25/wasp 2026-11-26/p-fedskill 2026-11-26/procedure-memory 2026-11-28/contextfact 2026-11-28/merit 2026-11-30/oear -->
+<!-- experience-seen: 2026-11-24/ai-twin 2026-11-24/hyperharness 2026-11-25/wasp 2026-11-26/p-fedskill 2026-11-26/procedure-memory 2026-11-28/contextfact 2026-11-28/merit 2026-11-30/oear 2026-12-01/autopersona 2026-12-01/btn 2026-12-01/memrsi 2026-12-01/prism 2026-12-01/situated-memory 2026-12-01/sleep-time-training -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>

@@ -13,8 +13,8 @@
   <meta itemprop="name" content="CacheEvolve">
   <meta itemprop="description" content="CacheEvolve 研究方向：缓存自进化——让推理记忆从&#34;随长度线性膨胀&#34;转向&#34;固定预算下自适应取舍&#34;，并自动学习记住什么、压缩什么、丢弃什么。">
   <meta itemprop="datePublished" content="2026-10-21T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-11-30T11:49:45+08:00">
-  <meta itemprop="wordCount" content="5040">
+  <meta itemprop="dateModified" content="2026-12-01T17:31:30+08:00">
+  <meta itemprop="wordCount" content="5503">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/cacheevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="CacheEvolve">
@@ -23,7 +23,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-21T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-11-30T11:49:45+08:00">
+    <meta property="article:modified_time" content="2026-12-01T17:31:30+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -42,8 +42,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/cacheevolve\/"
-    },"genre": "research","wordcount":  5040 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/cacheevolve\/","datePublished": "2026-10-21T00:00:00+08:00","dateModified": "2026-11-30T11:49:45+08:00","publisher": {
+    },"genre": "research","wordcount":  5503 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/cacheevolve\/","datePublished": "2026-10-21T00:00:00+08:00","dateModified": "2026-12-01T17:31:30+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -296,6 +296,7 @@
 </li>
 <li><strong>冗余表示与重建</strong>：免改基础权重时，优先利用跨层、低秩、K/V代数或数值编码冗余做重建或无损压缩；部署需核算带宽、通信、编解码与内核开销。
 <ul>
+<li><a href="../../updates/2026-12-01/#kvseal-kv">KVSeal：无损压缩常驻KV缓存</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-25/#loomkv-kv">LoomKV：无损KV缓存分层压缩</a> · 2026-11-25</li>
 <li><a href="../../updates/2026-11-19/#gemma-4-k-v-cache">Gemma 4 K=V Cache：重叠视图单份缓存</a> · 2026-11-19</li>
 <li><a href="../../updates/2026-11-14/#kvpath-transformer">KVPath：跨 Transformer 层连接键值表示</a> · 2026-11-14</li>
@@ -307,8 +308,11 @@
 <li><a href="../../updates/2026-11-05/#seed">SEED：浅层编码生成深层记忆</a> · 2026-11-05</li>
 </ul>
 </li>
-<li><strong>状态演化感知量化</strong>：缓存量化应沿状态演化轴校准，并按层、状态敏感度、未来影响与复用次数混精；循环状态仍需随机舍入。表示需直配内核，并用布局及完整历史恢复测试正确性。
+<li><strong>状态演化感知量化</strong>：缓存量化应沿状态演化轴校准，并按记忆类型、层、寿命、任务敏感度与未来影响混精；循环状态需保护长期误差方向并随机舍入，低精度注意力只精炼窄边际候选。
 <ul>
+<li><a href="../../updates/2026-12-01/#zenmargin-fp4">ZenMargin：边际精炼双肢FP4注意力</a> · 2026-12-01</li>
+<li><a href="../../updates/2026-12-01/#stepquant">STEPQuant：时空联合状态量化</a> · 2026-12-01</li>
+<li><a href="../../updates/2026-12-01/#item-110">联合记忆量化：KV缓存与循环状态协同分配</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-30/#zenattention">ZenAttention：量化缓存直算注意力</a> · 2026-11-30</li>
 <li><a href="../../updates/2026-11-25/#item-93">量化KV缓存维护：布局漂移与历史恢复</a> · 2026-11-25</li>
 <li><a href="../../updates/2026-11-25/#hopper-4-bit-kv">Hopper 4-bit KV解码：访存计算重叠</a> · 2026-11-25</li>
@@ -328,8 +332,10 @@
 <li><a href="../../updates/2026-10-30/#gdn">低比特 GDN 循环状态量化：全局梯度感知分配与纯写滑动窗口</a> · 2026-10-30</li>
 </ul>
 </li>
-<li><strong>分层检索验证</strong>：百万级上下文先以语义块、树或分页索引筛选，再按查询误差界验证并补漏；预算应按质量自适应，且审计子集交互而非只排单词元。
+<li><strong>分层检索验证</strong>：百万级上下文先以语义块、树或分页索引筛选，再按误差界验证补漏；分页分组与评分应协同学习，索引状态可跨实例池化，预算按质量自适应。
 <ul>
+<li><a href="../../updates/2026-12-01/#tesserakv-kv">TesseraKV：协同检索式KV分页</a> · 2026-12-01</li>
+<li><a href="../../updates/2026-12-01/#indexserve">IndexServe：索引器服务化解耦</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-25/#swapcert">SwapCert：稀疏注意力联合支持审计</a> · 2026-11-25</li>
 <li><a href="../../updates/2026-11-25/#nfa">NFA：近远分区稀疏检索</a> · 2026-11-25</li>
 <li><a href="../../updates/2026-11-24/#refinekv-kv">RefineKV：误差界驱动的KV缓存压缩</a> · 2026-11-24</li>
@@ -341,8 +347,13 @@
 <li><a href="../../updates/2026-11-06/#cisa">CISA：用分块索引稀疏注意力改造稠密注意力模型</a> · 2026-11-06</li>
 </ul>
 </li>
-<li><strong>自适应压缩决策</strong>：让模型按任务语义决定何时压缩、保留什么；用早期代理预选、中层评分和查询反馈纠错，并结合置信度、新颖性、时间衰减及现有记忆。
+<li><strong>自适应压缩决策</strong>：让模型按任务语义与请求风险决定何时压缩、保留什么；未来查询未知时，用代理查询、查询分布或共享注意力方向前瞻分配，并以反馈纠错，联合质量、字节与执行成本。
 <ul>
+<li><a href="../../updates/2026-12-01/#resque">ReSQue：代理查询式缓存压缩</a> · 2026-12-01</li>
+<li><a href="../../updates/2026-12-01/#ravel-kv">RAVEL-KV：请求级缓存压缩违例预测</a> · 2026-12-01</li>
+<li><a href="../../updates/2026-12-01/#pq-mem">PQ-MeM：伪查询引导前瞻记忆</a> · 2026-12-01</li>
+<li><a href="../../updates/2026-12-01/#fas-kv">FAS-KV：共享方向预测缓存价值</a> · 2026-12-01</li>
+<li><a href="../../updates/2026-12-01/#evicastkv">EviCastKV：查询条件式多模态缓存压缩</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-26/#ssa">SSA：上下文依赖记忆保留</a> · 2026-11-26</li>
 <li><a href="../../updates/2026-11-26/#item-87">模型自主上下文管理：按需压缩与缓存复用</a> · 2026-11-26</li>
 <li><a href="../../updates/2026-11-26/#fbq">FBQ：首词未来位置探针</a> · 2026-11-26</li>
@@ -355,13 +366,15 @@
 </li>
 <li><strong>淘汰门控防退化</strong>：可学习淘汰或摘要若只接冻结模型的延迟任务损失，易出现门控抵消或信用稀疏；应加稠密教师、归一化补偿、信息增量或局部续写一致性奖励。
 <ul>
+<li><a href="../../updates/2026-12-01/#suffice">SuffiCE：后缀兼容性稠密监督</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-25/#trusuco">TruSuCo：局部续写驱动的状态压缩</a> · 2026-11-25</li>
 <li><a href="../../updates/2026-11-12/#maxim">MaxIM：基于强化学习的最大信息增量摘要</a> · 2026-11-12</li>
 <li><a href="../../updates/2026-11-08/#kv-cache">KV Cache 淘汰的门控机制</a> · 2026-11-08</li>
 </ul>
 </li>
-<li><strong>层头稀疏配置</strong>：稀疏模式随层、头和生成阶段变化；应动态配置并以覆盖率修复失效头。相邻层、连续词元及草稿模型可复用目标候选，索引训练需覆盖部署位置跨度。
+<li><strong>层头稀疏配置</strong>：稀疏模式随层、头和生成阶段变化；应动态配置，以覆盖率修复失效头，并在高熵步骤刷新受污染缓存。候选可跨相邻层、连续词元和草稿模型复用。
 <ul>
+<li><a href="../../updates/2026-12-01/#sparserepairer-kv">SparseRepairer：熵触发KV刷新</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-26/#dfly2">DFly2：共享目标稀疏性的推测解码</a> · 2026-11-26</li>
 <li><a href="../../updates/2026-11-25/#item-150">位置跳跃蒸馏：短训长服稀疏索引</a> · 2026-11-25</li>
 <li><a href="../../updates/2026-11-23/#turnout">Turnout：自适应注意力切换</a> · 2026-11-23</li>
@@ -371,8 +384,9 @@
 <li><a href="../../updates/2026-11-05/#llm">无需重训练的大规模混合 LLM 长上下文解码加速</a> · 2026-11-05</li>
 </ul>
 </li>
-<li><strong>可恢复智能体检查点</strong>：长程智能体应分离紧凑可执行状态与可寻址原始证据，按查询、计划或工具依赖读取并保留溯源；评测任务续行与行为成本，而非摘要相似度。
+<li><strong>可恢复智能体检查点</strong>：长程智能体应分离紧凑可执行状态与可寻址证据，显式保留计划、既有决策及行动痕迹以维持续行意图；按依赖读取并保留溯源，评测任务续行与行为成本。
 <ul>
+<li><a href="../../updates/2026-12-01/#item-132">TC：保持元认知连续性的上下文压缩</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-25/#dmc-5">DMC-5：双模型缓存感知压缩</a> · 2026-11-25</li>
 <li><a href="../../updates/2026-11-24/#markovian-reasoning-llm">Markovian Reasoning LLM：结构化状态缓存压缩</a> · 2026-11-24</li>
 <li><a href="../../updates/2026-11-23/#contexture">Contexture：工具感知式上下文驱逐</a> · 2026-11-23</li>
@@ -401,8 +415,9 @@
 <li><a href="../../updates/2026-11-06/#arcbench">ARCBench：智能体上下文压缩后的规则遵循评测</a> · 2026-11-06</li>
 </ul>
 </li>
-<li><strong>非前缀复用修复</strong>：非前缀或失效KV存在位置和上下文不兼容；先做位置适配，或仅用于投机并精确验证，把重计算优先给答案承载块。
+<li><strong>非前缀复用修复</strong>：非前缀或失效KV有位置与上下文不兼容；共享位移优先离线校正，在线只重算答案承载块或用于投机后精确验证，并以完整请求完成效率评估。
 <ul>
+<li><a href="../../updates/2026-12-01/#pic">PIC重访：位移校正式缓存复用</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-16/#callo-kv">Callo：失效KV投机解码</a> · 2026-11-16</li>
 <li><a href="../../updates/2026-11-06/#kv-cache">非前缀 KV-Cache 复用中的修复预算分配</a> · 2026-11-06</li>
 <li><a href="../../updates/2026-11-03/#cacheweave-kv">CacheWeave：学习重计算的高效位置无关 KV 缓存</a> · 2026-11-03</li>
@@ -416,14 +431,18 @@
 <li><a href="../../updates/2026-11-06/#octopus-kv">Octopus：基于潜在 KV 分支的单模型多智能体强化学习框架</a> · 2026-11-06</li>
 </ul>
 </li>
-<li><strong>混合状态移交</strong>：混合架构的前缀复用或跨模型移交需联合处理全注意力KV、循环状态和卷积历史；在可预测交互边界生成检查点，可避免提示重放与预填充切分。
+<li><strong>混合状态移交</strong>：混合架构的复用或跨模型移交需联合处理全注意力KV、循环状态和卷积历史；在交互边界做检查点，并以相邻状态低秩链或共享锚点增量压缩，避免提示重放。
 <ul>
+<li><a href="../../updates/2026-12-01/#weave">WEAVE：原生状态增量压缩</a> · 2026-12-01</li>
+<li><a href="../../updates/2026-12-01/#prefixchain">PrefixChain：链式低秩前缀缓存</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-20/#frontierreplay">FrontierReplay：无切分精确前缀缓存</a> · 2026-11-20</li>
 <li><a href="../../updates/2026-11-08/#hst-llm">HST：混合线性注意力 LLM 的跨模型状态移交</a> · 2026-11-08</li>
 </ul>
 </li>
-<li><strong>快速权重在线学习</strong>：将循环快速权重视为在线学习器时，更新与传播需前缀对齐、归一化、选择性遗忘及非扩张约束；长距召回还需重复样本与上下文敏感损失定向激活。
+<li><strong>快速权重在线学习</strong>：将循环快权重视为在线学习器时，更新与传播需前缀对齐、归一化、内容门控、选择性遗忘及非扩张约束；遗忘率也可调控推理时长，长距召回需定向激活。
 <ul>
+<li><a href="../../updates/2026-12-01/#forget-faster-think-shorter">Forget Faster, Think Shorter：记忆衰减缩短推理</a> · 2026-12-01</li>
+<li><a href="../../updates/2026-12-01/#fast-weights-recurrent-transformer-kv">Fast Weights Recurrent Transformer：门控精炼固定KV记忆</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-28/#stable-gated-deltanet-2">Stable Gated DeltaNet-2：对称擦除稳定循环状态</a> · 2026-11-28</li>
 <li><a href="../../updates/2026-11-28/#item-23">定向监督激活线性注意力召回</a> · 2026-11-28</li>
 <li><a href="../../updates/2026-11-19/#toaster">Toaster：目标传播式非线性记忆</a> · 2026-11-19</li>
@@ -431,8 +450,9 @@
 <li><a href="../../updates/2026-11-02/#falcon">Falcon快速权重注意力实现持续学习</a> · 2026-11-02</li>
 </ul>
 </li>
-<li><strong>递归深度共享缓存</strong>：增加测试时计算深度时，可跨层、跨轮共享同组KV；训练应匹配共享拓扑并随机深度。推测解码的验证调度还应贴合缓存轮转，避免跨循环搬运。
+<li><strong>递归深度共享缓存</strong>：增加测试时计算深度时，可让同词元以共享潜变量或同组KV跨层、跨轮复用；训练应匹配共享拓扑并随机深度，验证调度贴合缓存轮转以免跨循环搬运。
 <ul>
+<li><a href="../../updates/2026-12-01/#tala-kv">TALA：共享词元潜变量压缩KV缓存</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-27/#molt-kv">MoLT：KV记忆式循环复用</a> · 2026-11-27</li>
 <li><a href="../../updates/2026-11-19/#loopcache-kv">LoopCache：置信更新与循环KV缓存</a> · 2026-11-19</li>
 <li><a href="../../updates/2026-11-17/#kv-replay">KV Replay：跨迭代缓存复用</a> · 2026-11-17</li>
@@ -440,7 +460,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-11-23/contexture 2026-11-23/lrsa 2026-11-23/memonce 2026-11-23/turnout 2026-11-24/declarative-attention 2026-11-24/dissparse-top-p 2026-11-24/markovian-reasoning-llm 2026-11-24/nohaircache 2026-11-24/refinekv-kv 2026-11-24/vaw 2026-11-25/dmc-5 2026-11-25/hopper-4-bit-kv 2026-11-25/integral-deltanet 2026-11-25/item-150 2026-11-25/item-93 2026-11-25/loomkv-kv 2026-11-25/motion-mamba-2-0 2026-11-25/nfa 2026-11-25/swapcert 2026-11-25/trusuco 2026-11-26/dfly2 2026-11-26/fbq 2026-11-26/item-87 2026-11-26/ssa 2026-11-26/swgdn 2026-11-27/molt-kv 2026-11-28/item-23 2026-11-28/stable-gated-deltanet-2 2026-11-28/yggdrasil 2026-11-30/zenattention -->
+<!-- experience-seen: 2026-11-24/declarative-attention 2026-11-24/dissparse-top-p 2026-11-24/markovian-reasoning-llm 2026-11-24/nohaircache 2026-11-24/refinekv-kv 2026-11-24/vaw 2026-11-25/dmc-5 2026-11-25/hopper-4-bit-kv 2026-11-25/integral-deltanet 2026-11-25/item-150 2026-11-25/item-93 2026-11-25/loomkv-kv 2026-11-25/motion-mamba-2-0 2026-11-25/nfa 2026-11-25/swapcert 2026-11-25/trusuco 2026-11-26/dfly2 2026-11-26/fbq 2026-11-26/item-87 2026-11-26/ssa 2026-11-26/swgdn 2026-11-27/molt-kv 2026-11-28/item-23 2026-11-28/stable-gated-deltanet-2 2026-11-28/yggdrasil 2026-11-30/zenattention 2026-12-01/evicastkv 2026-12-01/fas-kv 2026-12-01/fast-weights-recurrent-transformer-kv 2026-12-01/forget-faster-think-shorter 2026-12-01/indexserve 2026-12-01/item-110 2026-12-01/item-132 2026-12-01/item-162 2026-12-01/kvseal-kv 2026-12-01/millie-2 2026-12-01/olmicro 2026-12-01/pic 2026-12-01/pq-mem 2026-12-01/prefixchain 2026-12-01/ravel-kv 2026-12-01/resque 2026-12-01/sparserepairer-kv 2026-12-01/stepquant 2026-12-01/stiefel-tucker-memory 2026-12-01/suffice 2026-12-01/tala-kv 2026-12-01/tesserakv-kv 2026-12-01/weave 2026-12-01/when-less-memory-helps 2026-12-01/zenmargin-fp4 -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
