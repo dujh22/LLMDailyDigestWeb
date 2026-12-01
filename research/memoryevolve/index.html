@@ -16,8 +16,8 @@
   <meta itemprop="description" content="MemoryEvolve 研究方向：记忆自进化——让智能体自主构建、组织、巩固并持续演化长期记忆。
 研究范畴 记忆自进化（memory self-evolution）以&#34;记忆&#34;为核心驱动，让模型 / 智能体在交互与任务执行中自主完成记忆的写入、检索、压缩、巩固、遗忘与重组，从而突破上下文窗口限制、支撑长周期任务与持续学习。本方向涵盖：智能体长期记忆架构（分层记忆 / 记忆操作系统）、情景记忆与语义记忆的组织与索引（含时序知识图谱）、记忆巩固与反思（reflection / consolidation）、参数化记忆与非参数化记忆的协同、记忆驱动的经验复用与技能沉淀。社区关注的核心问题包括：记忆的写入 / 淘汰策略如何自动学习而非人工规则、长期记忆如何抗噪声与防止错误记忆累积、记忆检索与推理如何深度耦合、多智能体 / 多会话间记忆如何共享与隔离，以及如何评测记忆系统在长周期任务上的真实收益。">
   <meta itemprop="datePublished" content="2026-08-30T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-01T17:31:30+08:00">
-  <meta itemprop="wordCount" content="9504">
+  <meta itemprop="dateModified" content="2026-12-01T18:06:39+08:00">
+  <meta itemprop="wordCount" content="9638">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/memoryevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="MemoryEvolve">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-08-30T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-01T17:31:30+08:00">
+    <meta property="article:modified_time" content="2026-12-01T18:06:39+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/memoryevolve\/"
-    },"genre": "research","wordcount":  9504 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/memoryevolve\/","datePublished": "2026-08-30T00:00:00+08:00","dateModified": "2026-12-01T17:31:30+08:00","publisher": {
+    },"genre": "research","wordcount":  9638 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/memoryevolve\/","datePublished": "2026-08-30T00:00:00+08:00","dateModified": "2026-12-01T18:06:39+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -273,8 +273,9 @@
 <h2 id="研究经验">研究经验</h2>
 <!-- research-experience:start｜随日报整备自动更新：每条经验是面向整个研究社区的洞察或方法论，后附支撑它的具体工作。可人工修订，下次自动更新会在此基础上增量合并 -->
 <ol>
-<li><strong>决策效用选忆</strong>：固定预算下应按记忆对具体任务决策的边际贡献筛选，而非语义相似度；Top-k日志不足以归因，需用反事实或可识别估计校准信用。
+<li><strong>决策效用选忆</strong>：固定预算下应联合比较候选间的更新、冲突与互补，按其对具体决策的边际贡献筛选，而非独立语义排序；信用需用反事实或可识别估计校准。
 <ul>
+<li><a href="../../updates/2026-12-01/#vernier">Vernier：单遍联合证据筛选</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#sopivot">SoPivot：分支未来驱动社交策略发现</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#situated-memory">Situated Memory：情境价值驱动的记忆留存</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#pq-mem">PQ-MeM：伪查询引导前瞻记忆</a> · 2026-12-01</li>
@@ -357,6 +358,7 @@
 <ul>
 <li><a href="../../updates/2026-12-01/#stiefel-tucker-memory">Stiefel-Tucker Memory：四维立方核快权重记忆</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#mmpact">MMPact：自主多模态上下文压缩</a> · 2026-12-01</li>
+<li><a href="../../updates/2026-12-01/#headmem">HeadMem：检索头压缩记忆</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#fast-weights-recurrent-transformer-kv">Fast Weights Recurrent Transformer：门控精炼固定KV记忆</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-30/#memjev">MemJev：定长递归视觉记忆</a> · 2026-11-30</li>
 <li><a href="../../updates/2026-11-26/#ssa">SSA：上下文依赖记忆保留</a> · 2026-11-26</li>
@@ -525,10 +527,11 @@
 <li><a href="../../updates/2026-10-30/#memsteer">MemSteer：从用户历史生成监督信号以优化智能体记忆</a> · 2026-10-30</li>
 </ul>
 </li>
-<li><strong>成本内化决策</strong>：记忆策略应联合优化成功率、步骤、词元和服务成本；同一环境内积累的经验可逐步形成比统一策略更有效的资源调度。
+<li><strong>成本内化决策</strong>：记忆策略应联合优化成功率、步骤、词元和服务成本；检索前可用紧凑全局状态决定是否及如何访问历史，并以同环境经验持续校准资源调度。
 <ul>
 <li><a href="../../updates/2026-12-01/#sqe">SQE：低置信查询选择性扩展</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#reflexmem">ReflexMem：快速验证式具身记忆</a> · 2026-12-01</li>
+<li><a href="../../updates/2026-12-01/#gistpilot">GistPilot：用户轨迹引导的自适应记忆访问</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-26/#item-87">模型自主上下文管理：按需压缩与缓存复用</a> · 2026-11-26</li>
 <li><a href="../../updates/2026-11-25/#dmc-5">DMC-5：双模型缓存感知压缩</a> · 2026-11-25</li>
 <li><a href="../../updates/2026-11-24/#memt-1-0-pro">MemT-1.0-Pro：记忆原生模型</a> · 2026-11-24</li>
@@ -579,11 +582,12 @@
 <li><a href="../../updates/2026-11-06/#modelblaster">ModelBlaster：跨模型、内核与硬件后端的学习增强优化智能体</a> · 2026-11-06</li>
 </ul>
 </li>
-<li><strong>评测链路校准</strong>：记忆评测应固定证据并分解写入—保留—检索—使用，区分线索覆盖、条目相关、答案正确与合理拒答；分别报告效率、保持、迁移和质量。
+<li><strong>评测链路校准</strong>：记忆评测应固定证据并分解写入—保留—检索—使用，区分覆盖、相关、正确与合理拒答。个性化须用真实多域长轨迹测隐性偏好、主动帮助、迁移与效率。
 <ul>
 <li><a href="../../updates/2026-12-01/#wm-bench">WM-Bench：分阶段诊断工作记忆</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#r-mobilememory">R²-MobileMemory：动静分离记忆评测</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#omnimembench">OmniMemBench：全模态长期记忆评测</a> · 2026-12-01</li>
+<li><a href="../../updates/2026-12-01/#jarvis-bench">JARVIS-Bench：长程真实用户个性化评测</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-26/#memru">MemRU：视觉记忆先读后用</a> · 2026-11-26</li>
 <li><a href="../../updates/2026-11-25/#robolivemem">RoboLiveMem：动静态配对记忆评测</a> · 2026-11-25</li>
 <li><a href="../../updates/2026-11-23/#memory-tax">Memory Tax：量化记忆重构损耗</a> · 2026-11-23</li>
@@ -624,10 +628,11 @@
 <li><a href="../../updates/2026-11-06/#item-33">智能体自写交接摘要何时变成无依据指令？</a> · 2026-11-06</li>
 </ul>
 </li>
-<li><strong>状态证据分离</strong>：长程任务应以紧凑结构维护目标、既有决策与行动痕迹，独立寻址原始证据并按需重读；用后续行动兼容性检验状态充分性。
+<li><strong>状态证据分离</strong>：长程交互应以紧凑结构维护目标、关系状态、既有决策与行动痕迹，独立寻址原始证据并按需重读；用后续判断或行动兼容性检验状态充分性。
 <ul>
 <li><a href="../../updates/2026-12-01/#suffice">SuffiCE：后缀兼容性稠密监督</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#pgm">PGM：预览引导式选择重读</a> · 2026-12-01</li>
+<li><a href="../../updates/2026-12-01/#mindmem">MindMem：关系状态驱动记忆推理</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#item-132">TC：保持元认知连续性的上下文压缩</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-25/#item-64">紧凑状态抽象：递归程序压缩历史</a> · 2026-11-25</li>
 <li><a href="../../updates/2026-11-25/#item-117">保留观测历史应对惯例复现</a> · 2026-11-25</li>
@@ -674,7 +679,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-11-24/engram 2026-11-24/evovim 2026-11-24/hoh 2026-11-24/hyperharness 2026-11-24/memanto 2026-11-24/memt-1-0-pro 2026-11-24/respacebench 2026-11-24/skill-state 2026-11-24/vaw 2026-11-25/dmc-5 2026-11-25/expguard 2026-11-25/integral-deltanet 2026-11-25/item-105 2026-11-25/item-117 2026-11-25/item-64 2026-11-25/lumimax 2026-11-25/mimpa 2026-11-25/mmmem 2026-11-25/motion-mamba-2-0 2026-11-25/mxi-memicl 2026-11-25/notary 2026-11-25/reharness 2026-11-25/robolivemem 2026-11-25/sleep 2026-11-25/spatialcraft 2026-11-25/xmind 2026-11-26/dualpm 2026-11-26/egse 2026-11-26/home 2026-11-26/item-87 2026-11-26/knowledge-base-gradient-descent 2026-11-26/leto 2026-11-26/memru 2026-11-26/metadecomp 2026-11-26/procedure-memory 2026-11-26/sag-mem 2026-11-26/sim 2026-11-26/ssa 2026-11-26/task-memory 2026-11-28/bide-mem 2026-11-28/contextfact 2026-11-28/item-23 2026-11-28/merit 2026-11-29/801 2026-11-30/2026-ai-rsi 2026-11-30/endogenous-forgetting 2026-11-30/evomoskill 2026-11-30/item-44 2026-11-30/memjev 2026-11-30/tima 2026-12-01/autopersona 2026-12-01/becos 2026-12-01/chiparc 2026-12-01/context-flywheel 2026-12-01/crt 2026-12-01/culstar 2026-12-01/dcm 2026-12-01/fast-weights-recurrent-transformer-kv 2026-12-01/item-132 2026-12-01/item-214 2026-12-01/item-88 2026-12-01/lifecycleskillbench 2026-12-01/memrr 2026-12-01/memrsi 2026-12-01/mmpact 2026-12-01/no-reset 2026-12-01/omnimembench 2026-12-01/pgm 2026-12-01/pq-mem 2026-12-01/prism 2026-12-01/r-mobilememory 2026-12-01/recurnav 2026-12-01/reflexmem 2026-12-01/situated-memory 2026-12-01/skill-venus 2026-12-01/skillace 2026-12-01/sopivot 2026-12-01/sqe 2026-12-01/stiefel-tucker-memory 2026-12-01/suffice 2026-12-01/supernav-1-5 2026-12-01/teachrsi 2026-12-01/when-less-memory-helps 2026-12-01/wm-bench 2026-12-01/wmem -->
+<!-- experience-seen: 2026-11-24/engram 2026-11-24/evovim 2026-11-24/hoh 2026-11-24/hyperharness 2026-11-24/memanto 2026-11-24/memt-1-0-pro 2026-11-24/respacebench 2026-11-24/skill-state 2026-11-24/vaw 2026-11-25/dmc-5 2026-11-25/expguard 2026-11-25/integral-deltanet 2026-11-25/item-105 2026-11-25/item-117 2026-11-25/item-64 2026-11-25/lumimax 2026-11-25/mimpa 2026-11-25/mmmem 2026-11-25/motion-mamba-2-0 2026-11-25/mxi-memicl 2026-11-25/notary 2026-11-25/reharness 2026-11-25/robolivemem 2026-11-25/sleep 2026-11-25/spatialcraft 2026-11-25/xmind 2026-11-26/dualpm 2026-11-26/egse 2026-11-26/home 2026-11-26/item-87 2026-11-26/knowledge-base-gradient-descent 2026-11-26/leto 2026-11-26/memru 2026-11-26/metadecomp 2026-11-26/procedure-memory 2026-11-26/sag-mem 2026-11-26/sim 2026-11-26/ssa 2026-11-26/task-memory 2026-11-28/bide-mem 2026-11-28/contextfact 2026-11-28/item-23 2026-11-28/merit 2026-11-29/801 2026-11-30/2026-ai-rsi 2026-11-30/endogenous-forgetting 2026-11-30/evomoskill 2026-11-30/item-44 2026-11-30/memjev 2026-11-30/tima 2026-12-01/autopersona 2026-12-01/becos 2026-12-01/bots 2026-12-01/chiparc 2026-12-01/context-flywheel 2026-12-01/crt 2026-12-01/culstar 2026-12-01/dcm 2026-12-01/fast-weights-recurrent-transformer-kv 2026-12-01/gistpilot 2026-12-01/headmem 2026-12-01/item-132 2026-12-01/item-214 2026-12-01/item-88 2026-12-01/jarvis-bench 2026-12-01/lifecycleskillbench 2026-12-01/memrr 2026-12-01/memrsi 2026-12-01/mindmem 2026-12-01/mmpact 2026-12-01/no-reset 2026-12-01/omnimembench 2026-12-01/pgm 2026-12-01/pq-mem 2026-12-01/prism 2026-12-01/r-mobilememory 2026-12-01/recurnav 2026-12-01/reflexmem 2026-12-01/situated-memory 2026-12-01/skill-venus 2026-12-01/skillace 2026-12-01/sopivot 2026-12-01/sqe 2026-12-01/stiefel-tucker-memory 2026-12-01/suffice 2026-12-01/supernav-1-5 2026-12-01/teachrsi 2026-12-01/vernier 2026-12-01/when-less-memory-helps 2026-12-01/wm-bench 2026-12-01/wmem -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
