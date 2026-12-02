@@ -12,101 +12,112 @@
 
 今日概览
 
-长程智能体
+持续交互
 
-EmbodiedExploreGym：用可配置三维环境串联探索、交互、记忆与决策，补足只测单步能力的具身评测。
-LiveCue：用免训练脚手架管理任务状态与回应时机，让冻结视觉模型稳定处理连续视频任务。
+EmbodiedExploreGym：用可配置三维环境串联探索、交互、记忆与决策，补上单步测试无法衡量长期执行能力的缺口。
+LiveCue：用状态提交与推理节奏脚手架，让冻结视觉模型在流视频中稳定判断何时等待、回应或更新。
 DriveStreamBench：用四级流式测试检查驾驶助手能否按用户条件及时告警，现有模型均未达标。
 
 
 知识与记忆
 
-InsightPro：把25.6万篇论文压成可检索、可溯源的洞见与问题，缓解科研智能体装不下领域知识。
-MeT：把循环视觉记忆与主网络解耦，以固定状态持续保留视频信息，准确率最高提升26.91点。
+InsightPro：把25.6万篇论文压缩成可追溯洞见与开放问题，缓解科研智能体装不下领域知识的问题。
+MeT：把循环视觉记忆与骨干网络解耦，在不持续扩大上下文的情况下最高提升26.91点准确率。
 
 
-训练效率
+训练与扩展
 
-Step 5：把任务能力与输出Token成本联合优化，以更短回答完成编程、办公、科研和安全任务。
-InfiX-V1：同步扩展模型宽深、数据难度和通信结构，将209B混合专家模型训练降至百万美元级。
-Universal Scaling Law：结合小模型实验与早期检查点预测完整训练曲线，平均误差低至0.16%。
+Step 5：把任务能力与输出长度共同优化，以更少Token完成编程、办公、科研和安全任务。
+InfiX-V1：同步扩展模型宽深、数据难度与通信结构，将209B稀疏专家模型预训练降至百万美元级。
+Universal Scaling Law：结合小模型与早期检查点预测大模型完整训练曲线，平均误差低至0.16%。
 
 
-可控世界
+架构归因
 
-Mundo：用可执行场景程序显式控制物体与物理属性，解决生成环境难编辑、难交互的问题。
+LoopTitan：用严格匹配网络形状、优化器和算力的对照实验，证明循环使用参数本身几乎没有增益。
+
+
+世界建模
+
+Mundo：用可执行场景程序显式编辑物体、物理属性和相机，使环境视频兼具可控交互与逼真外观。
+
+
+证据评测
+
+ReGAP：通过删除关键视频片段后的置信度变化，区分模型是真用证据还是只给出碰巧正确的答案。
 
 
 热点延伸：Paintress、Semantic Forcing
 
 对当前研究的启发
 
-EvalEvolve
-
-迁移｜从 EmbodiedExploreGym 把多阶段依赖用于长程评测：改变记忆跨度和干扰量，统计整任务成功率
-
-
-AutonomousAgentEvolve
-
-延续｜DriveStreamBench 留下流式告警均未达标：回放因果视频流，测误报、漏报与提醒延迟
-
-
 MemoryEvolve
 
-迁移｜从 InsightPro 把可溯源洞见单元用于记忆巩固：对比存全文，测检索命中率与回答依据准确率
+迁移｜从 MeT 把独立循环记忆用到流式多模态记忆：固定骨干扫描记忆宽度，测准确率、延迟和状态大小。
+迁移｜从 EmbodiedExploreGym 把多阶段任务用于长期记忆评测：逐阶段注入干扰，测最终完成率与记忆召回。
 
 
 ResearchEvolve
 
-延续｜InsightPro 留下评委高分不等于科学贡献：执行生成实验，并与专家盲评结论一致率对照
+延续｜InsightPro 的LLM高分未证明科学贡献：对生成假设做人审盲评和可运行实验，比较新颖性、正确率及相关性。
+
+
+EvalEvolve
+
+迁移｜从 ReGAP 把“删除证据后的性能下降”用于推理审计：移除引用片段，统计置信度与正确率降幅。
+迁移｜从 LoopTitan 把匹配对照用于架构评测：控制参数量、算力、网络形状和优化器后再归因增益。
+
+
+EvolveLLM
+
+迁移｜从 InfiX-V1 把渐进扩容用于低成本预训练：同算力对比固定大模型，测损失、下游能力和通信量。
 
 
 NewModel
 
-迁移｜从 Universal Scaling Law 把早期轨迹预测用于训练监控：测损失、能力和预算预测误差
-迁移｜从 InfiX-V1 把容量与数据同步升级用于预训练：同算力对比固定大模型的收敛速度和最终能力
+迁移｜从 Universal Scaling Law 把全轨迹预测用于训练监控：用小模型拟合曲线，按后续偏差触发停训或调参。
 
 
 HarnessEvolve
 
-迁移｜从 LiveCue 把状态提交与回应节奏用于连续交互脚手架：冻结同一模型，对比任务成功率和误触发率
+迁移｜从 LiveCue 把状态提交和响应时机规则用于主动助手：消融各模块，测误触发率、漏报率与响应延迟。
 
 
-Groom
+PhysicalEvolve
 
-迁移｜从 Step 5 把输出效率用于Agent评测：统一任务与预算，统计成功率、有效证据数和每成功Token
+迁移｜从 Mundo 把可执行场景程序用于仿真生成：扰动物理参数运行反事实轨迹，评估一致性与任务成功率。
 
 
-RobotEvolve
+AutonomousAgentEvolve
 
-迁移｜从 Mundo 把可执行场景程序用于仿真生成：变异物理参数，对比视频世界模型的成功率与违规率
+迁移｜从 DriveStreamBench 把用户条件告警用于常驻Agent：持续监听事件流，测条件命中、误报和告警时机。
 
 
 
 " /><meta name="keywords" content='LLM, 大模型, AI, 日报, 论文, 开源' />
   <meta itemprop="name" content="2026-12-02 科研追新">
   <meta itemprop="description" content="当日精选（由提交工具自动创建）。
-今日概览 长程智能体 EmbodiedExploreGym：用可配置三维环境串联探索、交互、记忆与决策，补足只测单步能力的具身评测。 LiveCue：用免训练脚手架管理任务状态与回应时机，让冻结视觉模型稳定处理连续视频任务。 DriveStreamBench：用四级流式测试检查驾驶助手能否按用户条件及时告警，现有模型均未达标。 知识与记忆 InsightPro：把25.6万篇论文压成可检索、可溯源的洞见与问题，缓解科研智能体装不下领域知识。 MeT：把循环视觉记忆与主网络解耦，以固定状态持续保留视频信息，准确率最高提升26.91点。 训练效率 Step 5：把任务能力与输出Token成本联合优化，以更短回答完成编程、办公、科研和安全任务。 InfiX-V1：同步扩展模型宽深、数据难度和通信结构，将209B混合专家模型训练降至百万美元级。 Universal Scaling Law：结合小模型实验与早期检查点预测完整训练曲线，平均误差低至0.16%。 可控世界 Mundo：用可执行场景程序显式控制物体与物理属性，解决生成环境难编辑、难交互的问题。 热点延伸：Paintress、Semantic Forcing 对当前研究的启发 EvalEvolve 迁移｜从 EmbodiedExploreGym 把多阶段依赖用于长程评测：改变记忆跨度和干扰量，统计整任务成功率 AutonomousAgentEvolve 延续｜DriveStreamBench 留下流式告警均未达标：回放因果视频流，测误报、漏报与提醒延迟 MemoryEvolve 迁移｜从 InsightPro 把可溯源洞见单元用于记忆巩固：对比存全文，测检索命中率与回答依据准确率 ResearchEvolve 延续｜InsightPro 留下评委高分不等于科学贡献：执行生成实验，并与专家盲评结论一致率对照 NewModel 迁移｜从 Universal Scaling Law 把早期轨迹预测用于训练监控：测损失、能力和预算预测误差 迁移｜从 InfiX-V1 把容量与数据同步升级用于预训练：同算力对比固定大模型的收敛速度和最终能力 HarnessEvolve 迁移｜从 LiveCue 把状态提交与回应节奏用于连续交互脚手架：冻结同一模型，对比任务成功率和误触发率 Groom 迁移｜从 Step 5 把输出效率用于Agent评测：统一任务与预算，统计成功率、有效证据数和每成功Token RobotEvolve 迁移｜从 Mundo 把可执行场景程序用于仿真生成：变异物理参数，对比视频世界模型的成功率与违规率">
+今日概览 持续交互 EmbodiedExploreGym：用可配置三维环境串联探索、交互、记忆与决策，补上单步测试无法衡量长期执行能力的缺口。 LiveCue：用状态提交与推理节奏脚手架，让冻结视觉模型在流视频中稳定判断何时等待、回应或更新。 DriveStreamBench：用四级流式测试检查驾驶助手能否按用户条件及时告警，现有模型均未达标。 知识与记忆 InsightPro：把25.6万篇论文压缩成可追溯洞见与开放问题，缓解科研智能体装不下领域知识的问题。 MeT：把循环视觉记忆与骨干网络解耦，在不持续扩大上下文的情况下最高提升26.91点准确率。 训练与扩展 Step 5：把任务能力与输出长度共同优化，以更少Token完成编程、办公、科研和安全任务。 InfiX-V1：同步扩展模型宽深、数据难度与通信结构，将209B稀疏专家模型预训练降至百万美元级。 Universal Scaling Law：结合小模型与早期检查点预测大模型完整训练曲线，平均误差低至0.16%。 架构归因 LoopTitan：用严格匹配网络形状、优化器和算力的对照实验，证明循环使用参数本身几乎没有增益。 世界建模 Mundo：用可执行场景程序显式编辑物体、物理属性和相机，使环境视频兼具可控交互与逼真外观。 证据评测 ReGAP：通过删除关键视频片段后的置信度变化，区分模型是真用证据还是只给出碰巧正确的答案。 热点延伸：Paintress、Semantic Forcing 对当前研究的启发 MemoryEvolve 迁移｜从 MeT 把独立循环记忆用到流式多模态记忆：固定骨干扫描记忆宽度，测准确率、延迟和状态大小。 迁移｜从 EmbodiedExploreGym 把多阶段任务用于长期记忆评测：逐阶段注入干扰，测最终完成率与记忆召回。 ResearchEvolve 延续｜InsightPro 的LLM高分未证明科学贡献：对生成假设做人审盲评和可运行实验，比较新颖性、正确率及相关性。 EvalEvolve 迁移｜从 ReGAP 把“删除证据后的性能下降”用于推理审计：移除引用片段，统计置信度与正确率降幅。 迁移｜从 LoopTitan 把匹配对照用于架构评测：控制参数量、算力、网络形状和优化器后再归因增益。 EvolveLLM 迁移｜从 InfiX-V1 把渐进扩容用于低成本预训练：同算力对比固定大模型，测损失、下游能力和通信量。 NewModel 迁移｜从 Universal Scaling Law 把全轨迹预测用于训练监控：用小模型拟合曲线，按后续偏差触发停训或调参。 HarnessEvolve 迁移｜从 LiveCue 把状态提交和响应时机规则用于主动助手：消融各模块，测误触发率、漏报率与响应延迟。 PhysicalEvolve 迁移｜从 Mundo 把可执行场景程序用于仿真生成：扰动物理参数运行反事实轨迹，评估一致性与任务成功率。 AutonomousAgentEvolve 迁移｜从 DriveStreamBench 把用户条件告警用于常驻Agent：持续监听事件流，测条件命中、误报和告警时机。">
   <meta itemprop="datePublished" content="2026-12-02T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-02T11:06:41+08:00">
-  <meta itemprop="wordCount" content="886">
+  <meta itemprop="dateModified" content="2026-12-02T11:07:29+08:00">
+  <meta itemprop="wordCount" content="1068">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/updates/2026-12-02/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="2026-12-02 科研追新">
   <meta property="og:description" content="当日精选（由提交工具自动创建）。
-今日概览 长程智能体 EmbodiedExploreGym：用可配置三维环境串联探索、交互、记忆与决策，补足只测单步能力的具身评测。 LiveCue：用免训练脚手架管理任务状态与回应时机，让冻结视觉模型稳定处理连续视频任务。 DriveStreamBench：用四级流式测试检查驾驶助手能否按用户条件及时告警，现有模型均未达标。 知识与记忆 InsightPro：把25.6万篇论文压成可检索、可溯源的洞见与问题，缓解科研智能体装不下领域知识。 MeT：把循环视觉记忆与主网络解耦，以固定状态持续保留视频信息，准确率最高提升26.91点。 训练效率 Step 5：把任务能力与输出Token成本联合优化，以更短回答完成编程、办公、科研和安全任务。 InfiX-V1：同步扩展模型宽深、数据难度和通信结构，将209B混合专家模型训练降至百万美元级。 Universal Scaling Law：结合小模型实验与早期检查点预测完整训练曲线，平均误差低至0.16%。 可控世界 Mundo：用可执行场景程序显式控制物体与物理属性，解决生成环境难编辑、难交互的问题。 热点延伸：Paintress、Semantic Forcing 对当前研究的启发 EvalEvolve 迁移｜从 EmbodiedExploreGym 把多阶段依赖用于长程评测：改变记忆跨度和干扰量，统计整任务成功率 AutonomousAgentEvolve 延续｜DriveStreamBench 留下流式告警均未达标：回放因果视频流，测误报、漏报与提醒延迟 MemoryEvolve 迁移｜从 InsightPro 把可溯源洞见单元用于记忆巩固：对比存全文，测检索命中率与回答依据准确率 ResearchEvolve 延续｜InsightPro 留下评委高分不等于科学贡献：执行生成实验，并与专家盲评结论一致率对照 NewModel 迁移｜从 Universal Scaling Law 把早期轨迹预测用于训练监控：测损失、能力和预算预测误差 迁移｜从 InfiX-V1 把容量与数据同步升级用于预训练：同算力对比固定大模型的收敛速度和最终能力 HarnessEvolve 迁移｜从 LiveCue 把状态提交与回应节奏用于连续交互脚手架：冻结同一模型，对比任务成功率和误触发率 Groom 迁移｜从 Step 5 把输出效率用于Agent评测：统一任务与预算，统计成功率、有效证据数和每成功Token RobotEvolve 迁移｜从 Mundo 把可执行场景程序用于仿真生成：变异物理参数，对比视频世界模型的成功率与违规率">
+今日概览 持续交互 EmbodiedExploreGym：用可配置三维环境串联探索、交互、记忆与决策，补上单步测试无法衡量长期执行能力的缺口。 LiveCue：用状态提交与推理节奏脚手架，让冻结视觉模型在流视频中稳定判断何时等待、回应或更新。 DriveStreamBench：用四级流式测试检查驾驶助手能否按用户条件及时告警，现有模型均未达标。 知识与记忆 InsightPro：把25.6万篇论文压缩成可追溯洞见与开放问题，缓解科研智能体装不下领域知识的问题。 MeT：把循环视觉记忆与骨干网络解耦，在不持续扩大上下文的情况下最高提升26.91点准确率。 训练与扩展 Step 5：把任务能力与输出长度共同优化，以更少Token完成编程、办公、科研和安全任务。 InfiX-V1：同步扩展模型宽深、数据难度与通信结构，将209B稀疏专家模型预训练降至百万美元级。 Universal Scaling Law：结合小模型与早期检查点预测大模型完整训练曲线，平均误差低至0.16%。 架构归因 LoopTitan：用严格匹配网络形状、优化器和算力的对照实验，证明循环使用参数本身几乎没有增益。 世界建模 Mundo：用可执行场景程序显式编辑物体、物理属性和相机，使环境视频兼具可控交互与逼真外观。 证据评测 ReGAP：通过删除关键视频片段后的置信度变化，区分模型是真用证据还是只给出碰巧正确的答案。 热点延伸：Paintress、Semantic Forcing 对当前研究的启发 MemoryEvolve 迁移｜从 MeT 把独立循环记忆用到流式多模态记忆：固定骨干扫描记忆宽度，测准确率、延迟和状态大小。 迁移｜从 EmbodiedExploreGym 把多阶段任务用于长期记忆评测：逐阶段注入干扰，测最终完成率与记忆召回。 ResearchEvolve 延续｜InsightPro 的LLM高分未证明科学贡献：对生成假设做人审盲评和可运行实验，比较新颖性、正确率及相关性。 EvalEvolve 迁移｜从 ReGAP 把“删除证据后的性能下降”用于推理审计：移除引用片段，统计置信度与正确率降幅。 迁移｜从 LoopTitan 把匹配对照用于架构评测：控制参数量、算力、网络形状和优化器后再归因增益。 EvolveLLM 迁移｜从 InfiX-V1 把渐进扩容用于低成本预训练：同算力对比固定大模型，测损失、下游能力和通信量。 NewModel 迁移｜从 Universal Scaling Law 把全轨迹预测用于训练监控：用小模型拟合曲线，按后续偏差触发停训或调参。 HarnessEvolve 迁移｜从 LiveCue 把状态提交和响应时机规则用于主动助手：消融各模块，测误触发率、漏报率与响应延迟。 PhysicalEvolve 迁移｜从 Mundo 把可执行场景程序用于仿真生成：扰动物理参数运行反事实轨迹，评估一致性与任务成功率。 AutonomousAgentEvolve 迁移｜从 DriveStreamBench 把用户条件告警用于常驻Agent：持续监听事件流，测条件命中、误报和告警时机。">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="article">
     <meta property="article:section" content="updates">
     <meta property="article:published_time" content="2026-12-02T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-02T11:06:41+08:00">
+    <meta property="article:modified_time" content="2026-12-02T11:07:29+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://dujh22.github.io/images/logo.svg">
   <meta name="twitter:title" content="2026-12-02 科研追新">
   <meta name="twitter:description" content="当日精选（由提交工具自动创建）。
-今日概览 长程智能体 EmbodiedExploreGym：用可配置三维环境串联探索、交互、记忆与决策，补足只测单步能力的具身评测。 LiveCue：用免训练脚手架管理任务状态与回应时机，让冻结视觉模型稳定处理连续视频任务。 DriveStreamBench：用四级流式测试检查驾驶助手能否按用户条件及时告警，现有模型均未达标。 知识与记忆 InsightPro：把25.6万篇论文压成可检索、可溯源的洞见与问题，缓解科研智能体装不下领域知识。 MeT：把循环视觉记忆与主网络解耦，以固定状态持续保留视频信息，准确率最高提升26.91点。 训练效率 Step 5：把任务能力与输出Token成本联合优化，以更短回答完成编程、办公、科研和安全任务。 InfiX-V1：同步扩展模型宽深、数据难度和通信结构，将209B混合专家模型训练降至百万美元级。 Universal Scaling Law：结合小模型实验与早期检查点预测完整训练曲线，平均误差低至0.16%。 可控世界 Mundo：用可执行场景程序显式控制物体与物理属性，解决生成环境难编辑、难交互的问题。 热点延伸：Paintress、Semantic Forcing 对当前研究的启发 EvalEvolve 迁移｜从 EmbodiedExploreGym 把多阶段依赖用于长程评测：改变记忆跨度和干扰量，统计整任务成功率 AutonomousAgentEvolve 延续｜DriveStreamBench 留下流式告警均未达标：回放因果视频流，测误报、漏报与提醒延迟 MemoryEvolve 迁移｜从 InsightPro 把可溯源洞见单元用于记忆巩固：对比存全文，测检索命中率与回答依据准确率 ResearchEvolve 延续｜InsightPro 留下评委高分不等于科学贡献：执行生成实验，并与专家盲评结论一致率对照 NewModel 迁移｜从 Universal Scaling Law 把早期轨迹预测用于训练监控：测损失、能力和预算预测误差 迁移｜从 InfiX-V1 把容量与数据同步升级用于预训练：同算力对比固定大模型的收敛速度和最终能力 HarnessEvolve 迁移｜从 LiveCue 把状态提交与回应节奏用于连续交互脚手架：冻结同一模型，对比任务成功率和误触发率 Groom 迁移｜从 Step 5 把输出效率用于Agent评测：统一任务与预算，统计成功率、有效证据数和每成功Token RobotEvolve 迁移｜从 Mundo 把可执行场景程序用于仿真生成：变异物理参数，对比视频世界模型的成功率与违规率">
+今日概览 持续交互 EmbodiedExploreGym：用可配置三维环境串联探索、交互、记忆与决策，补上单步测试无法衡量长期执行能力的缺口。 LiveCue：用状态提交与推理节奏脚手架，让冻结视觉模型在流视频中稳定判断何时等待、回应或更新。 DriveStreamBench：用四级流式测试检查驾驶助手能否按用户条件及时告警，现有模型均未达标。 知识与记忆 InsightPro：把25.6万篇论文压缩成可追溯洞见与开放问题，缓解科研智能体装不下领域知识的问题。 MeT：把循环视觉记忆与骨干网络解耦，在不持续扩大上下文的情况下最高提升26.91点准确率。 训练与扩展 Step 5：把任务能力与输出长度共同优化，以更少Token完成编程、办公、科研和安全任务。 InfiX-V1：同步扩展模型宽深、数据难度与通信结构，将209B稀疏专家模型预训练降至百万美元级。 Universal Scaling Law：结合小模型与早期检查点预测大模型完整训练曲线，平均误差低至0.16%。 架构归因 LoopTitan：用严格匹配网络形状、优化器和算力的对照实验，证明循环使用参数本身几乎没有增益。 世界建模 Mundo：用可执行场景程序显式编辑物体、物理属性和相机，使环境视频兼具可控交互与逼真外观。 证据评测 ReGAP：通过删除关键视频片段后的置信度变化，区分模型是真用证据还是只给出碰巧正确的答案。 热点延伸：Paintress、Semantic Forcing 对当前研究的启发 MemoryEvolve 迁移｜从 MeT 把独立循环记忆用到流式多模态记忆：固定骨干扫描记忆宽度，测准确率、延迟和状态大小。 迁移｜从 EmbodiedExploreGym 把多阶段任务用于长期记忆评测：逐阶段注入干扰，测最终完成率与记忆召回。 ResearchEvolve 延续｜InsightPro 的LLM高分未证明科学贡献：对生成假设做人审盲评和可运行实验，比较新颖性、正确率及相关性。 EvalEvolve 迁移｜从 ReGAP 把“删除证据后的性能下降”用于推理审计：移除引用片段，统计置信度与正确率降幅。 迁移｜从 LoopTitan 把匹配对照用于架构评测：控制参数量、算力、网络形状和优化器后再归因增益。 EvolveLLM 迁移｜从 InfiX-V1 把渐进扩容用于低成本预训练：同算力对比固定大模型，测损失、下游能力和通信量。 NewModel 迁移｜从 Universal Scaling Law 把全轨迹预测用于训练监控：用小模型拟合曲线，按后续偏差触发停训或调参。 HarnessEvolve 迁移｜从 LiveCue 把状态提交和响应时机规则用于主动助手：消融各模块，测误触发率、漏报率与响应延迟。 PhysicalEvolve 迁移｜从 Mundo 把可执行场景程序用于仿真生成：扰动物理参数运行反事实轨迹，评估一致性与任务成功率。 AutonomousAgentEvolve 迁移｜从 DriveStreamBench 把用户条件告警用于常驻Agent：持续监听事件流，测条件命中、误报和告警时机。">
 <meta name="application-name" content="LLM-DailyDigest">
 <meta name="apple-mobile-web-app-title" content="LLM-DailyDigest"><meta name="theme-color" data-light="#ffffff" data-dark="#1a1b26" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="icon" href="/LLMDailyDigestWeb/images/logo.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="canonical" href="https://dujh22.github.io/LLMDailyDigestWeb/updates/2026-12-02/" /><link rel="prev" href="https://dujh22.github.io/LLMDailyDigestWeb/updates/2026-12-01/" /><link rel="stylesheet" href="/LLMDailyDigestWeb/css/style.min.css"><link rel="preload" href="/LLMDailyDigestWeb/lib/fontawesome-free/all.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="/LLMDailyDigestWeb/lib/fontawesome-free/all.min.css"></noscript><link rel="preload" href="/LLMDailyDigestWeb/lib/animate/animate.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
@@ -119,8 +130,8 @@ RobotEvolve
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/updates\/2026-12-02\/"
-    },"genre": "updates","wordcount":  886 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/updates\/2026-12-02\/","datePublished": "2026-12-02T00:00:00+08:00","dateModified": "2026-12-02T11:06:41+08:00","publisher": {
+    },"genre": "updates","wordcount":  1068 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/updates\/2026-12-02\/","datePublished": "2026-12-02T00:00:00+08:00","dateModified": "2026-12-02T11:07:29+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -303,7 +314,7 @@ RobotEvolve
       </h1></div><div class="post-meta">
       <div class="post-meta-line"><span class="post-author"><a href="https://github.com/dujh22/LLM-DailyDigest" title="作者"target="_blank" rel="external nofollow noopener noreferrer author" class="author"><i class="fa-solid fa-user-circle" aria-hidden="true"></i>
     LLM-DailyDigest</a></span></div>
-      <div class="post-meta-line"><span title="发布于 2026-12-02 00:00:00"><i class="fa-regular fa-calendar-alt fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-02">2026-12-02</time></span>&nbsp;<span title="更新于 2026-12-02 11:06:41"><i class="fa-regular fa-edit fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-02">2026-12-02</time></span>&nbsp;<span title="886 字"><i class="fa-solid fa-pencil-alt fa-fw me-1" aria-hidden="true"></i>约 900 字</span>&nbsp;<span><i class="fa-regular fa-clock fa-fw me-1" aria-hidden="true"></i>预计阅读 2 分钟</span>&nbsp;</div>
+      <div class="post-meta-line"><span title="发布于 2026-12-02 00:00:00"><i class="fa-regular fa-calendar-alt fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-02">2026-12-02</time></span>&nbsp;<span title="更新于 2026-12-02 11:07:29"><i class="fa-regular fa-edit fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-02">2026-12-02</time></span>&nbsp;<span title="1068 字"><i class="fa-solid fa-pencil-alt fa-fw me-1" aria-hidden="true"></i>约 1100 字</span>&nbsp;<span><i class="fa-regular fa-clock fa-fw me-1" aria-hidden="true"></i>预计阅读 3 分钟</span>&nbsp;</div>
     </div><div class="details toc" id="toc-static" data-kept="false">
         <div class="details-summary toc-title">
           <span>目录</span><i class="details-icon fa-solid fa-angle-right" aria-hidden="true"></i></div>
@@ -323,83 +334,94 @@ RobotEvolve
 <!-- daily-summary:start -->
 <h2 id="今日概览">今日概览</h2>
 <ul>
-<li><strong>长程智能体</strong>
+<li><strong>持续交互</strong>
 <ul>
-<li><a href="#embodiedexploregym">EmbodiedExploreGym</a>：用可配置三维环境串联探索、交互、记忆与决策，补足只测单步能力的具身评测。</li>
-<li><a href="#livecue">LiveCue</a>：用免训练脚手架管理任务状态与回应时机，让冻结视觉模型稳定处理连续视频任务。</li>
+<li><a href="#embodiedexploregym">EmbodiedExploreGym</a>：用可配置三维环境串联探索、交互、记忆与决策，补上单步测试无法衡量长期执行能力的缺口。</li>
+<li><a href="#livecue">LiveCue</a>：用状态提交与推理节奏脚手架，让冻结视觉模型在流视频中稳定判断何时等待、回应或更新。</li>
 <li><a href="#drivestreambench">DriveStreamBench</a>：用四级流式测试检查驾驶助手能否按用户条件及时告警，现有模型均未达标。</li>
 </ul>
 </li>
 <li><strong>知识与记忆</strong>
 <ul>
-<li><a href="#insightpro">InsightPro</a>：把25.6万篇论文压成可检索、可溯源的洞见与问题，缓解科研智能体装不下领域知识。</li>
-<li><a href="#met">MeT</a>：把循环视觉记忆与主网络解耦，以固定状态持续保留视频信息，准确率最高提升26.91点。</li>
+<li><a href="#insightpro">InsightPro</a>：把25.6万篇论文压缩成可追溯洞见与开放问题，缓解科研智能体装不下领域知识的问题。</li>
+<li><a href="#met">MeT</a>：把循环视觉记忆与骨干网络解耦，在不持续扩大上下文的情况下最高提升26.91点准确率。</li>
 </ul>
 </li>
-<li><strong>训练效率</strong>
+<li><strong>训练与扩展</strong>
 <ul>
-<li><a href="#step-5-token">Step 5</a>：把任务能力与输出Token成本联合优化，以更短回答完成编程、办公、科研和安全任务。</li>
-<li><a href="#infix-v1">InfiX-V1</a>：同步扩展模型宽深、数据难度和通信结构，将209B混合专家模型训练降至百万美元级。</li>
-<li><a href="#universal-scaling-law">Universal Scaling Law</a>：结合小模型实验与早期检查点预测完整训练曲线，平均误差低至0.16%。</li>
+<li><a href="#step-5-token">Step 5</a>：把任务能力与输出长度共同优化，以更少Token完成编程、办公、科研和安全任务。</li>
+<li><a href="#infix-v1">InfiX-V1</a>：同步扩展模型宽深、数据难度与通信结构，将209B稀疏专家模型预训练降至百万美元级。</li>
+<li><a href="#universal-scaling-law">Universal Scaling Law</a>：结合小模型与早期检查点预测大模型完整训练曲线，平均误差低至0.16%。</li>
 </ul>
 </li>
-<li><strong>可控世界</strong>
+<li><strong>架构归因</strong>
 <ul>
-<li><a href="#mundo">Mundo</a>：用可执行场景程序显式控制物体与物理属性，解决生成环境难编辑、难交互的问题。</li>
+<li><a href="#looptitan">LoopTitan</a>：用严格匹配网络形状、优化器和算力的对照实验，证明循环使用参数本身几乎没有增益。</li>
+</ul>
+</li>
+<li><strong>世界建模</strong>
+<ul>
+<li><a href="#mundo">Mundo</a>：用可执行场景程序显式编辑物体、物理属性和相机，使环境视频兼具可控交互与逼真外观。</li>
+</ul>
+</li>
+<li><strong>证据评测</strong>
+<ul>
+<li><a href="#regap">ReGAP</a>：通过删除关键视频片段后的置信度变化，区分模型是真用证据还是只给出碰巧正确的答案。</li>
 </ul>
 </li>
 <li><strong>热点延伸</strong>：<a href="#paintress">Paintress</a>、<a href="#semantic-forcing">Semantic Forcing</a></li>
 </ul>
 <h2 id="对当前研究的启发">对当前研究的启发</h2>
 <ul>
-<li><strong>EvalEvolve</strong>
-<ul>
-<li>迁移｜从 <a href="#embodiedexploregym">EmbodiedExploreGym</a> 把多阶段依赖用于长程评测：改变记忆跨度和干扰量，统计整任务成功率</li>
-</ul>
-</li>
-<li><strong>AutonomousAgentEvolve</strong>
-<ul>
-<li>延续｜<a href="#drivestreambench">DriveStreamBench</a> 留下流式告警均未达标：回放因果视频流，测误报、漏报与提醒延迟</li>
-</ul>
-</li>
 <li><strong>MemoryEvolve</strong>
 <ul>
-<li>迁移｜从 <a href="#insightpro">InsightPro</a> 把可溯源洞见单元用于记忆巩固：对比存全文，测检索命中率与回答依据准确率</li>
+<li>迁移｜从 <a href="#met">MeT</a> 把独立循环记忆用到流式多模态记忆：固定骨干扫描记忆宽度，测准确率、延迟和状态大小。</li>
+<li>迁移｜从 <a href="#embodiedexploregym">EmbodiedExploreGym</a> 把多阶段任务用于长期记忆评测：逐阶段注入干扰，测最终完成率与记忆召回。</li>
 </ul>
 </li>
 <li><strong>ResearchEvolve</strong>
 <ul>
-<li>延续｜<a href="#insightpro">InsightPro</a> 留下评委高分不等于科学贡献：执行生成实验，并与专家盲评结论一致率对照</li>
+<li>延续｜<a href="#insightpro">InsightPro</a> 的LLM高分未证明科学贡献：对生成假设做人审盲评和可运行实验，比较新颖性、正确率及相关性。</li>
+</ul>
+</li>
+<li><strong>EvalEvolve</strong>
+<ul>
+<li>迁移｜从 <a href="#regap">ReGAP</a> 把“删除证据后的性能下降”用于推理审计：移除引用片段，统计置信度与正确率降幅。</li>
+<li>迁移｜从 <a href="#looptitan">LoopTitan</a> 把匹配对照用于架构评测：控制参数量、算力、网络形状和优化器后再归因增益。</li>
+</ul>
+</li>
+<li><strong>EvolveLLM</strong>
+<ul>
+<li>迁移｜从 <a href="#infix-v1">InfiX-V1</a> 把渐进扩容用于低成本预训练：同算力对比固定大模型，测损失、下游能力和通信量。</li>
 </ul>
 </li>
 <li><strong>NewModel</strong>
 <ul>
-<li>迁移｜从 <a href="#universal-scaling-law">Universal Scaling Law</a> 把早期轨迹预测用于训练监控：测损失、能力和预算预测误差</li>
-<li>迁移｜从 <a href="#infix-v1">InfiX-V1</a> 把容量与数据同步升级用于预训练：同算力对比固定大模型的收敛速度和最终能力</li>
+<li>迁移｜从 <a href="#universal-scaling-law">Universal Scaling Law</a> 把全轨迹预测用于训练监控：用小模型拟合曲线，按后续偏差触发停训或调参。</li>
 </ul>
 </li>
 <li><strong>HarnessEvolve</strong>
 <ul>
-<li>迁移｜从 <a href="#livecue">LiveCue</a> 把状态提交与回应节奏用于连续交互脚手架：冻结同一模型，对比任务成功率和误触发率</li>
+<li>迁移｜从 <a href="#livecue">LiveCue</a> 把状态提交和响应时机规则用于主动助手：消融各模块，测误触发率、漏报率与响应延迟。</li>
 </ul>
 </li>
-<li><strong>Groom</strong>
+<li><strong>PhysicalEvolve</strong>
 <ul>
-<li>迁移｜从 <a href="#step-5-token">Step 5</a> 把输出效率用于Agent评测：统一任务与预算，统计成功率、有效证据数和每成功Token</li>
+<li>迁移｜从 <a href="#mundo">Mundo</a> 把可执行场景程序用于仿真生成：扰动物理参数运行反事实轨迹，评估一致性与任务成功率。</li>
 </ul>
 </li>
-<li><strong>RobotEvolve</strong>
+<li><strong>AutonomousAgentEvolve</strong>
 <ul>
-<li>迁移｜从 <a href="#mundo">Mundo</a> 把可执行场景程序用于仿真生成：变异物理参数，对比视频世界模型的成功率与违规率</li>
+<li>迁移｜从 <a href="#drivestreambench">DriveStreamBench</a> 把用户条件告警用于常驻Agent：持续监听事件流，测条件命中、误报和告警时机。</li>
 </ul>
 </li>
 </ul>
 <!-- daily-summary:end -->
 </div><section class="daily-items daily-tiered">
           <nav class="daily-nav">
-            <span class="daily-nav-label">共 14 条</span><a href="#daily-featured">⭐ 重点 9</a><a href="#daily-related">🔬 相关 3</a><a href="#daily-hot">🔥 热点 2</a><button type="button" class="daily-nav-btn" data-daily-toggle="open">全部展开</button>
+            <span class="daily-nav-label">共 14 条</span><a href="#daily-featured">⭐ 重点 11</a><a href="#daily-related">🔬 相关 1</a><a href="#daily-hot">🔥 热点 2</a><button type="button" class="daily-nav-btn" data-daily-toggle="open">全部展开</button>
             <button type="button" class="daily-nav-btn" data-daily-toggle="close">全部收起</button>
-          </nav><h2 id="daily-featured" class="daily-tier-title">⭐ 重点条目 <span class="daily-count">9 条</span></h2>
+          </nav><h2 id="daily-featured" class="daily-tier-title">⭐ 重点条目 <span class="daily-count">11 条</span></h2>
           <p class="daily-tier-hint">由当日整备时的 LLM 从全部条目中挑选，完整展开。</p><article id="embodiedexploregym" class="summary-card daily-item">
   <h2 id="embodiedexploregym-title" class="daily-item-title">EmbodiedExploreGym：探索交互记忆评测</h2><p class="single-subtitle daily-item-summary">用可配置3D环境和统一工具接口，评测具身智能体串联探索、交互、记忆与决策的持续执行能力。</p><p class="post-meta-line daily-item-meta"><span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：智能体评测</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/physicalevolve/">PhysicalEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evalevolve/">EvalEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/memoryevolve/">MemoryEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身智能评估</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体评估</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体记忆</a><a href="/LLMDailyDigestWeb/topic/%E9%95%BF%E7%A8%8B%E4%BB%BB%E5%8A%A1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;长程任务</a><a href="/LLMDailyDigestWeb/topic/%E5%A4%9A%E6%A8%A1%E6%80%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;多模态</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.36464" target="_blank" rel="noopener">https://arxiv.org/abs/2611.36464</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在具身多模态智能体开发中，可将 EmbodiedExploreBench 作为长程任务基线，评测探索、记忆、规划和跨阶段执行的协同能力。</p>
 </div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>具身任务的核心瓶颈不只是单步感知或规划能力，而是利用长期记忆协调多个执行阶段并将局部成功转化为整体完成。</p>
@@ -445,6 +467,21 @@ RobotEvolve
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">ResearchEvolve｜整个领域知识塞进单Agent上下文？Einsia AI开源AI Scientist高质量知识库InsightPro https://mp.weixin.qq.com/s/BKvRPkptSv2n2ShyJwd0lQ</div>
   </details></article>
+<article id="infix-v1" class="summary-card daily-item">
+  <h2 id="infix-v1-title" class="daily-item-title">InfiX-V1：渐进式认知扩展训练</h2><p class="single-subtitle daily-item-summary">用宽深渐进扩容、数据同步升级和通信优化，将209B MoE从零预训练成本降至百万美元级。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：模型训练</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>微信公众号</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evolvellm/">EvolveLLM</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/systemevolve/">SystemEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newmodel/">NewModel</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型训练</a><a href="/LLMDailyDigestWeb/topic/%E6%88%90%E6%9C%AC%E4%BC%98%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;成本优化</a><a href="/LLMDailyDigestWeb/topic/%E7%B3%BB%E7%BB%9F%E4%BC%98%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;系统优化</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E5%BC%80%E5%8F%91/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型开发</a><a href="/LLMDailyDigestWeb/topic/%E6%95%B0%E6%8D%AE%E7%AD%96%E5%B1%95/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;数据策展</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://mp.weixin.qq.com/s/CFnSuEisotfz9_3mRoY17g" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/CFnSuEisotfz9_3mRoY17g</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在低预算 MoE 预训练中借鉴其分阶段扩宽扩深、数据课程和通信域压缩机制，并以公开基础权重作为训练与评测基线。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>高效扩展的关键不是始终训练一个固定大模型，而是让模型容量、数据难度与通信结构在各训练阶段同步匹配。</p>
+</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
+      <div class="daily-item-content"><ul>
+<li><strong>问题</strong>：一线基座模型从零预训练通常耗资数千万乃至上亿美元，中小团队难以承担，需要提高单位算力产生的模型能力。</li>
+<li><strong>旧法为何失效</strong>：固定规模模型只在训练周期的某个节点达到算力最优，前期容量过剩、后期容量不足；传统专家并行又只追求计算均衡，忽视跨卡和跨节点通信拥塞。</li>
+<li><strong>方法</strong>：PACE 范式以 InfiGrow 分四阶段扩展 MoE 的深度、专家数和激活数，以 InfiCoScale 同步提高数据质量与复杂度，并用 InfiEPFlow 在保持计算均衡的同时压缩通信域。最终模型为总参数 209B、激活参数 14B，并完成 13.36T token 预训练。</li>
+<li><strong>实验</strong>：单次深度扩展在同等损失下节省约 20% 算力，协同训练开销约为同规模常规训练的 30%，InfiEPFlow 降低约 30%～50% 的瓶颈通信开销。InfiX-V1-base 在23项中英文基准上平均得分80.59，单位算力智能产出约为最优对比模型的8倍。</li>
+</ul>
+</div>
+    </details><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">Train相关｜前阿里字节大模型核心团队出手：百万美元从零训出一线大模型https://mp.weixin.qq.com/s/CFnSuEisotfz9_3mRoY17g</div>
+  </details></article>
 <article id="met" class="summary-card daily-item">
   <h2 id="met-title" class="daily-item-title">MeT：独立扩展视觉记忆</h2><p class="single-subtitle daily-item-summary">用与骨干网络解耦的循环视觉记忆解决视频上下文难以低成本持续保留的问题，最高提升26.91点准确率。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：模型架构创新</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newmodel/">NewModel</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/cacheevolve/">CacheEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/memoryevolve/">MemoryEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E5%BC%80%E5%8F%91/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型开发</a><a href="/LLMDailyDigestWeb/topic/%E6%97%B6%E5%BA%8F%E5%BB%BA%E6%A8%A1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;时序建模</a><a href="/LLMDailyDigestWeb/topic/%E7%8A%B6%E6%80%81%E6%8C%81%E4%B9%85%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;状态持久化</a><a href="/LLMDailyDigestWeb/topic/%E8%A7%86%E9%A2%91%E7%90%86%E8%A7%A3/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;视频理解</a><a href="/LLMDailyDigestWeb/topic/%E9%95%BF%E4%B8%8A%E4%B8%8B%E6%96%87/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;长上下文</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.37432" target="_blank" rel="noopener">https://arxiv.org/abs/2611.37432</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在在线动作识别或长视频理解系统中借鉴其分层循环状态与独立记忆宽度设计，以有界状态实现低延迟持续建模。</p>
 </div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>视觉记忆可以成为独立于网络宽度和深度的扩展轴，在基本不增加逐帧延迟的情况下持续提升时序识别能力。</p>
@@ -459,6 +496,37 @@ RobotEvolve
     </details><details class="daily-item-notes">
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">[基于 Transformer 的原生可扩展记忆模型（41 ▲）](https://huggingface.co/papers/2611.37432?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-01)</div>
+  </details></article>
+<article id="regap" class="summary-card daily-item">
+  <h2 id="regap-title" class="daily-item-title">ReGAP：时序证据依赖评测</h2><p class="single-subtitle daily-item-summary">用删除视频片段后的置信度差衡量答案是否依赖定位证据，2万条必要证据样本可使依赖度翻倍。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：视觉推理</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evalevolve/">EvalEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/reasoningevolve/">ReasoningEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型评估</a><a href="/LLMDailyDigestWeb/topic/%E8%A7%86%E9%A2%91%E7%90%86%E8%A7%A3/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;视频理解</a><a href="/LLMDailyDigestWeb/topic/%E8%A7%86%E8%A7%89%E6%8E%A8%E7%90%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;视觉推理</a><a href="/LLMDailyDigestWeb/topic/%E8%AF%81%E6%8D%AE%E6%8E%A8%E7%90%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;证据推理</a><a href="/LLMDailyDigestWeb/topic/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;强化学习</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.37452" target="_blank" rel="noopener">https://arxiv.org/abs/2611.37452</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在视频问答系统中用 ReliaNeedle 和 ReGAP 审计答案是否真正使用定位片段，并借鉴必要证据数据与定位奖励训练增强证据依赖。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>时序定位本身不会自动改善视频推理，只有让答案生成与定位证据形成真实依赖，定位精度的提升才会转化为准确率收益。</p>
+</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
+      <div class="daily-item-content"><ul>
+<li><strong>问题</strong>：时序定位推理模型会先找出支持答案的视频片段，但答案是否真正依赖这些片段仍不明确，导致定位准确率难以反映其对推理的实际帮助。</li>
+<li><strong>旧法为何失效</strong>：现有视频问答基准并非为测量“证据依赖”而设计，标准定位和问答指标无法区分模型是在利用定位证据，还是绕过证据直接作答。</li>
+<li><strong>方法</strong>：提出受控的大海捞针基准 ReliaNeedle，并以 ReGAP 比较删除预测片段和删除等长随机片段后的置信度变化；同时用 RelyGen 标注位置正确且回答必需的证据片段，并采用监督初始化耦合作答与定位，再以仅奖励定位的强化学习增强依赖。</li>
+<li><strong>实验</strong>：多数 TGR 模型虽有较高标准指标，其答案对预测片段的依赖反而弱于预训练骨干；仅用2万条 RelyGen 样本训练即可使 ReGAP 提升一倍以上。仅奖励定位的强化学习同时改善依赖度和准确率，而奖励答案会削弱依赖度；更准确的时序定位只对高依赖模型提升问答准确率。</li>
+</ul>
+</div>
+    </details><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">[时序定位何时有助于视频推理？（70 ▲）](https://huggingface.co/papers/2611.37452?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-01)</div>
+  </details></article>
+<article id="looptitan" class="summary-card daily-item">
+  <h2 id="looptitan-title" class="daily-item-title">LoopTitan：解构参数重访增益</h2><p class="single-subtitle daily-item-summary">用严格匹配的对照实验拆分循环MoE增益，发现参数重访本身几乎无效，收益主要来自网络形状、优化器和额外计算。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：模型架构创新</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newmodel/">NewModel</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evalevolve/">EvalEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型评估</a><a href="/LLMDailyDigestWeb/topic/%E6%B7%B7%E5%90%88%E4%B8%93%E5%AE%B6%E6%A8%A1%E5%9E%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;混合专家模型</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E5%BC%80%E5%8F%91/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型开发</a><a href="/LLMDailyDigestWeb/topic/%E8%AE%A1%E7%AE%97%E6%B7%B1%E5%BA%A6/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;计算深度</a><a href="/LLMDailyDigestWeb/topic/%E8%AE%AD%E7%BB%83%E7%AE%97%E6%B3%95/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;训练算法</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.34821" target="_blank" rel="noopener">https://arxiv.org/abs/2611.34821</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在设计或评测MoE架构时，可将LoopTitan-Base作为强基线，并用其匹配对照流程区分参数共享、网络深度和优化器带来的真实收益。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>参数重访并未赋予MoE新的核心能力，它主要复现了固定预算下以专家数量交换网络深度的自由度，架构收益必须通过控制网络形状与优化器后再归因。</p>
+</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
+      <div class="daily-item-content"><ul>
+<li><strong>问题</strong>：循环混合专家模型通过跨深度重用层参数增加有效深度，但其性能提升是否真正来自参数重访一直不清楚。</li>
+<li><strong>旧法为何失效</strong>：既有比较同时改变网络形状和残差缩放等因素，无法单独归因参数重访的作用。</li>
+<li><strong>方法</strong>：在参数量、FLOPs和KV缓存匹配的条件下逐项拆解循环MoE配方，并构造不重访参数的对照；进一步比较AdamW与Muon，证明残差缩放等价于降低被重访层的学习率。</li>
+<li><strong>实验</strong>：不含参数重访的对照保留了原配方的全部增益；固定参数量增加计算时，标准深层MoE在相同计算量下可获得额外重访增益的90.2%。基于Muon的LoopTitan-Base无需重访和残差缩放即可匹配最强循环配方。</li>
+<li><strong>局限与后续</strong>：当前为第一阶段技术报告，作者发布17个预训练模型及完整实验记录，并计划开展后续研究。</li>
+</ul>
+</div>
+    </details><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">[LoopTitan：参数重访能为混合专家模型带来什么？（90 ▲）](https://huggingface.co/papers/2611.34821?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-01)</div>
   </details></article>
 <article id="livecue" class="summary-card daily-item">
   <h2 id="livecue-title" class="daily-item-title">LiveCue：免训练主动流媒体交互</h2><p class="single-subtitle daily-item-summary">用免训练交互脚手架组织冻结VLM的既有能力，解决流视频中何时等待、回应或更新难以稳定对齐用户任务的问题。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：智能体框架</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/harnessevolve/">HarnessEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newagent/">NewAgent</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newapply/">NewApply</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E4%B8%BB%E5%8A%A8%E5%BC%8F%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;主动式智能</a><a href="/LLMDailyDigestWeb/topic/%E5%AE%9E%E6%97%B6%E6%99%BA%E8%83%BD%E5%8A%A9%E6%89%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;实时智能助手</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%84%9A%E6%89%8B%E6%9E%B6/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体脚手架</a><a href="/LLMDailyDigestWeb/topic/%E8%A7%86%E9%A2%91%E7%90%86%E8%A7%A3/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;视频理解</a><a href="/LLMDailyDigestWeb/topic/%E5%A4%9A%E6%A8%A1%E6%80%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;多模态</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.40933" target="_blank" rel="noopener">https://arxiv.org/abs/2611.40933</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在实时视频监控、直播辅助或连续任务指导系统中，可借鉴LiveCue的交互规范、状态提交与推理节奏控制机制，将冻结VLM改造成主动式助手。</p>
@@ -475,20 +543,20 @@ RobotEvolve
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">[LiveCue：你的 VLM 暗中是一个主动式流媒体助手（40 ▲）](https://huggingface.co/papers/2611.40933?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-01)</div>
   </details></article>
-<article id="infix-v1" class="summary-card daily-item">
-  <h2 id="infix-v1-title" class="daily-item-title">InfiX-V1：渐进式认知扩展训练</h2><p class="single-subtitle daily-item-summary">用宽深渐进扩容、数据同步升级和通信优化，将209B MoE从零预训练成本降至百万美元级。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：模型训练</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>微信公众号</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evolvellm/">EvolveLLM</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/systemevolve/">SystemEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newmodel/">NewModel</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型训练</a><a href="/LLMDailyDigestWeb/topic/%E6%88%90%E6%9C%AC%E4%BC%98%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;成本优化</a><a href="/LLMDailyDigestWeb/topic/%E7%B3%BB%E7%BB%9F%E4%BC%98%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;系统优化</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E5%BC%80%E5%8F%91/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型开发</a><a href="/LLMDailyDigestWeb/topic/%E6%95%B0%E6%8D%AE%E7%AD%96%E5%B1%95/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;数据策展</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://mp.weixin.qq.com/s/CFnSuEisotfz9_3mRoY17g" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/CFnSuEisotfz9_3mRoY17g</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在低预算 MoE 预训练中借鉴其分阶段扩宽扩深、数据课程和通信域压缩机制，并以公开基础权重作为训练与评测基线。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>高效扩展的关键不是始终训练一个固定大模型，而是让模型容量、数据难度与通信结构在各训练阶段同步匹配。</p>
+<article id="mundo" class="summary-card daily-item">
+  <h2 id="mundo-title" class="daily-item-title">Mundo：可编辑场景程序世界模型</h2><p class="single-subtitle daily-item-summary">用可编辑、可执行的场景程序显式控制物体布局与物理属性，生成可交互且外观逼真的环境演化视频。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：世界模型</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/physicalevolve/">PhysicalEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newmodel/">NewModel</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/robotevolve/">RobotEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;世界模型</a><a href="/LLMDailyDigestWeb/topic/%E5%A4%9A%E6%A8%A1%E6%80%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;多模态</a><a href="/LLMDailyDigestWeb/topic/%E7%A9%BA%E9%97%B4%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;空间智能</a><a href="/LLMDailyDigestWeb/topic/%E8%A7%86%E8%A7%89%E7%94%9F%E6%88%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;视觉生成</a><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身智能</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.37932" target="_blank" rel="noopener">https://arxiv.org/abs/2611.37932</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在机器人仿真、交互视频生成或空间规划系统中，借鉴其场景程序与代理帧引导机制，实现物理参数和相机运动可控的环境预测。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>世界模型的可控性关键不只是提升视频生成质量，而是将交互所需的几何与物理状态外显为可编辑、可执行的中间表示。</p>
 </div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
       <div class="daily-item-content"><ul>
-<li><strong>问题</strong>：一线基座模型从零预训练通常耗资数千万乃至上亿美元，中小团队难以承担，需要提高单位算力产生的模型能力。</li>
-<li><strong>旧法为何失效</strong>：固定规模模型只在训练周期的某个节点达到算力最优，前期容量过剩、后期容量不足；传统专家并行又只追求计算均衡，忽视跨卡和跨节点通信拥塞。</li>
-<li><strong>方法</strong>：PACE 范式以 InfiGrow 分四阶段扩展 MoE 的深度、专家数和激活数，以 InfiCoScale 同步提高数据质量与复杂度，并用 InfiEPFlow 在保持计算均衡的同时压缩通信域。最终模型为总参数 209B、激活参数 14B，并完成 13.36T token 预训练。</li>
-<li><strong>实验</strong>：单次深度扩展在同等损失下节省约 20% 算力，协同训练开销约为同规模常规训练的 30%，InfiEPFlow 降低约 30%～50% 的瓶颈通信开销。InfiX-V1-base 在23项中英文基准上平均得分80.59，单位算力智能产出约为最优对比模型的8倍。</li>
+<li><strong>问题</strong>：现有世界模型难以直接控制决定交互结果的物体状态和物理属性，限制了空间探索与可控物理模拟。</li>
+<li><strong>旧法为何失效</strong>：视频模型虽能学习丰富的外观与运动先验，但场景状态隐含在生成过程内，物体布局、作用力和物理参数难以编辑或执行。</li>
+<li><strong>方法</strong>：Mundo用视觉语言智能体从场景视图恢复物体布局，并通过自动视觉验证与数值拟合进行优化；它以可编辑、可执行的场景程序分离空间布局、物理属性和外观，再执行动作与碰撞模拟，以代理帧引导视频生成。</li>
+<li><strong>实验</strong>：支持空间探索和可控物理模拟，并在三维代理重建与相机可控视频生成上优于现有方法；摘要未披露具体基准和数值。</li>
 </ul>
 </div>
     </details><details class="daily-item-notes">
     <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">Train相关｜前阿里字节大模型核心团队出手：百万美元从零训出一线大模型https://mp.weixin.qq.com/s/CFnSuEisotfz9_3mRoY17g</div>
+    <div class="daily-item-notes-body">[Mundo：迈向可定制的世界模型（43 ▲）](https://huggingface.co/papers/2611.37932?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-01)</div>
   </details></article>
 <article id="universal-scaling-law" class="summary-card daily-item">
   <h2 id="universal-scaling-law-title" class="daily-item-title">Universal Scaling Law：全程训练轨迹预测</h2><p class="single-subtitle daily-item-summary">融合终点缩放律与曲线坍缩，用小模型和早期检查点预测大模型完整训练轨迹，平均误差低至0.16%。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：缩放定律</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>量子位</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/%E6%9C%89%E8%B6%A3%E7%A0%94%E7%A9%B6/">有趣研究</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newmodel/">NewModel</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型训练</a><a href="/LLMDailyDigestWeb/topic/%E7%BC%A9%E6%94%BE%E5%AE%9A%E5%BE%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;缩放定律</a><a href="/LLMDailyDigestWeb/topic/%E6%88%90%E6%9C%AC%E4%BC%98%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;成本优化</a><a href="/LLMDailyDigestWeb/topic/%E5%A4%9A%E6%A8%A1%E6%80%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;多模态</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.35517" target="_blank" rel="noopener">https://arxiv.org/abs/2611.35517</a></div><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://mp.weixin.qq.com/s/GOzQYGxMyrOKyt2fPyPHbQ" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/GOzQYGxMyrOKyt2fPyPHbQ</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在大模型预训练规划与监控系统中借鉴其全轨迹拟合机制，用小规模实验和少量早期检查点预测后续损失与评测曲线，从而制定算力预算并及早识别异常。</p>
@@ -505,21 +573,6 @@ RobotEvolve
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">有趣研究｜刚刚，Meta爆改升级Scaling Law https://mp.weixin.qq.com/s/GOzQYGxMyrOKyt2fPyPHbQ</div>
   </details></article>
-<article id="mundo" class="summary-card daily-item">
-  <h2 id="mundo-title" class="daily-item-title">Mundo：可编辑场景程序世界模型</h2><p class="single-subtitle daily-item-summary">用可编辑、可执行的场景程序显式控制物体布局与物理属性，生成可交互且外观逼真的环境演化视频。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：世界模型</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/physicalevolve/">PhysicalEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newmodel/">NewModel</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/robotevolve/">RobotEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;世界模型</a><a href="/LLMDailyDigestWeb/topic/%E5%A4%9A%E6%A8%A1%E6%80%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;多模态</a><a href="/LLMDailyDigestWeb/topic/%E7%A9%BA%E9%97%B4%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;空间智能</a><a href="/LLMDailyDigestWeb/topic/%E8%A7%86%E8%A7%89%E7%94%9F%E6%88%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;视觉生成</a><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身智能</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.37932" target="_blank" rel="noopener">https://arxiv.org/abs/2611.37932</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在机器人仿真、交互视频生成或空间规划系统中，借鉴其场景程序与代理帧引导机制，实现物理参数和相机运动可控的环境预测。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>世界模型的可控性关键不只是提升视频生成质量，而是将交互所需的几何与物理状态外显为可编辑、可执行的中间表示。</p>
-</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
-      <div class="daily-item-content"><ul>
-<li><strong>问题</strong>：现有世界模型难以直接控制决定交互结果的物体状态和物理属性，限制了空间探索与可控物理模拟。</li>
-<li><strong>旧法为何失效</strong>：视频模型虽能学习丰富的外观与运动先验，但场景状态隐含在生成过程内，物体布局、作用力和物理参数难以编辑或执行。</li>
-<li><strong>方法</strong>：Mundo用视觉语言智能体从场景视图恢复物体布局，并通过自动视觉验证与数值拟合进行优化；它以可编辑、可执行的场景程序分离空间布局、物理属性和外观，再执行动作与碰撞模拟，以代理帧引导视频生成。</li>
-<li><strong>实验</strong>：支持空间探索和可控物理模拟，并在三维代理重建与相机可控视频生成上优于现有方法；摘要未披露具体基准和数值。</li>
-</ul>
-</div>
-    </details><details class="daily-item-notes">
-    <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">[Mundo：迈向可定制的世界模型（43 ▲）](https://huggingface.co/papers/2611.37932?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-01)</div>
-  </details></article>
 <article id="drivestreambench" class="summary-card daily-item">
   <h2 id="drivestreambench-title" class="daily-item-title">DriveStreamBench：用户条件驾驶流告警评测</h2><p class="single-subtitle daily-item-summary">用四级流式评测检验驾驶助手能否持续监控视频并按用户条件准确告警，现有模型均未达标。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：评测基准</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evalevolve/">EvalEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/autonomousagentevolve/">AutonomousAgentEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型评估</a><a href="/LLMDailyDigestWeb/topic/%E8%A7%86%E9%A2%91%E7%90%86%E8%A7%A3/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;视频理解</a><a href="/LLMDailyDigestWeb/topic/%E8%87%AA%E5%8A%A8%E9%A9%BE%E9%A9%B6/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;自动驾驶</a><a href="/LLMDailyDigestWeb/topic/%E5%8A%A8%E6%80%81%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;动态基准测试</a><a href="/LLMDailyDigestWeb/topic/%E4%B8%8D%E7%A1%AE%E5%AE%9A%E6%80%A7%E4%BC%B0%E8%AE%A1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;不确定性估计</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.40972" target="_blank" rel="noopener">https://arxiv.org/abs/2611.40972</a></div><div><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i><strong>代码</strong>：<a href="https://github.com/AMAP-ML/DriveStreamBench" target="_blank" rel="noopener">https://github.com/AMAP-ML/DriveStreamBench</a></div><div><i class="fa-solid fa-database fa-fw" aria-hidden="true"></i><strong>数据集</strong>：<a href="https://github.com/AMAP-ML/DriveStreamBench/releases" target="_blank" rel="noopener">https://github.com/AMAP-ML/DriveStreamBench/releases</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在车载驾驶助手研发中将该基准及数据用于流式条件告警评测，并以DriveStream-SFT作为监督训练基线。</p>
 </div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>可靠的车载告警不仅依赖场景理解，还要求模型在持续因果视频流中判断用户条件是否成立并校准提醒时机。</p>
@@ -535,52 +588,11 @@ RobotEvolve
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">[DriveStreamBench：评估流式驾驶视频中基于用户条件的观看与通知（55 ▲）](https://huggingface.co/papers/2611.40972?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-01)</div>
   </details></article>
-<h2 id="daily-related" class="daily-tier-title">🔬 相关条目 <span class="daily-count">3 条 · 按研究项目分组</span></h2>
+<h2 id="daily-related" class="daily-tier-title">🔬 相关条目 <span class="daily-count">1 条 · 按研究项目分组</span></h2>
           <p class="daily-tier-hint">点击标题展开完整内容；同子主题 3 条以上合并为专题卡。</p><details class="daily-group" open>
-              <summary class="daily-group-title"><i class="fa-solid fa-flask fa-fw me-1" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newmodel/" onclick="event.stopPropagation()">NewModel</a><span class="daily-count">1 条</span>
+              <summary class="daily-group-title"><i class="fa-solid fa-flask fa-fw me-1" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evalevolve/" onclick="event.stopPropagation()">EvalEvolve</a><span class="daily-count">1 条</span>
               </summary>
-              <div class="daily-group-body"><details id="looptitan" class="daily-row">
-  <summary>
-    <span class="daily-row-title"><span class="daily-score daily-score-2">★2</span> <strong>LoopTitan：解构参数重访增益</strong>
-      <span class="daily-row-meta">Hugging Face Papers · 模型架构创新 · <a href="https://arxiv.org/abs/2611.34821" target="_blank" rel="noopener" onclick="event.stopPropagation()">论文</a></span>
-    </span><span class="daily-row-summary">用严格匹配的对照实验拆分循环MoE增益，发现参数重访本身几乎无效，收益主要来自网络形状、优化器和额外计算。</span></summary>
-  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：模型架构创新</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newmodel/">NewModel</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evalevolve/">EvalEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型评估</a><a href="/LLMDailyDigestWeb/topic/%E6%B7%B7%E5%90%88%E4%B8%93%E5%AE%B6%E6%A8%A1%E5%9E%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;混合专家模型</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E5%BC%80%E5%8F%91/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型开发</a><a href="/LLMDailyDigestWeb/topic/%E8%AE%A1%E7%AE%97%E6%B7%B1%E5%BA%A6/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;计算深度</a><a href="/LLMDailyDigestWeb/topic/%E8%AE%AD%E7%BB%83%E7%AE%97%E6%B3%95/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;训练算法</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.34821" target="_blank" rel="noopener">https://arxiv.org/abs/2611.34821</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在设计或评测MoE架构时，可将LoopTitan-Base作为强基线，并用其匹配对照流程区分参数共享、网络深度和优化器带来的真实收益。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>参数重访并未赋予MoE新的核心能力，它主要复现了固定预算下以专家数量交换网络深度的自由度，架构收益必须通过控制网络形状与优化器后再归因。</p>
-</div><div class="daily-item-content"><ul>
-<li><strong>问题</strong>：循环混合专家模型通过跨深度重用层参数增加有效深度，但其性能提升是否真正来自参数重访一直不清楚。</li>
-<li><strong>旧法为何失效</strong>：既有比较同时改变网络形状和残差缩放等因素，无法单独归因参数重访的作用。</li>
-<li><strong>方法</strong>：在参数量、FLOPs和KV缓存匹配的条件下逐项拆解循环MoE配方，并构造不重访参数的对照；进一步比较AdamW与Muon，证明残差缩放等价于降低被重访层的学习率。</li>
-<li><strong>实验</strong>：不含参数重访的对照保留了原配方的全部增益；固定参数量增加计算时，标准深层MoE在相同计算量下可获得额外重访增益的90.2%。基于Muon的LoopTitan-Base无需重访和残差缩放即可匹配最强循环配方。</li>
-<li><strong>局限与后续</strong>：当前为第一阶段技术报告，作者发布17个预训练模型及完整实验记录，并计划开展后续研究。</li>
-</ul>
-</div><details class="daily-item-notes">
-    <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">[LoopTitan：参数重访能为混合专家模型带来什么？（90 ▲）](https://huggingface.co/papers/2611.34821?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-01)</div>
-  </details></div>
-</details>
-</div>
-            </details><details class="daily-group" open>
-              <summary class="daily-group-title"><i class="fa-solid fa-flask fa-fw me-1" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evalevolve/" onclick="event.stopPropagation()">EvalEvolve</a><span class="daily-count">2 条</span>
-              </summary>
-              <div class="daily-group-body"><details id="regap" class="daily-row">
-  <summary>
-    <span class="daily-row-title"><span class="daily-score daily-score-2">★2</span> <strong>ReGAP：时序证据依赖评测</strong>
-      <span class="daily-row-meta">Hugging Face Papers · 视觉推理 · <a href="https://arxiv.org/abs/2611.37452" target="_blank" rel="noopener" onclick="event.stopPropagation()">论文</a></span>
-    </span><span class="daily-row-summary">用删除视频片段后的置信度差衡量答案是否依赖定位证据，2万条必要证据样本可使依赖度翻倍。</span></summary>
-  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：视觉推理</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evalevolve/">EvalEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/reasoningevolve/">ReasoningEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型评估</a><a href="/LLMDailyDigestWeb/topic/%E8%A7%86%E9%A2%91%E7%90%86%E8%A7%A3/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;视频理解</a><a href="/LLMDailyDigestWeb/topic/%E8%A7%86%E8%A7%89%E6%8E%A8%E7%90%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;视觉推理</a><a href="/LLMDailyDigestWeb/topic/%E8%AF%81%E6%8D%AE%E6%8E%A8%E7%90%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;证据推理</a><a href="/LLMDailyDigestWeb/topic/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;强化学习</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.37452" target="_blank" rel="noopener">https://arxiv.org/abs/2611.37452</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在视频问答系统中用 ReliaNeedle 和 ReGAP 审计答案是否真正使用定位片段，并借鉴必要证据数据与定位奖励训练增强证据依赖。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>时序定位本身不会自动改善视频推理，只有让答案生成与定位证据形成真实依赖，定位精度的提升才会转化为准确率收益。</p>
-</div><div class="daily-item-content"><ul>
-<li><strong>问题</strong>：时序定位推理模型会先找出支持答案的视频片段，但答案是否真正依赖这些片段仍不明确，导致定位准确率难以反映其对推理的实际帮助。</li>
-<li><strong>旧法为何失效</strong>：现有视频问答基准并非为测量“证据依赖”而设计，标准定位和问答指标无法区分模型是在利用定位证据，还是绕过证据直接作答。</li>
-<li><strong>方法</strong>：提出受控的大海捞针基准 ReliaNeedle，并以 ReGAP 比较删除预测片段和删除等长随机片段后的置信度变化；同时用 RelyGen 标注位置正确且回答必需的证据片段，并采用监督初始化耦合作答与定位，再以仅奖励定位的强化学习增强依赖。</li>
-<li><strong>实验</strong>：多数 TGR 模型虽有较高标准指标，其答案对预测片段的依赖反而弱于预训练骨干；仅用2万条 RelyGen 样本训练即可使 ReGAP 提升一倍以上。仅奖励定位的强化学习同时改善依赖度和准确率，而奖励答案会削弱依赖度；更准确的时序定位只对高依赖模型提升问答准确率。</li>
-</ul>
-</div><details class="daily-item-notes">
-    <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">[时序定位何时有助于视频推理？（70 ▲）](https://huggingface.co/papers/2611.37452?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-01)</div>
-  </details></div>
-</details>
-<details id="marrbench" class="daily-row">
+              <div class="daily-group-body"><details id="marrbench" class="daily-row">
   <summary>
     <span class="daily-row-title"><span class="daily-score daily-score-2">★2</span> <strong>MarrBench：程序绘图式视觉评测</strong>
       <span class="daily-row-meta">Hugging Face Papers · 智能体评测 · <a href="https://arxiv.org/abs/2611.38006" target="_blank" rel="noopener" onclick="event.stopPropagation()">论文</a></span>
