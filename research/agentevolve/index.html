@@ -16,8 +16,8 @@ Agent 推理时自进化（inference-time / deployment-time agent self-evolution
   <meta itemprop="description" content="AgentEvolve 研究方向：Agent 推理时自进化——不改参数，Agent 在部署后通过反思、技能库、工作流记忆与上下文演化持续变强。
 研究范畴 Agent 推理时自进化（inference-time / deployment-time agent self-evolution）研究 Agent 在参数冻结的前提下如何随经验持续改进：把失败反思写回记忆（Reflexion）、把成功轨迹沉淀为可复用技能与工作流（Voyager 技能库、SkillWeaver、Agent Workflow Memory）、按需自造工具与 MCP 能力（Alita）、把经验以&#34;演化中的上下文 / 作弊表&#34;形式积累（Dynamic Cheatsheet、Agentic Context Engineering），乃至以免训练方式实现 GRPO 式的经验学习（Training-Free GRPO）。本方向涵盖：Agent 认知架构（CoALA）、经验记忆与检索、技能发现 / 验证 / 精炼闭环、自动工具构造、上下文与提示的在线演化、多 Agent 间的经验共享，以及推理时自进化与训练时自进化的互补与衔接。社区关注的核心问题包括：经验积累是否会带来&#34;上下文坍缩&#34;与噩梦式膨胀、自我反思信号的可靠性、技能库的泛化与过时淘汰机制、以及如何在不更新参数的情况下保证改进可持续并最终反哺训练。">
   <meta itemprop="datePublished" content="2026-10-18T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-01T18:08:15+08:00">
-  <meta itemprop="wordCount" content="9103">
+  <meta itemprop="dateModified" content="2026-12-02T11:13:08+08:00">
+  <meta itemprop="wordCount" content="9158">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/agentevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="AgentEvolve">
@@ -27,7 +27,7 @@ Agent 推理时自进化（inference-time / deployment-time agent self-evolution
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-18T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-01T18:08:15+08:00">
+    <meta property="article:modified_time" content="2026-12-02T11:13:08+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@ Agent 推理时自进化（inference-time / deployment-time agent self-evolution
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/agentevolve\/"
-    },"genre": "research","wordcount":  9103 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/agentevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-01T18:08:15+08:00","publisher": {
+    },"genre": "research","wordcount":  9158 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/agentevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-02T11:13:08+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -433,6 +433,7 @@ Agent 推理时自进化（inference-time / deployment-time agent self-evolution
 </li>
 <li><strong>经验系统联合演化</strong>：内容趋于饱和时，应联合搜索表示、写入、组织、检索、遗忘与变换策略，并区分成败经验的维护目标；固定架构和统一更新算子会限制收益并放大错误。
 <ul>
+<li><a href="../../updates/2026-12-02/#remvp">ReMVP：轨迹反馈递归技能生成</a> · 2026-12-02</li>
 <li><a href="../../updates/2026-12-01/#prism">PRISM：个性化双记忆自进化</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-30/#tima">TIMA：测试时潜在记忆内化</a> · 2026-11-30</li>
 <li><a href="../../updates/2026-11-26/#knowledge-base-gradient-descent">Knowledge-Base Gradient Descent：问答驱动知识库重构</a> · 2026-11-26</li>
@@ -478,6 +479,7 @@ Agent 推理时自进化（inference-time / deployment-time agent self-evolution
 </li>
 <li><strong>组件配对协同演化</strong>：固定评分或独立升级组件易固化盲点并造成接口错配；应让模型、交互对象、评判、改进器、脚手架及物理载体协同演化，并归档历史版本搜索最佳配对。
 <ul>
+<li><a href="../../updates/2026-12-02/#eva">EVA：虚实环境递归自我改进</a> · 2026-12-02</li>
 <li><a href="../../updates/2026-12-01/#muse">MUSE：元认知协同自进化</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#hardwarersi">HardwareRSI：机器人硬件递归改进</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-30/#evomoskill">EvoMoSkill：信用分配式技能演化</a> · 2026-11-30</li>
@@ -538,6 +540,7 @@ Agent 推理时自进化（inference-time / deployment-time agent self-evolution
 </li>
 <li><strong>长程上下文分段</strong>：长程执行应分离可寻址的完整记录与决策用紧凑状态，按语义和预算选择压缩时机、范围、模态与保真度；用检查点和重置控长，不让失败噪声覆盖当前证据。
 <ul>
+<li><a href="../../updates/2026-12-02/#ctrlb-recall">CtrlB Recall：可搜索记录替代长上下文</a> · 2026-12-02</li>
 <li><a href="../../updates/2026-12-01/#mmpact">MMPact：自主多模态上下文压缩</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#item-214">失败成本：错误历史的持续代价</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-26/#item-87">模型自主上下文管理：按需压缩与缓存复用</a> · 2026-11-26</li>
@@ -642,7 +645,7 @@ Agent 推理时自进化（inference-time / deployment-time agent self-evolution
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-11-24/don-t-train-it-write-it 2026-11-24/engram 2026-11-24/evovim 2026-11-24/io-ai 2026-11-24/mlevolver 2026-11-24/scape 2026-11-24/semantic-pid-rsi-pid 2026-11-24/skilllens 2026-11-24/stride 2026-11-25/agl-skill 2026-11-25/autoseco 2026-11-25/detection-gap 2026-11-25/dmc-5 2026-11-25/doppelvet 2026-11-25/expguard 2026-11-25/fin-rsi 2026-11-25/habitats 2026-11-25/harness2 2026-11-25/harnessmm 2026-11-25/item-136 2026-11-25/item-64 2026-11-25/lce 2026-11-25/mmmem 2026-11-25/mxi-memicl 2026-11-25/notary 2026-11-25/reharness 2026-11-25/self-upgrading-embodied-agents 2026-11-25/sleep 2026-11-25/spatialcraft 2026-11-25/stun-bench 2026-11-25/toolsmith 2026-11-25/vise 2026-11-25/wactorz 2026-11-26/agnes-harness 2026-11-26/autorlbench-rl 2026-11-26/cogentic 2026-11-26/dualpm 2026-11-26/egse 2026-11-26/evolink-bench 2026-11-26/irtiqa 2026-11-26/item-39 2026-11-26/item-87 2026-11-26/knowledge-base-gradient-descent 2026-11-26/leto 2026-11-26/medskill-e 2026-11-26/metadecomp 2026-11-26/nightwatch 2026-11-26/p-fedskill 2026-11-26/partagent 2026-11-26/precept 2026-11-26/roboevo 2026-11-26/scalpel-and-brush 2026-11-26/sed 2026-11-26/sim 2026-11-26/skillsbench 2026-11-26/sports-agent 2026-11-26/vsft 2026-11-27/play2evolve 2026-11-28/autosft 2026-11-28/boundary-aware-policy-learning 2026-11-28/coevo-rsi 2026-11-28/fork 2026-11-28/kolpona 2026-11-28/metaskill 2026-11-28/motubrain-2-0 2026-11-28/soars 2026-11-29/801 2026-11-30/a-train 2026-11-30/blade 2026-11-30/coe-agent 2026-11-30/evomoskill 2026-11-30/finder 2026-11-30/tima 2026-12-01/agentassemble 2026-12-01/becos 2026-12-01/bots 2026-12-01/clawshiftbench 2026-12-01/context-flywheel 2026-12-01/context2agent-bench 2026-12-01/cytocoscientist 2026-12-01/dcm 2026-12-01/delegate-or-pay 2026-12-01/enginetailor 2026-12-01/epga 2026-12-01/fact 2026-12-01/frontiersd 2026-12-01/g-skill 2026-12-01/hardwarersi 2026-12-01/hbt 2026-12-01/item-133 2026-12-01/item-204 2026-12-01/item-214 2026-12-01/item-80 2026-12-01/item-88 2026-12-01/lblp 2026-12-01/lbr 2026-12-01/ldv-rsi 2026-12-01/lifecycleskillbench 2026-12-01/mcp 2026-12-01/mmpact 2026-12-01/muse 2026-12-01/playsmith 2026-12-01/prep 2026-12-01/prism 2026-12-01/recurnav 2026-12-01/skill-venus 2026-12-01/skillace 2026-12-01/solution-factory 2026-12-01/sopivot 2026-12-01/sqe 2026-12-01/srt 2026-12-01/string 2026-12-01/teachrsi 2026-12-01/wmem -->
+<!-- experience-seen: 2026-11-25/agl-skill 2026-11-25/autoseco 2026-11-25/detection-gap 2026-11-25/dmc-5 2026-11-25/doppelvet 2026-11-25/expguard 2026-11-25/fin-rsi 2026-11-25/habitats 2026-11-25/harness2 2026-11-25/harnessmm 2026-11-25/item-136 2026-11-25/item-64 2026-11-25/lce 2026-11-25/mmmem 2026-11-25/mxi-memicl 2026-11-25/notary 2026-11-25/reharness 2026-11-25/self-upgrading-embodied-agents 2026-11-25/sleep 2026-11-25/spatialcraft 2026-11-25/stun-bench 2026-11-25/toolsmith 2026-11-25/vise 2026-11-25/wactorz 2026-11-26/agnes-harness 2026-11-26/autorlbench-rl 2026-11-26/cogentic 2026-11-26/dualpm 2026-11-26/egse 2026-11-26/evolink-bench 2026-11-26/irtiqa 2026-11-26/item-39 2026-11-26/item-87 2026-11-26/knowledge-base-gradient-descent 2026-11-26/leto 2026-11-26/medskill-e 2026-11-26/metadecomp 2026-11-26/nightwatch 2026-11-26/p-fedskill 2026-11-26/partagent 2026-11-26/precept 2026-11-26/roboevo 2026-11-26/scalpel-and-brush 2026-11-26/sed 2026-11-26/sim 2026-11-26/skillsbench 2026-11-26/sports-agent 2026-11-26/vsft 2026-11-27/play2evolve 2026-11-28/autosft 2026-11-28/boundary-aware-policy-learning 2026-11-28/coevo-rsi 2026-11-28/fork 2026-11-28/kolpona 2026-11-28/metaskill 2026-11-28/motubrain-2-0 2026-11-28/soars 2026-11-29/801 2026-11-30/a-train 2026-11-30/blade 2026-11-30/coe-agent 2026-11-30/evomoskill 2026-11-30/finder 2026-11-30/tima 2026-12-01/agentassemble 2026-12-01/becos 2026-12-01/bots 2026-12-01/clawshiftbench 2026-12-01/context-flywheel 2026-12-01/context2agent-bench 2026-12-01/cytocoscientist 2026-12-01/dcm 2026-12-01/delegate-or-pay 2026-12-01/enginetailor 2026-12-01/epga 2026-12-01/fact 2026-12-01/frontiersd 2026-12-01/g-skill 2026-12-01/hardwarersi 2026-12-01/hbt 2026-12-01/item-133 2026-12-01/item-204 2026-12-01/item-214 2026-12-01/item-80 2026-12-01/item-88 2026-12-01/lblp 2026-12-01/lbr 2026-12-01/ldv-rsi 2026-12-01/lifecycleskillbench 2026-12-01/mcp 2026-12-01/mmpact 2026-12-01/muse 2026-12-01/playsmith 2026-12-01/prep 2026-12-01/prism 2026-12-01/recurnav 2026-12-01/skill-venus 2026-12-01/skillace 2026-12-01/solution-factory 2026-12-01/sopivot 2026-12-01/sqe 2026-12-01/srt 2026-12-01/string 2026-12-01/teachrsi 2026-12-01/wmem 2026-12-02/alpha-kitten 2026-12-02/ctrlb-recall 2026-12-02/eva 2026-12-02/remvp -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
@@ -1331,6 +1334,9 @@ Agent 推理时自进化（inference-time / deployment-time agent self-evolution
                 <span class="archive-item-date" title='2026-11-03'>11-03</span></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-10-23/#adapt-for-science" class="archive-item-link">ADAPT for Science：自进化科学优化多智能体系统</a>
                 <span class="archive-item-date" title='2026-10-23'>10-23</span>&nbsp;<a href="https://arxiv.org/abs/2610.30851" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>自博弈 <sup>1</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-02/#alpha-kitten" class="archive-item-link">Alpha-Kitten：联赛自博弈破解隐信息牌局</a>
+                <span class="archive-item-date" title='2026-12-02'>12-02</span>&nbsp;<a href="https://arxiv.org/abs/2611.40291" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>自我反思 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-10-25/#rsi-reflexion" class="archive-item-link">RSI 代表论文解读：Reflexion 的语言反馈与记忆机制</a>
                 <span class="archive-item-date" title='2026-10-25'>10-25</span>&nbsp;<a href="https://arxiv.org/abs/2303.11366" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a>&nbsp;<a href="https://github.com/noahshinn024/reflexion" target="_blank" rel="noopener" title="代码"><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
@@ -1393,7 +1399,11 @@ Agent 推理时自进化（inference-time / deployment-time agent self-evolution
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>过程评测 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-17/#agpv" class="archive-item-link">AGPV：智能体引导过程验证</a>
                 <span class="archive-item-date" title='2026-11-17'>11-17</span>&nbsp;<a href="https://arxiv.org/abs/2611.19122" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>递归自我改进 <sup>58</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>递归自我改进 <sup>60</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-02/#remvp" class="archive-item-link">ReMVP：轨迹反馈递归技能生成</a>
+                <span class="archive-item-date" title='2026-12-02'>12-02</span>&nbsp;<a href="https://arxiv.org/abs/2611.38691" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-02/#eva" class="archive-item-link">EVA：虚实环境递归自我改进</a>
+                <span class="archive-item-date" title='2026-12-02'>12-02</span>&nbsp;<a href="https://arxiv.org/abs/2611.39809" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#ldv-rsi" class="archive-item-link">LDV-RSI：确定性验证器自改进</a>
                 <span class="archive-item-date" title='2026-12-01'>12-01</span>&nbsp;<a href="https://arxiv.org/abs/2611.40944" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#frontiersd" class="archive-item-link">FrontierSD：前沿对齐式自蒸馏</a>
@@ -1510,7 +1520,9 @@ Agent 推理时自进化（inference-time / deployment-time agent self-evolution
                 <span class="archive-item-date" title='2026-10-18'>10-18</span>&nbsp;<a href="https://arxiv.org/abs/2610.22192" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-10-18/#rsiflow" class="archive-item-link">RSIFlow：演化元智能体驱动的自适应递归自我改进工作流</a>
                 <span class="archive-item-date" title='2026-10-18'>10-18</span>&nbsp;<a href="https://arxiv.org/abs/2610.21791" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a>&nbsp;<a href="https://github.com/1HUAN1/RSI-Flow" target="_blank" rel="noopener" title="代码"><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>长期记忆 <sup>51</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>长期记忆 <sup>52</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-02/#ctrlb-recall" class="archive-item-link">CtrlB Recall：可搜索记录替代长上下文</a>
+                <span class="archive-item-date" title='2026-12-02'>12-02</span>&nbsp;<a href="https://arxiv.org/abs/2611.39334" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#wmem" class="archive-item-link">WMem：世界模型驱动记忆更新</a>
                 <span class="archive-item-date" title='2026-12-01'>12-01</span>&nbsp;<a href="https://arxiv.org/abs/2611.41270" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#prism" class="archive-item-link">PRISM：个性化双记忆自进化</a>

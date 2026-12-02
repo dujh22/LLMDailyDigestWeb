@@ -16,8 +16,8 @@
   <meta itemprop="description" content="DataEvolve 研究方向：数据自进化——以数据为中心的自进化训练数据 / 合成与迭代。
 研究范畴 数据自进化（data-centric self-evolution）以&#34;数据&#34;为核心驱动，让模型自主生成、筛选、配比并迭代训练数据，从而在尽量少依赖人工标注的情况下持续提升。本方向涵盖：合成数据生成、指令进化（Evol-Instruct 类）、自奖励 / 自评判偏好数据、数据飞轮（data flywheel）、以数据为中心的 Agent 自进化。社区关注的核心问题包括：合成数据的质量 / 多样性 / 覆盖度如何度量与保证、自迭代是否会引发模型崩溃（model collapse）或分布坍缩、数据污染与配比对下游能力的边际影响，以及如何量化&#34;数据价值&#34;并据此做主动筛选。">
   <meta itemprop="datePublished" content="2026-08-07T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-01T18:06:39+08:00">
-  <meta itemprop="wordCount" content="4176">
+  <meta itemprop="dateModified" content="2026-12-02T11:13:08+08:00">
+  <meta itemprop="wordCount" content="4242">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/dataevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="DataEvolve">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-08-07T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-01T18:06:39+08:00">
+    <meta property="article:modified_time" content="2026-12-02T11:13:08+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/dataevolve\/"
-    },"genre": "research","wordcount":  4176 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/dataevolve\/","datePublished": "2026-08-07T00:00:00+08:00","dateModified": "2026-12-01T18:06:39+08:00","publisher": {
+    },"genre": "research","wordcount":  4242 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/dataevolve\/","datePublished": "2026-08-07T00:00:00+08:00","dateModified": "2026-12-02T11:13:08+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -359,8 +359,10 @@
 <li><a href="../../updates/2026-10-29/#item-73">数据策展究竟提升上限还是加速训练？</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>真实与基座双锚定</strong>：递归自消费会侵蚀稀有知识并造成表征漂移；应保留真实数据或基座锚点，以概率加权目标训练，并联合监测覆盖与特征来预警坍缩。
+<li><strong>真实与基座双锚定</strong>：递归自消费的退化来自模型、采样器与训练规则的耦合，不只训练误差；应保留真实或基座锚点，并联合审计单轮分布映射、覆盖与特征漂移。
 <ul>
+<li><a href="../../updates/2026-12-02/#sampler-drift">Sampler Drift：解耦采样漂移与学习误差</a> · 2026-12-02</li>
+<li><a href="../../updates/2026-12-02/#item-49">反向自训练：熵几何判定采样补偿</a> · 2026-12-02</li>
 <li><a href="../../updates/2026-12-01/#asft">ASFT：加权锚定递归自训练</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-25/#item-90">单代校准预测稀有模式坍缩</a> · 2026-11-25</li>
 <li><a href="../../updates/2026-11-18/#item-59">自消费训练：稀疏特征解释性退化</a> · 2026-11-18</li>
@@ -374,8 +376,9 @@
 <li><a href="../../updates/2026-10-30/#item-52">重新审视合成数据预预训练</a> · 2026-10-30</li>
 </ul>
 </li>
-<li><strong>真实反馈驱动飞轮</strong>：将真实检索、操作、用户历史与问答误差回流，可让数据或知识结构随使用更新；闭环问题须代表真实分布，生成问题收益未必迁移到人工问题。
+<li><strong>真实反馈驱动飞轮</strong>：将真实检索、操作、用户历史及下游误差回流，可让数据表征或知识结构随使用更新；闭环信号须代表真实分布，合成问题收益未必迁移到人工问题。
 <ul>
+<li><a href="../../updates/2026-12-02/#tableloop">TableLoop：量表演化式多模态表格化</a> · 2026-12-02</li>
 <li><a href="../../updates/2026-12-01/#zetta-rsr">Zetta-RSR：接口引导式真实仿真闭环</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#item-72">可执行环境持续学习：执行验证式技能积累</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-26/#knowledge-base-gradient-descent">Knowledge-Base Gradient Descent：问答驱动知识库重构</a> · 2026-11-26</li>
@@ -437,7 +440,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-11-24/thrifty 2026-11-25/daisy 2026-11-25/e2l 2026-11-25/glm-5-5-rsi 2026-11-25/item-20 2026-11-25/item-90 2026-11-25/swe-gym-verified 2026-11-25/vade 2026-11-25/veritouch 2026-11-26/3dcodefactory-3d 2026-11-26/dart 2026-11-26/exploratory-midtraining 2026-11-26/feast 2026-11-26/item-83 2026-11-26/knowledge-base-gradient-descent 2026-11-26/thinkmorph-ssl 2026-11-26/vfr 2026-11-28/autosft 2026-11-29/801 2026-12-01/asft 2026-12-01/behaviorpilot 2026-12-01/cot-factory 2026-12-01/crossfeed 2026-12-01/envopt 2026-12-01/guide 2026-12-01/item-136 2026-12-01/item-72 2026-12-01/mllm-as-an-annotator 2026-12-01/opsd 2026-12-01/seed-evolve-x 2026-12-01/shapevo-fe-shap 2026-12-01/stateforge 2026-12-01/zetta-rsr -->
+<!-- experience-seen: 2026-11-25/daisy 2026-11-25/e2l 2026-11-25/glm-5-5-rsi 2026-11-25/item-20 2026-11-25/item-90 2026-11-25/swe-gym-verified 2026-11-25/vade 2026-11-25/veritouch 2026-11-26/3dcodefactory-3d 2026-11-26/dart 2026-11-26/exploratory-midtraining 2026-11-26/feast 2026-11-26/item-83 2026-11-26/knowledge-base-gradient-descent 2026-11-26/thinkmorph-ssl 2026-11-26/vfr 2026-11-28/autosft 2026-11-29/801 2026-12-01/asft 2026-12-01/behaviorpilot 2026-12-01/cot-factory 2026-12-01/crossfeed 2026-12-01/envopt 2026-12-01/guide 2026-12-01/item-136 2026-12-01/item-72 2026-12-01/mllm-as-an-annotator 2026-12-01/opsd 2026-12-01/seed-evolve-x 2026-12-01/shapevo-fe-shap 2026-12-01/stateforge 2026-12-01/zetta-rsr 2026-12-02/item-49 2026-12-02/sampler-drift 2026-12-02/tableloop -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
@@ -610,7 +613,9 @@
                 <span class="archive-item-date" title='2026-10-09'>10-09</span>&nbsp;<a href="https://arxiv.org/abs/2610.11659" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-09-18/#on-policy-distillation" class="archive-item-link">单样本 On-Policy Distillation：状态覆盖与监督吸收瓶颈</a>
                 <span class="archive-item-date" title='2026-09-18'>09-18</span>&nbsp;<a href="https://arxiv.org/abs/2609.04172" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a>&nbsp;<a href="https://github.com/Thinking-Space/One-Shot-OPD" target="_blank" rel="noopener" title="代码"><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>多模态学习 <sup>5</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>多模态学习 <sup>6</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-02/#tableloop" class="archive-item-link">TableLoop：量表演化式多模态表格化</a>
+                <span class="archive-item-date" title='2026-12-02'>12-02</span>&nbsp;<a href="https://arxiv.org/abs/2611.40072" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-21/#egocaptioner" class="archive-item-link">EgoCaptioner：粗到细时序字幕</a>
                 <span class="archive-item-date" title='2026-11-21'>11-21</span>&nbsp;<a href="https://arxiv.org/abs/2611.26380" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-13/#item-14" class="archive-item-link">视觉语言模型中的潜意识学习与隐性偏好迁移</a>
@@ -1022,7 +1027,11 @@
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>自我改进 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#crossfeed" class="archive-item-link">Crossfeed：零外部数据音频自进化</a>
                 <span class="archive-item-date" title='2026-12-01'>12-01</span>&nbsp;<a href="https://arxiv.org/abs/2611.36734" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>自蒸馏 <sup>7</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>自蒸馏 <sup>9</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-02/#sampler-drift" class="archive-item-link">Sampler Drift：解耦采样漂移与学习误差</a>
+                <span class="archive-item-date" title='2026-12-02'>12-02</span>&nbsp;<a href="https://arxiv.org/abs/2611.39463" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-02/#item-49" class="archive-item-link">反向自训练：熵几何判定采样补偿</a>
+                <span class="archive-item-date" title='2026-12-02'>12-02</span>&nbsp;<a href="https://arxiv.org/abs/2611.41683" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-17/#stone" class="archive-item-link">STONE：踏脚石式无标签自蒸馏</a>
                 <span class="archive-item-date" title='2026-11-17'>11-17</span>&nbsp;<a href="https://arxiv.org/abs/2611.18916" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-16/#model-annealing" class="archive-item-link">Model Annealing：历史自我回顾巩固</a>

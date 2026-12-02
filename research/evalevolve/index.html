@@ -16,8 +16,8 @@
   <meta itemprop="description" content="EvalEvolve 研究方向：进化式评测——随能力增长持续演化、抗污染的评测基准与方法。
 研究范畴 进化式评测（evolutionary / dynamic evaluation）针对静态基准易被污染、快速过时的问题，主张让基准与方法随模型能力增长持续演化、抗污染。本方向涵盖：持续更新的 live benchmarks、动态 / 等价变体评测、自动出题（auto-benchmaking）、抗污染机制，以及自进化基准框架。社区关注的核心问题包括：如何持续、低成本地产生高质量新题并标定难度、如何抵抗训练数据污染与基准泄漏、动态评测如何与真实世界能力对齐避免指标漂移，以及多模态 / Agent / 长周期任务的评测有效性。">
   <meta itemprop="datePublished" content="2026-08-07T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-02T11:07:29+08:00">
-  <meta itemprop="wordCount" content="14036">
+  <meta itemprop="dateModified" content="2026-12-02T11:13:08+08:00">
+  <meta itemprop="wordCount" content="14268">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/evalevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="EvalEvolve">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-08-07T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-02T11:07:29+08:00">
+    <meta property="article:modified_time" content="2026-12-02T11:13:08+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/evalevolve\/"
-    },"genre": "research","wordcount":  14036 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/evalevolve\/","datePublished": "2026-08-07T00:00:00+08:00","dateModified": "2026-12-02T11:07:29+08:00","publisher": {
+    },"genre": "research","wordcount":  14268 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/evalevolve\/","datePublished": "2026-08-07T00:00:00+08:00","dateModified": "2026-12-02T11:13:08+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -302,6 +302,8 @@
 </li>
 <li><strong>可执行答案验真</strong>：开放任务应以程序执行、形式证明、逻辑规范化或动态证据验真；执行一致须用隐藏反事实排除巧合，系统优化须以端到端行为而非固定容差验收，并允许等价解。
 <ul>
+<li><a href="../../updates/2026-12-02/#rift">RIFT：交互世界重建评测</a> · 2026-12-02</li>
+<li><a href="../../updates/2026-12-02/#phonebench">PhoneBench：跨应用日常任务严测</a> · 2026-12-02</li>
 <li><a href="../../updates/2026-12-01/#kernelquest">KernelQuest：对抗式内核优化验证</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#gpu">GPU内核容差的推理影响评估</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#folbench">FOLBench：一阶逻辑图语义评测</a> · 2026-12-01</li>
@@ -346,6 +348,7 @@
 </li>
 <li><strong>全过程证据审计</strong>：智能体评测须以只追加账本保存状态、权限、环境和版本，不能只看终局或把 CoT 当证据；还应量化失败记录的后续污染。归因时定位最早关键错误，用局部证据或结果边际贡献诊断。
 <ul>
+<li><a href="../../updates/2026-12-02/#redundant-checks-before-action">Redundant Checks Before Action：无关对话抑制冗余检查</a> · 2026-12-02</li>
 <li><a href="../../updates/2026-12-01/#sprm">SPRM：合作博弈式过程奖励归因</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#sirca">SIRCA：静态干预式根因归因</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#item-214">失败成本：错误历史的持续代价</a> · 2026-12-01</li>
@@ -393,9 +396,10 @@
 <li><a href="../../updates/2026-10-29/#tracetrial-bench">TraceTrial-Bench：智能体运行框架可靠性与故障归因基准</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>难度与覆盖维护</strong>：题集应维护模型无关难度、场景与语言条件、真实行为足迹的缺陷覆盖，并逐单元监测区分度和参考答案上限；跨语言须分别校准迁移与置信度。总分会掩盖短板与混杂。
+<li><strong>难度与覆盖维护</strong>：题集应逐单元维护模型无关难度、真实缺陷覆盖、区分度与答案上限，并用逻辑等价改写及场景、语言条件复测稳定性；总分会掩盖短板。
 <ul>
 <li><a href="../../updates/2026-12-02/#marrbench">MarrBench：程序绘图式视觉评测</a> · 2026-12-02</li>
+<li><a href="../../updates/2026-12-02/#logical-equivariance">Logical Equivariance：等价表述一致性训练</a> · 2026-12-02</li>
 <li><a href="../../updates/2026-12-01/#vla">VLA评测：受控条件诊断</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-30/#llm-aad">LLM-AAD：随机平移消除中心偏置</a> · 2026-11-30</li>
 <li><a href="../../updates/2026-11-28/#proxygenbench">ProxyGenBench：代理引导视频生成评测</a> · 2026-11-28</li>
@@ -478,8 +482,11 @@
 <li><a href="../../updates/2026-10-29/#cle-llm">CLE：LLM 智能体长时程持续学习与经验学习基准</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>交互环境测适应</strong>：静态指令难覆盖真实适应；应在实时交互或持续因果流中引入用户条件、目标修订与扰动，评估条件判定、响应时机、恢复和重规划。群体评测还须测量成员相关性。
+<li><strong>交互环境测适应</strong>：应在实时因果流中引入用户条件、目标修订与扰动，并约束时间流逝和动作通道，评估响应与恢复；群体风险须按规模、成员相关性及共享先例复测。
 <ul>
+<li><a href="../../updates/2026-12-02/#schelling-point-collusion">Schelling Point Collusion：显著性与先例驱动合谋</a> · 2026-12-02</li>
+<li><a href="../../updates/2026-12-02/#livecraft">LiveCraft：实时开放世界智能体评测</a> · 2026-12-02</li>
+<li><a href="../../updates/2026-12-02/#item-19">无标签共享错误检测</a> · 2026-12-02</li>
 <li><a href="../../updates/2026-12-02/#drivestreambench">DriveStreamBench：用户条件驾驶流告警评测</a> · 2026-12-02</li>
 <li><a href="../../updates/2026-12-01/#redundancy-is-not-independence">Redundancy Is Not Independence：单体对照量化意见同质化</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#context2agent-bench">Context2Agent Bench：动态业务上下文适应评测</a> · 2026-12-01</li>
@@ -549,6 +556,7 @@
 <li><strong>搜索确认分配预算</strong>：演化搜索应以等结构非迭代基线排除先验收益，只验收超过最小可辨差异且不损伤单项能力的更新；再用密封未见题序贯认证，并把重复提交计入统计预算。
 <ul>
 <li><a href="../../updates/2026-12-02/#looptitan">LoopTitan：解构参数重访增益</a> · 2026-12-02</li>
+<li><a href="../../updates/2026-12-02/#gateaudit">GateAudit：因果包络风险限制审计</a> · 2026-12-02</li>
 <li><a href="../../updates/2026-12-01/#ts-rsi">TS-RSI：等结构基线审计递归改进</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#tame">TAME：自改进更新的统计验收</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#resolution-blind-spot">Resolution Blind Spot：代理评测盲区审计</a> · 2026-12-01</li>
@@ -584,8 +592,9 @@
 <li><a href="../../updates/2026-10-29/#bipa">BiPA：用二部归因重新评估智能体技能优化</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>准则脚手架共演</strong>：脚手架增益须以模型×脚手架×执行契约×任务交叉设计归因；迭代时从轨迹归纳残余失败，以自主—引导差距区分技能缺失与调用失败，再定向分配技能、预算或反馈。
+<li><strong>准则脚手架共演</strong>：脚手架增益须以模型×脚手架×执行契约×任务交叉归因；工具消融应保留只读可见性，分开估计感知与操作贡献，再按残余失败分配资源。
 <ul>
+<li><a href="../../updates/2026-12-02/#tool-ablation">Tool Ablation：操作与感知贡献解耦</a> · 2026-12-02</li>
 <li><a href="../../updates/2026-12-01/#sqe">SQE：低置信查询选择性扩展</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#multiverse">MultiVerse：跨脚手架可信工具评测</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#model-or-scaffold">Model or Scaffold?：模型与脚手架能力归因</a> · 2026-12-01</li>
@@ -697,8 +706,9 @@
 <li><a href="../../updates/2026-10-29/#openai-lean-ai">OpenAI 邀外部专家与 Lean 核查 AI 科学证明</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>人机协作单列</strong>：人机协作须与个人解题能力分测，并单列可操控性、信任校准、审批边界与变更响应；用潜变量或交叉配对估计协作增益，干预强度随可核验证据分级。
+<li><strong>人机协作单列</strong>：人机协作须与个人能力分测，并单列可操控性、信任校准与审批边界；用交叉配对估计信号跨越奖励行动边界的增益，而非只看预测提升。
 <ul>
+<li><a href="../../updates/2026-12-02/#boundary-regret">Boundary Regret：衡量人类决策增益</a> · 2026-12-02</li>
 <li><a href="../../updates/2026-12-01/#quantifying-human-ai-synergy">Quantifying Human-AI Synergy：协作能力潜变量建模</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-30/#sudobench">SudoBench：上下文授权评测</a> · 2026-11-30</li>
 <li><a href="../../updates/2026-11-28/#judiact">JudiAct：证据驱动的分级干预</a> · 2026-11-28</li>
@@ -770,6 +780,8 @@
 </li>
 <li><strong>真实约束端到端</strong>：长程智能体应在真实规模、跨平台系统与实际接口中交付可执行产物，并纳入时间、成本、权限、恢复与回归约束；除终局验收外，还须按可执行证据核算无效中间工作。
 <ul>
+<li><a href="../../updates/2026-12-02/#swe-gpu-bench-gpu">SWE-GPU-Bench：仓库级GPU编程评测</a> · 2026-12-02</li>
+<li><a href="../../updates/2026-12-02/#gameswe">GameSWE：真实游戏运行时评测</a> · 2026-12-02</li>
 <li><a href="../../updates/2026-12-01/#tae-bench">TAE-Bench：证据图驱动的工具效率评测</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#omokage-gpu">Omokage：GPU内核优化轨迹审计</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-30/#minimax">MiniMax内部评估：多智能体逆向重构</a> · 2026-11-30</li>
@@ -816,6 +828,7 @@
 </li>
 <li><strong>评测流水线回归</strong>：持续评测应版本化数据、标签时点、评估器、环境与推断配置，隔离答案资产；更新须逐项验证目标修复与受保护能力不退化，验证器还要以部署代表的自适应攻击持续回归。
 <ul>
+<li><a href="../../updates/2026-12-02/#screen2bench">Screen2Bench：录屏重建可验证基准</a> · 2026-12-02</li>
 <li><a href="../../updates/2026-12-01/#tame">TAME：自改进更新的统计验收</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#lifecycleskillbench">LifecycleSkillBench：坐标引导技能更新</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#kernelquest">KernelQuest：对抗式内核优化验证</a> · 2026-12-01</li>
@@ -859,7 +872,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-11-25/antares-smaug 2026-11-25/asterism 2026-11-25/benchmint 2026-11-25/beyond-accuracy 2026-11-25/co-graft 2026-11-25/cua-see 2026-11-25/decision-models 2026-11-25/detection-gap 2026-11-25/evicraft 2026-11-25/gemini-4-neon 2026-11-25/geodecisions 2026-11-25/iclr-2026 2026-11-25/item-108 2026-11-25/item-109 2026-11-25/item-117 2026-11-25/item-123 2026-11-25/item-133 2026-11-25/item-136 2026-11-25/item-69 2026-11-25/item-71 2026-11-25/item-93 2026-11-25/lce 2026-11-25/mini-psych-agent 2026-11-25/prefill1 2026-11-25/recurscibench-rsi 2026-11-25/robolivemem 2026-11-25/robouniverse-10k 2026-11-25/s1arena-mm 2026-11-25/shellbench 2026-11-25/siren 2026-11-25/stcg 2026-11-25/stun-bench 2026-11-25/swapcert 2026-11-25/tare 2026-11-25/tea-leaves 2026-11-25/tgb 2026-11-25/transport-safe-evaluation 2026-11-25/vla 2026-11-25/worldleague 2026-11-26/agent-as-a-verifier 2026-11-26/autorlbench-rl 2026-11-26/best-of-n-steering 2026-11-26/cf-reward 2026-11-26/evolink-bench 2026-11-26/hub-j 2026-11-26/irtiqa 2026-11-26/item-23 2026-11-26/item-39 2026-11-26/item-86 2026-11-26/lingsante-medguard 2026-11-26/lost-in-translation 2026-11-26/medskill-e 2026-11-26/merlin-bench 2026-11-26/recordroute 2026-11-26/ree 2026-11-26/robodojo-mirror 2026-11-26/sealedloop 2026-11-26/skillsbench 2026-11-26/vfr 2026-11-27/egousebench 2026-11-27/real2simlab 2026-11-28/bide-mem 2026-11-28/conartist 2026-11-28/drbench-pro 2026-11-28/item-13 2026-11-28/item-27 2026-11-28/item-28 2026-11-28/judiact 2026-11-28/memphis 2026-11-28/os-omni 2026-11-28/proxygenbench 2026-11-28/rap 2026-11-28/rsi-2026 2026-11-28/ruibench 2026-11-28/step-grm 2026-11-28/uncovering-the-tells 2026-11-28/vernier 2026-11-30/collective-intelligence-or-collective-er 2026-11-30/deltascience 2026-11-30/llm-aad 2026-11-30/minimax 2026-11-30/sudobench 2026-11-30/swap 2026-12-01/aaaworld 2026-12-01/agenticrl-bench 2026-12-01/autoalphabench 2026-12-01/autoconference 2026-12-01/beyond-reach-test 2026-12-01/biarbiter 2026-12-01/branchcert 2026-12-01/clawshiftbench 2026-12-01/compact-moe 2026-12-01/context2agent-bench 2026-12-01/cross-scorer 2026-12-01/dcm 2026-12-01/flashevolve 2026-12-01/folbench 2026-12-01/frontier-llm-agents 2026-12-01/gpu 2026-12-01/guide 2026-12-01/harness 2026-12-01/ideareward 2026-12-01/item-123 2026-12-01/item-162 2026-12-01/item-192 2026-12-01/item-202 2026-12-01/item-214 2026-12-01/item-217 2026-12-01/item-65 2026-12-01/item-80 2026-12-01/item-88 2026-12-01/item-94 2026-12-01/jarvis-bench 2026-12-01/kernelquest 2026-12-01/lifecycleskillbench 2026-12-01/longwm-bench 2026-12-01/lookout 2026-12-01/mediastormbench-cameralog-log 2026-12-01/memrr 2026-12-01/mindmem 2026-12-01/model-or-scaffold 2026-12-01/multiverse 2026-12-01/nlp 2026-12-01/no-reset 2026-12-01/omnimembench 2026-12-01/omokage-gpu 2026-12-01/osler 2026-12-01/quantifying-human-ai-synergy 2026-12-01/r-mobilememory 2026-12-01/ravel-kv 2026-12-01/redundancy-is-not-independence 2026-12-01/resolution-blind-spot 2026-12-01/rsi-atlas 2026-12-01/scrutinizing-the-scrutinizer 2026-12-01/sirca 2026-12-01/sprm 2026-12-01/sqe 2026-12-01/tae-bench 2026-12-01/tame 2026-12-01/train-once-transfer-where 2026-12-01/ts-rsi 2026-12-01/veriloop 2026-12-01/vla 2026-12-01/wm-bench 2026-12-02/drivestreambench 2026-12-02/embodiedexploregym 2026-12-02/looptitan 2026-12-02/marrbench 2026-12-02/regap -->
+<!-- experience-seen: 2026-11-25/antares-smaug 2026-11-25/asterism 2026-11-25/benchmint 2026-11-25/beyond-accuracy 2026-11-25/co-graft 2026-11-25/cua-see 2026-11-25/decision-models 2026-11-25/detection-gap 2026-11-25/evicraft 2026-11-25/gemini-4-neon 2026-11-25/geodecisions 2026-11-25/iclr-2026 2026-11-25/item-108 2026-11-25/item-109 2026-11-25/item-117 2026-11-25/item-123 2026-11-25/item-133 2026-11-25/item-136 2026-11-25/item-69 2026-11-25/item-71 2026-11-25/item-93 2026-11-25/lce 2026-11-25/mini-psych-agent 2026-11-25/prefill1 2026-11-25/recurscibench-rsi 2026-11-25/robolivemem 2026-11-25/robouniverse-10k 2026-11-25/s1arena-mm 2026-11-25/shellbench 2026-11-25/siren 2026-11-25/stcg 2026-11-25/stun-bench 2026-11-25/swapcert 2026-11-25/tare 2026-11-25/tea-leaves 2026-11-25/tgb 2026-11-25/transport-safe-evaluation 2026-11-25/vla 2026-11-25/worldleague 2026-11-26/agent-as-a-verifier 2026-11-26/autorlbench-rl 2026-11-26/best-of-n-steering 2026-11-26/cf-reward 2026-11-26/evolink-bench 2026-11-26/hub-j 2026-11-26/irtiqa 2026-11-26/item-23 2026-11-26/item-39 2026-11-26/item-86 2026-11-26/lingsante-medguard 2026-11-26/lost-in-translation 2026-11-26/medskill-e 2026-11-26/merlin-bench 2026-11-26/recordroute 2026-11-26/ree 2026-11-26/robodojo-mirror 2026-11-26/sealedloop 2026-11-26/skillsbench 2026-11-26/vfr 2026-11-27/egousebench 2026-11-27/real2simlab 2026-11-28/bide-mem 2026-11-28/conartist 2026-11-28/drbench-pro 2026-11-28/item-13 2026-11-28/item-27 2026-11-28/item-28 2026-11-28/judiact 2026-11-28/memphis 2026-11-28/os-omni 2026-11-28/proxygenbench 2026-11-28/rap 2026-11-28/rsi-2026 2026-11-28/ruibench 2026-11-28/step-grm 2026-11-28/uncovering-the-tells 2026-11-28/vernier 2026-11-30/collective-intelligence-or-collective-er 2026-11-30/deltascience 2026-11-30/llm-aad 2026-11-30/minimax 2026-11-30/sudobench 2026-11-30/swap 2026-12-01/aaaworld 2026-12-01/agenticrl-bench 2026-12-01/autoalphabench 2026-12-01/autoconference 2026-12-01/beyond-reach-test 2026-12-01/biarbiter 2026-12-01/branchcert 2026-12-01/clawshiftbench 2026-12-01/compact-moe 2026-12-01/context2agent-bench 2026-12-01/cross-scorer 2026-12-01/dcm 2026-12-01/flashevolve 2026-12-01/folbench 2026-12-01/frontier-llm-agents 2026-12-01/gpu 2026-12-01/guide 2026-12-01/harness 2026-12-01/ideareward 2026-12-01/item-123 2026-12-01/item-162 2026-12-01/item-192 2026-12-01/item-202 2026-12-01/item-214 2026-12-01/item-217 2026-12-01/item-65 2026-12-01/item-80 2026-12-01/item-88 2026-12-01/item-94 2026-12-01/jarvis-bench 2026-12-01/kernelquest 2026-12-01/lifecycleskillbench 2026-12-01/longwm-bench 2026-12-01/lookout 2026-12-01/mediastormbench-cameralog-log 2026-12-01/memrr 2026-12-01/mindmem 2026-12-01/model-or-scaffold 2026-12-01/multiverse 2026-12-01/nlp 2026-12-01/no-reset 2026-12-01/omnimembench 2026-12-01/omokage-gpu 2026-12-01/osler 2026-12-01/quantifying-human-ai-synergy 2026-12-01/r-mobilememory 2026-12-01/ravel-kv 2026-12-01/redundancy-is-not-independence 2026-12-01/resolution-blind-spot 2026-12-01/rsi-atlas 2026-12-01/scrutinizing-the-scrutinizer 2026-12-01/sirca 2026-12-01/sprm 2026-12-01/sqe 2026-12-01/tae-bench 2026-12-01/tame 2026-12-01/train-once-transfer-where 2026-12-01/ts-rsi 2026-12-01/veriloop 2026-12-01/vla 2026-12-01/wm-bench 2026-12-02/boundary-regret 2026-12-02/drivestreambench 2026-12-02/embodiedexploregym 2026-12-02/gameswe 2026-12-02/gateaudit 2026-12-02/item-19 2026-12-02/livecraft 2026-12-02/logical-equivariance 2026-12-02/looptitan 2026-12-02/marrbench 2026-12-02/phonebench 2026-12-02/redundant-checks-before-action 2026-12-02/regap 2026-12-02/rift 2026-12-02/schelling-point-collusion 2026-12-02/screen2bench 2026-12-02/swe-gpu-bench-gpu 2026-12-02/tool-ablation -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
@@ -970,7 +983,11 @@
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>人机协同 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#quantifying-human-ai-synergy" class="archive-item-link">Quantifying Human-AI Synergy：协作能力潜变量建模</a>
                 <span class="archive-item-date" title='2026-12-01'>12-01</span>&nbsp;<a href="https://arxiv.org/abs/2611.36154" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>代码评测 <sup>26</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>代码评测 <sup>28</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-02/#gameswe" class="archive-item-link">GameSWE：真实游戏运行时评测</a>
+                <span class="archive-item-date" title='2026-12-02'>12-02</span>&nbsp;<a href="https://arxiv.org/abs/2611.39516" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-02/#swe-gpu-bench-gpu" class="archive-item-link">SWE-GPU-Bench：仓库级GPU编程评测</a>
+                <span class="archive-item-date" title='2026-12-02'>12-02</span>&nbsp;<a href="https://arxiv.org/abs/2611.41278" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-30/#minimax" class="archive-item-link">MiniMax内部评估：多智能体逆向重构</a>
                 <span class="archive-item-date" title='2026-11-30'>11-30</span></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-20/#buggymle" class="archive-item-link">BuggyMLE：可控注错扩展工程难度</a>
@@ -1173,7 +1190,9 @@
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>增量评测 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-08-16/#item-41" class="archive-item-link">关系深度学习的增量评测与训练</a>
                 <span class="archive-item-date" title='2026-08-16'>08-16</span>&nbsp;<a href="https://arxiv.org/abs/2608.13023" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>多智能体协作风险 <sup>9</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>多智能体协作风险 <sup>10</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-02/#schelling-point-collusion" class="archive-item-link">Schelling Point Collusion：显著性与先例驱动合谋</a>
+                <span class="archive-item-date" title='2026-12-02'>12-02</span>&nbsp;<a href="https://arxiv.org/abs/2611.39412" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#redundancy-is-not-independence" class="archive-item-link">Redundancy Is Not Independence：单体对照量化意见同质化</a>
                 <span class="archive-item-date" title='2026-12-01'>12-01</span>&nbsp;<a href="https://arxiv.org/abs/2611.37216" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-30/#collective-intelligence-or-collective-er" class="archive-item-link">Collective Intelligence or Collective Error：能力对齐式社会影响</a>
@@ -1299,7 +1318,9 @@
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>实验审计 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-08-29/#llm-3" class="archive-item-link">超越代码执行：审计 LLM 科研实验的忠实性</a>
                 <span class="archive-item-date" title='2026-08-29'>08-29</span>&nbsp;<a href="https://arxiv.org/abs/2608.26753" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>工具调用 <sup>3</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>工具调用 <sup>4</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-02/#redundant-checks-before-action" class="archive-item-link">Redundant Checks Before Action：无关对话抑制冗余检查</a>
+                <span class="archive-item-date" title='2026-12-02'>12-02</span>&nbsp;<a href="https://arxiv.org/abs/2611.40210" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-12/#vials-aa-claude" class="archive-item-link">VIALS-AA评测：Claude以高频工具调用领先科研图表视觉推理</a>
                 <span class="archive-item-date" title='2026-11-12'>11-12</span></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-06/#careful-bench" class="archive-item-link">CAREFUL-Bench：面向调用效果的多轮函数调用无评判器评测</a>
@@ -1488,11 +1509,17 @@
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>智能体自进化 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-10-22/#verievolve" class="archive-item-link">VeriEvolve：评估器优先的工具智能体演化框架</a>
                 <span class="archive-item-date" title='2026-10-22'>10-22</span>&nbsp;<a href="https://arxiv.org/abs/2610.29005" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>智能体评测 <sup>137</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>智能体评测 <sup>140</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-02/#embodiedexploregym" class="archive-item-link">EmbodiedExploreGym：探索交互记忆评测</a>
                 <span class="archive-item-date" title='2026-12-02'>12-02</span>&nbsp;<a href="https://arxiv.org/abs/2611.36464" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-02/#marrbench" class="archive-item-link">MarrBench：程序绘图式视觉评测</a>
                 <span class="archive-item-date" title='2026-12-02'>12-02</span>&nbsp;<a href="https://arxiv.org/abs/2611.38006" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-02/#livecraft" class="archive-item-link">LiveCraft：实时开放世界智能体评测</a>
+                <span class="archive-item-date" title='2026-12-02'>12-02</span>&nbsp;<a href="https://arxiv.org/abs/2611.40397" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-02/#phonebench" class="archive-item-link">PhoneBench：跨应用日常任务严测</a>
+                <span class="archive-item-date" title='2026-12-02'>12-02</span>&nbsp;<a href="https://arxiv.org/abs/2611.41383" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-02/#rift" class="archive-item-link">RIFT：交互世界重建评测</a>
+                <span class="archive-item-date" title='2026-12-02'>12-02</span>&nbsp;<a href="https://arxiv.org/abs/2611.41314" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#agenticrl-bench" class="archive-item-link">AgenticRL-Bench：真实事故式强化学习评测</a>
                 <span class="archive-item-date" title='2026-12-01'>12-01</span>&nbsp;<a href="https://github.com/eigent-ai/agenticrl-bench" target="_blank" rel="noopener" title="代码"><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i></a>&nbsp;<a href="https://agenticrl-bench.env-lab.ai/run" target="_blank" rel="noopener" title="数据集"><i class="fa-solid fa-database fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#model-or-scaffold" class="archive-item-link">Model or Scaffold?：模型与脚手架能力归因</a>
@@ -1790,7 +1817,9 @@
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>模型修复 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-26/#vfr" class="archive-item-link">VFR：验证式失败驱动修复</a>
                 <span class="archive-item-date" title='2026-11-26'>11-26</span>&nbsp;<a href="https://arxiv.org/abs/2611.32982" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>模型可靠性 <sup>22</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>模型可靠性 <sup>23</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-02/#logical-equivariance" class="archive-item-link">Logical Equivariance：等价表述一致性训练</a>
+                <span class="archive-item-date" title='2026-12-02'>12-02</span>&nbsp;<a href="https://arxiv.org/abs/2611.39068" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#gpu" class="archive-item-link">GPU内核容差的推理影响评估</a>
                 <span class="archive-item-date" title='2026-12-01'>12-01</span>&nbsp;<a href="https://arxiv.org/abs/2611.40607" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#item-214" class="archive-item-link">失败成本：错误历史的持续代价</a>
@@ -2300,9 +2329,11 @@
                 <span class="archive-item-date" title='2026-09-30'>09-30</span>&nbsp;<a href="https://arxiv.org/abs/2609.35312" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-09-18/#item-53" class="archive-item-link">上下文压缩中的更新充分性审计</a>
                 <span class="archive-item-date" title='2026-09-18'>09-18</span>&nbsp;<a href="https://arxiv.org/abs/2609.20045" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>评测基准 <sup>61</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>评测基准 <sup>62</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-02/#drivestreambench" class="archive-item-link">DriveStreamBench：用户条件驾驶流告警评测</a>
                 <span class="archive-item-date" title='2026-12-02'>12-02</span>&nbsp;<a href="https://arxiv.org/abs/2611.40972" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a>&nbsp;<a href="https://github.com/AMAP-ML/DriveStreamBench" target="_blank" rel="noopener" title="代码"><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i></a>&nbsp;<a href="https://github.com/AMAP-ML/DriveStreamBench/releases" target="_blank" rel="noopener" title="数据集"><i class="fa-solid fa-database fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-02/#screen2bench" class="archive-item-link">Screen2Bench：录屏重建可验证基准</a>
+                <span class="archive-item-date" title='2026-12-02'>12-02</span>&nbsp;<a href="https://arxiv.org/abs/2611.39246" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#longwm-bench" class="archive-item-link">LongWM-Bench：长时世界持久性评测</a>
                 <span class="archive-item-date" title='2026-12-01'>12-01</span>&nbsp;<a href="https://arxiv.org/abs/2611.36088" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#mediastormbench-cameralog-log" class="archive-item-link">MediaStormBench-CameraLog：相机Log曲线识别评测</a>
@@ -2426,7 +2457,15 @@
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>评测基准构建 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-08-28/#bts-agentbench" class="archive-item-link">BTS-AgentBench：从只读遥测日志构建可复现智能体基准</a>
                 <span class="archive-item-date" title='2026-08-28'>08-28</span>&nbsp;<a href="https://arxiv.org/abs/2608.27334" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a>&nbsp;<a href="https://github.com/kjy7567/BTS-AgentBench" target="_blank" rel="noopener" title="代码"><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i></a>&nbsp;<a href="https://github.com/kjy7567/BTS-AgentBench" target="_blank" rel="noopener" title="数据集"><i class="fa-solid fa-database fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>评测审计 <sup>148</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>评测审计 <sup>152</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-02/#item-19" class="archive-item-link">无标签共享错误检测</a>
+                <span class="archive-item-date" title='2026-12-02'>12-02</span>&nbsp;<a href="https://arxiv.org/abs/2611.38906" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-02/#gateaudit" class="archive-item-link">GateAudit：因果包络风险限制审计</a>
+                <span class="archive-item-date" title='2026-12-02'>12-02</span>&nbsp;<a href="https://arxiv.org/abs/2611.39541" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-02/#boundary-regret" class="archive-item-link">Boundary Regret：衡量人类决策增益</a>
+                <span class="archive-item-date" title='2026-12-02'>12-02</span>&nbsp;<a href="https://arxiv.org/abs/2611.39625" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-02/#tool-ablation" class="archive-item-link">Tool Ablation：操作与感知贡献解耦</a>
+                <span class="archive-item-date" title='2026-12-02'>12-02</span>&nbsp;<a href="https://arxiv.org/abs/2611.41327" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#cross-scorer" class="archive-item-link">Cross-Scorer：交叉评分审计训练增益</a>
                 <span class="archive-item-date" title='2026-12-01'>12-01</span>&nbsp;<a href="https://arxiv.org/abs/2611.41522" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#branchcert" class="archive-item-link">BranchCert：随时有效的轮次认证</a>
