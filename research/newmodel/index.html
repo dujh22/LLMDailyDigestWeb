@@ -16,8 +16,8 @@
   <meta itemprop="description" content="NewModel 研究方向：新模型——基础模型新版本、新架构与新训练范式的跟踪与剖析，关注&#34;模型本身变了什么&#34;，而非某个自进化机制。
 研究范畴 新模型（new model watch）是本站的横向跟踪方向，与各 *Evolve 方向互补：*Evolve 关心&#34;如何让模型自己变强&#34;的方法论，NewModel 关心&#34;新发布的模型在架构、数据、训练配方与能力边界上到底改了什么&#34;。本方向涵盖：开源与闭源基础模型的新版本（通用 / 推理 / 多模态 / 小尺寸端侧）、注意力与序列建模架构创新（线性注意力、稀疏注意力、混合 Mamba-Transformer、循环记忆层）、MoE 稀疏化与专家路由设计、训练配方与优化器（数据配比、课程、Muon 类二阶优化、长上下文训练）、推理模型的后训练范式（RLVR、可验证奖励、测试时扩展），以及扩散语言模型等非自回归路线的进展。社区关注的核心问题包括：新架构的收益能否在同等算力下复现、benchmark 分数与真实能力之间的落差、开源权重与训练细节披露的不对称、模型谱系与蒸馏关系难以追溯，以及新模型发布节奏下如何做有效的横向对比而非简单刷榜。">
   <meta itemprop="datePublished" content="2026-10-21T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-03T10:58:36+08:00">
-  <meta itemprop="wordCount" content="6980">
+  <meta itemprop="dateModified" content="2026-12-03T11:02:04+08:00">
+  <meta itemprop="wordCount" content="7071">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/newmodel/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="NewModel">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-21T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-03T10:58:36+08:00">
+    <meta property="article:modified_time" content="2026-12-03T11:02:04+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/newmodel\/"
-    },"genre": "research","wordcount":  6980 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/newmodel\/","datePublished": "2026-10-21T00:00:00+08:00","dateModified": "2026-12-03T10:58:36+08:00","publisher": {
+    },"genre": "research","wordcount":  7071 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/newmodel\/","datePublished": "2026-10-21T00:00:00+08:00","dateModified": "2026-12-03T11:02:04+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -312,6 +312,7 @@
 </li>
 <li><strong>模型看有效算力</strong>：评估大模型应看激活参数、每Token计算、通信、缓存与全任务成本；模型结构、分片和算子须适配硬件，纸面规模只有转化为稳定吞吐才有价值。
 <ul>
+<li><a href="../../updates/2026-12-03/#ergo">Ergo：开放权重智能体编程</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-12-02/#step-5-token">Step 5：智能与Token效率双提升</a> · 2026-12-02</li>
 <li><a href="../../updates/2026-12-02/#direct-access-attention">Direct Access Attention：整数寻址式注意力</a> · 2026-12-02</li>
 <li><a href="../../updates/2026-12-01/#step-5-token">Step 5：低Token高智能</a> · 2026-12-01</li>
@@ -338,8 +339,10 @@
 <li><a href="../../updates/2026-10-29/#personal-agent-ling-3-1-flash-1019">蚂蚁百灵开源面向 Personal Agent 的 Ling-3.1-flash-1019</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>动态分配推理计算</strong>：低延迟模型应按输入、词元、步骤或任务阶段分配计算；模型路由在分布偏移下应以成员可靠性差异作无标签故障信号，避免失效成员拖累组合。
+<li><strong>动态分配推理计算</strong>：低延迟模型应按输入、词元、步骤或任务阶段分配计算，交互型长任务可拆成实时前台与异步后台；分布偏移下用成员可靠性差异门控。
 <ul>
+<li><a href="../../updates/2026-12-03/#sage-interaction">Sage-Interaction：异步前后台任务委派</a> · 2026-12-03</li>
+<li><a href="../../updates/2026-12-03/#leanwam">LeanWAM：稀疏深度路由想象</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-12-02/#tractus">Tractus：温控双模决策</a> · 2026-12-02</li>
 <li><a href="../../updates/2026-12-01/#dynamic-duos">Dynamic Duos：无标签可靠性动态门控</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-28/#yggdrasil">Yggdrasil：树路由循环专家</a> · 2026-11-28</li>
@@ -393,8 +396,9 @@
 <li><a href="../../updates/2026-10-29/#google-deepmind-genie-4">Google DeepMind发布实时交互世界模型Genie 4</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>先预测未来再决策</strong>：具身控制中，先预测任务相关的未来特征或分层状态，再生成动作，比在线生成完整视频更适合实时部署。
+<li><strong>先预测未来再决策</strong>：具身控制中，先预测任务相关的未来特征或分层状态，再生成动作；未来视觉词元可稀疏更新并持续读取当前观测，避免在线生成完整视频。
 <ul>
+<li><a href="../../updates/2026-12-03/#leanwam">LeanWAM：稀疏深度路由想象</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-11-14/#birddreams-bev">BirdDreams：联合透视与 BEV 视频生成的驾驶世界模型</a> · 2026-11-14</li>
 <li><a href="../../updates/2026-11-03/#oswam">OSWAM：单步动作生成的世界动作模型</a> · 2026-11-03</li>
 <li><a href="../../updates/2026-11-03/#hifor">HiFOR：动作引导世界锚定与分层前瞻的视觉-语言-动作模型</a> · 2026-11-03</li>
@@ -550,7 +554,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-11-26/aliceai-foundation 2026-11-26/antom 2026-11-26/gemini-4-neon 2026-11-26/gpt-6-2-sol 2026-11-26/lingsante-medguard 2026-11-26/loomformer 2026-11-26/qwen-image-hd 2026-11-26/s-mind 2026-11-26/ssa 2026-11-26/swgdn 2026-11-27/docseam 2026-11-27/dylomo-dit 2026-11-27/molt-kv 2026-11-27/sage-med 2026-11-28/ars-vlm 2026-11-28/item-23 2026-11-28/motubrain-2-0 2026-11-28/pixelone 2026-11-28/stable-gated-deltanet-2 2026-11-28/yggdrasil 2026-11-29/801 2026-11-29/xing4-1-preview 2026-12-01/altum 2026-12-01/clone-invariant-choice-heads 2026-12-01/dynamic-duos 2026-12-01/fast-weights-recurrent-transformer-kv 2026-12-01/intern-med 2026-12-01/lightdecision-1 2026-12-01/mindmem 2026-12-01/olmicro 2026-12-01/osler 2026-12-01/step-5-token 2026-12-01/stepquant 2026-12-01/stiefel-tucker-memory 2026-12-01/youtu-vl-2-0 2026-12-02/direct-access-attention 2026-12-02/infix-v1 2026-12-02/looptitan 2026-12-02/met 2026-12-02/mundo 2026-12-02/sampler-drift 2026-12-02/semantic-forcing 2026-12-02/slai-t-rex-v2 2026-12-02/spanner 2026-12-02/sparse-transformer 2026-12-02/step-5-token 2026-12-02/tractus 2026-12-02/universal-scaling-law 2026-12-03/life-vlr -->
+<!-- experience-seen: 2026-11-26/aliceai-foundation 2026-11-26/antom 2026-11-26/gemini-4-neon 2026-11-26/gpt-6-2-sol 2026-11-26/lingsante-medguard 2026-11-26/loomformer 2026-11-26/qwen-image-hd 2026-11-26/s-mind 2026-11-26/ssa 2026-11-26/swgdn 2026-11-27/docseam 2026-11-27/dylomo-dit 2026-11-27/molt-kv 2026-11-27/sage-med 2026-11-28/ars-vlm 2026-11-28/item-23 2026-11-28/motubrain-2-0 2026-11-28/pixelone 2026-11-28/stable-gated-deltanet-2 2026-11-28/yggdrasil 2026-11-29/801 2026-11-29/xing4-1-preview 2026-12-01/altum 2026-12-01/clone-invariant-choice-heads 2026-12-01/dynamic-duos 2026-12-01/fast-weights-recurrent-transformer-kv 2026-12-01/intern-med 2026-12-01/lightdecision-1 2026-12-01/mindmem 2026-12-01/olmicro 2026-12-01/osler 2026-12-01/step-5-token 2026-12-01/stepquant 2026-12-01/stiefel-tucker-memory 2026-12-01/youtu-vl-2-0 2026-12-02/direct-access-attention 2026-12-02/infix-v1 2026-12-02/looptitan 2026-12-02/met 2026-12-02/mundo 2026-12-02/sampler-drift 2026-12-02/semantic-forcing 2026-12-02/slai-t-rex-v2 2026-12-02/spanner 2026-12-02/sparse-transformer 2026-12-02/step-5-token 2026-12-02/tractus 2026-12-02/universal-scaling-law 2026-12-03/ergo 2026-12-03/glm-5-4 2026-12-03/leanwam 2026-12-03/life-vlr 2026-12-03/sage-interaction -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架 / 模型权重</strong></p>
@@ -850,10 +854,14 @@
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>数据合成 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-10-23/#prismacoder" class="archive-item-link">PrismaCoder：分解式评分标准驱动开放多模态代码智能</a>
                 <span class="archive-item-date" title='2026-10-23'>10-23</span>&nbsp;<a href="https://arxiv.org/abs/2610.20538" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a>&nbsp;<a href="https://qiushisun.github.io/PrismaCoder-Home/" target="_blank" rel="noopener" title="数据集"><i class="fa-solid fa-database fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>智能体框架 <sup>1</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>智能体框架 <sup>2</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-03/#sage-interaction" class="archive-item-link">Sage-Interaction：异步前后台任务委派</a>
+                <span class="archive-item-date" title='2026-12-03'>12-03</span>&nbsp;<a href="https://arxiv.org/abs/2612.02084" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-10-22/#mistral-voxtral-3-agent-sdk" class="archive-item-link">Mistral 发布 Voxtral 3 语音 Agent SDK</a>
                 <span class="archive-item-date" title='2026-10-22'>10-22</span></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>智能体评测 <sup>1</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>智能体评测 <sup>2</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-03/#glm-5-4" class="archive-item-link">GLM-5.4：训练优化能力跃升</a>
+                <span class="archive-item-date" title='2026-12-03'>12-03</span></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-12/#item-197" class="archive-item-link">数字助推能否操控快速非生成式决策智能体？</a>
                 <span class="archive-item-date" title='2026-11-12'>11-12</span>&nbsp;<a href="https://arxiv.org/abs/2611.09264" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>机器翻译 <sup>1</sup></h3><article class="archive-item">
@@ -866,7 +874,9 @@
                 <span class="archive-item-date" title='2026-11-19'>11-19</span>&nbsp;<a href="https://arxiv.org/abs/2611.23615" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-12/#tree-ising-ising" class="archive-item-link">Tree-Ising：基于位级 Ising 编辑的语言模型修复</a>
                 <span class="archive-item-date" title='2026-11-12'>11-12</span>&nbsp;<a href="https://arxiv.org/abs/2611.14210" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>模型发布 <sup>66</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>模型发布 <sup>67</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-03/#ergo" class="archive-item-link">Ergo：开放权重智能体编程</a>
+                <span class="archive-item-date" title='2026-12-03'>12-03</span></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-02/#step-5-token" class="archive-item-link">Step 5：智能与Token效率双提升</a>
                 <span class="archive-item-date" title='2026-12-02'>12-02</span></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#olmicro" class="archive-item-link">Olmicro：混合循环架构小模型</a>
@@ -1186,6 +1196,9 @@
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>策略优化 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-28/#ars-vlm" class="archive-item-link">ARS-VLM：视觉对齐增强随机搜索</a>
                 <span class="archive-item-date" title='2026-11-28'>11-28</span>&nbsp;<a href="https://arxiv.org/abs/2611.32147" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>系统优化 <sup>1</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-03/#leanwam" class="archive-item-link">LeanWAM：稀疏深度路由想象</a>
+                <span class="archive-item-date" title='2026-12-03'>12-03</span>&nbsp;<a href="https://arxiv.org/abs/2612.02077" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>经验学习 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-04/#northcua" class="archive-item-link">NorthCUA：以规模化经验加速计算机操作智能体</a>
                 <span class="archive-item-date" title='2026-11-04'>11-04</span>&nbsp;<a href="https://arxiv.org/abs/2611.02102" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
