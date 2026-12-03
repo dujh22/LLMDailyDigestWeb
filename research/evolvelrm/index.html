@@ -16,8 +16,8 @@
   <meta itemprop="description" content="EvolveLRM 研究方向：大推理模型（LRM）的自我进化——通过 RL / 自我博弈等让推理模型持续提升。
 研究范畴 大推理模型（Large Reasoning Model, LRM）的自我进化，聚焦于通过强化学习 / 自我博弈 / 过程奖励 / 树搜索等范式，让&#34;System 2&#34;式长链推理模型在推理质量上持续提升。本方向涵盖：RL 后训练、自我博弈、过程 / 结果奖励、搜索增强训练、长思维链与推理时计算。社区关注的核心问题包括：RL 训练带来的能力提升能否泛化到分布外任务、奖励稀疏 / 奖励作弊与&#34;伪推理&#34;如何识别与缓解、探索—利用的平衡与思维链忠实度（faithfulness），以及训练效率与推理时算力的权衡。">
   <meta itemprop="datePublished" content="2026-08-07T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-03T11:11:24+08:00">
-  <meta itemprop="wordCount" content="5155">
+  <meta itemprop="dateModified" content="2026-12-03T11:13:27+08:00">
+  <meta itemprop="wordCount" content="5197">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/evolvelrm/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="EvolveLRM">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-08-07T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-03T11:11:24+08:00">
+    <meta property="article:modified_time" content="2026-12-03T11:13:27+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/evolvelrm\/"
-    },"genre": "research","wordcount":  5155 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/evolvelrm\/","datePublished": "2026-08-07T00:00:00+08:00","dateModified": "2026-12-03T11:11:24+08:00","publisher": {
+    },"genre": "research","wordcount":  5197 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/evolvelrm\/","datePublished": "2026-08-07T00:00:00+08:00","dateModified": "2026-12-03T11:13:27+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -374,8 +374,9 @@
 <li><a href="../../updates/2026-11-06/#rlvr-2">RLVR 推理策略并非都能泛化：可控方程求解案例</a> · 2026-11-06</li>
 </ul>
 </li>
-<li><strong>后训练防漂移放大</strong>：RL、递归蒸馏或轨迹复用会因内生漂移遗忘、固错或失稳；可施加迁移约束，或冻结骨干仅训练新增计算模块，仍须独立OOD与安全评测。
+<li><strong>后训练防漂移放大</strong>：RL、递归蒸馏或筛选式轨迹复用会遗忘、固错或失稳；重放须按保留事件校正选择偏差，并配合迁移约束与独立OOD、安全评测。
 <ul>
+<li><a href="../../updates/2026-12-03/#parity-replay">Parity Replay：奇偶条件式无偏重放</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-12-03/#apt">APT：冻结骨干的架构后训练</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-12-01/#rfpo">RFPO：无比率稳健策略优化</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#cfa">CFA：无内容锚点抗遗忘</a> · 2026-12-01</li>
@@ -402,8 +403,9 @@
 <li><a href="../../updates/2026-10-30/#longzero">LongZero：零外部数据增强长上下文推理</a> · 2026-10-30</li>
 </ul>
 </li>
-<li><strong>测试时扩展保多样</strong>：训练须分别控制rollout的权重滞后与推理引擎差异，并对齐测试时采样器；多轮搜索应显式承接状态、保留跨深度候选并独立验证。
+<li><strong>测试时扩展保多样</strong>：训练须控制rollout的权重滞后与推理引擎差异，并对齐测试时采样器；多轮搜索应以动态层宽保留回溯和跨深度候选，并独立验证。
 <ul>
+<li><a href="../../updates/2026-12-03/#wlts">WLTS：限宽可回溯树搜索</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-12-03/#grace">GRACE：泄漏分解式刷新重加权</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-12-02/#item-64">一步记忆：提升自博弈容错</a> · 2026-12-02</li>
 <li><a href="../../updates/2026-12-01/#sampler-replay">Sampler Replay：采样器状态重放</a> · 2026-12-01</li>
@@ -445,8 +447,9 @@
 <li><a href="../../updates/2026-10-30/#latentweave">LatentWeave：面向多模态推理的测试时潜变量优化</a> · 2026-10-30</li>
 </ul>
 </li>
-<li><strong>信用分配分层细化</strong>：长链信用与选择须区分全局规划可靠性和局部步骤正确性，并对齐可检查状态、决策分叉与责任模块；无逐步标签时可按因果边际分配价值。
+<li><strong>信用分配分层细化</strong>：长链信用须区分全局规划与局部步骤，并对齐可检查状态和责任模块；有偏过程奖励仅宜小预算，预算充足时应转向无偏反馈。
 <ul>
+<li><a href="../../updates/2026-12-03/#item-107">不完美过程奖励：有限预算反馈反转</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-12-03/#duet-prm">Duet-PRM：规划与步骤奖励解耦</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-12-01/#sprm">SPRM：合作博弈式过程奖励归因</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#intern-med">Intern-Med：医学推理逐步信用分配</a> · 2026-12-01</li>
@@ -488,7 +491,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-11-26/briar 2026-11-26/dart 2026-11-26/u-statistics-powered-llm-reasoning 2026-11-28/ars-vlm 2026-11-28/dapo-v 2026-11-28/saepo 2026-11-28/verilogic 2026-11-30/endogenous-forgetting 2026-11-30/item-31 2026-11-30/item-37 2026-11-30/prompt-optimization 2026-11-30/tt-rsi 2026-12-01/advantage-matching 2026-12-01/beyond-sharpening 2026-12-01/cfa 2026-12-01/cross-scorer 2026-12-01/h-search 2026-12-01/intern-med 2026-12-01/item-123 2026-12-01/item-136 2026-12-01/opsd 2026-12-01/opsd-2 2026-12-01/pocketrl 2026-12-01/rfpo 2026-12-01/rlvr 2026-12-01/sampler-replay 2026-12-01/sprm 2026-12-01/tra 2026-12-02/alpha-kitten 2026-12-02/item-64 2026-12-02/steepest-paths-first-fisher 2026-12-02/tsc 2026-12-03/apt 2026-12-03/duet-prm 2026-12-03/grace 2026-12-03/item-81 2026-12-03/olmo-3 2026-12-03/pac 2026-12-03/rld 2026-12-03/seder 2026-12-03/sedo -->
+<!-- experience-seen: 2026-11-26/briar 2026-11-26/dart 2026-11-26/u-statistics-powered-llm-reasoning 2026-11-28/ars-vlm 2026-11-28/dapo-v 2026-11-28/saepo 2026-11-28/verilogic 2026-11-30/endogenous-forgetting 2026-11-30/item-31 2026-11-30/item-37 2026-11-30/prompt-optimization 2026-11-30/tt-rsi 2026-12-01/advantage-matching 2026-12-01/beyond-sharpening 2026-12-01/cfa 2026-12-01/cross-scorer 2026-12-01/h-search 2026-12-01/intern-med 2026-12-01/item-123 2026-12-01/item-136 2026-12-01/opsd 2026-12-01/opsd-2 2026-12-01/pocketrl 2026-12-01/rfpo 2026-12-01/rlvr 2026-12-01/sampler-replay 2026-12-01/sprm 2026-12-01/tra 2026-12-02/alpha-kitten 2026-12-02/item-64 2026-12-02/steepest-paths-first-fisher 2026-12-02/tsc 2026-12-03/apt 2026-12-03/duet-prm 2026-12-03/grace 2026-12-03/item-107 2026-12-03/item-81 2026-12-03/olmo-3 2026-12-03/pac 2026-12-03/parity-replay 2026-12-03/rld 2026-12-03/seder 2026-12-03/sedo 2026-12-03/wlts -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>

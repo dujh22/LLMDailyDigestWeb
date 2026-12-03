@@ -16,8 +16,8 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
   <meta itemprop="description" content="AgentTrainEvolve 研究方向：Agent 训练侧自进化——通过多轮 Agentic RL、自博弈与自生成课程，让 Agent 的参数在与环境交互中持续进化。
 研究范畴 Agent 训练侧自进化（training-time agent self-evolution）关注如何把 Agent 在环境中的交互经验稳定地转化为参数更新：从早期的轨迹蒸馏 / 指令微调（AgentTuning），走向多轮、长程、带工具调用的 Agentic 强化学习，再到由 Agent 自己提出任务、构造课程、合成经验并自我博弈的零数据训练范式（Absolute Zero、SPIRAL、WebRL 的自进化在线课程）。本方向涵盖：面向 Agent 的 RL 训练框架与基础设施（verl、SkyRL、rLLM、Agent Lightning）、多轮交互下的信用分配与回合级奖励、自博弈与对抗式课程生成、经验合成与模拟环境放大（DreamGym 类）、训练-评测环境生态（AgentGym），以及 Agent RL 中的自进化动力学诊断（RAGEN 揭示的&#34;回声陷阱&#34;等失败模式）。社区关注的核心问题包括：长程稀疏奖励下训练是否稳定、自生成任务的难度与多样性如何自适应、训练出的能力能否跨环境迁移、以及 Agent RL 的算力与环境吞吐瓶颈如何突破。">
   <meta itemprop="datePublished" content="2026-10-18T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-03T11:09:49+08:00">
-  <meta itemprop="wordCount" content="7308">
+  <meta itemprop="dateModified" content="2026-12-03T11:13:27+08:00">
+  <meta itemprop="wordCount" content="7368">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/agenttrainevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="AgentTrainEvolve">
@@ -27,7 +27,7 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-18T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-03T11:09:49+08:00">
+    <meta property="article:modified_time" content="2026-12-03T11:13:27+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/agenttrainevolve\/"
-    },"genre": "research","wordcount":  7308 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/agenttrainevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-03T11:09:49+08:00","publisher": {
+    },"genre": "research","wordcount":  7368 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/agenttrainevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-03T11:13:27+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -355,9 +355,10 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
 <li><a href="../../updates/2026-10-29/#concal">ConCal：通过续程共享校准长程智能体动作价值</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>长程信用细化</strong>：终局奖励应借执行反馈、可信里程碑或责任模块下沉到关键动作，分开归因进展与合规；失败时反事实续跑或校准后缀兼容性，安全目标按尾部风险聚合。
+<li><strong>长程信用细化</strong>：终局奖励应借执行反馈、可信里程碑或责任模块下沉到关键动作，分开归因进展与合规；有偏过程奖励仅宜小预算，预算充足时应保留无偏结果反馈。
 <ul>
 <li><a href="../../updates/2026-12-03/#kuafu-credit">KuaFu-Credit：奖惩解耦逐轮信用分配</a> · 2026-12-03</li>
+<li><a href="../../updates/2026-12-03/#item-107">不完美过程奖励：有限预算反馈反转</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-12-02/#tap">TAP：尾部风险感知后训练</a> · 2026-12-02</li>
 <li><a href="../../updates/2026-12-01/#suffice">SuffiCE：后缀兼容性稠密监督</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#procap">ProCAP：多维行为信用分配</a> · 2026-12-01</li>
@@ -492,6 +493,7 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
 </li>
 <li><strong>递归更新审计</strong>：每轮更新前后应以隔离考试审计迁移、骤降、表征多样性、验证器盲区及训练—执行错位；递归自训练还需概率加权与基座锚定，成功样本保留本身不足以防退化，异常时回滚或收缩更新。
 <ul>
+<li><a href="../../updates/2026-12-03/#cogarch">CogArch：候选答案选择式自我改进</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-12-01/#sampler-replay">Sampler Replay：采样器状态重放</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#rfpo">RFPO：无比率稳健策略优化</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#item-72">可执行环境持续学习：执行验证式技能积累</a> · 2026-12-01</li>
@@ -533,8 +535,9 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
 <li><a href="../../updates/2026-11-03/#item-30">终端长程任务的真实深度测量与合成</a> · 2026-11-03</li>
 </ul>
 </li>
-<li><strong>部署经验飞轮</strong>：将真实执行与用户反馈按后续轨迹增益及对当前优化的边际贡献策展，经技能验证、修复和分阶段再训练形成飞轮；仅内化验证通过且梯度方向有益的经验。
+<li><strong>部署经验飞轮</strong>：真实执行与用户反馈应按后续增益策展，经验证、修复和分阶段再训练形成飞轮；部署与内化须同时通过操作安全、真实任务收益及梯度方向门控，不能只看幻觉率。
 <ul>
+<li><a href="../../updates/2026-12-03/#reagent">ReAgent：闭环自愈式工具调用</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-12-01/#sleep-time-training">Sleep-Time Training：睡眠期经验内化</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#g-skill">G-Skill：图驱动技能演化</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-30/#sre">SRE：单反馈锚定探索</a> · 2026-11-30</li>
@@ -554,7 +557,7 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-11-26/care-opd 2026-11-26/cf-reward 2026-11-26/cot-proxy 2026-11-26/feast 2026-11-26/maco-rl 2026-11-26/prior 2026-11-26/prove 2026-11-26/splice 2026-11-26/sports-agent 2026-11-26/u-statistics-powered-llm-reasoning 2026-11-26/vsft 2026-11-28/autorl 2026-11-28/dfpo 2026-11-28/gremlin 2026-11-28/ooas 2026-11-30/item-31 2026-11-30/oear 2026-11-30/repair-witnesses 2026-11-30/sre 2026-12-01/agenticrl-bench 2026-12-01/asft 2026-12-01/atpo 2026-12-01/behaviorpilot 2026-12-01/cot-factory 2026-12-01/envopt 2026-12-01/epga 2026-12-01/fact 2026-12-01/frontiersd 2026-12-01/g-skill 2026-12-01/h-search 2026-12-01/item-175 2026-12-01/item-214 2026-12-01/item-72 2026-12-01/lookaheadopd 2026-12-01/memrsi 2026-12-01/mira 2026-12-01/no-reset 2026-12-01/origent 2026-12-01/procap 2026-12-01/rfpo 2026-12-01/sampler-replay 2026-12-01/seed-evolve-x 2026-12-01/signed-rl-environments 2026-12-01/sleep-time-training 2026-12-01/stateforge 2026-12-01/suffice 2026-12-01/teachrsi 2026-12-01/tensororbit 2026-12-01/venture 2026-12-02/alpha-kitten 2026-12-02/item-64 2026-12-02/slai-t-rex-v2 2026-12-02/tap 2026-12-03/adaopd 2026-12-03/dr-tulu-2 2026-12-03/kuafu-credit 2026-12-03/molmoweb-2 2026-12-03/releasesynth 2026-12-03/videorsi 2026-12-03/webrelay -->
+<!-- experience-seen: 2026-11-26/care-opd 2026-11-26/cf-reward 2026-11-26/cot-proxy 2026-11-26/feast 2026-11-26/maco-rl 2026-11-26/prior 2026-11-26/prove 2026-11-26/splice 2026-11-26/sports-agent 2026-11-26/u-statistics-powered-llm-reasoning 2026-11-26/vsft 2026-11-28/autorl 2026-11-28/dfpo 2026-11-28/gremlin 2026-11-28/ooas 2026-11-30/item-31 2026-11-30/oear 2026-11-30/repair-witnesses 2026-11-30/sre 2026-12-01/agenticrl-bench 2026-12-01/asft 2026-12-01/atpo 2026-12-01/behaviorpilot 2026-12-01/cot-factory 2026-12-01/envopt 2026-12-01/epga 2026-12-01/fact 2026-12-01/frontiersd 2026-12-01/g-skill 2026-12-01/h-search 2026-12-01/item-175 2026-12-01/item-214 2026-12-01/item-72 2026-12-01/lookaheadopd 2026-12-01/memrsi 2026-12-01/mira 2026-12-01/no-reset 2026-12-01/origent 2026-12-01/procap 2026-12-01/rfpo 2026-12-01/sampler-replay 2026-12-01/seed-evolve-x 2026-12-01/signed-rl-environments 2026-12-01/sleep-time-training 2026-12-01/stateforge 2026-12-01/suffice 2026-12-01/teachrsi 2026-12-01/tensororbit 2026-12-01/venture 2026-12-02/alpha-kitten 2026-12-02/item-64 2026-12-02/slai-t-rex-v2 2026-12-02/tap 2026-12-03/adaopd 2026-12-03/cogarch 2026-12-03/dr-tulu-2 2026-12-03/item-107 2026-12-03/kuafu-credit 2026-12-03/molmoweb-2 2026-12-03/reagent 2026-12-03/releasesynth 2026-12-03/videorsi 2026-12-03/webrelay -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
