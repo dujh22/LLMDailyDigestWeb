@@ -16,8 +16,8 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
   <meta itemprop="description" content="AgentTrainEvolve 研究方向：Agent 训练侧自进化——通过多轮 Agentic RL、自博弈与自生成课程，让 Agent 的参数在与环境交互中持续进化。
 研究范畴 Agent 训练侧自进化（training-time agent self-evolution）关注如何把 Agent 在环境中的交互经验稳定地转化为参数更新：从早期的轨迹蒸馏 / 指令微调（AgentTuning），走向多轮、长程、带工具调用的 Agentic 强化学习，再到由 Agent 自己提出任务、构造课程、合成经验并自我博弈的零数据训练范式（Absolute Zero、SPIRAL、WebRL 的自进化在线课程）。本方向涵盖：面向 Agent 的 RL 训练框架与基础设施（verl、SkyRL、rLLM、Agent Lightning）、多轮交互下的信用分配与回合级奖励、自博弈与对抗式课程生成、经验合成与模拟环境放大（DreamGym 类）、训练-评测环境生态（AgentGym），以及 Agent RL 中的自进化动力学诊断（RAGEN 揭示的&#34;回声陷阱&#34;等失败模式）。社区关注的核心问题包括：长程稀疏奖励下训练是否稳定、自生成任务的难度与多样性如何自适应、训练出的能力能否跨环境迁移、以及 Agent RL 的算力与环境吞吐瓶颈如何突破。">
   <meta itemprop="datePublished" content="2026-10-18T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-03T10:58:36+08:00">
-  <meta itemprop="wordCount" content="7148">
+  <meta itemprop="dateModified" content="2026-12-03T11:09:49+08:00">
+  <meta itemprop="wordCount" content="7308">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/agenttrainevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="AgentTrainEvolve">
@@ -27,7 +27,7 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-18T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-03T10:58:36+08:00">
+    <meta property="article:modified_time" content="2026-12-03T11:09:49+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/agenttrainevolve\/"
-    },"genre": "research","wordcount":  7148 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/agenttrainevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-03T10:58:36+08:00","publisher": {
+    },"genre": "research","wordcount":  7308 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/agenttrainevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-03T11:09:49+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -276,7 +276,9 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
 <ol>
 <li><strong>可验证环境闭环</strong>：扩展训练任务前，先保证环境可执行，并用反事实实例或执行证据验证语义、自动修复缺陷；否则规模只会放大奖励巧合与噪声。
 <ul>
+<li><a href="../../updates/2026-12-03/#webrelay">WebRelay：先规划后措辞的可验证任务合成</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-12-03/#videorsi">VideoRSI：程序级四维验证自改进</a> · 2026-12-03</li>
+<li><a href="../../updates/2026-12-03/#dr-tulu-2">DR Tulu 2：任务环境协同合成</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-12-02/#slai-t-rex-v2">SLAI T-Rex-V2：求解器闭环式运筹后训练</a> · 2026-12-02</li>
 <li><a href="../../updates/2026-12-01/#stateforge">StateForge：状态变化监督合成长程数据</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#signed-rl-environments">Signed RL Environments：签名轨迹保障奖励完整性</a> · 2026-12-01</li>
@@ -304,6 +306,9 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
 </li>
 <li><strong>环境结构扩展</strong>：数据扩展应优先增加可测量的行为、工具、任务与环境覆盖，并保持实体、状态依赖及真实搜索和停止选择；重复轨迹或场景堆量易造成浅交互。
 <ul>
+<li><a href="../../updates/2026-12-03/#webrelay">WebRelay：先规划后措辞的可验证任务合成</a> · 2026-12-03</li>
+<li><a href="../../updates/2026-12-03/#releasesynth">ReleaseSynth：版本演化任务合成</a> · 2026-12-03</li>
+<li><a href="../../updates/2026-12-03/#dr-tulu-2">DR Tulu 2：任务环境协同合成</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-12-01/#tensororbit">TensorOrbit：十秒生成具身训练场</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#seed-evolve-x">Seed-Evolve-X：多策略演化任务合成</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#origent">OriGent：可执行硬件环境合成</a> · 2026-12-01</li>
@@ -352,6 +357,7 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
 </li>
 <li><strong>长程信用细化</strong>：终局奖励应借执行反馈、可信里程碑或责任模块下沉到关键动作，分开归因进展与合规；失败时反事实续跑或校准后缀兼容性，安全目标按尾部风险聚合。
 <ul>
+<li><a href="../../updates/2026-12-03/#kuafu-credit">KuaFu-Credit：奖惩解耦逐轮信用分配</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-12-02/#tap">TAP：尾部风险感知后训练</a> · 2026-12-02</li>
 <li><a href="../../updates/2026-12-01/#suffice">SuffiCE：后缀兼容性稠密监督</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#procap">ProCAP：多维行为信用分配</a> · 2026-12-01</li>
@@ -442,8 +448,9 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
 <li><a href="../../updates/2026-10-30/#gui-rollout">GUI 智能体的高效自适应训练：学习位置与 rollout 范围联合优化</a> · 2026-10-30</li>
 </ul>
 </li>
-<li><strong>在策略经验蒸馏</strong>：蒸馏应在学生实际访问的状态上，以执行证据和下游进展校准监督强度，并只依赖部署可见信息；无需复制隐藏思维链，缺失推理可由历史与目标动作反推。
+<li><strong>在策略经验蒸馏</strong>：蒸馏应在学生实际访问的状态上，以执行证据和下游进展校准监督；前缀回放须校正历史可达性与当前生成的一致性，且只用部署可见信息，无需复制隐藏思维链。
 <ul>
+<li><a href="../../updates/2026-12-03/#adaopd">AdaOPD：自适应前缀回放蒸馏</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-12-01/#lookaheadopd">LookAheadOPD：进度引导式在策略蒸馏</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#h-search">H-Search：状态化搜索与决策训练</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#cot-factory">CoT-Factory：动作条件式思维链补全</a> · 2026-12-01</li>
@@ -471,6 +478,7 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
 </li>
 <li><strong>轨迹预热强化</strong>：先用可执行、技能塑形且覆盖部署接口的轨迹SFT建立行为先验，工具样本须保留体现调用优势的调用前推理；筛除成功轨迹中的坏习惯后再做执行奖励RL。
 <ul>
+<li><a href="../../updates/2026-12-03/#molmoweb-2">MolmoWeb 2：异步强化长程浏览</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-11-26/#prior">PRIOR：调用前推理保留工具能力</a> · 2026-11-26</li>
 <li><a href="../../updates/2026-11-25/#harness-rehearsal">Harness Rehearsal：任务与接口能力解耦</a> · 2026-11-25</li>
 <li><a href="../../updates/2026-11-20/#automaster">AutoMaster：技能引导式自主后训练</a> · 2026-11-20</li>
@@ -546,7 +554,7 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-11-26/care-opd 2026-11-26/cf-reward 2026-11-26/cot-proxy 2026-11-26/feast 2026-11-26/maco-rl 2026-11-26/prior 2026-11-26/prove 2026-11-26/splice 2026-11-26/sports-agent 2026-11-26/u-statistics-powered-llm-reasoning 2026-11-26/vsft 2026-11-28/autorl 2026-11-28/dfpo 2026-11-28/gremlin 2026-11-28/ooas 2026-11-30/item-31 2026-11-30/oear 2026-11-30/repair-witnesses 2026-11-30/sre 2026-12-01/agenticrl-bench 2026-12-01/asft 2026-12-01/atpo 2026-12-01/behaviorpilot 2026-12-01/cot-factory 2026-12-01/envopt 2026-12-01/epga 2026-12-01/fact 2026-12-01/frontiersd 2026-12-01/g-skill 2026-12-01/h-search 2026-12-01/item-175 2026-12-01/item-214 2026-12-01/item-72 2026-12-01/lookaheadopd 2026-12-01/memrsi 2026-12-01/mira 2026-12-01/no-reset 2026-12-01/origent 2026-12-01/procap 2026-12-01/rfpo 2026-12-01/sampler-replay 2026-12-01/seed-evolve-x 2026-12-01/signed-rl-environments 2026-12-01/sleep-time-training 2026-12-01/stateforge 2026-12-01/suffice 2026-12-01/teachrsi 2026-12-01/tensororbit 2026-12-01/venture 2026-12-02/alpha-kitten 2026-12-02/item-64 2026-12-02/slai-t-rex-v2 2026-12-02/tap 2026-12-03/videorsi -->
+<!-- experience-seen: 2026-11-26/care-opd 2026-11-26/cf-reward 2026-11-26/cot-proxy 2026-11-26/feast 2026-11-26/maco-rl 2026-11-26/prior 2026-11-26/prove 2026-11-26/splice 2026-11-26/sports-agent 2026-11-26/u-statistics-powered-llm-reasoning 2026-11-26/vsft 2026-11-28/autorl 2026-11-28/dfpo 2026-11-28/gremlin 2026-11-28/ooas 2026-11-30/item-31 2026-11-30/oear 2026-11-30/repair-witnesses 2026-11-30/sre 2026-12-01/agenticrl-bench 2026-12-01/asft 2026-12-01/atpo 2026-12-01/behaviorpilot 2026-12-01/cot-factory 2026-12-01/envopt 2026-12-01/epga 2026-12-01/fact 2026-12-01/frontiersd 2026-12-01/g-skill 2026-12-01/h-search 2026-12-01/item-175 2026-12-01/item-214 2026-12-01/item-72 2026-12-01/lookaheadopd 2026-12-01/memrsi 2026-12-01/mira 2026-12-01/no-reset 2026-12-01/origent 2026-12-01/procap 2026-12-01/rfpo 2026-12-01/sampler-replay 2026-12-01/seed-evolve-x 2026-12-01/signed-rl-environments 2026-12-01/sleep-time-training 2026-12-01/stateforge 2026-12-01/suffice 2026-12-01/teachrsi 2026-12-01/tensororbit 2026-12-01/venture 2026-12-02/alpha-kitten 2026-12-02/item-64 2026-12-02/slai-t-rex-v2 2026-12-02/tap 2026-12-03/adaopd 2026-12-03/dr-tulu-2 2026-12-03/kuafu-credit 2026-12-03/molmoweb-2 2026-12-03/releasesynth 2026-12-03/videorsi 2026-12-03/webrelay -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
@@ -625,7 +633,9 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>代码评测 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-20/#buggymle" class="archive-item-link">BuggyMLE：可控注错扩展工程难度</a>
                 <span class="archive-item-date" title='2026-11-20'>11-20</span>&nbsp;<a href="https://arxiv.org/abs/2611.25088" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>信用分配 <sup>36</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>信用分配 <sup>37</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-03/#kuafu-credit" class="archive-item-link">KuaFu-Credit：奖惩解耦逐轮信用分配</a>
+                <span class="archive-item-date" title='2026-12-03'>12-03</span>&nbsp;<a href="https://arxiv.org/abs/2612.01942" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#atpo" class="archive-item-link">ATPO：树采样双层信用分配</a>
                 <span class="archive-item-date" title='2026-12-01'>12-01</span>&nbsp;<a href="https://arxiv.org/abs/2611.39893" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a>&nbsp;<a href="https://github.com/RayZhhh/atpo-aad" target="_blank" rel="noopener" title="代码"><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#procap" class="archive-item-link">ProCAP：多维行为信用分配</a>
@@ -740,7 +750,9 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
                 <span class="archive-item-date" title='2026-10-30'>10-30</span>&nbsp;<a href="https://arxiv.org/abs/2610.40578" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-10-26/#openai" class="archive-item-link">OpenAI以断网沙箱重启前沿强化学习训练</a>
                 <span class="archive-item-date" title='2026-10-26'>10-26</span></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>在策略蒸馏 <sup>27</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>在策略蒸馏 <sup>28</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-03/#adaopd" class="archive-item-link">AdaOPD：自适应前缀回放蒸馏</a>
+                <span class="archive-item-date" title='2026-12-03'>12-03</span>&nbsp;<a href="https://arxiv.org/abs/2612.00078" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#h-search" class="archive-item-link">H-Search：状态化搜索与决策训练</a>
                 <span class="archive-item-date" title='2026-12-01'>12-01</span>&nbsp;<a href="https://arxiv.org/abs/2611.39796" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#lookaheadopd" class="archive-item-link">LookAheadOPD：进度引导式在策略蒸馏</a>
@@ -909,7 +921,9 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
                 <span class="archive-item-date" title='2026-11-16'>11-16</span>&nbsp;<a href="https://arxiv.org/abs/2611.17814" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-12/#continual-arc" class="archive-item-link">Continual-ARC：衡量智能体终身技能习得</a>
                 <span class="archive-item-date" title='2026-11-12'>11-12</span>&nbsp;<a href="https://arxiv.org/abs/2611.14505" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>数据合成 <sup>12</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>数据合成 <sup>13</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-03/#releasesynth" class="archive-item-link">ReleaseSynth：版本演化任务合成</a>
+                <span class="archive-item-date" title='2026-12-03'>12-03</span>&nbsp;<a href="https://arxiv.org/abs/2612.01824" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a>&nbsp;<a href="https://github.com/DonaldLamNL/ReleaseSynth" target="_blank" rel="noopener" title="代码"><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#behaviorpilot" class="archive-item-link">BehaviorPilot：行为引导式工具数据合成</a>
                 <span class="archive-item-date" title='2026-12-01'>12-01</span>&nbsp;<a href="https://arxiv.org/abs/2611.39666" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#seed-evolve-x" class="archive-item-link">Seed-Evolve-X：多策略演化任务合成</a>
@@ -1021,7 +1035,9 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>智能体评测 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#agenticrl-bench" class="archive-item-link">AgenticRL-Bench：真实事故式强化学习评测</a>
                 <span class="archive-item-date" title='2026-12-01'>12-01</span>&nbsp;<a href="https://github.com/eigent-ai/agenticrl-bench" target="_blank" rel="noopener" title="代码"><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i></a>&nbsp;<a href="https://agenticrl-bench.env-lab.ai/run" target="_blank" rel="noopener" title="数据集"><i class="fa-solid fa-database fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>模型发布 <sup>2</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>模型发布 <sup>3</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-03/#molmoweb-2" class="archive-item-link">MolmoWeb 2：异步强化长程浏览</a>
+                <span class="archive-item-date" title='2026-12-03'>12-03</span></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-05/#axion-1-0" class="archive-item-link">Axion 1.0：简化训练的开放智能体基础模型</a>
                 <span class="archive-item-date" title='2026-11-05'>11-05</span>&nbsp;<a href="https://arxiv.org/abs/2611.03233" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-03/#longcat-2-5" class="archive-item-link">美团发布原生多模态模型 LongCat-2.5</a>
@@ -1048,7 +1064,9 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>状态追踪 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-14/#statealign" class="archive-item-link">StateAlign：强化学习内化状态感知的多轮工具决策</a>
                 <span class="archive-item-date" title='2026-11-14'>11-14</span>&nbsp;<a href="https://arxiv.org/abs/2611.16304" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>环境合成 <sup>22</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>环境合成 <sup>23</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-03/#dr-tulu-2" class="archive-item-link">DR Tulu 2：任务环境协同合成</a>
+                <span class="archive-item-date" title='2026-12-03'>12-03</span>&nbsp;<a href="https://arxiv.org/abs/2612.02821" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#envopt" class="archive-item-link">EnvOpt：闭环环境优化</a>
                 <span class="archive-item-date" title='2026-12-01'>12-01</span>&nbsp;<a href="https://arxiv.org/abs/2611.41901" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#origent" class="archive-item-link">OriGent：可执行硬件环境合成</a>
@@ -1188,7 +1206,9 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>记忆蒸馏 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-12/#engram" class="archive-item-link">ENGRAM：通过验证式巩固将智能体经验内化为权重</a>
                 <span class="archive-item-date" title='2026-11-12'>11-12</span>&nbsp;<a href="https://arxiv.org/abs/2611.09472" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>评测基准 <sup>1</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>评测基准 <sup>2</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-03/#webrelay" class="archive-item-link">WebRelay：先规划后措辞的可验证任务合成</a>
+                <span class="archive-item-date" title='2026-12-03'>12-03</span>&nbsp;<a href="https://arxiv.org/abs/2612.02298" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-13/#gtagym-aaa" class="archive-item-link">GTAGym：面向评估与强化学习的 AAA 游戏任务环境</a>
                 <span class="archive-item-date" title='2026-11-13'>11-13</span>&nbsp;<a href="https://arxiv.org/abs/2611.13028" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>评测审计 <sup>3</sup></h3><article class="archive-item">
