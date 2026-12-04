@@ -16,8 +16,8 @@
   <meta itemprop="description" content="GeneralizeEvolve 研究方向：自进化中的泛化——自进化带来的提升能否跨任务、跨分布迁移而非基准过拟合，以及测试时学习与持续学习如何不遗忘。
 研究范畴 自进化中的泛化（generalization in self-evolution）追问一个核心问题：模型 / Agent 通过自迭代获得的能力，究竟是真实的能力扩展，还是对训练分布与评测基准的记忆与过拟合。本方向涵盖：SFT 与 RL 后训练的泛化差异（“SFT 记忆、RL 泛化”）、RLVR 是否扩展了基座模型的推理边界、在线 RL 为何遗忘更少、无外部奖励的自信号学习（Intuitor 类）、测试时训练与自适应（TTT、SEAL 自生成微调数据）、测试时记忆与长上下文架构（Titans）、持续学习与灾难性遗忘、弱到强泛化，以及 ARC-AGI 类强调流体智能而非知识回忆的评测。社区关注的核心问题包括：如何在自进化闭环中设计分布外（OOD）与组合泛化的检验、如何区分&#34;学到的算法&#34;与&#34;记住的模式&#34;（grokking 现象）、持续自进化下能力增益与遗忘的权衡，以及测试时计算与测试时学习在多大程度上能替代参数规模。">
   <meta itemprop="datePublished" content="2026-10-18T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-04T10:06:57+08:00">
-  <meta itemprop="wordCount" content="5347">
+  <meta itemprop="dateModified" content="2026-12-04T10:28:23+08:00">
+  <meta itemprop="wordCount" content="5443">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/generalizeevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="GeneralizeEvolve">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-18T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-04T10:06:57+08:00">
+    <meta property="article:modified_time" content="2026-12-04T10:28:23+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/generalizeevolve\/"
-    },"genre": "research","wordcount":  5347 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/generalizeevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-04T10:06:57+08:00","publisher": {
+    },"genre": "research","wordcount":  5443 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/generalizeevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-04T10:28:23+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -322,8 +322,9 @@
 <li><a href="../../updates/2026-10-29/#callm">CaLLM：基于非参数适配器路由的持续适应</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>更新前控险后巩固</strong>：持续更新前先界定行为变化及覆盖风险；更新中权衡增益与保留，优先锚定已验证正确的决策并约束参数、激活或输出漂移；更新后回放巩固并验域外累积能力。
+<li><strong>更新前控险后巩固</strong>：持续更新前先界定行为变化及覆盖风险；更新中锚定已验证决策、约束漂移，并让有限反馈覆盖反事实候选；更新后回放巩固并验域外累积能力。
 <ul>
+<li><a href="../../updates/2026-12-04/#metaplan">MeTAPlan：反事实监督元适应</a> · 2026-12-04</li>
 <li><a href="../../updates/2026-12-04/#guard">GUARD：遗憾引导式防退化演进</a> · 2026-12-04</li>
 <li><a href="../../updates/2026-12-03/#ssa">SSA：选择性自锚定蒸馏</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-12-02/#lit">LiT：随机权重坐标训练</a> · 2026-12-02</li>
@@ -387,6 +388,7 @@
 </li>
 <li><strong>先测可恢复能力边界</strong>：RLVR常先释放基座已有模式，后期再正交精炼；训练前应测完整解支持度、原子技能覆盖、正确行为可观测量及策略承载力，并防成功饱和耗尽相对优势信号。
 <ul>
+<li><a href="../../updates/2026-12-04/#grokking">Grokking：关系重叠与容量双条件</a> · 2026-12-04</li>
 <li><a href="../../updates/2026-12-03/#pac">PAC后训练理论：刻画可学性边界</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-12-03/#item-81">解耦基座与强化学习贡献</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-12-02/#steepest-paths-first-fisher">Steepest Paths First：Fisher几何解耦推理强化</a> · 2026-12-02</li>
@@ -408,8 +410,10 @@
 <li><a href="../../updates/2026-10-30/#rlvr-pass-1-pass-k">RLVR 无免费午餐：pass@1 提升必付出 pass@k 代价</a> · 2026-10-30</li>
 </ul>
 </li>
-<li><strong>核验推理机制泛化</strong>：高分可能来自数据污染、验证器暴露、文本捷径、检索复用或解除输出障碍；应用污染校正、标准盲化、过程核验、模态消融、解码可达性和难度外推确认机制迁移。
+<li><strong>核验推理机制泛化</strong>：高分可能来自污染、旧答案先验、验证器暴露、文本捷径、检索复用或解除输出障碍；应以全新题对照扰动题、控制训练时间与重复暴露，并结合过程核验、消融和难度外推确认机制迁移。
 <ul>
+<li><a href="../../updates/2026-12-04/#scaling-past-memorization">Scaling Past Memorization：数据扩展难消记忆偏差</a> · 2026-12-04</li>
+<li><a href="../../updates/2026-12-04/#math-perturb-rlvr">MATH-Perturb：RLVR放大旧答案偏置</a> · 2026-12-04</li>
 <li><a href="../../updates/2026-12-03/#self-validating-heuristics">Self-Validating Heuristics：前缀回放式运行时验证</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-12-01/#wsp">WSP：无梯度权重编辑</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#rsi">RSI年度清单：自改进真实性验证</a> · 2026-12-01</li>
@@ -493,7 +497,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-11-27/i2vt 2026-11-28/adaptrouter 2026-11-28/dose 2026-11-28/item-21 2026-11-28/rsi-2026 2026-11-28/sft-jepa 2026-11-30/endogenous-forgetting 2026-11-30/finder 2026-11-30/it-rft 2026-11-30/llm-aad 2026-11-30/sre 2026-12-01/beyond-reach-test 2026-12-01/beyond-sharpening 2026-12-01/cfa 2026-12-01/classrest 2026-12-01/crest 2026-12-01/dynamic-duos 2026-12-01/epga 2026-12-01/goalpost 2026-12-01/item-125 2026-12-01/item-136 2026-12-01/item-217 2026-12-01/item-72 2026-12-01/kunekune 2026-12-01/macr 2026-12-01/measure-then-revise 2026-12-01/resolution-blind-spot 2026-12-01/retention-probe 2026-12-01/rsi 2026-12-01/train-once-transfer-where 2026-12-01/when-less-memory-helps 2026-12-01/wsp 2026-12-02/item-49 2026-12-02/item-64 2026-12-02/lit 2026-12-02/se-jepa 2026-12-02/steepest-paths-first-fisher 2026-12-03/cogarch 2026-12-03/continual-orchestration-bench 2026-12-03/item-68 2026-12-03/item-81 2026-12-03/item-94 2026-12-03/pac 2026-12-03/sedo 2026-12-03/self-validating-heuristics 2026-12-03/ssa 2026-12-04/guard -->
+<!-- experience-seen: 2026-11-27/i2vt 2026-11-28/adaptrouter 2026-11-28/dose 2026-11-28/item-21 2026-11-28/rsi-2026 2026-11-28/sft-jepa 2026-11-30/endogenous-forgetting 2026-11-30/finder 2026-11-30/it-rft 2026-11-30/llm-aad 2026-11-30/sre 2026-12-01/beyond-reach-test 2026-12-01/beyond-sharpening 2026-12-01/cfa 2026-12-01/classrest 2026-12-01/crest 2026-12-01/dynamic-duos 2026-12-01/epga 2026-12-01/goalpost 2026-12-01/item-125 2026-12-01/item-136 2026-12-01/item-217 2026-12-01/item-72 2026-12-01/kunekune 2026-12-01/macr 2026-12-01/measure-then-revise 2026-12-01/resolution-blind-spot 2026-12-01/retention-probe 2026-12-01/rsi 2026-12-01/train-once-transfer-where 2026-12-01/when-less-memory-helps 2026-12-01/wsp 2026-12-02/item-49 2026-12-02/item-64 2026-12-02/lit 2026-12-02/se-jepa 2026-12-02/steepest-paths-first-fisher 2026-12-03/cogarch 2026-12-03/continual-orchestration-bench 2026-12-03/item-68 2026-12-03/item-81 2026-12-03/item-94 2026-12-03/pac 2026-12-03/sedo 2026-12-03/self-validating-heuristics 2026-12-03/ssa 2026-12-04/grokking 2026-12-04/guard 2026-12-04/math-perturb-rlvr 2026-12-04/metaplan 2026-12-04/scaling-past-memorization -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
