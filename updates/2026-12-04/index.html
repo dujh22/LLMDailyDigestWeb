@@ -15,99 +15,98 @@
 系统自进化
 
 HarnessMinusMinus：递归搜索提示、上下文与工具执行图，避免局部省 Token 反而推高全程成本，最高节省 87.93%。
-GUARD：用逐项回归检查和损失门控阻止新规则破坏旧能力，实现连续 12 次更新零退化。
+GUARD：逐项检查新旧行为并拦截有损更新，使智能体连续 12 次能力转换均未破坏旧能力。
+SIM：记住每次脚手架修改的理由与效果，使优化经验能跨数据集和模型复用，编码任务平均提升 2.36 分。
 
 
-科研自动化
+自主科研
 
-Discovery Loop：让数千个智能体在可自动验真的实验中反复提出和检验方案，推动科学与工程研发自动迭代。
-
-
-模型与训练
-
-MiniMax M4：以稀疏注意力、分层缓存和异构强化学习，让 2.74T 多模态模型在国产芯片上保持高吞吐。
-DiffusionPOND：按奖励高低匹配生成结果分布，无需教师、模型概率或奖励梯度即可在线优化少步生成器。
+Discovery Loop：让数千个智能体分工提出假设、运行可验证实验并递归改进，加速芯片、材料和药物研发。
 
 
-具身进化
+模型系统
 
-Neso：用树状课程、进度奖励和逐步缩短上下文，让无专家示范的机器人策略达到 71.6% 成功率。
-EmbodiVerse：以跨机器人形态及传感器、执行器故障的千项任务，检验陌生条件下的适应与安全控制。
+MiniMax M4：以稀疏注意力、分层 KV 缓存和异构强化学习，让 2.74T 多模态模型在国产芯片上高吞吐运行。
+
+
+具身学习
+
+Neso：用树状课程、进度奖励和逐步缩短上下文缓解无示范机器人学习的探索难题，成功率达 71.6%。
+EmbodiVerse：用跨机器人形态且包含部件故障的千项任务，检验模型能否在陌生身体条件下安全行动。
 
 
 过程评测
 
-3AGameFactory-GameBench：结合开发阶段诊断与成品验收，定位模型完成复杂游戏全流程时的具体故障。
-PrevisWorld：用分层 3D 代理场景和证据链，把视频创作失败定位到场景、提示传递或生成后端。
+3AGameFactory-GameBench：结合分阶段诊断与成品验收，定位模型全流程开发复杂游戏时的具体失败环节。
+PrevisWorld：沿 3D 场景、提示传递到最终视频建立证据链，避免只看成片而无法归因创作管线故障。
 
 
 热点延伸：微信文章、DriveBlox、Quartet4D、WAMderer
 
 对当前研究的启发
 
-Groom
-
-迁移｜从 HarnessMinusMinus 把完整执行图作为成本单元用于评测：逐节点记录 Token、复用关系和成功率，计算优化前后全程成本。
-迁移｜从 PrevisWorld 把证据链用于过程归因：为规划、工具反馈和纠错分别保存输入、输出及验收结果。
-
-
 HarnessEvolve
 
-迁移｜从 HarnessMinusMinus 把提示、上下文和工具路径纳入联合搜索：固定任务集，以成功率约束下的总 Token 选择版本。
-迁移｜从 GUARD 把逐项回归与损失门控用于版本接纳：新旧 Harness 跑同一任务，任一既有能力显著下降即回滚。
+迁移｜从 HarnessMinusMinus 把完整执行图作为优化单元用到 harness 搜索：联合变异提示、上下文和工具分支，按总 Token 与成功率筛选。
+延续｜GUARD 尚未验证开放长程任务：连续迭代 harness 版本，对比无门控方案，统计累计收益、能力回退率与回滚次数。
 
 
-Awesome-RSI
+MemoryEvolve
 
-延续｜GUARD 尚未验证开放长程任务中的零退化：扩展至百轮工具任务，对比无门控方案并统计最差能力降幅。
-迁移｜从 Discovery Loop 把可自动验真的实验作为 RSI 场域：先在代码、仿真和数学任务测量多轮改进斜率。
+迁移｜从 SIM 把“修改理由—适用问题—实际效果”写入长期记忆：跨模型复用后按命中率、迁移增益和错误复用率评测。
 
 
 ResearchEvolve
 
-迁移｜从 Discovery Loop 把多智能体假设—实验闭环用于自动科研：分设研究员、实验员和审稿员，以复现率筛选结论。
+迁移｜从 Discovery Loop 把科研流程拆成假设、实验、验证智能体：对比单智能体，测有效发现数、复现率与实验成本。
+
+
+InfraEvolve
+
+迁移｜从 MiniMax M4 把稀疏注意力与分层 KV 缓存用于国产卡推理：对比稠密注意力，测吞吐、时延和显存峰值。
 
 
 AgentTrainEvolve
 
-迁移｜从 Neso 把树状课程和进度奖励用于长程 Agent RL：按子目标解锁任务，并与固定课程比较成功率和轨迹成本。
+迁移｜从 Neso 把树状课程、进度奖励和上下文退火用于长程训练：对比平铺课程，测成功率、样本效率与轨迹成本。
 
 
 RobotEvolve
 
-延续｜EmbodiVerse 尚未把形态理解稳定转成安全动作：加入接触与动态运动任务，评估成功率、碰撞率和故障恢复时间。
+延续｜EmbodiVerse 暴露理解形态却控制不稳：在接触操作与动态运动中注入故障，测成功率、碰撞率和安全约束违反率。
 
 
 EvalEvolve
 
-迁移｜从 3AGameFactory-GameBench 把阶段诊断与成品验收结合：逐阶段打分，并检验阶段分数能否预测最终可运行率。
+迁移｜从 3AGameFactory-GameBench 把阶段诊断与成品验收结合用于长程任务：记录各阶段通过率及其对最终可用率的贡献。
+迁移｜从 PrevisWorld 把中间产物证据链用于多模态 Agent 评测：逐层替换组件，按故障定位准确率和最终质量验证归因。
 
 
 
 " /><meta name="keywords" content='LLM, 大模型, AI, 日报, 论文, 开源' />
   <meta itemprop="name" content="2026-12-04 科研追新">
   <meta itemprop="description" content="当日精选（由提交工具自动创建）。
-今日概览 系统自进化 HarnessMinusMinus：递归搜索提示、上下文与工具执行图，避免局部省 Token 反而推高全程成本，最高节省 87.93%。 GUARD：用逐项回归检查和损失门控阻止新规则破坏旧能力，实现连续 12 次更新零退化。 科研自动化 Discovery Loop：让数千个智能体在可自动验真的实验中反复提出和检验方案，推动科学与工程研发自动迭代。 模型与训练 MiniMax M4：以稀疏注意力、分层缓存和异构强化学习，让 2.74T 多模态模型在国产芯片上保持高吞吐。 DiffusionPOND：按奖励高低匹配生成结果分布，无需教师、模型概率或奖励梯度即可在线优化少步生成器。 具身进化 Neso：用树状课程、进度奖励和逐步缩短上下文，让无专家示范的机器人策略达到 71.6% 成功率。 EmbodiVerse：以跨机器人形态及传感器、执行器故障的千项任务，检验陌生条件下的适应与安全控制。 过程评测 3AGameFactory-GameBench：结合开发阶段诊断与成品验收，定位模型完成复杂游戏全流程时的具体故障。 PrevisWorld：用分层 3D 代理场景和证据链，把视频创作失败定位到场景、提示传递或生成后端。 热点延伸：微信文章、DriveBlox、Quartet4D、WAMderer 对当前研究的启发 Groom 迁移｜从 HarnessMinusMinus 把完整执行图作为成本单元用于评测：逐节点记录 Token、复用关系和成功率，计算优化前后全程成本。 迁移｜从 PrevisWorld 把证据链用于过程归因：为规划、工具反馈和纠错分别保存输入、输出及验收结果。 HarnessEvolve 迁移｜从 HarnessMinusMinus 把提示、上下文和工具路径纳入联合搜索：固定任务集，以成功率约束下的总 Token 选择版本。 迁移｜从 GUARD 把逐项回归与损失门控用于版本接纳：新旧 Harness 跑同一任务，任一既有能力显著下降即回滚。 Awesome-RSI 延续｜GUARD 尚未验证开放长程任务中的零退化：扩展至百轮工具任务，对比无门控方案并统计最差能力降幅。 迁移｜从 Discovery Loop 把可自动验真的实验作为 RSI 场域：先在代码、仿真和数学任务测量多轮改进斜率。 ResearchEvolve 迁移｜从 Discovery Loop 把多智能体假设—实验闭环用于自动科研：分设研究员、实验员和审稿员，以复现率筛选结论。 AgentTrainEvolve 迁移｜从 Neso 把树状课程和进度奖励用于长程 Agent RL：按子目标解锁任务，并与固定课程比较成功率和轨迹成本。 RobotEvolve 延续｜EmbodiVerse 尚未把形态理解稳定转成安全动作：加入接触与动态运动任务，评估成功率、碰撞率和故障恢复时间。 EvalEvolve 迁移｜从 3AGameFactory-GameBench 把阶段诊断与成品验收结合：逐阶段打分，并检验阶段分数能否预测最终可运行率。">
+今日概览 系统自进化 HarnessMinusMinus：递归搜索提示、上下文与工具执行图，避免局部省 Token 反而推高全程成本，最高节省 87.93%。 GUARD：逐项检查新旧行为并拦截有损更新，使智能体连续 12 次能力转换均未破坏旧能力。 SIM：记住每次脚手架修改的理由与效果，使优化经验能跨数据集和模型复用，编码任务平均提升 2.36 分。 自主科研 Discovery Loop：让数千个智能体分工提出假设、运行可验证实验并递归改进，加速芯片、材料和药物研发。 模型系统 MiniMax M4：以稀疏注意力、分层 KV 缓存和异构强化学习，让 2.74T 多模态模型在国产芯片上高吞吐运行。 具身学习 Neso：用树状课程、进度奖励和逐步缩短上下文缓解无示范机器人学习的探索难题，成功率达 71.6%。 EmbodiVerse：用跨机器人形态且包含部件故障的千项任务，检验模型能否在陌生身体条件下安全行动。 过程评测 3AGameFactory-GameBench：结合分阶段诊断与成品验收，定位模型全流程开发复杂游戏时的具体失败环节。 PrevisWorld：沿 3D 场景、提示传递到最终视频建立证据链，避免只看成片而无法归因创作管线故障。 热点延伸：微信文章、DriveBlox、Quartet4D、WAMderer 对当前研究的启发 HarnessEvolve 迁移｜从 HarnessMinusMinus 把完整执行图作为优化单元用到 harness 搜索：联合变异提示、上下文和工具分支，按总 Token 与成功率筛选。 延续｜GUARD 尚未验证开放长程任务：连续迭代 harness 版本，对比无门控方案，统计累计收益、能力回退率与回滚次数。 MemoryEvolve 迁移｜从 SIM 把“修改理由—适用问题—实际效果”写入长期记忆：跨模型复用后按命中率、迁移增益和错误复用率评测。 ResearchEvolve 迁移｜从 Discovery Loop 把科研流程拆成假设、实验、验证智能体：对比单智能体，测有效发现数、复现率与实验成本。 InfraEvolve 迁移｜从 MiniMax M4 把稀疏注意力与分层 KV 缓存用于国产卡推理：对比稠密注意力，测吞吐、时延和显存峰值。 AgentTrainEvolve 迁移｜从 Neso 把树状课程、进度奖励和上下文退火用于长程训练：对比平铺课程，测成功率、样本效率与轨迹成本。 RobotEvolve 延续｜EmbodiVerse 暴露理解形态却控制不稳：在接触操作与动态运动中注入故障，测成功率、碰撞率和安全约束违反率。 EvalEvolve 迁移｜从 3AGameFactory-GameBench 把阶段诊断与成品验收结合用于长程任务：记录各阶段通过率及其对最终可用率的贡献。 迁移｜从 PrevisWorld 把中间产物证据链用于多模态 Agent 评测：逐层替换组件，按故障定位准确率和最终质量验证归因。">
   <meta itemprop="datePublished" content="2026-12-04T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-04T10:05:59+08:00">
-  <meta itemprop="wordCount" content="1017">
+  <meta itemprop="dateModified" content="2026-12-04T10:20:55+08:00">
+  <meta itemprop="wordCount" content="991">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/updates/2026-12-04/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="2026-12-04 科研追新">
   <meta property="og:description" content="当日精选（由提交工具自动创建）。
-今日概览 系统自进化 HarnessMinusMinus：递归搜索提示、上下文与工具执行图，避免局部省 Token 反而推高全程成本，最高节省 87.93%。 GUARD：用逐项回归检查和损失门控阻止新规则破坏旧能力，实现连续 12 次更新零退化。 科研自动化 Discovery Loop：让数千个智能体在可自动验真的实验中反复提出和检验方案，推动科学与工程研发自动迭代。 模型与训练 MiniMax M4：以稀疏注意力、分层缓存和异构强化学习，让 2.74T 多模态模型在国产芯片上保持高吞吐。 DiffusionPOND：按奖励高低匹配生成结果分布，无需教师、模型概率或奖励梯度即可在线优化少步生成器。 具身进化 Neso：用树状课程、进度奖励和逐步缩短上下文，让无专家示范的机器人策略达到 71.6% 成功率。 EmbodiVerse：以跨机器人形态及传感器、执行器故障的千项任务，检验陌生条件下的适应与安全控制。 过程评测 3AGameFactory-GameBench：结合开发阶段诊断与成品验收，定位模型完成复杂游戏全流程时的具体故障。 PrevisWorld：用分层 3D 代理场景和证据链，把视频创作失败定位到场景、提示传递或生成后端。 热点延伸：微信文章、DriveBlox、Quartet4D、WAMderer 对当前研究的启发 Groom 迁移｜从 HarnessMinusMinus 把完整执行图作为成本单元用于评测：逐节点记录 Token、复用关系和成功率，计算优化前后全程成本。 迁移｜从 PrevisWorld 把证据链用于过程归因：为规划、工具反馈和纠错分别保存输入、输出及验收结果。 HarnessEvolve 迁移｜从 HarnessMinusMinus 把提示、上下文和工具路径纳入联合搜索：固定任务集，以成功率约束下的总 Token 选择版本。 迁移｜从 GUARD 把逐项回归与损失门控用于版本接纳：新旧 Harness 跑同一任务，任一既有能力显著下降即回滚。 Awesome-RSI 延续｜GUARD 尚未验证开放长程任务中的零退化：扩展至百轮工具任务，对比无门控方案并统计最差能力降幅。 迁移｜从 Discovery Loop 把可自动验真的实验作为 RSI 场域：先在代码、仿真和数学任务测量多轮改进斜率。 ResearchEvolve 迁移｜从 Discovery Loop 把多智能体假设—实验闭环用于自动科研：分设研究员、实验员和审稿员，以复现率筛选结论。 AgentTrainEvolve 迁移｜从 Neso 把树状课程和进度奖励用于长程 Agent RL：按子目标解锁任务，并与固定课程比较成功率和轨迹成本。 RobotEvolve 延续｜EmbodiVerse 尚未把形态理解稳定转成安全动作：加入接触与动态运动任务，评估成功率、碰撞率和故障恢复时间。 EvalEvolve 迁移｜从 3AGameFactory-GameBench 把阶段诊断与成品验收结合：逐阶段打分，并检验阶段分数能否预测最终可运行率。">
+今日概览 系统自进化 HarnessMinusMinus：递归搜索提示、上下文与工具执行图，避免局部省 Token 反而推高全程成本，最高节省 87.93%。 GUARD：逐项检查新旧行为并拦截有损更新，使智能体连续 12 次能力转换均未破坏旧能力。 SIM：记住每次脚手架修改的理由与效果，使优化经验能跨数据集和模型复用，编码任务平均提升 2.36 分。 自主科研 Discovery Loop：让数千个智能体分工提出假设、运行可验证实验并递归改进，加速芯片、材料和药物研发。 模型系统 MiniMax M4：以稀疏注意力、分层 KV 缓存和异构强化学习，让 2.74T 多模态模型在国产芯片上高吞吐运行。 具身学习 Neso：用树状课程、进度奖励和逐步缩短上下文缓解无示范机器人学习的探索难题，成功率达 71.6%。 EmbodiVerse：用跨机器人形态且包含部件故障的千项任务，检验模型能否在陌生身体条件下安全行动。 过程评测 3AGameFactory-GameBench：结合分阶段诊断与成品验收，定位模型全流程开发复杂游戏时的具体失败环节。 PrevisWorld：沿 3D 场景、提示传递到最终视频建立证据链，避免只看成片而无法归因创作管线故障。 热点延伸：微信文章、DriveBlox、Quartet4D、WAMderer 对当前研究的启发 HarnessEvolve 迁移｜从 HarnessMinusMinus 把完整执行图作为优化单元用到 harness 搜索：联合变异提示、上下文和工具分支，按总 Token 与成功率筛选。 延续｜GUARD 尚未验证开放长程任务：连续迭代 harness 版本，对比无门控方案，统计累计收益、能力回退率与回滚次数。 MemoryEvolve 迁移｜从 SIM 把“修改理由—适用问题—实际效果”写入长期记忆：跨模型复用后按命中率、迁移增益和错误复用率评测。 ResearchEvolve 迁移｜从 Discovery Loop 把科研流程拆成假设、实验、验证智能体：对比单智能体，测有效发现数、复现率与实验成本。 InfraEvolve 迁移｜从 MiniMax M4 把稀疏注意力与分层 KV 缓存用于国产卡推理：对比稠密注意力，测吞吐、时延和显存峰值。 AgentTrainEvolve 迁移｜从 Neso 把树状课程、进度奖励和上下文退火用于长程训练：对比平铺课程，测成功率、样本效率与轨迹成本。 RobotEvolve 延续｜EmbodiVerse 暴露理解形态却控制不稳：在接触操作与动态运动中注入故障，测成功率、碰撞率和安全约束违反率。 EvalEvolve 迁移｜从 3AGameFactory-GameBench 把阶段诊断与成品验收结合用于长程任务：记录各阶段通过率及其对最终可用率的贡献。 迁移｜从 PrevisWorld 把中间产物证据链用于多模态 Agent 评测：逐层替换组件，按故障定位准确率和最终质量验证归因。">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="article">
     <meta property="article:section" content="updates">
     <meta property="article:published_time" content="2026-12-04T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-04T10:05:59+08:00">
+    <meta property="article:modified_time" content="2026-12-04T10:20:55+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://dujh22.github.io/images/logo.svg">
   <meta name="twitter:title" content="2026-12-04 科研追新">
   <meta name="twitter:description" content="当日精选（由提交工具自动创建）。
-今日概览 系统自进化 HarnessMinusMinus：递归搜索提示、上下文与工具执行图，避免局部省 Token 反而推高全程成本，最高节省 87.93%。 GUARD：用逐项回归检查和损失门控阻止新规则破坏旧能力，实现连续 12 次更新零退化。 科研自动化 Discovery Loop：让数千个智能体在可自动验真的实验中反复提出和检验方案，推动科学与工程研发自动迭代。 模型与训练 MiniMax M4：以稀疏注意力、分层缓存和异构强化学习，让 2.74T 多模态模型在国产芯片上保持高吞吐。 DiffusionPOND：按奖励高低匹配生成结果分布，无需教师、模型概率或奖励梯度即可在线优化少步生成器。 具身进化 Neso：用树状课程、进度奖励和逐步缩短上下文，让无专家示范的机器人策略达到 71.6% 成功率。 EmbodiVerse：以跨机器人形态及传感器、执行器故障的千项任务，检验陌生条件下的适应与安全控制。 过程评测 3AGameFactory-GameBench：结合开发阶段诊断与成品验收，定位模型完成复杂游戏全流程时的具体故障。 PrevisWorld：用分层 3D 代理场景和证据链，把视频创作失败定位到场景、提示传递或生成后端。 热点延伸：微信文章、DriveBlox、Quartet4D、WAMderer 对当前研究的启发 Groom 迁移｜从 HarnessMinusMinus 把完整执行图作为成本单元用于评测：逐节点记录 Token、复用关系和成功率，计算优化前后全程成本。 迁移｜从 PrevisWorld 把证据链用于过程归因：为规划、工具反馈和纠错分别保存输入、输出及验收结果。 HarnessEvolve 迁移｜从 HarnessMinusMinus 把提示、上下文和工具路径纳入联合搜索：固定任务集，以成功率约束下的总 Token 选择版本。 迁移｜从 GUARD 把逐项回归与损失门控用于版本接纳：新旧 Harness 跑同一任务，任一既有能力显著下降即回滚。 Awesome-RSI 延续｜GUARD 尚未验证开放长程任务中的零退化：扩展至百轮工具任务，对比无门控方案并统计最差能力降幅。 迁移｜从 Discovery Loop 把可自动验真的实验作为 RSI 场域：先在代码、仿真和数学任务测量多轮改进斜率。 ResearchEvolve 迁移｜从 Discovery Loop 把多智能体假设—实验闭环用于自动科研：分设研究员、实验员和审稿员，以复现率筛选结论。 AgentTrainEvolve 迁移｜从 Neso 把树状课程和进度奖励用于长程 Agent RL：按子目标解锁任务，并与固定课程比较成功率和轨迹成本。 RobotEvolve 延续｜EmbodiVerse 尚未把形态理解稳定转成安全动作：加入接触与动态运动任务，评估成功率、碰撞率和故障恢复时间。 EvalEvolve 迁移｜从 3AGameFactory-GameBench 把阶段诊断与成品验收结合：逐阶段打分，并检验阶段分数能否预测最终可运行率。">
+今日概览 系统自进化 HarnessMinusMinus：递归搜索提示、上下文与工具执行图，避免局部省 Token 反而推高全程成本，最高节省 87.93%。 GUARD：逐项检查新旧行为并拦截有损更新，使智能体连续 12 次能力转换均未破坏旧能力。 SIM：记住每次脚手架修改的理由与效果，使优化经验能跨数据集和模型复用，编码任务平均提升 2.36 分。 自主科研 Discovery Loop：让数千个智能体分工提出假设、运行可验证实验并递归改进，加速芯片、材料和药物研发。 模型系统 MiniMax M4：以稀疏注意力、分层 KV 缓存和异构强化学习，让 2.74T 多模态模型在国产芯片上高吞吐运行。 具身学习 Neso：用树状课程、进度奖励和逐步缩短上下文缓解无示范机器人学习的探索难题，成功率达 71.6%。 EmbodiVerse：用跨机器人形态且包含部件故障的千项任务，检验模型能否在陌生身体条件下安全行动。 过程评测 3AGameFactory-GameBench：结合分阶段诊断与成品验收，定位模型全流程开发复杂游戏时的具体失败环节。 PrevisWorld：沿 3D 场景、提示传递到最终视频建立证据链，避免只看成片而无法归因创作管线故障。 热点延伸：微信文章、DriveBlox、Quartet4D、WAMderer 对当前研究的启发 HarnessEvolve 迁移｜从 HarnessMinusMinus 把完整执行图作为优化单元用到 harness 搜索：联合变异提示、上下文和工具分支，按总 Token 与成功率筛选。 延续｜GUARD 尚未验证开放长程任务：连续迭代 harness 版本，对比无门控方案，统计累计收益、能力回退率与回滚次数。 MemoryEvolve 迁移｜从 SIM 把“修改理由—适用问题—实际效果”写入长期记忆：跨模型复用后按命中率、迁移增益和错误复用率评测。 ResearchEvolve 迁移｜从 Discovery Loop 把科研流程拆成假设、实验、验证智能体：对比单智能体，测有效发现数、复现率与实验成本。 InfraEvolve 迁移｜从 MiniMax M4 把稀疏注意力与分层 KV 缓存用于国产卡推理：对比稠密注意力，测吞吐、时延和显存峰值。 AgentTrainEvolve 迁移｜从 Neso 把树状课程、进度奖励和上下文退火用于长程训练：对比平铺课程，测成功率、样本效率与轨迹成本。 RobotEvolve 延续｜EmbodiVerse 暴露理解形态却控制不稳：在接触操作与动态运动中注入故障，测成功率、碰撞率和安全约束违反率。 EvalEvolve 迁移｜从 3AGameFactory-GameBench 把阶段诊断与成品验收结合用于长程任务：记录各阶段通过率及其对最终可用率的贡献。 迁移｜从 PrevisWorld 把中间产物证据链用于多模态 Agent 评测：逐层替换组件，按故障定位准确率和最终质量验证归因。">
 <meta name="application-name" content="LLM-DailyDigest">
 <meta name="apple-mobile-web-app-title" content="LLM-DailyDigest"><meta name="theme-color" data-light="#ffffff" data-dark="#1a1b26" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="icon" href="/LLMDailyDigestWeb/images/logo.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="canonical" href="https://dujh22.github.io/LLMDailyDigestWeb/updates/2026-12-04/" /><link rel="prev" href="https://dujh22.github.io/LLMDailyDigestWeb/updates/2026-12-03/" /><link rel="stylesheet" href="/LLMDailyDigestWeb/css/style.min.css"><link rel="preload" href="/LLMDailyDigestWeb/lib/fontawesome-free/all.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="/LLMDailyDigestWeb/lib/fontawesome-free/all.min.css"></noscript><link rel="preload" href="/LLMDailyDigestWeb/lib/animate/animate.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
@@ -120,8 +119,8 @@ EvalEvolve
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/updates\/2026-12-04\/"
-    },"genre": "updates","wordcount":  1017 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/updates\/2026-12-04\/","datePublished": "2026-12-04T00:00:00+08:00","dateModified": "2026-12-04T10:05:59+08:00","publisher": {
+    },"genre": "updates","wordcount":  991 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/updates\/2026-12-04\/","datePublished": "2026-12-04T00:00:00+08:00","dateModified": "2026-12-04T10:20:55+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -304,7 +303,7 @@ EvalEvolve
       </h1></div><div class="post-meta">
       <div class="post-meta-line"><span class="post-author"><a href="https://github.com/dujh22/LLM-DailyDigest" title="作者"target="_blank" rel="external nofollow noopener noreferrer author" class="author"><i class="fa-solid fa-user-circle" aria-hidden="true"></i>
     LLM-DailyDigest</a></span></div>
-      <div class="post-meta-line"><span title="发布于 2026-12-04 00:00:00"><i class="fa-regular fa-calendar-alt fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-04">2026-12-04</time></span>&nbsp;<span title="更新于 2026-12-04 10:05:59"><i class="fa-regular fa-edit fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-04">2026-12-04</time></span>&nbsp;<span title="1017 字"><i class="fa-solid fa-pencil-alt fa-fw me-1" aria-hidden="true"></i>约 1100 字</span>&nbsp;<span><i class="fa-regular fa-clock fa-fw me-1" aria-hidden="true"></i>预计阅读 3 分钟</span>&nbsp;</div>
+      <div class="post-meta-line"><span title="发布于 2026-12-04 00:00:00"><i class="fa-regular fa-calendar-alt fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-04">2026-12-04</time></span>&nbsp;<span title="更新于 2026-12-04 10:20:55"><i class="fa-regular fa-edit fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-04">2026-12-04</time></span>&nbsp;<span title="991 字"><i class="fa-solid fa-pencil-alt fa-fw me-1" aria-hidden="true"></i>约 1000 字</span>&nbsp;<span><i class="fa-regular fa-clock fa-fw me-1" aria-hidden="true"></i>预计阅读 2 分钟</span>&nbsp;</div>
     </div><div class="details toc" id="toc-static" data-kept="false">
         <div class="details-summary toc-title">
           <span>目录</span><i class="details-icon fa-solid fa-angle-right" aria-hidden="true"></i></div>
@@ -327,79 +326,78 @@ EvalEvolve
 <li><strong>系统自进化</strong>
 <ul>
 <li><a href="#harnessminusminus">HarnessMinusMinus</a>：递归搜索提示、上下文与工具执行图，避免局部省 Token 反而推高全程成本，最高节省 87.93%。</li>
-<li><a href="#guard">GUARD</a>：用逐项回归检查和损失门控阻止新规则破坏旧能力，实现连续 12 次更新零退化。</li>
+<li><a href="#guard">GUARD</a>：逐项检查新旧行为并拦截有损更新，使智能体连续 12 次能力转换均未破坏旧能力。</li>
+<li><a href="#sim">SIM</a>：记住每次脚手架修改的理由与效果，使优化经验能跨数据集和模型复用，编码任务平均提升 2.36 分。</li>
 </ul>
 </li>
-<li><strong>科研自动化</strong>
+<li><strong>自主科研</strong>
 <ul>
-<li><a href="#discovery-loop">Discovery Loop</a>：让数千个智能体在可自动验真的实验中反复提出和检验方案，推动科学与工程研发自动迭代。</li>
+<li><a href="#discovery-loop">Discovery Loop</a>：让数千个智能体分工提出假设、运行可验证实验并递归改进，加速芯片、材料和药物研发。</li>
 </ul>
 </li>
-<li><strong>模型与训练</strong>
+<li><strong>模型系统</strong>
 <ul>
-<li><a href="#minimax-m4">MiniMax M4</a>：以稀疏注意力、分层缓存和异构强化学习，让 2.74T 多模态模型在国产芯片上保持高吞吐。</li>
-<li><a href="#diffusionpond">DiffusionPOND</a>：按奖励高低匹配生成结果分布，无需教师、模型概率或奖励梯度即可在线优化少步生成器。</li>
+<li><a href="#minimax-m4">MiniMax M4</a>：以稀疏注意力、分层 KV 缓存和异构强化学习，让 2.74T 多模态模型在国产芯片上高吞吐运行。</li>
 </ul>
 </li>
-<li><strong>具身进化</strong>
+<li><strong>具身学习</strong>
 <ul>
-<li><a href="#neso">Neso</a>：用树状课程、进度奖励和逐步缩短上下文，让无专家示范的机器人策略达到 71.6% 成功率。</li>
-<li><a href="#embodiverse">EmbodiVerse</a>：以跨机器人形态及传感器、执行器故障的千项任务，检验陌生条件下的适应与安全控制。</li>
+<li><a href="#neso">Neso</a>：用树状课程、进度奖励和逐步缩短上下文缓解无示范机器人学习的探索难题，成功率达 71.6%。</li>
+<li><a href="#embodiverse">EmbodiVerse</a>：用跨机器人形态且包含部件故障的千项任务，检验模型能否在陌生身体条件下安全行动。</li>
 </ul>
 </li>
 <li><strong>过程评测</strong>
 <ul>
-<li><a href="#3agamefactory-gamebench">3AGameFactory-GameBench</a>：结合开发阶段诊断与成品验收，定位模型完成复杂游戏全流程时的具体故障。</li>
-<li><a href="#previsworld-3d">PrevisWorld</a>：用分层 3D 代理场景和证据链，把视频创作失败定位到场景、提示传递或生成后端。</li>
+<li><a href="#3agamefactory-gamebench">3AGameFactory-GameBench</a>：结合分阶段诊断与成品验收，定位模型全流程开发复杂游戏时的具体失败环节。</li>
+<li><a href="#previsworld-3d">PrevisWorld</a>：沿 3D 场景、提示传递到最终视频建立证据链，避免只看成片而无法归因创作管线故障。</li>
 </ul>
 </li>
 <li><strong>热点延伸</strong>：<a href="#item-6">微信文章</a>、<a href="#driveblox">DriveBlox</a>、<a href="#quartet4d">Quartet4D</a>、<a href="#wamderer">WAMderer</a></li>
 </ul>
 <h2 id="对当前研究的启发">对当前研究的启发</h2>
 <ul>
-<li><strong>Groom</strong>
-<ul>
-<li>迁移｜从 <a href="#harnessminusminus">HarnessMinusMinus</a> 把完整执行图作为成本单元用于评测：逐节点记录 Token、复用关系和成功率，计算优化前后全程成本。</li>
-<li>迁移｜从 <a href="#previsworld-3d">PrevisWorld</a> 把证据链用于过程归因：为规划、工具反馈和纠错分别保存输入、输出及验收结果。</li>
-</ul>
-</li>
 <li><strong>HarnessEvolve</strong>
 <ul>
-<li>迁移｜从 <a href="#harnessminusminus">HarnessMinusMinus</a> 把提示、上下文和工具路径纳入联合搜索：固定任务集，以成功率约束下的总 Token 选择版本。</li>
-<li>迁移｜从 <a href="#guard">GUARD</a> 把逐项回归与损失门控用于版本接纳：新旧 Harness 跑同一任务，任一既有能力显著下降即回滚。</li>
+<li>迁移｜从 <a href="#harnessminusminus">HarnessMinusMinus</a> 把完整执行图作为优化单元用到 harness 搜索：联合变异提示、上下文和工具分支，按总 Token 与成功率筛选。</li>
+<li>延续｜<a href="#guard">GUARD</a> 尚未验证开放长程任务：连续迭代 harness 版本，对比无门控方案，统计累计收益、能力回退率与回滚次数。</li>
 </ul>
 </li>
-<li><strong>Awesome-RSI</strong>
+<li><strong>MemoryEvolve</strong>
 <ul>
-<li>延续｜<a href="#guard">GUARD</a> 尚未验证开放长程任务中的零退化：扩展至百轮工具任务，对比无门控方案并统计最差能力降幅。</li>
-<li>迁移｜从 <a href="#discovery-loop">Discovery Loop</a> 把可自动验真的实验作为 RSI 场域：先在代码、仿真和数学任务测量多轮改进斜率。</li>
+<li>迁移｜从 <a href="#sim">SIM</a> 把“修改理由—适用问题—实际效果”写入长期记忆：跨模型复用后按命中率、迁移增益和错误复用率评测。</li>
 </ul>
 </li>
 <li><strong>ResearchEvolve</strong>
 <ul>
-<li>迁移｜从 <a href="#discovery-loop">Discovery Loop</a> 把多智能体假设—实验闭环用于自动科研：分设研究员、实验员和审稿员，以复现率筛选结论。</li>
+<li>迁移｜从 <a href="#discovery-loop">Discovery Loop</a> 把科研流程拆成假设、实验、验证智能体：对比单智能体，测有效发现数、复现率与实验成本。</li>
+</ul>
+</li>
+<li><strong>InfraEvolve</strong>
+<ul>
+<li>迁移｜从 <a href="#minimax-m4">MiniMax M4</a> 把稀疏注意力与分层 KV 缓存用于国产卡推理：对比稠密注意力，测吞吐、时延和显存峰值。</li>
 </ul>
 </li>
 <li><strong>AgentTrainEvolve</strong>
 <ul>
-<li>迁移｜从 <a href="#neso">Neso</a> 把树状课程和进度奖励用于长程 Agent RL：按子目标解锁任务，并与固定课程比较成功率和轨迹成本。</li>
+<li>迁移｜从 <a href="#neso">Neso</a> 把树状课程、进度奖励和上下文退火用于长程训练：对比平铺课程，测成功率、样本效率与轨迹成本。</li>
 </ul>
 </li>
 <li><strong>RobotEvolve</strong>
 <ul>
-<li>延续｜<a href="#embodiverse">EmbodiVerse</a> 尚未把形态理解稳定转成安全动作：加入接触与动态运动任务，评估成功率、碰撞率和故障恢复时间。</li>
+<li>延续｜<a href="#embodiverse">EmbodiVerse</a> 暴露理解形态却控制不稳：在接触操作与动态运动中注入故障，测成功率、碰撞率和安全约束违反率。</li>
 </ul>
 </li>
 <li><strong>EvalEvolve</strong>
 <ul>
-<li>迁移｜从 <a href="#3agamefactory-gamebench">3AGameFactory-GameBench</a> 把阶段诊断与成品验收结合：逐阶段打分，并检验阶段分数能否预测最终可运行率。</li>
+<li>迁移｜从 <a href="#3agamefactory-gamebench">3AGameFactory-GameBench</a> 把阶段诊断与成品验收结合用于长程任务：记录各阶段通过率及其对最终可用率的贡献。</li>
+<li>迁移｜从 <a href="#previsworld-3d">PrevisWorld</a> 把中间产物证据链用于多模态 Agent 评测：逐层替换组件，按故障定位准确率和最终质量验证归因。</li>
 </ul>
 </li>
 </ul>
 <!-- daily-summary:end -->
 </div><section class="daily-items daily-tiered">
           <nav class="daily-nav">
-            <span class="daily-nav-label">共 16 条</span><a href="#daily-featured">⭐ 重点 9</a><a href="#daily-related">🔬 相关 3</a><a href="#daily-hot">🔥 热点 4</a><button type="button" class="daily-nav-btn" data-daily-toggle="open">全部展开</button>
+            <span class="daily-nav-label">共 18 条</span><a href="#daily-featured">⭐ 重点 9</a><a href="#daily-related">🔬 相关 5</a><a href="#daily-hot">🔥 热点 4</a><button type="button" class="daily-nav-btn" data-daily-toggle="open">全部展开</button>
             <button type="button" class="daily-nav-btn" data-daily-toggle="close">全部收起</button>
           </nav><h2 id="daily-featured" class="daily-tier-title">⭐ 重点条目 <span class="daily-count">9 条</span></h2>
           <p class="daily-tier-hint">由当日整备时的 LLM 从全部条目中挑选，完整展开。</p><article id="harnessminusminus" class="summary-card daily-item">
@@ -432,6 +430,23 @@ EvalEvolve
     </details><details class="daily-item-notes">
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">https://mp.weixin.qq.com/s/PKtaeiEezwznMOnlRHjthw</div>
+  </details></article>
+<article id="sim" class="summary-card daily-item">
+  <h2 id="sim-title" class="daily-item-title">SIM：问题分组式自改进记忆</h2><p class="single-subtitle daily-item-summary">用记录编辑理由与效果的自改进记忆，解决脚手架优化难以跨数据集和模型持续复用的问题，编码任务平均提升2.36分。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：递归自我改进</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/harnessevolve/">HarnessEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/memoryevolve/">MemoryEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/systemevolve/">SystemEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E9%80%92%E5%BD%92%E8%87%AA%E6%88%91%E6%94%B9%E8%BF%9B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;递归自我改进</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体记忆</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%84%9A%E6%89%8B%E6%9E%B6%E6%BC%94%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体脚手架演化</a><a href="/LLMDailyDigestWeb/topic/%E6%8C%81%E7%BB%AD%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;持续学习</a><a href="/LLMDailyDigestWeb/topic/%E8%B7%A8%E5%9F%9F%E6%B3%9B%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;跨域泛化</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.18856" target="_blank" rel="noopener">https://arxiv.org/abs/2611.18856</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在需要跨数据集或更换策略模型的智能体脚手架优化系统中，借鉴SIM保存编辑依据和结果，以决定模块的复用与修订。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>持续自改进能否跨设置累积，关键不只在保留最终脚手架，还在保存每次结构变更背后的因果依据与适用上下文。</p>
+</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
+      <div class="daily-item-content"><ul>
+<li><strong>问题</strong>：脚手架优化通常固定策略模型和基准；当模型或数据集变化时，优化器需要判断哪些模块应复用或修订，但现有脚手架无法完整解释历史编辑的原因与效果。</li>
+<li><strong>旧法为何失效</strong>：仅延续演化后的脚手架会丢失编辑依据与评估上下文，仅延续根因也无法保留每次修改的预测和实际结果，导致跨设置迁移决策缺少证据。</li>
+<li><strong>方法</strong>：提出持续递归自我改进框架CRSI及自改进记忆SIM，按反复出现的脚手架问题归档编辑，记录修改理由、预测与实际结果及评估上下文，并在后续优化中持续扩展历史。</li>
+<li><strong>实验</strong>：在编码、文本分类等四个任务域开展跨数据集和成对跨模型实验，SIM最终得分高于仅脚手架延续和仅根因延续；编码领域10次独立源运行中，较仅脚手架延续平均提升2.36分，p=0.003。</li>
+</ul>
+</div>
+    </details><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">谷歌关于 RSI的重磅论文。论文题目：Self-Improvement Memory Enables Continual Recursive Self-Improvement
+论文地址：https://arxiv.org/abs/2611.18856
+方法：本文提出持续递归自我改进CRSI框架以实现harness层面的跨设置持续优化，设计自改进记忆SIM作为harness优化器的配套记忆组件，将每一轮harness编辑操作按照对应的求解问题进行分组归档，据此判定演化后的harness中各模块的复用、修订策略，在编码、文本分类等多个独立任务域上设置仅harness延续、仅根因延续等对照基线，通过配对延续实验开展定量评估，对比直接迁移范式与搭载SIM的CRSI范式在跨数据集、跨模型场景下的隐集得分差异，同时借助统计检验验证SIM带来性能提升的显著性，完成对所提记忆机制与持续递归优化范式的有效性验证。</div>
   </details></article>
 <article id="discovery-loop" class="summary-card daily-item">
   <h2 id="discovery-loop-title" class="daily-item-title">Discovery Loop：多智能体递归自改进</h2><p class="single-subtitle daily-item-summary">Jeff Dean团队创办Discovery Loop并获12亿美元种子轮，用数千智能体自动开展科学与工程实验。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：递归自我改进</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>量子位</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/rsi%E5%88%9B%E4%B8%9A/">RSI创业</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/researchevolve/">ResearchEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/swarmevolve/">SwarmEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/awesome-rsi/">Awesome-RSI</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E9%80%92%E5%BD%92%E8%87%AA%E6%88%91%E6%94%B9%E8%BF%9B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;递归自我改进</a><a href="/LLMDailyDigestWeb/topic/%E8%87%AA%E5%8A%A8%E5%8C%96%E7%A7%91%E5%AD%A6%E7%A0%94%E7%A9%B6/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;自动化科学研究</a><a href="/LLMDailyDigestWeb/topic/%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E7%B3%BB%E7%BB%9F/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;多智能体系统</a><a href="/LLMDailyDigestWeb/topic/%E7%A7%91%E5%AD%A6%E5%8F%91%E7%8E%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;科学发现</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://mp.weixin.qq.com/s/MaHNZig1waNW1rrQ243Z5Q" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/MaHNZig1waNW1rrQ243Z5Q</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在芯片、新材料和药物研发系统中，可借鉴其多智能体分工与可验证虚拟实验闭环，自动迭代科研假设和仿真方案。</p>
@@ -523,24 +538,9 @@ EvalEvolve
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">[PrevisWorld：通过多层级 3D 预可视化对智能体视频创作进行基准测试（34 ▲）](https://huggingface.co/papers/2612.02018?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-03)</div>
   </details></article>
-<article id="diffusionpond" class="summary-card daily-item">
-  <h2 id="diffusionpond-title" class="daily-item-title">DiffusionPOND：分布匹配式在线强化学习</h2><p class="single-subtitle daily-item-summary">仅用黑盒奖励和生成结果的分布匹配，实现无需教师、似然或奖励梯度的少步生成器在线强化学习。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：强化学习</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newmodel/">NewModel</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;强化学习</a><a href="/LLMDailyDigestWeb/topic/%E6%89%A9%E6%95%A3%E6%A8%A1%E5%9E%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;扩散模型</a><a href="/LLMDailyDigestWeb/topic/%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;视频生成</a><a href="/LLMDailyDigestWeb/topic/%E8%A7%86%E8%A7%89%E7%94%9F%E6%88%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;视觉生成</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型训练</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.03900" target="_blank" rel="noopener">https://arxiv.org/abs/2612.03900</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在少步文生图、文生视频或联合音视频生成器的后训练中，可借鉴其正负样本分布匹配机制，直接利用黑盒奖励开展在线强化学习。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>少步生成器不必显式建模策略概率或奖励梯度，基于奖励排序的输出分布对齐本身就能形成可扩展的优化信号。</p>
-</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
-      <div class="daily-item-content"><ul>
-<li><strong>问题</strong>：直接强化少步生成器可降低采样成本，并避免先训练多步模型再蒸馏造成的奖励退化，但现有方案仍依赖多种额外组件。</li>
-<li><strong>旧法为何失效</strong>：已有少步强化学习通常需要预训练教师、复合训练目标、奖励梯度或代理奖励模型，或显式计算策略似然，限制了通用性与扩展性。</li>
-<li><strong>方法</strong>：DiffusionPOND仅使用演化中策略的在线采样和黑盒奖励，将结果排序为正负分布，再使在线分布与负分布的混合分布匹配正分布，从而靠近高奖励输出并远离低奖励输出。</li>
-<li><strong>实验</strong>：在SD3.5-M-Turbo的4步文生图任务中，七项指标有六项领先少步基线；在Wan2.1的4步文生视频任务中，1.3B模型取得84.25 VBench分数，14B模型经Gemini评判较4步初始化提升20.1%、较50步基础模型提升10.9%；方法还扩展至33B MiniMax-H3联合音视频强化学习及自回归视频模型。</li>
-</ul>
-</div>
-    </details><details class="daily-item-notes">
-    <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">[DiffusionPOND：面向少步扩散模型的可扩展在线强化学习（62 ▲）](https://huggingface.co/papers/2612.03900?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-03)</div>
-  </details></article>
-<h2 id="daily-related" class="daily-tier-title">🔬 相关条目 <span class="daily-count">3 条 · 按研究项目分组</span></h2>
+<h2 id="daily-related" class="daily-tier-title">🔬 相关条目 <span class="daily-count">5 条 · 按研究项目分组</span></h2>
           <p class="daily-tier-hint">点击标题展开完整内容；同子主题 3 条以上合并为专题卡。</p><details class="daily-group" open>
-              <summary class="daily-group-title"><i class="fa-solid fa-flask fa-fw me-1" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newmodel/" onclick="event.stopPropagation()">NewModel</a><span class="daily-count">3 条</span>
+              <summary class="daily-group-title"><i class="fa-solid fa-flask fa-fw me-1" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newmodel/" onclick="event.stopPropagation()">NewModel</a><span class="daily-count">5 条</span>
               </summary>
               <div class="daily-group-body"><details id="seed-scaling" class="daily-row">
   <summary>
@@ -575,6 +575,42 @@ EvalEvolve
 </div><details class="daily-item-notes">
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">[WeGen2：面向统一多模态创作的原生像素空间建模（75 ▲）](https://huggingface.co/papers/2612.01618?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-03)</div>
+  </details></div>
+</details>
+<details id="beers-vlm" class="daily-row">
+  <summary>
+    <span class="daily-row-title"><span class="daily-score daily-score-2">★2</span> <strong>Beers：原生VLM像素生成</strong>
+      <span class="daily-row-meta">Hugging Face Papers · 模型架构创新 · <a href="https://arxiv.org/abs/2612.03216" target="_blank" rel="noopener" onclick="event.stopPropagation()">论文</a></span>
+    </span><span class="daily-row-summary">通过直接预测RGB并渐进共训，让预训练视觉语言模型统一完成图像理解、生成和多轮编辑。</span></summary>
+  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：模型架构创新</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newmodel/">NewModel</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%A4%9A%E6%A8%A1%E6%80%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;多模态</a><a href="/LLMDailyDigestWeb/topic/%E8%A7%86%E8%A7%89%E7%94%9F%E6%88%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;视觉生成</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型训练</a><a href="/LLMDailyDigestWeb/topic/%E5%9B%BE%E5%83%8F%E7%BC%96%E8%BE%91/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;图像编辑</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.03216" target="_blank" rel="noopener">https://arxiv.org/abs/2612.03216</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在统一图像理解、生成与编辑系统中借鉴其原生VLM改造和渐进共训机制，减少对独立扩散模型或VAE的依赖。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>预训练视觉语言模型的理解表征本身可以承载像素生成能力，关键在于用受控的信息瓶颈和渐进训练化解细节预测与任务冲突。</p>
+</div><div class="daily-item-content"><ul>
+<li><strong>问题</strong>：预训练视觉语言模型擅长理解图像，但难以在保留原有理解能力的同时获得像素空间生成与编辑能力。</li>
+<li><strong>旧法为何失效</strong>：现有统一多模态模型通常依赖独立扩散骨干或额外VAE表征，无法充分共享理解与生成任务的多模态计算，并可能引发任务冲突。</li>
+<li><strong>方法</strong>：Beers保留原生视觉编码器与语言骨干，在门控细节残差路径中加入维度瓶颈，并在像素预测头追加三个Transformer块以直接预测RGB；训练时引入掩码图像重建，并持续共训指令式图像编辑。</li>
+<li><strong>实验</strong>：在相近规模的统一多模态模型中取得领先的生成性能，同时几乎完整保留原视觉语言模型的理解能力，并展现零样本多轮图像编辑泛化能力。</li>
+</ul>
+</div><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">[Beers：解锁预训练视觉语言模型的像素空间生成能力（93 ▲）](https://huggingface.co/papers/2612.03216?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-03)</div>
+  </details></div>
+</details>
+<details id="diffusionpond" class="daily-row">
+  <summary>
+    <span class="daily-row-title"><span class="daily-score daily-score-2">★2</span> <strong>DiffusionPOND：分布匹配式在线强化学习</strong>
+      <span class="daily-row-meta">Hugging Face Papers · 强化学习 · <a href="https://arxiv.org/abs/2612.03900" target="_blank" rel="noopener" onclick="event.stopPropagation()">论文</a></span>
+    </span><span class="daily-row-summary">仅用黑盒奖励和生成结果的分布匹配，实现无需教师、似然或奖励梯度的少步生成器在线强化学习。</span></summary>
+  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：强化学习</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newmodel/">NewModel</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;强化学习</a><a href="/LLMDailyDigestWeb/topic/%E6%89%A9%E6%95%A3%E6%A8%A1%E5%9E%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;扩散模型</a><a href="/LLMDailyDigestWeb/topic/%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;视频生成</a><a href="/LLMDailyDigestWeb/topic/%E8%A7%86%E8%A7%89%E7%94%9F%E6%88%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;视觉生成</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型训练</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.03900" target="_blank" rel="noopener">https://arxiv.org/abs/2612.03900</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在少步文生图、文生视频或联合音视频生成器的后训练中，可借鉴其正负样本分布匹配机制，直接利用黑盒奖励开展在线强化学习。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>少步生成器不必显式建模策略概率或奖励梯度，基于奖励排序的输出分布对齐本身就能形成可扩展的优化信号。</p>
+</div><div class="daily-item-content"><ul>
+<li><strong>问题</strong>：直接强化少步生成器可降低采样成本，并避免先训练多步模型再蒸馏造成的奖励退化，但现有方案仍依赖多种额外组件。</li>
+<li><strong>旧法为何失效</strong>：已有少步强化学习通常需要预训练教师、复合训练目标、奖励梯度或代理奖励模型，或显式计算策略似然，限制了通用性与扩展性。</li>
+<li><strong>方法</strong>：DiffusionPOND仅使用演化中策略的在线采样和黑盒奖励，将结果排序为正负分布，再使在线分布与负分布的混合分布匹配正分布，从而靠近高奖励输出并远离低奖励输出。</li>
+<li><strong>实验</strong>：在SD3.5-M-Turbo的4步文生图任务中，七项指标有六项领先少步基线；在Wan2.1的4步文生视频任务中，1.3B模型取得84.25 VBench分数，14B模型经Gemini评判较4步初始化提升20.1%、较50步基础模型提升10.9%；方法还扩展至33B MiniMax-H3联合音视频强化学习及自回归视频模型。</li>
+</ul>
+</div><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">[DiffusionPOND：面向少步扩散模型的可扩展在线强化学习（62 ▲）](https://huggingface.co/papers/2612.03900?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-03)</div>
   </details></div>
 </details>
 <details id="fwdit-dit" class="daily-row">
