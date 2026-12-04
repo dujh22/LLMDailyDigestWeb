@@ -16,8 +16,8 @@
   <meta itemprop="description" content="NewModel 研究方向：新模型——基础模型新版本、新架构与新训练范式的跟踪与剖析，关注&#34;模型本身变了什么&#34;，而非某个自进化机制。
 研究范畴 新模型（new model watch）是本站的横向跟踪方向，与各 *Evolve 方向互补：*Evolve 关心&#34;如何让模型自己变强&#34;的方法论，NewModel 关心&#34;新发布的模型在架构、数据、训练配方与能力边界上到底改了什么&#34;。本方向涵盖：开源与闭源基础模型的新版本（通用 / 推理 / 多模态 / 小尺寸端侧）、注意力与序列建模架构创新（线性注意力、稀疏注意力、混合 Mamba-Transformer、循环记忆层）、MoE 稀疏化与专家路由设计、训练配方与优化器（数据配比、课程、Muon 类二阶优化、长上下文训练）、推理模型的后训练范式（RLVR、可验证奖励、测试时扩展），以及扩散语言模型等非自回归路线的进展。社区关注的核心问题包括：新架构的收益能否在同等算力下复现、benchmark 分数与真实能力之间的落差、开源权重与训练细节披露的不对称、模型谱系与蒸馏关系难以追溯，以及新模型发布节奏下如何做有效的横向对比而非简单刷榜。">
   <meta itemprop="datePublished" content="2026-10-21T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-04T10:06:57+08:00">
-  <meta itemprop="wordCount" content="7299">
+  <meta itemprop="dateModified" content="2026-12-04T10:21:32+08:00">
+  <meta itemprop="wordCount" content="7316">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/newmodel/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="NewModel">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-21T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-04T10:06:57+08:00">
+    <meta property="article:modified_time" content="2026-12-04T10:21:32+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/newmodel\/"
-    },"genre": "research","wordcount":  7299 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/newmodel\/","datePublished": "2026-10-21T00:00:00+08:00","dateModified": "2026-12-04T10:06:57+08:00","publisher": {
+    },"genre": "research","wordcount":  7316 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/newmodel\/","datePublished": "2026-10-21T00:00:00+08:00","dateModified": "2026-12-04T10:21:32+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -445,6 +445,7 @@
 <li><strong>多模态统一共享接口</strong>：统一多模态模型应共享骨干、潜空间或输出模式，并保留模态专用接口；仅把独立模块拼接难形成跨任务协同。
 <ul>
 <li><a href="../../updates/2026-12-04/#wegen2">WeGen2：原生像素统一创作</a> · 2026-12-04</li>
+<li><a href="../../updates/2026-12-04/#beers-vlm">Beers：原生VLM像素生成</a> · 2026-12-04</li>
 <li><a href="../../updates/2026-12-01/#youtu-vl-2-0">Youtu-VL 2.0：模态感知路由与记忆</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-26/#s-mind">S-Mind：空间令牌内化多视图几何</a> · 2026-11-26</li>
 <li><a href="../../updates/2026-11-21/#wemm-video">WeMM-Video：全模态音视频联合推理</a> · 2026-11-21</li>
@@ -566,7 +567,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-11-27/docseam 2026-11-27/dylomo-dit 2026-11-27/molt-kv 2026-11-27/sage-med 2026-11-28/ars-vlm 2026-11-28/item-23 2026-11-28/motubrain-2-0 2026-11-28/pixelone 2026-11-28/stable-gated-deltanet-2 2026-11-28/yggdrasil 2026-11-29/801 2026-11-29/xing4-1-preview 2026-12-01/altum 2026-12-01/clone-invariant-choice-heads 2026-12-01/dynamic-duos 2026-12-01/fast-weights-recurrent-transformer-kv 2026-12-01/intern-med 2026-12-01/lightdecision-1 2026-12-01/mindmem 2026-12-01/olmicro 2026-12-01/osler 2026-12-01/step-5-token 2026-12-01/stepquant 2026-12-01/stiefel-tucker-memory 2026-12-01/youtu-vl-2-0 2026-12-02/direct-access-attention 2026-12-02/infix-v1 2026-12-02/looptitan 2026-12-02/met 2026-12-02/mundo 2026-12-02/sampler-drift 2026-12-02/semantic-forcing 2026-12-02/slai-t-rex-v2 2026-12-02/spanner 2026-12-02/sparse-transformer 2026-12-02/step-5-token 2026-12-02/tractus 2026-12-02/universal-scaling-law 2026-12-03/apt 2026-12-03/cudnn-linear-attention 2026-12-03/dla-kv 2026-12-03/ergo 2026-12-03/glm-5-4 2026-12-03/gmoe 2026-12-03/item-54 2026-12-03/leanwam 2026-12-03/lfm3 2026-12-03/life-vlr 2026-12-03/pheromonelm 2026-12-03/sage-interaction 2026-12-04/diffusionpond 2026-12-04/driveblox 2026-12-04/fwdit-dit 2026-12-04/minimax-m4 2026-12-04/seed-scaling 2026-12-04/wegen2 -->
+<!-- experience-seen: 2026-11-27/docseam 2026-11-27/dylomo-dit 2026-11-27/molt-kv 2026-11-27/sage-med 2026-11-28/ars-vlm 2026-11-28/item-23 2026-11-28/motubrain-2-0 2026-11-28/pixelone 2026-11-28/stable-gated-deltanet-2 2026-11-28/yggdrasil 2026-11-29/801 2026-11-29/xing4-1-preview 2026-12-01/altum 2026-12-01/clone-invariant-choice-heads 2026-12-01/dynamic-duos 2026-12-01/fast-weights-recurrent-transformer-kv 2026-12-01/intern-med 2026-12-01/lightdecision-1 2026-12-01/mindmem 2026-12-01/olmicro 2026-12-01/osler 2026-12-01/step-5-token 2026-12-01/stepquant 2026-12-01/stiefel-tucker-memory 2026-12-01/youtu-vl-2-0 2026-12-02/direct-access-attention 2026-12-02/infix-v1 2026-12-02/looptitan 2026-12-02/met 2026-12-02/mundo 2026-12-02/sampler-drift 2026-12-02/semantic-forcing 2026-12-02/slai-t-rex-v2 2026-12-02/spanner 2026-12-02/sparse-transformer 2026-12-02/step-5-token 2026-12-02/tractus 2026-12-02/universal-scaling-law 2026-12-03/apt 2026-12-03/cudnn-linear-attention 2026-12-03/dla-kv 2026-12-03/ergo 2026-12-03/glm-5-4 2026-12-03/gmoe 2026-12-03/item-54 2026-12-03/leanwam 2026-12-03/lfm3 2026-12-03/life-vlr 2026-12-03/pheromonelm 2026-12-03/sage-interaction 2026-12-04/beers-vlm 2026-12-04/diffusionpond 2026-12-04/driveblox 2026-12-04/fwdit-dit 2026-12-04/minimax-m4 2026-12-04/seed-scaling 2026-12-04/wegen2 -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架 / 模型权重</strong></p>
