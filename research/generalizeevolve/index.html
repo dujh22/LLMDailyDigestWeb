@@ -16,8 +16,8 @@
   <meta itemprop="description" content="GeneralizeEvolve 研究方向：自进化中的泛化——自进化带来的提升能否跨任务、跨分布迁移而非基准过拟合，以及测试时学习与持续学习如何不遗忘。
 研究范畴 自进化中的泛化（generalization in self-evolution）追问一个核心问题：模型 / Agent 通过自迭代获得的能力，究竟是真实的能力扩展，还是对训练分布与评测基准的记忆与过拟合。本方向涵盖：SFT 与 RL 后训练的泛化差异（“SFT 记忆、RL 泛化”）、RLVR 是否扩展了基座模型的推理边界、在线 RL 为何遗忘更少、无外部奖励的自信号学习（Intuitor 类）、测试时训练与自适应（TTT、SEAL 自生成微调数据）、测试时记忆与长上下文架构（Titans）、持续学习与灾难性遗忘、弱到强泛化，以及 ARC-AGI 类强调流体智能而非知识回忆的评测。社区关注的核心问题包括：如何在自进化闭环中设计分布外（OOD）与组合泛化的检验、如何区分&#34;学到的算法&#34;与&#34;记住的模式&#34;（grokking 现象）、持续自进化下能力增益与遗忘的权衡，以及测试时计算与测试时学习在多大程度上能替代参数规模。">
   <meta itemprop="datePublished" content="2026-10-18T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-04T10:28:23+08:00">
-  <meta itemprop="wordCount" content="5443">
+  <meta itemprop="dateModified" content="2026-12-05T12:23:42+08:00">
+  <meta itemprop="wordCount" content="5553">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/generalizeevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="GeneralizeEvolve">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-18T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-04T10:28:23+08:00">
+    <meta property="article:modified_time" content="2026-12-05T12:23:42+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/generalizeevolve\/"
-    },"genre": "research","wordcount":  5443 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/generalizeevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-04T10:28:23+08:00","publisher": {
+    },"genre": "research","wordcount":  5553 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/generalizeevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-05T12:23:42+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -276,6 +276,7 @@
 <ol>
 <li><strong>持续学习四维评测</strong>：持续学习不能只看末轮均值；应分时测行为与表征，沿过程评估可塑性、保持、干扰和迁移，并用充足样本、顺序互换、域外任务及多读出区分真遗忘与错配。
 <ul>
+<li><a href="../../updates/2026-12-05/#rekap">ReKAP：残差反馈式在线适配</a> · 2026-12-05</li>
 <li><a href="../../updates/2026-12-01/#resolution-blind-spot">Resolution Blind Spot：代理评测盲区审计</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-28/#item-21">双时间尺度遗忘：行为快抑制、表征慢漂移</a> · 2026-11-28</li>
 <li><a href="../../updates/2026-11-25/#vla">预训练VLA持续学习：分布外遗忘诊断</a> · 2026-11-25</li>
@@ -307,6 +308,8 @@
 </li>
 <li><strong>路由隔离任务干扰</strong>：任务规模扩大或域漂移时，按原型、任务簇、域归属或在线可靠性路由隔离适配器、提示、记忆与统计，比共享状态更新更稳；须验接口兼容，并在不确定时回退基座。
 <ul>
+<li><a href="../../updates/2026-12-05/#rtr">RtR：冻结路由与适配识别解耦</a> · 2026-12-05</li>
+<li><a href="../../updates/2026-12-05/#ponix">PONIX：方差感知专家路由</a> · 2026-12-05</li>
 <li><a href="../../updates/2026-12-02/#se-jepa">SE-JEPA：分域巩固式世界模型自进化</a> · 2026-12-02</li>
 <li><a href="../../updates/2026-12-01/#dynamic-duos">Dynamic Duos：无标签可靠性动态门控</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#crest">CREST：共享子空间流路由</a> · 2026-12-01</li>
@@ -324,6 +327,7 @@
 </li>
 <li><strong>更新前控险后巩固</strong>：持续更新前先界定行为变化及覆盖风险；更新中锚定已验证决策、约束漂移，并让有限反馈覆盖反事实候选；更新后回放巩固并验域外累积能力。
 <ul>
+<li><a href="../../updates/2026-12-05/#arise">ARISE：成功锚定式残差强化</a> · 2026-12-05</li>
 <li><a href="../../updates/2026-12-04/#metaplan">MeTAPlan：反事实监督元适应</a> · 2026-12-04</li>
 <li><a href="../../updates/2026-12-04/#guard">GUARD：遗憾引导式防退化演进</a> · 2026-12-04</li>
 <li><a href="../../updates/2026-12-03/#ssa">SSA：选择性自锚定蒸馏</a> · 2026-12-03</li>
@@ -349,6 +353,7 @@
 </li>
 <li><strong>选择性自训练适应</strong>：自训练或测试时更新须筛查样本与伪标签，并联合模型、采样器和训练规则核验更新方向；不能把模式锐化或自训练位移直接当作模型误差估计，收益或安全转负前停止。
 <ul>
+<li><a href="../../updates/2026-12-05/#veilgrpo">VeilGRPO：观测掩码与响应过滤</a> · 2026-12-05</li>
 <li><a href="../../updates/2026-12-03/#item-68">测试时精炼：软压缩适应新知识</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-12-02/#item-49">反向自训练：熵几何判定采样补偿</a> · 2026-12-02</li>
 <li><a href="../../updates/2026-12-01/#classrest">ClassReST：空间令牌类别恢复</a> · 2026-12-01</li>
@@ -412,6 +417,7 @@
 </li>
 <li><strong>核验推理机制泛化</strong>：高分可能来自污染、旧答案先验、验证器暴露、文本捷径、检索复用或解除输出障碍；应以全新题对照扰动题、控制训练时间与重复暴露，并结合过程核验、消融和难度外推确认机制迁移。
 <ul>
+<li><a href="../../updates/2026-12-05/#counterplay">CounterPlay：反事实游戏适应评测</a> · 2026-12-05</li>
 <li><a href="../../updates/2026-12-04/#scaling-past-memorization">Scaling Past Memorization：数据扩展难消记忆偏差</a> · 2026-12-04</li>
 <li><a href="../../updates/2026-12-04/#math-perturb-rlvr">MATH-Perturb：RLVR放大旧答案偏置</a> · 2026-12-04</li>
 <li><a href="../../updates/2026-12-03/#self-validating-heuristics">Self-Validating Heuristics：前缀回放式运行时验证</a> · 2026-12-03</li>
@@ -497,7 +503,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-11-27/i2vt 2026-11-28/adaptrouter 2026-11-28/dose 2026-11-28/item-21 2026-11-28/rsi-2026 2026-11-28/sft-jepa 2026-11-30/endogenous-forgetting 2026-11-30/finder 2026-11-30/it-rft 2026-11-30/llm-aad 2026-11-30/sre 2026-12-01/beyond-reach-test 2026-12-01/beyond-sharpening 2026-12-01/cfa 2026-12-01/classrest 2026-12-01/crest 2026-12-01/dynamic-duos 2026-12-01/epga 2026-12-01/goalpost 2026-12-01/item-125 2026-12-01/item-136 2026-12-01/item-217 2026-12-01/item-72 2026-12-01/kunekune 2026-12-01/macr 2026-12-01/measure-then-revise 2026-12-01/resolution-blind-spot 2026-12-01/retention-probe 2026-12-01/rsi 2026-12-01/train-once-transfer-where 2026-12-01/when-less-memory-helps 2026-12-01/wsp 2026-12-02/item-49 2026-12-02/item-64 2026-12-02/lit 2026-12-02/se-jepa 2026-12-02/steepest-paths-first-fisher 2026-12-03/cogarch 2026-12-03/continual-orchestration-bench 2026-12-03/item-68 2026-12-03/item-81 2026-12-03/item-94 2026-12-03/pac 2026-12-03/sedo 2026-12-03/self-validating-heuristics 2026-12-03/ssa 2026-12-04/grokking 2026-12-04/guard 2026-12-04/math-perturb-rlvr 2026-12-04/metaplan 2026-12-04/scaling-past-memorization -->
+<!-- experience-seen: 2026-11-28/adaptrouter 2026-11-28/dose 2026-11-28/item-21 2026-11-28/rsi-2026 2026-11-28/sft-jepa 2026-11-30/endogenous-forgetting 2026-11-30/finder 2026-11-30/it-rft 2026-11-30/llm-aad 2026-11-30/sre 2026-12-01/beyond-reach-test 2026-12-01/beyond-sharpening 2026-12-01/cfa 2026-12-01/classrest 2026-12-01/crest 2026-12-01/dynamic-duos 2026-12-01/epga 2026-12-01/goalpost 2026-12-01/item-125 2026-12-01/item-136 2026-12-01/item-217 2026-12-01/item-72 2026-12-01/kunekune 2026-12-01/macr 2026-12-01/measure-then-revise 2026-12-01/resolution-blind-spot 2026-12-01/retention-probe 2026-12-01/rsi 2026-12-01/train-once-transfer-where 2026-12-01/when-less-memory-helps 2026-12-01/wsp 2026-12-02/item-49 2026-12-02/item-64 2026-12-02/lit 2026-12-02/se-jepa 2026-12-02/steepest-paths-first-fisher 2026-12-03/cogarch 2026-12-03/continual-orchestration-bench 2026-12-03/item-68 2026-12-03/item-81 2026-12-03/item-94 2026-12-03/pac 2026-12-03/sedo 2026-12-03/self-validating-heuristics 2026-12-03/ssa 2026-12-04/grokking 2026-12-04/guard 2026-12-04/math-perturb-rlvr 2026-12-04/metaplan 2026-12-04/scaling-past-memorization 2026-12-05/arise 2026-12-05/counterplay 2026-12-05/grc 2026-12-05/ponix 2026-12-05/rekap 2026-12-05/rtr 2026-12-05/veilgrpo -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
@@ -569,7 +575,9 @@
                 <span class="archive-item-date" title='2026-10-19'>10-19</span>&nbsp;<a href="https://arxiv.org/abs/2610.23051" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-10-19/#item-69" class="archive-item-link">超出预训练支持的指令与组合任务上下文学习</a>
                 <span class="archive-item-date" title='2026-10-19'>10-19</span>&nbsp;<a href="https://arxiv.org/abs/2610.23528" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>世界模型 <sup>6</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>世界模型 <sup>7</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-05/#rekap" class="archive-item-link">ReKAP：残差反馈式在线适配</a>
+                <span class="archive-item-date" title='2026-12-05'>12-05</span>&nbsp;<a href="https://arxiv.org/abs/2612.00711" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-02/#se-jepa" class="archive-item-link">SE-JEPA：分域巩固式世界模型自进化</a>
                 <span class="archive-item-date" title='2026-12-02'>12-02</span>&nbsp;<a href="https://arxiv.org/abs/2611.39434" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-01/#item-15" class="archive-item-link">连续动作世界模型：跨具身时空动力学先验学习</a>
@@ -582,6 +590,9 @@
                 <span class="archive-item-date" title='2026-10-22'>10-22</span>&nbsp;<a href="https://arxiv.org/abs/2610.29168" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-10-22/#item-193" class="archive-item-link">物理参数偏移下的因果世界模型</a>
                 <span class="archive-item-date" title='2026-10-22'>10-22</span>&nbsp;<a href="https://arxiv.org/abs/2610.29088" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>交互式评测 <sup>1</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-05/#counterplay" class="archive-item-link">CounterPlay：反事实游戏适应评测</a>
+                <span class="archive-item-date" title='2026-12-05'>12-05</span>&nbsp;<a href="https://arxiv.org/abs/2612.05882" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>价值估计 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-10-18/#tppo-ppo" class="archive-item-link">TPPO：面向语言模型推理的价值跟踪 PPO</a>
                 <span class="archive-item-date" title='2026-10-18'>10-18</span>&nbsp;<a href="https://arxiv.org/abs/2610.16794" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a>&nbsp;<a href="https://github.com/LINs-lab/TPPO" target="_blank" rel="noopener" title="代码"><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
@@ -680,7 +691,11 @@
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>技能演化 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-25/#autoseco" class="archive-item-link">AutoSECO：可迁移求解技能演化</a>
                 <span class="archive-item-date" title='2026-11-25'>11-25</span>&nbsp;<a href="https://arxiv.org/abs/2611.30139" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>持续学习 <sup>44</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>持续学习 <sup>46</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-05/#rtr" class="archive-item-link">RtR：冻结路由与适配识别解耦</a>
+                <span class="archive-item-date" title='2026-12-05'>12-05</span>&nbsp;<a href="https://arxiv.org/abs/2612.03260" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-05/#ponix" class="archive-item-link">PONIX：方差感知专家路由</a>
+                <span class="archive-item-date" title='2026-12-05'>12-05</span>&nbsp;<a href="https://arxiv.org/abs/2612.01467" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-03/#continual-orchestration-bench" class="archive-item-link">Continual Orchestration Bench：策略变更下持续编排评测</a>
                 <span class="archive-item-date" title='2026-12-03'>12-03</span>&nbsp;<a href="https://arxiv.org/abs/2612.00604" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-02/#lit" class="archive-item-link">LiT：随机权重坐标训练</a>
@@ -810,7 +825,9 @@
                 <span class="archive-item-date" title='2026-12-01'>12-01</span>&nbsp;<a href="https://arxiv.org/abs/2611.36945" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-12/#item-68" class="archive-item-link">自进化多模态智能体的跨场景综述与迁移分析</a>
                 <span class="archive-item-date" title='2026-11-12'>11-12</span>&nbsp;<a href="https://arxiv.org/abs/2611.14256" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>智能体训练 <sup>2</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>智能体训练 <sup>3</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-05/#veilgrpo" class="archive-item-link">VeilGRPO：观测掩码与响应过滤</a>
+                <span class="archive-item-date" title='2026-12-05'>12-05</span>&nbsp;<a href="https://arxiv.org/abs/2612.05497" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-05/#llm-3" class="archive-item-link">多轮强化学习究竟提升了 LLM 智能体的什么能力？</a>
                 <span class="archive-item-date" title='2026-11-05'>11-05</span>&nbsp;<a href="https://arxiv.org/abs/2611.06483" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-10-19/#item-55" class="archive-item-link">借助用户手册适配新软件的计算机使用智能体</a>
@@ -976,7 +993,9 @@
                 <span class="archive-item-date" title='2026-11-25'>11-25</span>&nbsp;<a href="https://arxiv.org/abs/2611.31733" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-10-22/#milp" class="archive-item-link">遗传编程实现可解释的 MILP 割平面选择</a>
                 <span class="archive-item-date" title='2026-10-22'>10-22</span>&nbsp;<a href="https://arxiv.org/abs/2610.29311" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>策略优化 <sup>3</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>策略优化 <sup>4</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-05/#arise" class="archive-item-link">ARISE：成功锚定式残差强化</a>
+                <span class="archive-item-date" title='2026-12-05'>12-05</span>&nbsp;<a href="https://arxiv.org/abs/2612.05720" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#beyond-sharpening" class="archive-item-link">Beyond Sharpening：适当评分策略优化</a>
                 <span class="archive-item-date" title='2026-12-01'>12-01</span>&nbsp;<a href="https://arxiv.org/abs/2611.37158" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-12/#item-64" class="archive-item-link">后训练策略优化理论：覆盖坍缩与参考策略重置</a>
@@ -1084,7 +1103,9 @@
                 <span class="archive-item-date" title='2026-11-24'>11-24</span>&nbsp;<a href="https://arxiv.org/abs/2611.28844" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-05/#processprefbench" class="archive-item-link">ProcessPrefBench：个体过程偏好的跨任务迁移评测</a>
                 <span class="archive-item-date" title='2026-11-05'>11-05</span>&nbsp;<a href="https://arxiv.org/abs/2611.06065" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>递归自我改进 <sup>11</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>递归自我改进 <sup>12</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-05/#grc" class="archive-item-link">GRC：残差闭包统一持续学习</a>
+                <span class="archive-item-date" title='2026-12-05'>12-05</span>&nbsp;<a href="https://arxiv.org/abs/2612.04596" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-04/#guard" class="archive-item-link">GUARD：遗憾引导式防退化演进</a>
                 <span class="archive-item-date" title='2026-12-04'>12-04</span>&nbsp;<a href="https://arxiv.org/abs/2611.23476" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#rsi" class="archive-item-link">RSI年度清单：自改进真实性验证</a>

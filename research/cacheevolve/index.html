@@ -13,8 +13,8 @@
   <meta itemprop="name" content="CacheEvolve">
   <meta itemprop="description" content="CacheEvolve 研究方向：缓存自进化——让推理记忆从&#34;随长度线性膨胀&#34;转向&#34;固定预算下自适应取舍&#34;，并自动学习记住什么、压缩什么、丢弃什么。">
   <meta itemprop="datePublished" content="2026-10-21T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-04T10:28:23+08:00">
-  <meta itemprop="wordCount" content="5940">
+  <meta itemprop="dateModified" content="2026-12-05T12:23:42+08:00">
+  <meta itemprop="wordCount" content="5999">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/cacheevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="CacheEvolve">
@@ -23,7 +23,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-21T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-04T10:28:23+08:00">
+    <meta property="article:modified_time" content="2026-12-05T12:23:42+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -42,8 +42,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/cacheevolve\/"
-    },"genre": "research","wordcount":  5940 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/cacheevolve\/","datePublished": "2026-10-21T00:00:00+08:00","dateModified": "2026-12-04T10:28:23+08:00","publisher": {
+    },"genre": "research","wordcount":  5999 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/cacheevolve\/","datePublished": "2026-10-21T00:00:00+08:00","dateModified": "2026-12-05T12:23:42+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -272,6 +272,7 @@
 <ol>
 <li><strong>混合记忆分工</strong>：长上下文用滑窗保局部、快慢循环状态承载全局，并以锚点或内容记忆补检索；训练须防局部循环捷径截走跨层检索信号。大容量循环用树路由解耦容量与延迟，跨层状态控制重置。
 <ul>
+<li><a href="../../updates/2026-12-05/#ark">Ark：逐词元注意力核路由</a> · 2026-12-05</li>
 <li><a href="../../updates/2026-12-03/#prism">PRISM：递归隐式流记忆</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-12-03/#item-54">混合语言模型：循环写键、注意力读值</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-12-02/#met">MeT：独立扩展视觉记忆</a> · 2026-12-02</li>
@@ -358,6 +359,7 @@
 </li>
 <li><strong>自适应压缩决策</strong>：按任务语义、请求风险及条件增益决定压缩与保留；未知查询用代理查询或未来注意力前瞻，并连续保留低冗余证据块。以反馈联合优化成本与行为漂移，另测精确召回和随机对照。
 <ul>
+<li><a href="../../updates/2026-12-05/#murl">MURL：强化学习式视觉记忆更新</a> · 2026-12-05</li>
 <li><a href="../../updates/2026-12-04/#policy-forcing-kv">Policy Forcing：学习式KV缓存掩码</a> · 2026-12-04</li>
 <li><a href="../../updates/2026-12-03/#generic-not-wrong">Generic, Not Wrong：视觉缓存剪枝行为漂移</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-12-03/#car-kv-kv">CAR-KV：条件式视觉KV增量传输</a> · 2026-12-03</li>
@@ -386,8 +388,9 @@
 <li><a href="../../updates/2026-11-08/#kv-cache">KV Cache 淘汰的门控机制</a> · 2026-11-08</li>
 </ul>
 </li>
-<li><strong>层头稀疏配置</strong>：稀疏与压缩预算应随词元、层、头和生成阶段动态配置，并以覆盖率修复失效头、高熵时刷新；但动态Top-k无法消除有限深度的信息通路瓶颈，关键层需保留全局通路。
+<li><strong>层头稀疏配置</strong>：稀疏预算应随词元、层、头和阶段动态配置；窗口外推配合相对位置重映射，并以覆盖率修复失效头、高熵刷新。动态Top-k仍受有限深度通路瓶颈约束，关键层保留全局通路。
 <ul>
+<li><a href="../../updates/2026-12-05/#pickpack">PickPack：稀疏注意力扩展百万上下文</a> · 2026-12-05</li>
 <li><a href="../../updates/2026-12-03/#nca-kv">NCA：非均匀KV压缩注意力</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-12-02/#sparse-transformer">Sparse Transformer：稀疏注意力平均情形下界</a> · 2026-12-02</li>
 <li><a href="../../updates/2026-12-01/#sparserepairer-kv">SparseRepairer：熵触发KV刷新</a> · 2026-12-01</li>
@@ -479,7 +482,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-11-27/molt-kv 2026-11-28/item-23 2026-11-28/stable-gated-deltanet-2 2026-11-28/yggdrasil 2026-11-30/zenattention 2026-12-01/evicastkv 2026-12-01/fas-kv 2026-12-01/fast-weights-recurrent-transformer-kv 2026-12-01/forget-faster-think-shorter 2026-12-01/headmem 2026-12-01/indexserve 2026-12-01/item-110 2026-12-01/item-132 2026-12-01/item-162 2026-12-01/kvseal-kv 2026-12-01/millie-2 2026-12-01/olmicro 2026-12-01/pic 2026-12-01/pq-mem 2026-12-01/prefixchain 2026-12-01/ravel-kv 2026-12-01/resque 2026-12-01/sparserepairer-kv 2026-12-01/stepquant 2026-12-01/stiefel-tucker-memory 2026-12-01/suffice 2026-12-01/tala-kv 2026-12-01/tesserakv-kv 2026-12-01/weave 2026-12-01/when-less-memory-helps 2026-12-01/zenmargin-fp4 2026-12-02/direct-access-attention 2026-12-02/met 2026-12-02/sparse-transformer 2026-12-03/alignkv 2026-12-03/anchor 2026-12-03/car-kv-kv 2026-12-03/cudnn-linear-attention 2026-12-03/dla-kv 2026-12-03/gated-deltanet 2026-12-03/generic-not-wrong 2026-12-03/item-54 2026-12-03/item-65 2026-12-03/item-68 2026-12-03/local-affine-quantization-kv 2026-12-03/nca-kv 2026-12-03/pheromonelm 2026-12-03/prism 2026-12-03/sealkv 2026-12-04/policy-forcing-kv -->
+<!-- experience-seen: 2026-11-28/item-23 2026-11-28/stable-gated-deltanet-2 2026-11-28/yggdrasil 2026-11-30/zenattention 2026-12-01/evicastkv 2026-12-01/fas-kv 2026-12-01/fast-weights-recurrent-transformer-kv 2026-12-01/forget-faster-think-shorter 2026-12-01/headmem 2026-12-01/indexserve 2026-12-01/item-110 2026-12-01/item-132 2026-12-01/item-162 2026-12-01/kvseal-kv 2026-12-01/millie-2 2026-12-01/olmicro 2026-12-01/pic 2026-12-01/pq-mem 2026-12-01/prefixchain 2026-12-01/ravel-kv 2026-12-01/resque 2026-12-01/sparserepairer-kv 2026-12-01/stepquant 2026-12-01/stiefel-tucker-memory 2026-12-01/suffice 2026-12-01/tala-kv 2026-12-01/tesserakv-kv 2026-12-01/weave 2026-12-01/when-less-memory-helps 2026-12-01/zenmargin-fp4 2026-12-02/direct-access-attention 2026-12-02/met 2026-12-02/sparse-transformer 2026-12-03/alignkv 2026-12-03/anchor 2026-12-03/car-kv-kv 2026-12-03/cudnn-linear-attention 2026-12-03/dla-kv 2026-12-03/gated-deltanet 2026-12-03/generic-not-wrong 2026-12-03/item-54 2026-12-03/item-65 2026-12-03/item-68 2026-12-03/local-affine-quantization-kv 2026-12-03/nca-kv 2026-12-03/pheromonelm 2026-12-03/prism 2026-12-03/sealkv 2026-12-04/policy-forcing-kv 2026-12-05/ark 2026-12-05/minimax-m4 2026-12-05/murl 2026-12-05/pickpack -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
@@ -599,7 +602,9 @@
                 <span class="archive-item-date" title='2026-11-17'>11-17</span>&nbsp;<a href="https://arxiv.org/abs/2611.20258" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-02/#falcon" class="archive-item-link">Falcon快速权重注意力实现持续学习</a>
                 <span class="archive-item-date" title='2026-11-02'>11-02</span>&nbsp;<a href="https://arxiv.org/abs/2608.27763" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>推理效率 <sup>21</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>推理效率 <sup>22</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-05/#pickpack" class="archive-item-link">PickPack：稀疏注意力扩展百万上下文</a>
+                <span class="archive-item-date" title='2026-12-05'>12-05</span>&nbsp;<a href="https://arxiv.org/abs/2612.01902" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-26/#dfly2" class="archive-item-link">DFly2：共享目标稀疏性的推测解码</a>
                 <span class="archive-item-date" title='2026-11-26'>11-26</span>&nbsp;<a href="https://arxiv.org/abs/2611.34776" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-25/#nfa" class="archive-item-link">NFA：近远分区稀疏检索</a>
@@ -645,6 +650,9 @@
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>推理早停 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#forget-faster-think-shorter" class="archive-item-link">Forget Faster, Think Shorter：记忆衰减缩短推理</a>
                 <span class="archive-item-date" title='2026-12-01'>12-01</span>&nbsp;<a href="https://arxiv.org/abs/2611.40077" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>智能体评测 <sup>1</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-05/#minimax-m4" class="archive-item-link">MiniMax M4：千沙箱真实任务实测</a>
+                <span class="archive-item-date" title='2026-12-05'>12-05</span>&nbsp;<a href="https://github.com/MiniMax-AI/MiniMax-M4" target="_blank" rel="noopener" title="代码"><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>模型发布 <sup>4</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#olmicro" class="archive-item-link">Olmicro：混合循环架构小模型</a>
                 <span class="archive-item-date" title='2026-12-01'>12-01</span></article><article class="archive-item">
@@ -728,7 +736,9 @@
                 <span class="archive-item-date" title='2026-10-27'>10-27</span>&nbsp;<a href="https://arxiv.org/abs/2610.34824" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-10-22/#item-246" class="archive-item-link">面向智能体的 KV 缓存工程</a>
                 <span class="archive-item-date" title='2026-10-22'>10-22</span>&nbsp;<a href="https://arxiv.org/abs/2610.28577" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a>&nbsp;<a href="https://github.com/thu-nics/AKV" target="_blank" rel="noopener" title="代码"><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>缓存优化 <sup>76</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>缓存优化 <sup>77</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-05/#ark" class="archive-item-link">Ark：逐词元注意力核路由</a>
+                <span class="archive-item-date" title='2026-12-05'>12-05</span>&nbsp;<a href="https://arxiv.org/abs/2612.06276" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a>&nbsp;<a href="https://github.com/goombalab/ark" target="_blank" rel="noopener" title="代码"><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-04/#policy-forcing-kv" class="archive-item-link">Policy Forcing：学习式KV缓存掩码</a>
                 <span class="archive-item-date" title='2026-12-04'>12-04</span>&nbsp;<a href="https://arxiv.org/abs/2612.03240" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-03/#dla-kv" class="archive-item-link">DLA：跨循环KV分解压缩</a>
@@ -890,7 +900,9 @@
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>评测审计 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-03/#generic-not-wrong" class="archive-item-link">Generic, Not Wrong：视觉缓存剪枝行为漂移</a>
                 <span class="archive-item-date" title='2026-12-03'>12-03</span>&nbsp;<a href="https://arxiv.org/abs/2611.37419" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>长期记忆 <sup>14</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>长期记忆 <sup>15</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-05/#murl" class="archive-item-link">MURL：强化学习式视觉记忆更新</a>
+                <span class="archive-item-date" title='2026-12-05'>12-05</span>&nbsp;<a href="https://arxiv.org/abs/2612.04928" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-03/#prism" class="archive-item-link">PRISM：递归隐式流记忆</a>
                 <span class="archive-item-date" title='2026-12-03'>12-03</span>&nbsp;<a href="https://arxiv.org/abs/2612.01586" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-03/#pheromonelm" class="archive-item-link">PheromoneLM：岭回归高阶绑定记忆</a>

@@ -16,8 +16,8 @@
   <meta itemprop="description" content="CodeEvolve 研究方向：代码自进化——以代码为载体的自进化：进化式程序搜索与算法发现、自改进编码 Agent、以及软件工程 Agent 的自训练闭环。
 研究范畴 代码自进化（code self-evolution）把&#34;代码&#34;同时视为自进化的对象与手段：一方面，LLM 驱动的进化式程序搜索（FunSearch、AlphaEvolve、ShinkaEvolve、OpenEvolve、CodeEvolve）在可自动验证的问题上发现新算法与更优实现；另一方面，编码 Agent 可以修改自身的脚手架与工具（Self-Improving Coding Agent、Darwin Gödel Machine、Live-SWE-agent），形成&#34;写代码的 Agent 改进写代码的 Agent&#34;的递归闭环；再一方面，软件工程 Agent 的训练数据与环境本身也在自动生成与规模化（SWE-smith、SWE-Gym、R2E-Gym、SWE-RL 从开源演化历史学习）。本方向涵盖：自调试与自修复、流程工程（AlphaCodium）、进化式代码优化与算法发现、自改进编码 Agent 的档案与择优策略、可验证奖励下的代码 RL、以及软件工程环境的程序化合成。代码天然具备可执行、可测试、可度量的特点，是自进化闭环最易闭合也最易被作弊的领域，社区关注的核心问题包括：测试用例被&#34;针对性通过&#34;而非真正正确、进化出的代码可读性与可维护性、自修改 Agent 的安全边界，以及从竞赛题到真实仓库级任务的泛化。">
   <meta itemprop="datePublished" content="2026-10-18T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-05T12:13:11+08:00">
-  <meta itemprop="wordCount" content="6442">
+  <meta itemprop="dateModified" content="2026-12-05T12:23:42+08:00">
+  <meta itemprop="wordCount" content="6623">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/codeevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="CodeEvolve">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-18T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-05T12:13:11+08:00">
+    <meta property="article:modified_time" content="2026-12-05T12:23:42+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/codeevolve\/"
-    },"genre": "research","wordcount":  6442 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/codeevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-05T12:13:11+08:00","publisher": {
+    },"genre": "research","wordcount":  6623 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/codeevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-05T12:23:42+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -275,8 +275,10 @@
 <h2 id="研究经验">研究经验</h2>
 <!-- research-experience:start｜随日报整备自动更新：每条经验是面向整个研究社区的洞察或方法论，后附支撑它的具体工作。可人工修订，下次自动更新会在此基础上增量合并 -->
 <ol>
-<li><strong>可执行验证优先</strong>：自进化优先用于可自动执行验证的任务；分布变化时还应在部署前缀上复验候选。验证器须与生成器权限分离，只门控任务级义务，代码在无密钥隔离环境运行。
+<li><strong>可执行验证优先</strong>：自进化优先用于可自动执行验证且模型具备工具能力的任务；分布漂移时按验证结果级联微调与脚手架。验证器须权限分离、只门控任务义务，代码在无密钥隔离环境运行。
 <ul>
+<li><a href="../../updates/2026-12-05/#veripower">VeriPower：设计验证螺旋协同</a> · 2026-12-05</li>
+<li><a href="../../updates/2026-12-05/#item-99">执行验证式量子代码移植</a> · 2026-12-05</li>
 <li><a href="../../updates/2026-12-04/#agenticevolve">AgenticEvolve：智能体演化搜索暴胀势</a> · 2026-12-04</li>
 <li><a href="../../updates/2026-12-03/#self-validating-heuristics">Self-Validating Heuristics：前缀回放式运行时验证</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-12-03/#review-by-exception">Review by Exception：审查验证而非代码</a> · 2026-12-03</li>
@@ -298,8 +300,9 @@
 <li><a href="../../updates/2026-11-06/#serverbench-llm">ServerBench：编码智能体设计专用 LLM 服务系统的评测基准</a> · 2026-11-06</li>
 </ul>
 </li>
-<li><strong>证据边界校准</strong>：代码评判不能只看单一参考、模型分、可执行性或最终外观；应联合检查规格、测试、可执行中间状态与产品质量，并排查误过、泄漏、越权和隐蔽捷径。
+<li><strong>证据边界校准</strong>：代码评判不能只看单一参考、模型分、可执行性或验证器奖励；应联合规格、测试、中间状态与产品质量，并用独立反作弊或任务标准排查误过、泄漏、越权和捷径。
 <ul>
+<li><a href="../../updates/2026-12-05/#tmin">TMin：自适应任务池高效后训练</a> · 2026-12-05</li>
 <li><a href="../../updates/2026-12-04/#reproboundary">ReproBoundary：科研复现边界评测</a> · 2026-12-04</li>
 <li><a href="../../updates/2026-12-03/#videorsi">VideoRSI：程序级四维验证自改进</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-12-03/#mergeready-bench">MergeReady-Bench：超越测试通过的合并评测</a> · 2026-12-03</li>
@@ -321,6 +324,7 @@
 </li>
 <li><strong>目标硬件闭环</strong>：系统性能搜索须闭环到目标硬件实测；跨后端迁移还需显式建模硬件能力、栈级依赖与成本。
 <ul>
+<li><a href="../../updates/2026-12-05/#ascendinfrabench">AscendInfraBench：开放实现式基础设施评测</a> · 2026-12-05</li>
 <li><a href="../../updates/2026-12-03/#fft">可移植FFT：智能体驱动跨平台优化</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-12-01/#omokage-gpu">Omokage：GPU内核优化轨迹审计</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#item-81">最小二乘算法发现：语言模型引导演化搜索</a> · 2026-12-01</li>
@@ -354,8 +358,9 @@
 <li><a href="../../updates/2026-10-30/#hemo">HEMO：面向多目标组合优化的脚手架自演化</a> · 2026-10-30</li>
 </ul>
 </li>
-<li><strong>持久记忆复用</strong>：开放式演化应只保存带来源、采纳状态和实测结果的结构化经验、轨迹与工具，并按任务检索；在留出任务持续证伪，及时回滚泄漏或无效规则。
+<li><strong>持久记忆复用</strong>：开放式演化只保存带来源、采纳状态和实测结果的结构化经验、轨迹与工具；按共享算法信息检索而非堆大上下文，并在留出任务证伪、回滚泄漏或无效规则。
 <ul>
+<li><a href="../../updates/2026-12-05/#agent-memory-scaling-laws">Agent Memory Scaling Laws：验证代码的课程缩放律</a> · 2026-12-05</li>
 <li><a href="../../updates/2026-12-01/#chiparc">ChipArc：验证器门控共享记忆</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#becos">BECOS：溯源式会话证据记忆</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-28/#gameanything">GameAnything：灵感驱动可玩世界生成</a> · 2026-11-28</li>
@@ -409,8 +414,9 @@
 <li><a href="../../updates/2026-11-04/#reterm-code-agent">ReTerm：让Code Agent从失败恢复中递归自我改进</a> · 2026-11-04</li>
 </ul>
 </li>
-<li><strong>持续演化防漂移</strong>：长程执行、上下文压缩与脚手架连续改写都会漂移或遗忘；压缩须保留既有决策及行动痕迹，并用独立监控、历史回归集和非退化档案约束更新。
+<li><strong>持续演化防漂移</strong>：长程执行、上下文压缩与脚手架改写会漂移或遗忘；压缩须保留决策与行动痕迹，高噪声更新须做阶段归因，并由统计门控、独立监控和历史回归约束。
 <ul>
+<li><a href="../../updates/2026-12-05/#stagegate-rsi">StageGate-RSI：阶段解耦归因与统计门控</a> · 2026-12-05</li>
 <li><a href="../../updates/2026-12-01/#item-132">TC：保持元认知连续性的上下文压缩</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-28/#ooas">OOAS：聚合反馈驱动的动态转向</a> · 2026-11-28</li>
 <li><a href="../../updates/2026-11-25/#wactorz">Wactorz：自编写边缘智能体运行时</a> · 2026-11-25</li>
@@ -477,8 +483,10 @@
 <li><a href="../../updates/2026-11-06/#kernelseek-gpu">KernelSeek：问题驱动的 GPU 内核优化智能体</a> · 2026-11-06</li>
 </ul>
 </li>
-<li><strong>端到端收益核算</strong>：比较模型、上下文或工具时，应固定其余脚手架与强基线，报告逐题重合与跨智能体方差，并按有效状态变化核算词元和执行成本；可用随时有效检验与历史复用提前止评。
+<li><strong>端到端收益核算</strong>：比较模型、搜索策略或自改写时，应固定其余脚手架与强基线，在统一有效计算口径下比较能力增益而非结构变化。报告逐题重合、跨智能体方差与边际收益。
 <ul>
+<li><a href="../../updates/2026-12-05/#sfpg">SFPG：强弱模型接力程序搜索</a> · 2026-12-05</li>
+<li><a href="../../updates/2026-12-05/#self-applying-improvers">Self-Applying Improvers：同预算检验递归自改进</a> · 2026-12-05</li>
 <li><a href="../../updates/2026-12-01/#ts-rsi">TS-RSI：等结构基线审计递归改进</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#flashevolve">FlashEvolve：词元公平的短程精炼</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#compact-moe">Compact MoE：编码脚手架协作差异</a> · 2026-12-01</li>
@@ -514,7 +522,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-11-28/dfpo 2026-11-28/gameanything 2026-11-28/kolpona 2026-11-28/ooas 2026-11-30/evoscore 2026-11-30/llm-aad 2026-11-30/minimax 2026-11-30/repair-witnesses 2026-11-30/rsa-896-ai-gpu 2026-11-30/skyladder 2026-12-01/atpo 2026-12-01/becos 2026-12-01/branchcert 2026-12-01/brapo 2026-12-01/chiparc 2026-12-01/compact-moe 2026-12-01/flashevolve 2026-12-01/item-132 2026-12-01/item-202 2026-12-01/item-4 2026-12-01/item-81 2026-12-01/ldv-rsi 2026-12-01/omokage-gpu 2026-12-01/origent 2026-12-01/par-for-the-proof 2026-12-01/playcompass 2026-12-01/playsmith 2026-12-01/shapevo-fe-shap 2026-12-01/solution-factory 2026-12-01/ts-rsi 2026-12-02/gameswe 2026-12-02/opal 2026-12-03/beyond-equivalence 2026-12-03/fft 2026-12-03/gigaevo-robotics 2026-12-03/mergeready-bench 2026-12-03/releasesynth 2026-12-03/review-by-exception 2026-12-03/self-validating-heuristics 2026-12-03/videorsi 2026-12-03/when-does-feedback-help 2026-12-04/agenticevolve 2026-12-04/programgen 2026-12-04/reproboundary 2026-12-05/agentic-geometric-perception -->
+<!-- experience-seen: 2026-11-28/dfpo 2026-11-28/gameanything 2026-11-28/kolpona 2026-11-28/ooas 2026-11-30/evoscore 2026-11-30/llm-aad 2026-11-30/minimax 2026-11-30/repair-witnesses 2026-11-30/rsa-896-ai-gpu 2026-11-30/skyladder 2026-12-01/atpo 2026-12-01/becos 2026-12-01/branchcert 2026-12-01/brapo 2026-12-01/chiparc 2026-12-01/compact-moe 2026-12-01/flashevolve 2026-12-01/item-132 2026-12-01/item-202 2026-12-01/item-4 2026-12-01/item-81 2026-12-01/ldv-rsi 2026-12-01/omokage-gpu 2026-12-01/origent 2026-12-01/par-for-the-proof 2026-12-01/playcompass 2026-12-01/playsmith 2026-12-01/shapevo-fe-shap 2026-12-01/solution-factory 2026-12-01/ts-rsi 2026-12-02/gameswe 2026-12-02/opal 2026-12-03/beyond-equivalence 2026-12-03/fft 2026-12-03/gigaevo-robotics 2026-12-03/mergeready-bench 2026-12-03/releasesynth 2026-12-03/review-by-exception 2026-12-03/self-validating-heuristics 2026-12-03/videorsi 2026-12-03/when-does-feedback-help 2026-12-04/agenticevolve 2026-12-04/programgen 2026-12-04/reproboundary 2026-12-05/agent-memory-scaling-laws 2026-12-05/agentic-geometric-perception 2026-12-05/ascendinfrabench 2026-12-05/generative-cryptography 2026-12-05/item-99 2026-12-05/self-applying-improvers 2026-12-05/sfpg 2026-12-05/stagegate-rsi 2026-12-05/tmin 2026-12-05/veripower -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
@@ -585,6 +593,9 @@
                 <span class="archive-item-date" title='2026-12-01'>12-01</span>&nbsp;<a href="https://arxiv.org/abs/2611.38421" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-10-27/#item-42" class="archive-item-link">软件工程智能体轨迹删除的隐性成本</a>
                 <span class="archive-item-date" title='2026-10-27'>10-27</span>&nbsp;<a href="https://arxiv.org/abs/2610.35496" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>上下文学习 <sup>1</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-05/#agent-memory-scaling-laws" class="archive-item-link">Agent Memory Scaling Laws：验证代码的课程缩放律</a>
+                <span class="archive-item-date" title='2026-12-05'>12-05</span>&nbsp;<a href="https://arxiv.org/abs/2612.04978" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>世界模型 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#playsmith" class="archive-item-link">PlaySmith：自构建代码世界模型</a>
                 <span class="archive-item-date" title='2026-12-01'>12-01</span>&nbsp;<a href="https://arxiv.org/abs/2611.35702" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
@@ -615,7 +626,9 @@
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>代码模型 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-17/#let-execution-do-the-teaching" class="archive-item-link">Let Execution Do the Teaching：执行反馈驱动代码训练</a>
                 <span class="archive-item-date" title='2026-11-17'>11-17</span>&nbsp;<a href="https://arxiv.org/abs/2611.19875" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>代码评测 <sup>15</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>代码评测 <sup>16</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-05/#ascendinfrabench" class="archive-item-link">AscendInfraBench：开放实现式基础设施评测</a>
+                <span class="archive-item-date" title='2026-12-05'>12-05</span>&nbsp;<a href="https://arxiv.org/abs/2612.03065" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a>&nbsp;<a href="https://ascendinfrabench.github.io/" target="_blank" rel="noopener" title="数据集"><i class="fa-solid fa-database fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-03/#mergeready-bench" class="archive-item-link">MergeReady-Bench：超越测试通过的合并评测</a>
                 <span class="archive-item-date" title='2026-12-03'>12-03</span>&nbsp;<a href="https://arxiv.org/abs/2612.02506" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-02/#gameswe" class="archive-item-link">GameSWE：真实游戏运行时评测</a>
@@ -656,7 +669,9 @@
                 <span class="archive-item-date" title='2026-11-04'>11-04</span>&nbsp;<a href="https://arxiv.org/abs/2602.04837" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-10-29/#evolving-agent-teams" class="archive-item-link">Evolving Agent Teams：可演化智能体团队突破优化局部最优</a>
                 <span class="archive-item-date" title='2026-10-29'>10-29</span>&nbsp;<a href="https://arxiv.org/abs/2610.36848" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a>&nbsp;<a href="https://github.com/caoshiyi/EAT" target="_blank" rel="noopener" title="代码"><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>可信执行 <sup>7</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>可信执行 <sup>8</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-05/#item-99" class="archive-item-link">执行验证式量子代码移植</a>
+                <span class="archive-item-date" title='2026-12-05'>12-05</span>&nbsp;<a href="https://arxiv.org/abs/2612.04403" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#chiparc" class="archive-item-link">ChipArc：验证器门控共享记忆</a>
                 <span class="archive-item-date" title='2026-12-01'>12-01</span>&nbsp;<a href="https://arxiv.org/abs/2611.37679" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-25/#online-environment-repair" class="archive-item-link">Online Environment Repair：在线修复验证环境</a>
@@ -749,12 +764,16 @@
                 <span class="archive-item-date" title='2026-11-25'>11-25</span>&nbsp;<a href="https://arxiv.org/abs/2611.30207" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-10-19/#metacurate" class="archive-item-link">MetaCurate：演化高质量编程智能体数据筛选器</a>
                 <span class="archive-item-date" title='2026-10-19'>10-19</span>&nbsp;<a href="https://arxiv.org/abs/2610.23134" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>智能体框架 <sup>2</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>智能体框架 <sup>3</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-05/#veripower" class="archive-item-link">VeriPower：设计验证螺旋协同</a>
+                <span class="archive-item-date" title='2026-12-05'>12-05</span>&nbsp;<a href="https://arxiv.org/abs/2612.01084" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a>&nbsp;<a href="https://github.com/chipweaver/veripower" target="_blank" rel="noopener" title="代码"><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-25/#wactorz" class="archive-item-link">Wactorz：自编写边缘智能体运行时</a>
                 <span class="archive-item-date" title='2026-11-25'>11-25</span>&nbsp;<a href="https://arxiv.org/abs/2611.29619" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-18/#embedgym" class="archive-item-link">EmbedGym：虚拟硬件闭环调试</a>
                 <span class="archive-item-date" title='2026-11-18'>11-18</span>&nbsp;<a href="https://arxiv.org/abs/2611.21845" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>智能体训练 <sup>3</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>智能体训练 <sup>4</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-05/#tmin" class="archive-item-link">TMin：自适应任务池高效后训练</a>
+                <span class="archive-item-date" title='2026-12-05'>12-05</span>&nbsp;<a href="https://arxiv.org/abs/2612.04874" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-04/#swe-trail" class="archive-item-link">SWE-Trail：历史引导的编码智能体轨迹收集</a>
                 <span class="archive-item-date" title='2026-11-04'>11-04</span>&nbsp;<a href="https://arxiv.org/abs/2611.02074" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-10-19/#item-1" class="archive-item-link">编码智能体训练为何要重新审视源代码？</a>
@@ -853,7 +872,9 @@
                 <span class="archive-item-date" title='2026-10-22'>10-22</span>&nbsp;<a href="https://arxiv.org/abs/2610.29870" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-10-22/#regomender-rego" class="archive-item-link">RegoMender：自动化 Rego 策略修复的多智能体框架</a>
                 <span class="archive-item-date" title='2026-10-22'>10-22</span>&nbsp;<a href="https://arxiv.org/abs/2610.29456" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>程序进化 <sup>20</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>程序进化 <sup>21</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-05/#sfpg" class="archive-item-link">SFPG：强弱模型接力程序搜索</a>
+                <span class="archive-item-date" title='2026-12-05'>12-05</span>&nbsp;<a href="https://arxiv.org/abs/2612.04951" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#shapevo-fe-shap" class="archive-item-link">SHAPEvo-FE：SHAP反馈引导特征演化</a>
                 <span class="archive-item-date" title='2026-12-01'>12-01</span>&nbsp;<a href="https://arxiv.org/abs/2611.41572" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#flashevolve" class="archive-item-link">FlashEvolve：词元公平的短程精炼</a>
@@ -963,7 +984,9 @@
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>自主智能体 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-26/#dots" class="archive-item-link">dots：常驻智能体自建系统</a>
                 <span class="archive-item-date" title='2026-11-26'>11-26</span></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>自动化科学研究 <sup>11</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>自动化科学研究 <sup>12</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-05/#generative-cryptography" class="archive-item-link">Generative Cryptography：多智能体密码算法生成</a>
+                <span class="archive-item-date" title='2026-12-05'>12-05</span>&nbsp;<a href="https://arxiv.org/abs/2612.05468" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-04/#agenticevolve" class="archive-item-link">AgenticEvolve：智能体演化搜索暴胀势</a>
                 <span class="archive-item-date" title='2026-12-04'>12-04</span>&nbsp;<a href="https://arxiv.org/abs/2612.03968" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#item-81" class="archive-item-link">最小二乘算法发现：语言模型引导演化搜索</a>
@@ -1023,7 +1046,11 @@
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>过程评测 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-18/#agent-trajectories" class="archive-item-link">Agent Trajectories：轨迹证据化质量审查</a>
                 <span class="archive-item-date" title='2026-11-18'>11-18</span>&nbsp;<a href="https://arxiv.org/abs/2611.22323" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>递归自我改进 <sup>16</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>递归自我改进 <sup>18</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-05/#stagegate-rsi" class="archive-item-link">StageGate-RSI：阶段解耦归因与统计门控</a>
+                <span class="archive-item-date" title='2026-12-05'>12-05</span>&nbsp;<a href="https://arxiv.org/abs/2612.06134" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-05/#self-applying-improvers" class="archive-item-link">Self-Applying Improvers：同预算检验递归自改进</a>
+                <span class="archive-item-date" title='2026-12-05'>12-05</span>&nbsp;<a href="https://arxiv.org/abs/2612.04773" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-03/#videorsi" class="archive-item-link">VideoRSI：程序级四维验证自改进</a>
                 <span class="archive-item-date" title='2026-12-03'>12-03</span>&nbsp;<a href="https://arxiv.org/abs/2611.38151" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#ldv-rsi" class="archive-item-link">LDV-RSI：确定性验证器自改进</a>
