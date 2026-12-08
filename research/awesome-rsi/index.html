@@ -16,8 +16,8 @@
   <meta itemprop="description" content="Awesome-RSI 研究方向：**递归自我改进（Recursive Self-Improvement, RSI）**方向的精选资源与论文清单。
 研究范畴 递归自我改进（RSI）指一个系统能够持续改进自身，且其&#34;改进机制&#34;本身也被纳入改进对象，从而形成自指式的提升闭环。本方向涵盖：自我改进 Agent、自我重写 / 自我修复、LLM-as-a-Judge 自迭代、开放式 RSI 任务，以及面向 RSI 的治理与安全框架。社区关注的核心问题包括：自我改进能否持续近似单调地提升、是否存在上限或退化、自我奖励 / 自评判信号是否存在系统性偏差、如何度量&#34;改进&#34;本身以避免被优化目标作弊，以及 RSI 与对齐、可控性的协同。">
   <meta itemprop="datePublished" content="2026-08-07T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-08T16:44:49+08:00">
-  <meta itemprop="wordCount" content="7256">
+  <meta itemprop="dateModified" content="2026-12-08T16:54:57+08:00">
+  <meta itemprop="wordCount" content="7445">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/awesome-rsi/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="Awesome-RSI">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-08-07T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-08T16:44:49+08:00">
+    <meta property="article:modified_time" content="2026-12-08T16:54:57+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/awesome-rsi\/"
-    },"genre": "research","wordcount":  7256 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/awesome-rsi\/","datePublished": "2026-08-07T00:00:00+08:00","dateModified": "2026-12-08T16:44:49+08:00","publisher": {
+    },"genre": "research","wordcount":  7445 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/awesome-rsi\/","datePublished": "2026-08-07T00:00:00+08:00","dateModified": "2026-12-08T16:54:57+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -279,6 +279,7 @@
 <ol>
 <li><strong>可验证闭环优先</strong>：优先选择能自动生成且独立验证反馈的任务；缺少可证伪信号时，递归迭代容易把评测误差当作能力提升。
 <ul>
+<li><a href="../../updates/2026-12-08/#minrsi">MinRSI：极简递归自我改进</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-04/#discovery-loop">Discovery Loop：多智能体递归自改进</a> · 2026-12-04</li>
 <li><a href="../../updates/2026-12-03/#rebranch">ReBranch：回溯分支式自进化</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-12-01/#ldv-rsi">LDV-RSI：确定性验证器自改进</a> · 2026-12-01</li>
@@ -323,8 +324,9 @@
 <li><a href="../../updates/2026-10-30/#rsi-arena">RSI Arena：基于人类反馈的递归自我改进实验</a> · 2026-10-30</li>
 </ul>
 </li>
-<li><strong>验证随搜索扩容</strong>：迭代次数和候选规模增大时，应同步提高验证覆盖、强度与独立性，否则选择压力会持续放大奖励作弊。
+<li><strong>验证随搜索扩容</strong>：迭代次数和候选规模增大时，应同步提高验证覆盖、强度与独立性，并检查早期更新对错误奖励的敏感度；静态正确率不足以排除奖励作弊。
 <ul>
+<li><a href="../../updates/2026-12-08/#item-73">早期更新预测奖励黑客</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-01/#ret">RET：跨检查点监测奖励作弊</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#branchcert">BranchCert：随时有效的轮次认证</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-12/#trust">TRUST：具备统计保证的可信递归自我改进</a> · 2026-11-12</li>
@@ -332,8 +334,11 @@
 <li><a href="../../updates/2026-11-04/#rsi-agent-reward-hacking">RSI 系统优化 Agent 的 Reward Hacking 与验证边界</a> · 2026-11-04</li>
 </ul>
 </li>
-<li><strong>脚手架协同演化</strong>：协同演化提示、工具、记忆、控制流和评判准则，比只改模型输出更易持久提升；应以未见任务检验迁移，并为不可观测危险设置不可破坏约束。
+<li><strong>脚手架协同演化</strong>：协同演化提示、工具、记忆、控制流和模型比只改输出更持久；应按更新效应归因经验、以未见任务奖励迁移，并保留不可破坏约束。
 <ul>
+<li><a href="../../updates/2026-12-08/#grsp">GRSP：跨任务泛化奖励自博弈</a> · 2026-12-08</li>
+<li><a href="../../updates/2026-12-08/#decompile-to-learn">Decompile to Learn：长轨迹技能蒸馏</a> · 2026-12-08</li>
+<li><a href="../../updates/2026-12-08/#coevo-rsi">CoEvo-RSI：干预归因式模型脚手架共演化</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-02/#item-64">一步记忆：提升自博弈容错</a> · 2026-12-02</li>
 <li><a href="../../updates/2026-12-01/#teachrsi">TeachRSI²：师导双环视觉关系学习</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#memrsi">MemRSI：递归策略脚手架共演</a> · 2026-12-01</li>
@@ -394,8 +399,10 @@
 <li><a href="../../updates/2026-10-29/#rlvr">跨任务耦合驱动无监督 RLVR 策略坍缩</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>多维轨迹评估</strong>：即时分数上升不等于持续进步；应在固定目标和同等预算下分测系统能力与改进器能力，并报告未见任务、安全、成本及人类可验证性。
+<li><strong>多维轨迹评估</strong>：即时分数、工具调用或策略频率上升不等于持续进步；应同预算分测任务能力与改进器能力，并报告未见任务、领域退化、安全、成本及人类可验证性。
 <ul>
+<li><a href="../../updates/2026-12-08/#rsi4s-bench">RSI4S-Bench：科学递归自改进评测</a> · 2026-12-08</li>
+<li><a href="../../updates/2026-12-08/#minrsi">MinRSI：极简递归自我改进</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-08/#2026-rsi">2026年十大RSI论文：可信自改进路线图</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-05/#waiting-for-g-del">Waiting for Gödel：编辑者-目标解耦评测</a> · 2026-12-05</li>
 <li><a href="../../updates/2026-12-05/#self-applying-improvers">Self-Applying Improvers：同预算检验递归自改进</a> · 2026-12-05</li>
@@ -507,8 +514,9 @@
 <li><a href="../../updates/2026-11-05/#801-30b-rsi">801-30B：将 RSI 引入前沿预训练</a> · 2026-11-05</li>
 </ul>
 </li>
-<li><strong>权重空间更新</strong>：权重编辑适合低成本局部修复，通常更像重分配已有能力而非创造新能力；稀疏性不保证行为单一，须做标准基线、跨任务测试、越权审计和回退。
+<li><strong>权重空间更新</strong>：权重编辑适合低成本局部修复，通常只是重分配已有能力；成功须经标准基线、重复运行、跨任务与越权审计，且支持回退，不能以偶然通过定义可靠。
 <ul>
+<li><a href="../../updates/2026-12-08/#awe-bench">AWE-bench：权重编辑可靠性评测</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-05/#autonomous-safety-control">Autonomous Safety Control：自主闭环权重安全控制</a> · 2026-12-05</li>
 <li><a href="../../updates/2026-12-01/#wsp">WSP：无梯度权重编辑</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#item-138">权重修复：同坐标植入触发行为</a> · 2026-12-01</li>
@@ -534,6 +542,7 @@
 </li>
 <li><strong>持久更新治理</strong>：持久更新应经独立审计、安全回归、非劣效验收与必要等待期，默认拒绝失败版本并保留回退；门控本身也须验证，各类自生成更新均按不可信输入处理。
 <ul>
+<li><a href="../../updates/2026-12-08/#armil">Armil：可验证递归基础设施自改进</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-04/#guard">GUARD：遗憾引导式防退化演进</a> · 2026-12-04</li>
 <li><a href="../../updates/2026-12-03/#adapt">ADAPT：意图与不确定性防错演化</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-12-01/#tame">TAME：自改进更新的统计验收</a> · 2026-12-01</li>
@@ -568,7 +577,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-01/altum 2026-12-01/anthropic-ai 2026-12-01/asft 2026-12-01/autoconference 2026-12-01/basersi 2026-12-01/branchcert 2026-12-01/cytocoscientist 2026-12-01/frontiersd 2026-12-01/gated-rsi 2026-12-01/gemini 2026-12-01/hardwarersi 2026-12-01/item-138 2026-12-01/item-232 2026-12-01/lbr 2026-12-01/ldv-rsi 2026-12-01/memrsi 2026-12-01/muse 2026-12-01/praxist-ra 2026-12-01/recast 2026-12-01/recurnav 2026-12-01/ret 2026-12-01/rsi 2026-12-01/rsi-atlas 2026-12-01/rsi-roadmap 2026-12-01/scrutinizing-the-scrutinizer 2026-12-01/solution-factory 2026-12-01/tame 2026-12-01/teachrsi 2026-12-01/ts-rsi 2026-12-01/wsp 2026-12-02/item-64 2026-12-02/remvp 2026-12-03/adapt 2026-12-03/mesh 2026-12-03/rebranch 2026-12-03/sc2se 2026-12-03/taught-alike-graded-alike 2026-12-04/discovery-loop 2026-12-04/gemini 2026-12-04/guard 2026-12-05/autonomous-safety-control 2026-12-05/biscuit 2026-12-05/grc 2026-12-05/rsinfer 2026-12-05/self-applying-improvers 2026-12-05/spikersi 2026-12-05/stagegate-rsi 2026-12-05/waiting-for-g-del 2026-12-08/2026-rsi -->
+<!-- experience-seen: 2026-12-01/altum 2026-12-01/anthropic-ai 2026-12-01/asft 2026-12-01/autoconference 2026-12-01/basersi 2026-12-01/branchcert 2026-12-01/cytocoscientist 2026-12-01/frontiersd 2026-12-01/gated-rsi 2026-12-01/gemini 2026-12-01/hardwarersi 2026-12-01/item-138 2026-12-01/item-232 2026-12-01/lbr 2026-12-01/ldv-rsi 2026-12-01/memrsi 2026-12-01/muse 2026-12-01/praxist-ra 2026-12-01/recast 2026-12-01/recurnav 2026-12-01/ret 2026-12-01/rsi 2026-12-01/rsi-atlas 2026-12-01/rsi-roadmap 2026-12-01/scrutinizing-the-scrutinizer 2026-12-01/solution-factory 2026-12-01/tame 2026-12-01/teachrsi 2026-12-01/ts-rsi 2026-12-01/wsp 2026-12-02/item-64 2026-12-02/remvp 2026-12-03/adapt 2026-12-03/mesh 2026-12-03/rebranch 2026-12-03/sc2se 2026-12-03/taught-alike-graded-alike 2026-12-04/discovery-loop 2026-12-04/gemini 2026-12-04/guard 2026-12-05/autonomous-safety-control 2026-12-05/biscuit 2026-12-05/grc 2026-12-05/rsinfer 2026-12-05/self-applying-improvers 2026-12-05/spikersi 2026-12-05/stagegate-rsi 2026-12-05/waiting-for-g-del 2026-12-08/2026-rsi 2026-12-08/armil 2026-12-08/awe-bench 2026-12-08/coevo-rsi 2026-12-08/decompile-to-learn 2026-12-08/grsp 2026-12-08/item-73 2026-12-08/minrsi 2026-12-08/rsi4s-bench -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
@@ -742,7 +751,9 @@
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>学术论文写作 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-08-14/#1947-ai" class="archive-item-link">1947篇AI顶会论文揭示高质量论文写作法则</a>
                 <span class="archive-item-date" title='2026-08-14'>08-14</span>&nbsp;<a href="https://arxiv.org/abs/2607.04439" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>安全评测 <sup>4</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>安全评测 <sup>5</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-08/#item-73" class="archive-item-link">早期更新预测奖励黑客</a>
+                <span class="archive-item-date" title='2026-12-08'>12-08</span>&nbsp;<a href="https://arxiv.org/abs/2612.10167" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a>&nbsp;<a href="https://github.com/MasterZhou1/verifier-susceptibility" target="_blank" rel="noopener" title="代码"><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-17/#critfault" class="archive-item-link">CRITFAULT：评论器安全审计</a>
                 <span class="archive-item-date" title='2026-11-17'>11-17</span>&nbsp;<a href="https://arxiv.org/abs/2611.19037" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-10-18/#valcon" class="archive-item-link">VALCON：评测并增强大模型跨角色价值一致性</a>
@@ -886,7 +897,9 @@
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>概念研究综述 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-08-12/#self-evolving-self-improving-rsi" class="archive-item-link">什么是 Self-evolving、Self-improving 与 RSI？</a>
                 <span class="archive-item-date" title='2026-08-12'>08-12</span></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>模型修复 <sup>7</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>模型修复 <sup>8</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-08/#awe-bench" class="archive-item-link">AWE-bench：权重编辑可靠性评测</a>
+                <span class="archive-item-date" title='2026-12-08'>12-08</span>&nbsp;<a href="https://arxiv.org/abs/2612.06726" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a>&nbsp;<a href="https://github.com/chi2liu/awe-bench" target="_blank" rel="noopener" title="代码"><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#wsp" class="archive-item-link">WSP：无梯度权重编辑</a>
                 <span class="archive-item-date" title='2026-12-01'>12-01</span>&nbsp;<a href="https://arxiv.org/abs/2611.39858" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#item-138" class="archive-item-link">权重修复：同坐标植入触发行为</a>
@@ -1216,9 +1229,21 @@
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>进化研究综述 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-08-12/#97-ai-agent" class="archive-item-link">97页综述：现代 AI Agent 的自我进化体系</a>
                 <span class="archive-item-date" title='2026-08-12'>08-12</span></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>递归自我改进 <sup>258</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>递归自我改进 <sup>264</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-08/#2026-rsi" class="archive-item-link">2026年十大RSI论文：可信自改进路线图</a>
                 <span class="archive-item-date" title='2026-12-08'>12-08</span></article><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-08/#armil" class="archive-item-link">Armil：可验证递归基础设施自改进</a>
+                <span class="archive-item-date" title='2026-12-08'>12-08</span>&nbsp;<a href="https://arxiv.org/abs/2612.11567" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-08/#decompile-to-learn" class="archive-item-link">Decompile to Learn：长轨迹技能蒸馏</a>
+                <span class="archive-item-date" title='2026-12-08'>12-08</span>&nbsp;<a href="https://arxiv.org/abs/2612.11310" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-08/#rsi4s-bench" class="archive-item-link">RSI4S-Bench：科学递归自改进评测</a>
+                <span class="archive-item-date" title='2026-12-08'>12-08</span>&nbsp;<a href="https://arxiv.org/abs/2612.10785" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a>&nbsp;<a href="https://github.com/PKU-YuanGroup/RSI4S" target="_blank" rel="noopener" title="代码"><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i></a>&nbsp;<a href="https://github.com/PKU-YuanGroup/RSI4S" target="_blank" rel="noopener" title="数据集"><i class="fa-solid fa-database fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-08/#grsp" class="archive-item-link">GRSP：跨任务泛化奖励自博弈</a>
+                <span class="archive-item-date" title='2026-12-08'>12-08</span>&nbsp;<a href="https://arxiv.org/abs/2612.09570" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-08/#minrsi" class="archive-item-link">MinRSI：极简递归自我改进</a>
+                <span class="archive-item-date" title='2026-12-08'>12-08</span>&nbsp;<a href="https://arxiv.org/abs/2612.07676" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-08/#coevo-rsi" class="archive-item-link">CoEvo-RSI：干预归因式模型脚手架共演化</a>
+                <span class="archive-item-date" title='2026-12-08'>12-08</span>&nbsp;<a href="https://arxiv.org/abs/2612.06756" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-05/#waiting-for-g-del" class="archive-item-link">Waiting for Gödel：编辑者-目标解耦评测</a>
                 <span class="archive-item-date" title='2026-12-05'>12-05</span>&nbsp;<a href="https://arxiv.org/abs/2612.06167" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-05/#stagegate-rsi" class="archive-item-link">StageGate-RSI：阶段解耦归因与统计门控</a>
