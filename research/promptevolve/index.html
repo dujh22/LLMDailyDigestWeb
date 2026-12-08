@@ -16,8 +16,8 @@
   <meta itemprop="description" content="PromptEvolve 研究方向：提示自进化——系统提示 / 指令 / 示例 / 多阶段 LM 程序的自动优化与持续进化，以及智能体从执行反馈中自我改写提示的闭环。
 研究范畴 提示自进化（prompt self-evolution / automatic prompt optimization）把提示词视为可搜索、可学习、可版本化的&#34;软参数&#34;：在冻结模型权重的前提下，由模型自身或外层优化器依据任务反馈持续改写系统提示、指令措辞、推理模板、few-shot 示例乃至多阶段 LM 程序的全部提示集合。本方向涵盖：基于进化算法 / 束搜索的离散提示搜索（Promptbreeder、EvoPrompt、ProTeGi 类）、LLM-as-Optimizer 的元提示优化（OPRO、APE）、面向多阶段程序的编译式优化（DSPy / MIPRO）、以自然语言反馈为&#34;梯度&#34;的反思式进化（TextGrad、GEPA）、智能体在运行时把失败经验沉淀为提示 / 技能 / 记忆的自我改写（Reflexion、Voyager 类），以及提示与模型权重协同进化（提示优化 vs. 强化微调的样本效率对比）。社区关注的核心问题包括：提示优化是否能以远低于 RL 的 rollout 成本逼近甚至超过权重训练、自动演化的提示能否跨模型 / 跨任务迁移、如何在开发集上避免过拟合与&#34;评测钻空子&#34;、多阶段程序中各节点提示的信用分配，以及自演化提示的可审计性与安全边界。">
   <meta itemprop="datePublished" content="2026-10-08T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-05T12:25:09+08:00">
-  <meta itemprop="wordCount" content="3131">
+  <meta itemprop="dateModified" content="2026-12-08T16:56:58+08:00">
+  <meta itemprop="wordCount" content="3251">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/promptevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="PromptEvolve">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-08T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-05T12:25:09+08:00">
+    <meta property="article:modified_time" content="2026-12-08T16:56:58+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/promptevolve\/"
-    },"genre": "research","wordcount":  3131 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/promptevolve\/","datePublished": "2026-10-08T00:00:00+08:00","dateModified": "2026-12-05T12:25:09+08:00","publisher": {
+    },"genre": "research","wordcount":  3251 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/promptevolve\/","datePublished": "2026-10-08T00:00:00+08:00","dateModified": "2026-12-08T16:56:58+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -286,6 +286,7 @@
 </li>
 <li><strong>经验先策展</strong>：先筛选可靠任务并检索成功轨迹，避免噪声反馈污染更新；失败样本只有按模式归纳后才适合沉淀为经验。
 <ul>
+<li><a href="../../updates/2026-12-08/#upo">UPO：无标签轨迹聚类提示优化</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-11-25/#lce">LCE：失败模式多样性诊断</a> · 2026-11-25</li>
 <li><a href="../../updates/2026-10-29/#gepa-curator">GEPA-Curator：面向自改进智能体的经验策展学习</a> · 2026-10-29</li>
 </ul>
@@ -296,8 +297,9 @@
 <li><a href="../../updates/2026-10-29/#gepa">批处理反思优化循环：并行候选让 GEPA 更快更优</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>约束搜索空间</strong>：冻结不可变契约，只开放必要编辑范围；文本决策任务应优先搜索相似示例和选项定义，而非角色、礼貌或格式等表层措辞。
+<li><strong>约束搜索空间</strong>：冻结不可变契约，只开放必要编辑范围；文本决策优先搜索示例与选项定义，强提示平台期优先校准过严或过松行为，而非堆叠约束。
 <ul>
+<li><a href="../../updates/2026-12-08/#past-the-plateau">Past the Plateau：强提示离线偏好优化</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-04/#race">RACE：规则级演化式上下文工程</a> · 2026-12-04</li>
 <li><a href="../../updates/2026-12-01/#item-94">决策模型输入增强法则</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-30/#prompt-optimization">Prompt Optimization：可解释奖励作弊</a> · 2026-11-30</li>
@@ -326,13 +328,15 @@
 <li><a href="../../updates/2026-11-17/#cps-crisp">CPS与CRISP：风险认证提示优化</a> · 2026-11-17</li>
 </ul>
 </li>
-<li><strong>先学技能再压缩</strong>：先在不惩罚长度时学会可靠技能，再以准确率护栏删减指令；从一开始惩罚词元更易牺牲能力。
+<li><strong>先学技能再编译</strong>：先用不惩罚长度的提示学会并验证可靠技能，再以准确率护栏删减指令或蒸馏进轻量权重；过早压缩更易牺牲能力。
 <ul>
+<li><a href="../../updates/2026-12-08/#ipd">IPD：迭代提示蒸馏域适配</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-11-17/#efficientskill">EfficientSkill：准确率护栏式技能压缩</a> · 2026-11-17</li>
 </ul>
 </li>
-<li><strong>反馈器独立审计</strong>：更强评论器或可追溯门控都不保证更新有益；应以故障注入和隐藏留出集审计影响，并淘汰无效规则。
+<li><strong>反馈器独立审计</strong>：更强评论器或复杂搜索都不保证更新有益；须与无技能、简单重写基线比较，并用故障注入和隐藏留出集审计，淘汰无效规则。
 <ul>
+<li><a href="../../updates/2026-12-08/#item-107">编码智能体技能优化：简单重写胜过智能体搜索</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-05/#pandaprobe">PandaProbe：验证式规则自修订</a> · 2026-12-05</li>
 <li><a href="../../updates/2026-11-25/#notary">Notary门控回顾环：规则准入效用验证</a> · 2026-11-25</li>
 <li><a href="../../updates/2026-11-17/#critfault">CRITFAULT：评论器安全审计</a> · 2026-11-17</li>
@@ -340,6 +344,7 @@
 </li>
 <li><strong>脚手架整体演化</strong>：冻结权重时，可协同演化提示、工具、记忆、技能和更新器；对递归自改写须限定深度与可修改范围。
 <ul>
+<li><a href="../../updates/2026-12-08/#item-128">进化式上下文学习：指令与示例协同进化</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-01/#fantasyevo">FantasyEvo：物理提示脚手架自演化</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-26/#metaforge">MetaFORGE：执行反馈式脚手架优化</a> · 2026-11-26</li>
 <li><a href="../../updates/2026-11-20/#item-60">智能体脚手架演化：冻结策略领域适配</a> · 2026-11-20</li>
@@ -373,7 +378,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-11-30/prompt-optimization 2026-11-30/reapo-react 2026-12-01/fantasyevo 2026-12-01/item-94 2026-12-01/tame 2026-12-02/tableloop 2026-12-03/dualbo 2026-12-04/race 2026-12-05/pandaprobe -->
+<!-- experience-seen: 2026-12-01/fantasyevo 2026-12-01/item-94 2026-12-01/tame 2026-12-02/tableloop 2026-12-03/dualbo 2026-12-04/race 2026-12-05/pandaprobe 2026-12-08/ipd 2026-12-08/item-107 2026-12-08/item-128 2026-12-08/past-the-plateau 2026-12-08/upo -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>

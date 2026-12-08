@@ -16,8 +16,8 @@
   <meta itemprop="description" content="HarnessEvolve 研究方向：评测 harness 的演进——围绕 lm-evaluation-harness / SWE-bench 类工具的扩展与进化（本站已 fork 相关仓库）。
 研究范畴 评测 / Agent harness 的演进，围绕 lm-evaluation-harness、SWE-bench 类工具及其扩展与进化展开。harness（含 Agent-Computer Interface、运行环境、工具与提示约定）显著影响甚至主导模型在 Agent 任务上的表现，因此其工程化与标准化日益重要。本方向涵盖：harness engineering、ACI 设计、真实运行环境构建，以及 harness 效应的度量和披露。社区关注的核心问题包括：harness 设计在多大程度上改变了模型间的相对排名、如何标准化披露 harness 配置以保证可比与可复现、环境真实度（realism）与隔离 / 安全的权衡，以及动态 / 长周期环境下的 harness 演进。">
   <meta itemprop="datePublished" content="2026-08-07T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-08T16:44:49+08:00">
-  <meta itemprop="wordCount" content="9509">
+  <meta itemprop="dateModified" content="2026-12-08T16:56:58+08:00">
+  <meta itemprop="wordCount" content="9928">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/harnessevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="HarnessEvolve">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-08-07T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-08T16:44:49+08:00">
+    <meta property="article:modified_time" content="2026-12-08T16:56:58+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/harnessevolve\/"
-    },"genre": "research","wordcount":  9509 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/harnessevolve\/","datePublished": "2026-08-07T00:00:00+08:00","dateModified": "2026-12-08T16:44:49+08:00","publisher": {
+    },"genre": "research","wordcount":  9928 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/harnessevolve\/","datePublished": "2026-08-07T00:00:00+08:00","dateModified": "2026-12-08T16:56:58+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -276,6 +276,9 @@
 <ol>
 <li><strong>模型接口耦合</strong>：固定模型跨Harness比较会混淆接口上限与策略适配；应报告同接口横比、跨接口迁移矩阵及历代配对，并按模型能力校准预设控制强度。
 <ul>
+<li><a href="../../updates/2026-12-08/#tradecraft">TradeCraft：对比轨迹生成交易评测准则</a> · 2026-12-08</li>
+<li><a href="../../updates/2026-12-08/#item-77">智能体脚手架安全效应评测</a> · 2026-12-08</li>
+<li><a href="../../updates/2026-12-08/#hsa">HSA：脚手架敏感性审计</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-05/#terminalworld-multimodal">TerminalWorld Multimodal：视觉终端智能体评测</a> · 2026-12-05</li>
 <li><a href="../../updates/2026-12-03/#terminal-bench-swe-bench">Terminal-Bench与SWE-bench审计：四格差分验证</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-12-03/#freehand">Freehand：最小预设智能体框架</a> · 2026-12-03</li>
@@ -311,6 +314,10 @@
 </li>
 <li><strong>分层故障归因</strong>：分层评分结果、Harness机制、轨迹及运行时遥测，将可观察事实与原因推断分开审计；用反事实回放、只读替代或反馈锚定，区分源头失误、传播效应、执行失真及资源瓶颈。
 <ul>
+<li><a href="../../updates/2026-12-08/#when-do-agents-go-wrong">When Do Agents Go Wrong：执行轨迹故障诊断</a> · 2026-12-08</li>
+<li><a href="../../updates/2026-12-08/#short-branching">Short Branching：短分支诊断早期可解性</a> · 2026-12-08</li>
+<li><a href="../../updates/2026-12-08/#researchworld">ResearchWorld：角色解耦式科研评测</a> · 2026-12-08</li>
+<li><a href="../../updates/2026-12-08/#item-57">智能体集成的契约审计</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-05/#syllo-eval">Syllo-Eval：轨迹式事后评测</a> · 2026-12-05</li>
 <li><a href="../../updates/2026-12-05/#item-40">四阶段证据化轨迹诊断</a> · 2026-12-05</li>
 <li><a href="../../updates/2026-12-05/#agos">AgOS：遥测驱动端侧智能体评测</a> · 2026-12-05</li>
@@ -340,6 +347,7 @@
 </li>
 <li><strong>环境与基准认证</strong>：环境与基准须逐任务认证并隔离跨运行状态；除校验评分器、推断配置、动作通道、版本资源和测试—规格，还须验证取消后的资源回收，并跨请求顺序、缓存、设备与服务状态复跑。
 <ul>
+<li><a href="../../updates/2026-12-08/#nacra">Nacra：确定性智能体评测控制面</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-05/#item-59">智能体基准构建：五阶段生命周期蓝图</a> · 2026-12-05</li>
 <li><a href="../../updates/2026-12-05/#cancellation-is-not-reclamation">Cancellation Is Not Reclamation：清理权责与资源核算</a> · 2026-12-05</li>
 <li><a href="../../updates/2026-12-05/#agent-amendments">Agent Amendments：全流水线基准修复</a> · 2026-12-05</li>
@@ -376,6 +384,8 @@
 </li>
 <li><strong>过程结果双验</strong>：可执行生成或工具任务不能只验最终输出；应分别验证中间状态、流程、权限和证据义务。代码任务须另验合并就绪度，不可逆操作须在隔离副本试运行并以执行证据门控提交。
 <ul>
+<li><a href="../../updates/2026-12-08/#looplab">LoopLab：执行反馈驱动代码自适应</a> · 2026-12-08</li>
+<li><a href="../../updates/2026-12-08/#autoresearch-arena">AutoResearch Arena：证据关联科研评测</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-05/#medswe-bench">MEDSWE-BENCH：生物医学软件智能体评测</a> · 2026-12-05</li>
 <li><a href="../../updates/2026-12-05/#enterprisesim">EnterpriseSim：并发事务可靠性评测</a> · 2026-12-05</li>
 <li><a href="../../updates/2026-12-05/#doctorgym">DoctorGym：自主诊断与医嘱验证</a> · 2026-12-05</li>
@@ -399,8 +409,12 @@
 <li><a href="../../updates/2026-10-30/#tauindianbankbench">TauIndianBankBench：银行工具智能体的流程感知评测</a> · 2026-10-30</li>
 </ul>
 </li>
-<li><strong>自演化质量门</strong>：Harness自动改写应固定被修改目标，分测系统性能与编辑者的持续改进能力；再定位首偏离点，用因果回放、置换对照、回归、成本、留出集和序贯检验拒绝伪增益，硬约束兜底。
+<li><strong>自演化质量门</strong>：自动改写应固定目标，分测系统性能与编辑者改进能力；定位首偏离点，以因果回放、置换、回归、成本、留出集和序贯检验拒绝伪增益，并用覆盖式行为底线与稳定区回退兜底。
 <ul>
+<li><a href="../../updates/2026-12-08/#semantic-floors">Semantic Floors：门控行为语义底线</a> · 2026-12-08</li>
+<li><a href="../../updates/2026-12-08/#looplab">LoopLab：执行反馈驱动代码自适应</a> · 2026-12-08</li>
+<li><a href="../../updates/2026-12-08/#her-bench">HER-Bench：科研脚手架演化评测</a> · 2026-12-08</li>
+<li><a href="../../updates/2026-12-08/#harness-shift">HARNESS-SHIFT：证据引导脚手架自修改</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-05/#waiting-for-g-del">Waiting for Gödel：编辑者-目标解耦评测</a> · 2026-12-05</li>
 <li><a href="../../updates/2026-12-05/#trace-comparison">Trace Comparison：首分歧轨迹诊断</a> · 2026-12-05</li>
 <li><a href="../../updates/2026-12-04/#guard">GUARD：遗憾引导式防退化演进</a> · 2026-12-04</li>
@@ -491,6 +505,7 @@
 </li>
 <li><strong>经验策展机制</strong>：自改进经验应拆为可独立归因、估值和淘汰的规则，保留原始轨迹、修改因果、验证证据与适用边界；按后续效用修订删汰，跨环境传播允许证据失效与授权撤销。
 <ul>
+<li><a href="../../updates/2026-12-08/#coevo-rsi">CoEvo-RSI：干预归因式模型脚手架共演化</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-05/#usdcraft-v2">USDCraft v2：物理类型化自改进建模</a> · 2026-12-05</li>
 <li><a href="../../updates/2026-12-05/#careharness">CareHarness：生物心理社会推理脚手架</a> · 2026-12-05</li>
 <li><a href="../../updates/2026-12-04/#sim">SIM：问题分组式自改进记忆</a> · 2026-12-04</li>
@@ -533,6 +548,7 @@
 </li>
 <li><strong>环境修复闭环</strong>：长程训练及现实实验应把环境缺陷和测量反馈纳入闭环，用质量控制、确定性验证或回放将终局结果归因到具体回合。
 <ul>
+<li><a href="../../updates/2026-12-08/#social-harness">Social Harness：交互监督式脚手架演化</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-11-25/#online-environment-repair">Online Environment Repair：在线修复验证环境</a> · 2026-11-25</li>
 <li><a href="../../updates/2026-11-18/#embedgym">EmbedGym：虚拟硬件闭环调试</a> · 2026-11-18</li>
 <li><a href="../../updates/2026-11-18/#deltaharness">DeltaHarness：执行反馈式脚手架演化</a> · 2026-11-18</li>
@@ -542,8 +558,10 @@
 <li><a href="../../updates/2026-10-30/#workrover">WorkRover：递归环境演化扩展长程协同智能体训练</a> · 2026-10-30</li>
 </ul>
 </li>
-<li><strong>分层预算与剪枝</strong>：效率优化须按完整执行图核算信息复用、前置条件与反馈分支，避免局部省算反增总成本；工具定义按需检索，搜索先广筛再集中确认，运行时按状态分配模型与深度，剪枝须验行为等价。
+<li><strong>分层预算与剪枝</strong>：效率优化须按完整执行图核算信息复用、前置条件与反馈分支，避免局部省算反增总成本；按需检索工具，搜索先广筛再确认，按状态分配深度且剪枝须验等价。步限耗尽按遗留可用成果计分。
 <ul>
+<li><a href="../../updates/2026-12-08/#short-branching">Short Branching：短分支诊断早期可解性</a> · 2026-12-08</li>
+<li><a href="../../updates/2026-12-08/#curve">CURVE：停止状态校正步限排名</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-05/#harnesstax">HarnessTax：量化编码脚手架税</a> · 2026-12-05</li>
 <li><a href="../../updates/2026-12-05/#claude-code-bm25">Claude Code：BM25按需工具检索</a> · 2026-12-05</li>
 <li><a href="../../updates/2026-12-04/#harnessminusminus">HarnessMinusMinus：执行图递归优化</a> · 2026-12-04</li>
@@ -570,6 +588,7 @@
 </li>
 <li><strong>统一适配层</strong>：用可插拔适配层统一训练、评测和部署接口，并以语义契约保持动作、可观察证据与判分标准一致；登记组件兼容关系和已验证工作流，降低界面迁移偏差。
 <ul>
+<li><a href="../../updates/2026-12-08/#item-57">智能体集成的契约审计</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-03/#sage-med-harness">Sage-Med-Harness：协同演进医疗组件生态</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-12-03/#cuanything">CUAnything：语义契约式界面合成</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-11-27/#real2simlab">Real2SimLab：真实到仿真统一评测</a> · 2026-11-27</li>
@@ -604,6 +623,7 @@
 </li>
 <li><strong>长程运行时架构</strong>：长程或多智能体Harness应分离协调、路由、执行与验收，持久化状态并支持恢复；跨场景先复用协作拓扑再细化节点，扩员前验证可解耦，压缩须单测关键约束。
 <ul>
+<li><a href="../../updates/2026-12-08/#researchworld">ResearchWorld：角色解耦式科研评测</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-08/#deepseek-super-agent">DeepSeek Super-agent：工单驱动持续跟进</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-05/#perdura">Perdura：运行时持久化任务状态</a> · 2026-12-05</li>
 <li><a href="../../updates/2026-12-04/#remas">ReMAS：跨场景复用工作流拓扑</a> · 2026-12-04</li>
@@ -637,6 +657,7 @@
 </li>
 <li><strong>人机协作评测</strong>：真实任务应加入人机或模拟用户闭环，分别量化交付产出、可操控性、信任校准、安全边界及人类行为兼容性；稳定可预测不能替代类人性。
 <ul>
+<li><a href="../../updates/2026-12-08/#social-harness">Social Harness：交互监督式脚手架演化</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-01/#item-4">AI 编程反思：人类可读的协作层</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-25/#mini-psych-agent">mini-psych-agent：交互心理环境评测</a> · 2026-11-25</li>
 <li><a href="../../updates/2026-11-25/#ai-harness">AI Harness：弥合规范与监督鸿沟</a> · 2026-11-25</li>
@@ -656,7 +677,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-01/biomed-harness 2026-12-01/bots 2026-12-01/clawshiftbench 2026-12-01/compact-moe 2026-12-01/fantasyevo 2026-12-01/h-search 2026-12-01/harness 2026-12-01/item-232 2026-12-01/item-4 2026-12-01/kernelquest 2026-12-01/lookout 2026-12-01/mash 2026-12-01/measure-then-revise 2026-12-01/memrsi 2026-12-01/model-or-scaffold 2026-12-01/multiverse 2026-12-01/openjiuwen 2026-12-01/recurnav 2026-12-01/reinforcement-building 2026-12-01/signed-rl-environments 2026-12-01/sirca 2026-12-01/teachrsi 2026-12-01/vla 2026-12-02/data-isolated-agent-harness 2026-12-02/gameswe 2026-12-02/gateaudit 2026-12-02/livecraft 2026-12-02/livecue 2026-12-02/openshell 2026-12-02/phonebench 2026-12-02/screen2bench 2026-12-02/swe-gpu-bench-gpu 2026-12-02/tool-ablation 2026-12-03/cuanything 2026-12-03/evidencetree 2026-12-03/freehand 2026-12-03/item-112 2026-12-03/item-47 2026-12-03/item-61 2026-12-03/jams 2026-12-03/mergeready-bench 2026-12-03/parsec 2026-12-03/sage-med-harness 2026-12-03/swarm 2026-12-03/terminal-bench-swe-bench 2026-12-03/videocoevo 2026-12-03/videorsi 2026-12-03/witness 2026-12-04/guard 2026-12-04/harnessminusminus 2026-12-04/race 2026-12-04/remas 2026-12-04/sim 2026-12-04/spatialdarwin 2026-12-05/agent-amendments 2026-12-05/agos 2026-12-05/cancellation-is-not-reclamation 2026-12-05/careharness 2026-12-05/claude-code-bm25 2026-12-05/doctorgym 2026-12-05/enterprisesim 2026-12-05/harnesstax 2026-12-05/item-40 2026-12-05/item-59 2026-12-05/item-78 2026-12-05/item-99 2026-12-05/medswe-bench 2026-12-05/perdura 2026-12-05/syllo-eval 2026-12-05/terminalworld-multimodal 2026-12-05/trace-comparison 2026-12-05/usdcraft-v2 2026-12-05/waiting-for-g-del 2026-12-08/deepseek-super-agent 2026-12-08/videopkg -->
+<!-- experience-seen: 2026-12-01/biomed-harness 2026-12-01/bots 2026-12-01/clawshiftbench 2026-12-01/compact-moe 2026-12-01/fantasyevo 2026-12-01/h-search 2026-12-01/harness 2026-12-01/item-232 2026-12-01/item-4 2026-12-01/kernelquest 2026-12-01/lookout 2026-12-01/mash 2026-12-01/measure-then-revise 2026-12-01/memrsi 2026-12-01/model-or-scaffold 2026-12-01/multiverse 2026-12-01/openjiuwen 2026-12-01/recurnav 2026-12-01/reinforcement-building 2026-12-01/signed-rl-environments 2026-12-01/sirca 2026-12-01/teachrsi 2026-12-01/vla 2026-12-02/data-isolated-agent-harness 2026-12-02/gameswe 2026-12-02/gateaudit 2026-12-02/livecraft 2026-12-02/livecue 2026-12-02/openshell 2026-12-02/phonebench 2026-12-02/screen2bench 2026-12-02/swe-gpu-bench-gpu 2026-12-02/tool-ablation 2026-12-03/cuanything 2026-12-03/evidencetree 2026-12-03/freehand 2026-12-03/item-112 2026-12-03/item-47 2026-12-03/item-61 2026-12-03/jams 2026-12-03/mergeready-bench 2026-12-03/parsec 2026-12-03/sage-med-harness 2026-12-03/swarm 2026-12-03/terminal-bench-swe-bench 2026-12-03/videocoevo 2026-12-03/videorsi 2026-12-03/witness 2026-12-04/guard 2026-12-04/harnessminusminus 2026-12-04/race 2026-12-04/remas 2026-12-04/sim 2026-12-04/spatialdarwin 2026-12-05/agent-amendments 2026-12-05/agos 2026-12-05/cancellation-is-not-reclamation 2026-12-05/careharness 2026-12-05/claude-code-bm25 2026-12-05/doctorgym 2026-12-05/enterprisesim 2026-12-05/harnesstax 2026-12-05/item-40 2026-12-05/item-59 2026-12-05/item-78 2026-12-05/item-99 2026-12-05/medswe-bench 2026-12-05/perdura 2026-12-05/syllo-eval 2026-12-05/terminalworld-multimodal 2026-12-05/trace-comparison 2026-12-05/usdcraft-v2 2026-12-05/waiting-for-g-del 2026-12-08/autoresearch-arena 2026-12-08/coevo-rsi 2026-12-08/curve 2026-12-08/deepseek-super-agent 2026-12-08/harness-shift 2026-12-08/her-bench 2026-12-08/hsa 2026-12-08/item-57 2026-12-08/item-77 2026-12-08/looplab 2026-12-08/nacra 2026-12-08/researchworld 2026-12-08/semantic-floors 2026-12-08/short-branching 2026-12-08/social-harness 2026-12-08/tradecraft 2026-12-08/videopkg 2026-12-08/when-do-agents-go-wrong -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
