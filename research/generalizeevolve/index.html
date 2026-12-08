@@ -16,8 +16,8 @@
   <meta itemprop="description" content="GeneralizeEvolve 研究方向：自进化中的泛化——自进化带来的提升能否跨任务、跨分布迁移而非基准过拟合，以及测试时学习与持续学习如何不遗忘。
 研究范畴 自进化中的泛化（generalization in self-evolution）追问一个核心问题：模型 / Agent 通过自迭代获得的能力，究竟是真实的能力扩展，还是对训练分布与评测基准的记忆与过拟合。本方向涵盖：SFT 与 RL 后训练的泛化差异（“SFT 记忆、RL 泛化”）、RLVR 是否扩展了基座模型的推理边界、在线 RL 为何遗忘更少、无外部奖励的自信号学习（Intuitor 类）、测试时训练与自适应（TTT、SEAL 自生成微调数据）、测试时记忆与长上下文架构（Titans）、持续学习与灾难性遗忘、弱到强泛化，以及 ARC-AGI 类强调流体智能而非知识回忆的评测。社区关注的核心问题包括：如何在自进化闭环中设计分布外（OOD）与组合泛化的检验、如何区分&#34;学到的算法&#34;与&#34;记住的模式&#34;（grokking 现象）、持续自进化下能力增益与遗忘的权衡，以及测试时计算与测试时学习在多大程度上能替代参数规模。">
   <meta itemprop="datePublished" content="2026-10-18T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-08T16:56:58+08:00">
-  <meta itemprop="wordCount" content="5939">
+  <meta itemprop="dateModified" content="2026-12-08T16:59:50+08:00">
+  <meta itemprop="wordCount" content="6021">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/generalizeevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="GeneralizeEvolve">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-18T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-08T16:56:58+08:00">
+    <meta property="article:modified_time" content="2026-12-08T16:59:50+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/generalizeevolve\/"
-    },"genre": "research","wordcount":  5939 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/generalizeevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-08T16:56:58+08:00","publisher": {
+    },"genre": "research","wordcount":  6021 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/generalizeevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-08T16:59:50+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -290,6 +290,7 @@
 </li>
 <li><strong>经验保留不等于迁移</strong>：经验能解题不等于可迁移或适合训练；应以变量化抽象、适用条件、认证及未见任务边际增益筛选，并回测旧任务终局质量。
 <ul>
+<li><a href="../../updates/2026-12-08/#zgcm-1-5-27b">ZGCM-1.5-27B：环境任务递归后训练</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-08/#stencil">Stencil：认证式冲突跨题迁移</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-08/#grsp">GRSP：跨任务泛化奖励自博弈</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-03/#cogarch">CogArch：候选答案选择式自我改进</a> · 2026-12-03</li>
@@ -496,8 +497,9 @@
 <li><a href="../../updates/2026-10-29/#the-trinity">The Trinity：能力驱动的多模态智能体递归自我改进</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>增益归因控制成本</strong>：开发集增益应扣除选择噪声及额外交互、词元、时延与能耗，并区分加速收敛和提高上限；高分近饱和时优先比较单位任务成本。
+<li><strong>增益归因控制成本</strong>：开发集增益应扣除选择噪声及额外交互、词元、时延、能耗和未交付风险，并区分加速收敛与提高上限；高分近饱和时比较单位任务成本与实际体验。
 <ul>
+<li><a href="../../updates/2026-12-08/#zgcm-1-5-27b">ZGCM-1.5-27B：环境任务递归后训练</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-08/#minrsi">MinRSI：极简递归自我改进</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-01/#measure-then-revise">Measure Then Revise：实测修订预算路由</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-25/#sleep">Sleep：循环前向提升上下文适应</a> · 2026-11-25</li>
@@ -510,8 +512,9 @@
 <li><a href="../../updates/2026-10-29/#bipa">BiPA：用二部归因重新评估智能体技能优化</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>抽象评测拆解瓶颈</strong>：流体智能评测应按未见规则、任务模式及长度与深度外推分级，并拆分感知、规划、记忆和表征瓶颈；总分提升不足以证明抽象迁移。
+<li><strong>抽象评测拆解瓶颈</strong>：流体智能评测应按未见规则、任务模式及长度与深度外推分级，并拆分感知、环境理解、关键创意、规划、记忆和表征瓶颈；总分提升不足以证明抽象迁移。
 <ul>
+<li><a href="../../updates/2026-12-08/#idea-gap">Idea Gap：关键创意缺口测量</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-11-25/#grokking">Grokking：训练前定位泛化子空间</a> · 2026-11-25</li>
 <li><a href="../../updates/2026-11-24/#agrimanager">AgriManager：农业策略模式迁移评测</a> · 2026-11-24</li>
 <li><a href="../../updates/2026-11-23/#orion">ORION：精确规范状态监督</a> · 2026-11-23</li>
@@ -522,7 +525,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-01/beyond-reach-test 2026-12-01/beyond-sharpening 2026-12-01/cfa 2026-12-01/classrest 2026-12-01/crest 2026-12-01/dynamic-duos 2026-12-01/epga 2026-12-01/goalpost 2026-12-01/item-125 2026-12-01/item-136 2026-12-01/item-217 2026-12-01/item-72 2026-12-01/kunekune 2026-12-01/macr 2026-12-01/measure-then-revise 2026-12-01/resolution-blind-spot 2026-12-01/retention-probe 2026-12-01/rsi 2026-12-01/train-once-transfer-where 2026-12-01/when-less-memory-helps 2026-12-01/wsp 2026-12-02/item-49 2026-12-02/item-64 2026-12-02/lit 2026-12-02/se-jepa 2026-12-02/steepest-paths-first-fisher 2026-12-03/cogarch 2026-12-03/continual-orchestration-bench 2026-12-03/item-68 2026-12-03/item-81 2026-12-03/item-94 2026-12-03/pac 2026-12-03/sedo 2026-12-03/self-validating-heuristics 2026-12-03/ssa 2026-12-04/grokking 2026-12-04/guard 2026-12-04/math-perturb-rlvr 2026-12-04/metaplan 2026-12-04/scaling-past-memorization 2026-12-05/arise 2026-12-05/counterplay 2026-12-05/grc 2026-12-05/item-125 2026-12-05/ponix 2026-12-05/rekap 2026-12-05/rlvr-2 2026-12-05/rtr 2026-12-05/veilgrpo 2026-12-08/agn 2026-12-08/algescope-rl 2026-12-08/blind-rl 2026-12-08/exact-restatements 2026-12-08/feynman-0-flash 2026-12-08/grsp 2026-12-08/ipd 2026-12-08/item-131 2026-12-08/item-37 2026-12-08/item-64 2026-12-08/minrsi 2026-12-08/mxi-physicl 2026-12-08/panda 2026-12-08/stencil 2026-12-08/style-not-capability 2026-12-08/theory-of-adaptation-and-retention 2026-12-08/webarena-drift -->
+<!-- experience-seen: 2026-12-01/beyond-reach-test 2026-12-01/beyond-sharpening 2026-12-01/cfa 2026-12-01/classrest 2026-12-01/crest 2026-12-01/dynamic-duos 2026-12-01/epga 2026-12-01/goalpost 2026-12-01/item-125 2026-12-01/item-136 2026-12-01/item-217 2026-12-01/item-72 2026-12-01/kunekune 2026-12-01/macr 2026-12-01/measure-then-revise 2026-12-01/resolution-blind-spot 2026-12-01/retention-probe 2026-12-01/rsi 2026-12-01/train-once-transfer-where 2026-12-01/when-less-memory-helps 2026-12-01/wsp 2026-12-02/item-49 2026-12-02/item-64 2026-12-02/lit 2026-12-02/se-jepa 2026-12-02/steepest-paths-first-fisher 2026-12-03/cogarch 2026-12-03/continual-orchestration-bench 2026-12-03/item-68 2026-12-03/item-81 2026-12-03/item-94 2026-12-03/pac 2026-12-03/sedo 2026-12-03/self-validating-heuristics 2026-12-03/ssa 2026-12-04/grokking 2026-12-04/guard 2026-12-04/math-perturb-rlvr 2026-12-04/metaplan 2026-12-04/scaling-past-memorization 2026-12-05/arise 2026-12-05/counterplay 2026-12-05/grc 2026-12-05/item-125 2026-12-05/ponix 2026-12-05/rekap 2026-12-05/rlvr-2 2026-12-05/rtr 2026-12-05/veilgrpo 2026-12-08/agn 2026-12-08/algescope-rl 2026-12-08/blind-rl 2026-12-08/exact-restatements 2026-12-08/feynman-0-flash 2026-12-08/grsp 2026-12-08/idea-gap 2026-12-08/ipd 2026-12-08/item-131 2026-12-08/item-37 2026-12-08/item-64 2026-12-08/minrsi 2026-12-08/mxi-physicl 2026-12-08/panda 2026-12-08/stencil 2026-12-08/style-not-capability 2026-12-08/theory-of-adaptation-and-retention 2026-12-08/webarena-drift 2026-12-08/zgcm-1-5-27b -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
