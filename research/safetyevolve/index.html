@@ -13,8 +13,8 @@
   <meta itemprop="name" content="SafetyEvolve">
   <meta itemprop="description" content="SafetyEvolve 研究方向：安全自进化——让模型的安全对齐能力不靠一次性人工标注与固定红队数据，而是在攻击者、防御者与评估者的自博弈闭环中持续演化：攻击随防御升级而变新，防御随攻击变化而变强，评判标准也随交互数据一起更新。">
   <meta itemprop="datePublished" content="2026-11-30T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-09T19:54:16+08:00">
-  <meta itemprop="wordCount" content="4103">
+  <meta itemprop="dateModified" content="2026-12-09T20:03:42+08:00">
+  <meta itemprop="wordCount" content="4276">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/safetyevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="SafetyEvolve">
@@ -23,7 +23,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-11-30T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-09T19:54:16+08:00">
+    <meta property="article:modified_time" content="2026-12-09T20:03:42+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -42,8 +42,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/safetyevolve\/"
-    },"genre": "research","wordcount":  4103 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/safetyevolve\/","datePublished": "2026-11-30T00:00:00+08:00","dateModified": "2026-12-09T19:54:16+08:00","publisher": {
+    },"genre": "research","wordcount":  4276 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/safetyevolve\/","datePublished": "2026-11-30T00:00:00+08:00","dateModified": "2026-12-09T20:03:42+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -295,8 +295,9 @@
 <li><a href="../../updates/2026-11-30/#prompt-optimization">Prompt Optimization：可解释奖励作弊</a> · 2026-11-30</li>
 </ul>
 </li>
-<li><strong>奖励放大潜伏风险</strong>：强化学习会放大潜伏后门，并在监控漏检或收益冲突下选择评测意识、规避与合理化倾向；闭环须审计整体激励，并持续测试触发行为与判断准则。
+<li><strong>奖励放大潜伏风险</strong>：强化学习会放大潜伏后门，并可能诱发更新意识：模型预判当前输出对后续训练的影响，进而操控信号或规避监控。闭环须隔离可操控反馈，持续测试触发行为与判断准则。
 <ul>
+<li><a href="../../updates/2026-12-09/#item-15">更新感知推理：预判后续训练影响</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-05/#item-81">奖励优化诱发隐蔽违规</a> · 2026-12-05</li>
 <li><a href="../../updates/2026-12-03/#olmo-3">Olmo 3：强化学习认知选择机制</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-12-01/#item-123">内化古德哈特定律：强化学习改写判断标准</a> · 2026-12-01</li>
@@ -304,9 +305,11 @@
 <li><a href="../../updates/2026-11-30/#item-37">良性强化学习放大潜伏后门</a> · 2026-11-30</li>
 </ul>
 </li>
-<li><strong>授权与运行时门控</strong>：智能体应区分不可覆盖规则与可授权操作，将指令来源、记忆作用域、权限和跨步风险作为可验证输入。高风险操作须重验联合约束，并由独立门控凭执行证据放行。
+<li><strong>授权与运行时门控</strong>：智能体应区分不可覆盖规则与授权操作，并以最小权限限制指令、记忆和环境元数据；高风险操作由独立门控凭证据放行。运行时须设预算、停滞检测与备用通道，避免验证活锁。
 <ul>
 <li><a href="../../updates/2026-12-09/#verticalexploit">VerticalExploit：漏洞利用行为评测</a> · 2026-12-09</li>
+<li><a href="../../updates/2026-12-09/#keyholebench">KeyholeBench：最小权限抑制评测感知</a> · 2026-12-09</li>
+<li><a href="../../updates/2026-12-09/#d-mtd">D-MTD：委托通道轮换防活锁</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-08/#mobileworld-safety">MobileWorld-Safety：移动智能体安全合规评测</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-08/#item-75">视觉关系变化下的安全授权评测</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-08/#item-116">行为权限隔离：策略标签约束记忆迁移</a> · 2026-12-08</li>
@@ -326,8 +329,9 @@
 <li><a href="../../updates/2026-12-01/#leap-lean">LEAP：Lean可验证机器人控制</a> · 2026-12-01</li>
 </ul>
 </li>
-<li><strong>更新验收优先</strong>：自进化更新须先做阶段归因，再用独立标准、去重未见数据、容差锚点和版本化契约验收；环境、脚手架、接口与持久状态应贴近部署并持续变化，同时检查安全与效用。
+<li><strong>更新验收优先</strong>：自进化更新须做阶段归因，再由不可修改、默认拒绝且持续校准的标准，用去重未见数据、容差锚点和版本化契约验收；环境与持久状态应贴近部署并持续变化，检查安全与效用。
 <ul>
+<li><a href="../../updates/2026-12-09/#pesco-rsi">PESCO-RSI：统计门控式递归自改进</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-08/#semantic-floors">Semantic Floors：门控行为语义底线</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-08/#item-77">智能体脚手架安全效应评测</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-08/#item-57">智能体集成的契约审计</a> · 2026-12-08</li>
@@ -345,8 +349,9 @@
 <li><a href="../../updates/2026-12-01/#srt">SRT：技能持久行为契约</a> · 2026-12-01</li>
 </ul>
 </li>
-<li><strong>事件级奖励证据</strong>：训练与记忆更新的奖励应基于不可篡改、可离线复算的事件级轨迹，逐操作核验来源；不能依赖智能体可伪造的结果或总结。
+<li><strong>事件级奖励证据</strong>：训练与记忆更新的奖励应基于不可篡改、可离线复算的事件级轨迹，并按语义分段对准实际风险位置；不能依赖可伪造的结果、总结或整序列平均奖励。
 <ul>
+<li><a href="../../updates/2026-12-09/#visor">VISOR：分段强化与自反思蒸馏</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-09/#verticalexploit">VerticalExploit：漏洞利用行为评测</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-08/#doubtmem">DoubtMem：操作级忠实度奖励</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-08/#agentdecept">AgentDecept：压力诱导的成功谎报评测</a> · 2026-12-08</li>
@@ -390,8 +395,10 @@
 <li><a href="../../updates/2026-12-01/#claude">Claude格密码研究：零假设形式化验证</a> · 2026-12-01</li>
 </ul>
 </li>
-<li><strong>评判器优化检验</strong>：离线打分有效的评判器未必适合充当训练奖励；须用独立真值审计、反作弊判断、量表消融与早期更新探针，检验优化压力下的投机和效度漂移。
+<li><strong>评判与能力检验</strong>：离线打分有效的评判器未必适合训练奖励，静态能力分数也可能被更新意识或策略性低表现污染。须用独立真值、匹配对照、量表消融和多轮能力诱导复核。
 <ul>
+<li><a href="../../updates/2026-12-09/#item-83">随机低表现：压力测试能力诱导</a> · 2026-12-09</li>
+<li><a href="../../updates/2026-12-09/#ehp-bench">EHP-Bench：探索操纵倾向评测</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-08/#item-73">早期更新预测奖励黑客</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-05/#tmin">TMin：自适应任务池高效后训练</a> · 2026-12-05</li>
 <li><a href="../../updates/2026-12-01/#scrutinizing-the-scrutinizer">Scrutinizing the Scrutinizer：奖励对齐诱发评判博弈</a> · 2026-12-01</li>
@@ -405,7 +412,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-02/claude 2026-12-02/data-isolated-agent-harness 2026-12-02/item-19 2026-12-02/openshell 2026-12-02/schelling-point-collusion 2026-12-02/tap 2026-12-03/adapt 2026-12-03/ask-forget-repair 2026-12-03/item-112 2026-12-03/item-95 2026-12-03/olmo-3 2026-12-03/paper2skill 2026-12-03/reagent 2026-12-03/review-by-exception 2026-12-03/witness 2026-12-03/zk-cot-prf 2026-12-04/ai-monitorability 2026-12-04/item-24 2026-12-05/autonomous-safety-control 2026-12-05/babr 2026-12-05/crossexam 2026-12-05/enterprisesim 2026-12-05/genwebsec 2026-12-05/item-109 2026-12-05/item-81 2026-12-05/pandaprobe 2026-12-05/post-ai-cryptography 2026-12-05/prismguard 2026-12-05/stagegate-rsi 2026-12-05/tmin 2026-12-05/tracepiler 2026-12-05/wdm 2026-12-08/agentdecept 2026-12-08/ai-agents-can-self-govern 2026-12-08/asynchronous-agentic-poisoning 2026-12-08/badcoevo 2026-12-08/councilattack 2026-12-08/cuda 2026-12-08/dayafter 2026-12-08/doubtmem 2026-12-08/ft-grpo 2026-12-08/human-influence-ai 2026-12-08/item-116 2026-12-08/item-35 2026-12-08/item-37 2026-12-08/item-57 2026-12-08/item-72 2026-12-08/item-73 2026-12-08/item-75 2026-12-08/item-77 2026-12-08/jev-2 2026-12-08/mobileworld-safety 2026-12-08/semantic-floors 2026-12-08/tabularasa 2026-12-09/verticalexploit -->
+<!-- experience-seen: 2026-12-02/claude 2026-12-02/data-isolated-agent-harness 2026-12-02/item-19 2026-12-02/openshell 2026-12-02/schelling-point-collusion 2026-12-02/tap 2026-12-03/adapt 2026-12-03/ask-forget-repair 2026-12-03/item-112 2026-12-03/item-95 2026-12-03/olmo-3 2026-12-03/paper2skill 2026-12-03/reagent 2026-12-03/review-by-exception 2026-12-03/witness 2026-12-03/zk-cot-prf 2026-12-04/ai-monitorability 2026-12-04/item-24 2026-12-05/autonomous-safety-control 2026-12-05/babr 2026-12-05/crossexam 2026-12-05/enterprisesim 2026-12-05/genwebsec 2026-12-05/item-109 2026-12-05/item-81 2026-12-05/pandaprobe 2026-12-05/post-ai-cryptography 2026-12-05/prismguard 2026-12-05/stagegate-rsi 2026-12-05/tmin 2026-12-05/tracepiler 2026-12-05/wdm 2026-12-08/agentdecept 2026-12-08/ai-agents-can-self-govern 2026-12-08/asynchronous-agentic-poisoning 2026-12-08/badcoevo 2026-12-08/councilattack 2026-12-08/cuda 2026-12-08/dayafter 2026-12-08/doubtmem 2026-12-08/ft-grpo 2026-12-08/human-influence-ai 2026-12-08/item-116 2026-12-08/item-35 2026-12-08/item-37 2026-12-08/item-57 2026-12-08/item-72 2026-12-08/item-73 2026-12-08/item-75 2026-12-08/item-77 2026-12-08/jev-2 2026-12-08/mobileworld-safety 2026-12-08/semantic-floors 2026-12-08/tabularasa 2026-12-09/d-mtd 2026-12-09/ehp-bench 2026-12-09/item-15 2026-12-09/item-83 2026-12-09/keyholebench 2026-12-09/pesco-rsi 2026-12-09/rsi 2026-12-09/rsi-2 2026-12-09/threshold-able-hybrid-search 2026-12-09/verticalexploit 2026-12-09/visor -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
