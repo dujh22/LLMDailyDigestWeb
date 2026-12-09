@@ -16,8 +16,8 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
   <meta itemprop="description" content="AgentTrainEvolve 研究方向：Agent 训练侧自进化——通过多轮 Agentic RL、自博弈与自生成课程，让 Agent 的参数在与环境交互中持续进化。
 研究范畴 Agent 训练侧自进化（training-time agent self-evolution）关注如何把 Agent 在环境中的交互经验稳定地转化为参数更新：从早期的轨迹蒸馏 / 指令微调（AgentTuning），走向多轮、长程、带工具调用的 Agentic 强化学习，再到由 Agent 自己提出任务、构造课程、合成经验并自我博弈的零数据训练范式（Absolute Zero、SPIRAL、WebRL 的自进化在线课程）。本方向涵盖：面向 Agent 的 RL 训练框架与基础设施（verl、SkyRL、rLLM、Agent Lightning）、多轮交互下的信用分配与回合级奖励、自博弈与对抗式课程生成、经验合成与模拟环境放大（DreamGym 类）、训练-评测环境生态（AgentGym），以及 Agent RL 中的自进化动力学诊断（RAGEN 揭示的&#34;回声陷阱&#34;等失败模式）。社区关注的核心问题包括：长程稀疏奖励下训练是否稳定、自生成任务的难度与多样性如何自适应、训练出的能力能否跨环境迁移、以及 Agent RL 的算力与环境吞吐瓶颈如何突破。">
   <meta itemprop="datePublished" content="2026-10-18T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-09T20:01:56+08:00">
-  <meta itemprop="wordCount" content="8310">
+  <meta itemprop="dateModified" content="2026-12-09T20:06:38+08:00">
+  <meta itemprop="wordCount" content="8363">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/agenttrainevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="AgentTrainEvolve">
@@ -27,7 +27,7 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-18T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-09T20:01:56+08:00">
+    <meta property="article:modified_time" content="2026-12-09T20:06:38+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/agenttrainevolve\/"
-    },"genre": "research","wordcount":  8310 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/agenttrainevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-09T20:01:56+08:00","publisher": {
+    },"genre": "research","wordcount":  8363 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/agenttrainevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-09T20:06:38+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -277,6 +277,7 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
 <li><strong>可验证环境闭环</strong>：扩展任务前，先保证环境可执行、状态权限与版本可追溯重建，并以反事实探针、执行证据和提交后状态验证判分；发现捷径应修复奖励或加反作弊，并设运行时安全边界。
 <ul>
 <li><a href="../../updates/2026-12-09/#officerl">OfficeRL：可验证任务合成训练</a> · 2026-12-09</li>
+<li><a href="../../updates/2026-12-09/#item-108">数字孪生验证驱动自进化</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-08/#nacra">Nacra：确定性智能体评测控制面</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-05/#tmin">TMin：自适应任务池高效后训练</a> · 2026-12-05</li>
 <li><a href="../../updates/2026-12-05/#harbor">Harbor：门禁探针式环境合成</a> · 2026-12-05</li>
@@ -487,8 +488,10 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
 <li><a href="../../updates/2026-10-30/#gui-rollout">GUI 智能体的高效自适应训练：学习位置与 rollout 范围联合优化</a> · 2026-10-30</li>
 </ul>
 </li>
-<li><strong>在策略经验蒸馏</strong>：蒸馏应在学生实际访问的状态上，以执行证据和下游进展校准监督；前缀回放须校正历史可达性与当前生成的一致性，且只用部署可见信息，无需复制隐藏思维链。
+<li><strong>在策略经验蒸馏</strong>：蒸馏应在学生实际访问的状态上，以执行证据和下游进展校准监督；外推目标须限制探索熵过快收缩，前缀回放须校正可达性与生成一致性。只用部署可见信息，不复制隐藏思维链。
 <ul>
+<li><a href="../../updates/2026-12-09/#ecos">ECOS：探索校准式在策略自蒸馏</a> · 2026-12-09</li>
+<li><a href="../../updates/2026-12-09/#adm">ADM：前瞻偏好动作决策</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-08/#reactopsd">ReActOPSD：重思标记恢复动作蒸馏</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-08/#ophd">OPHD：离策略回溯蒸馏</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-03/#adaopd">AdaOPD：自适应前缀回放蒸馏</a> · 2026-12-03</li>
@@ -605,7 +608,7 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-02/alpha-kitten 2026-12-02/item-64 2026-12-02/slai-t-rex-v2 2026-12-02/tap 2026-12-03/adaopd 2026-12-03/cogarch 2026-12-03/dr-tulu-2 2026-12-03/item-107 2026-12-03/kuafu-credit 2026-12-03/molmoweb-2 2026-12-03/reagent 2026-12-03/releasesynth 2026-12-03/videorsi 2026-12-03/webrelay 2026-12-04/crisp 2026-12-04/neso 2026-12-04/programgen 2026-12-05/agentevolver 2026-12-05/autocon 2026-12-05/autoembed 2026-12-05/enterprisesim 2026-12-05/evipilot 2026-12-05/gpl 2026-12-05/harbor 2026-12-05/navbrain-vln 2026-12-05/pat-vla 2026-12-05/rlvr 2026-12-05/seqsc 2026-12-05/space 2026-12-05/tmin 2026-12-05/veilgrpo 2026-12-08/arg 2026-12-08/ascendllm 2026-12-08/b-skill 2026-12-08/biomedeureka 2026-12-08/case 2026-12-08/como 2026-12-08/cotap 2026-12-08/feynman-0-flash 2026-12-08/item-90 2026-12-08/lhca 2026-12-08/nacra 2026-12-08/ophd 2026-12-08/pac 2026-12-08/pare 2026-12-08/reactopsd 2026-12-08/rte 2026-12-08/skill-adherence 2026-12-08/teamflowrl 2026-12-08/videopkg 2026-12-08/vlx-decide 2026-12-09/anytool-agent-api 2026-12-09/ehp-bench 2026-12-09/harness-adapters-agent 2026-12-09/lore 2026-12-09/officerl 2026-12-09/rlvr 2026-12-09/solly 2026-12-09/spm -->
+<!-- experience-seen: 2026-12-02/alpha-kitten 2026-12-02/item-64 2026-12-02/slai-t-rex-v2 2026-12-02/tap 2026-12-03/adaopd 2026-12-03/cogarch 2026-12-03/dr-tulu-2 2026-12-03/item-107 2026-12-03/kuafu-credit 2026-12-03/molmoweb-2 2026-12-03/reagent 2026-12-03/releasesynth 2026-12-03/videorsi 2026-12-03/webrelay 2026-12-04/crisp 2026-12-04/neso 2026-12-04/programgen 2026-12-05/agentevolver 2026-12-05/autocon 2026-12-05/autoembed 2026-12-05/enterprisesim 2026-12-05/evipilot 2026-12-05/gpl 2026-12-05/harbor 2026-12-05/navbrain-vln 2026-12-05/pat-vla 2026-12-05/rlvr 2026-12-05/seqsc 2026-12-05/space 2026-12-05/tmin 2026-12-05/veilgrpo 2026-12-08/arg 2026-12-08/ascendllm 2026-12-08/b-skill 2026-12-08/biomedeureka 2026-12-08/case 2026-12-08/como 2026-12-08/cotap 2026-12-08/feynman-0-flash 2026-12-08/item-90 2026-12-08/lhca 2026-12-08/nacra 2026-12-08/ophd 2026-12-08/pac 2026-12-08/pare 2026-12-08/reactopsd 2026-12-08/rte 2026-12-08/skill-adherence 2026-12-08/teamflowrl 2026-12-08/videopkg 2026-12-08/vlx-decide 2026-12-09/adm 2026-12-09/anytool-agent-api 2026-12-09/ecos 2026-12-09/ehp-bench 2026-12-09/harness-adapters-agent 2026-12-09/item-108 2026-12-09/lore 2026-12-09/officerl 2026-12-09/rlvr 2026-12-09/solly 2026-12-09/spm -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>

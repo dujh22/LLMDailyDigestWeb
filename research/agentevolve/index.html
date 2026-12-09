@@ -16,8 +16,8 @@ Agent 推理时自进化（inference-time / deployment-time agent self-evolution
   <meta itemprop="description" content="AgentEvolve 研究方向：Agent 推理时自进化——不改参数，Agent 在部署后通过反思、技能库、工作流记忆与上下文演化持续变强。
 研究范畴 Agent 推理时自进化（inference-time / deployment-time agent self-evolution）研究 Agent 在参数冻结的前提下如何随经验持续改进：把失败反思写回记忆（Reflexion）、把成功轨迹沉淀为可复用技能与工作流（Voyager 技能库、SkillWeaver、Agent Workflow Memory）、按需自造工具与 MCP 能力（Alita）、把经验以&#34;演化中的上下文 / 作弊表&#34;形式积累（Dynamic Cheatsheet、Agentic Context Engineering），乃至以免训练方式实现 GRPO 式的经验学习（Training-Free GRPO）。本方向涵盖：Agent 认知架构（CoALA）、经验记忆与检索、技能发现 / 验证 / 精炼闭环、自动工具构造、上下文与提示的在线演化、多 Agent 间的经验共享，以及推理时自进化与训练时自进化的互补与衔接。社区关注的核心问题包括：经验积累是否会带来&#34;上下文坍缩&#34;与噩梦式膨胀、自我反思信号的可靠性、技能库的泛化与过时淘汰机制、以及如何在不更新参数的情况下保证改进可持续并最终反哺训练。">
   <meta itemprop="datePublished" content="2026-10-18T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-09T20:03:42+08:00">
-  <meta itemprop="wordCount" content="11006">
+  <meta itemprop="dateModified" content="2026-12-09T20:06:38+08:00">
+  <meta itemprop="wordCount" content="11083">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/agentevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="AgentEvolve">
@@ -27,7 +27,7 @@ Agent 推理时自进化（inference-time / deployment-time agent self-evolution
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-18T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-09T20:03:42+08:00">
+    <meta property="article:modified_time" content="2026-12-09T20:06:38+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@ Agent 推理时自进化（inference-time / deployment-time agent self-evolution
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/agentevolve\/"
-    },"genre": "research","wordcount":  11006 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/agentevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-09T20:03:42+08:00","publisher": {
+    },"genre": "research","wordcount":  11083 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/agentevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-09T20:06:38+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -392,6 +392,7 @@ Agent 推理时自进化（inference-time / deployment-time agent self-evolution
 <li><strong>经验需要结构化</strong>：将经验表示为任务状态、抽象解题结构、动作前置条件与效果、定量干预关系及失败冲突约束，比自由文本更利于跨任务复用、搜索剪枝和组合。
 <ul>
 <li><a href="../../updates/2026-12-09/#pairs">PAIRS：配对动作因果适应</a> · 2026-12-09</li>
+<li><a href="../../updates/2026-12-09/#edgar">EDGAR：经验图引导执行恢复</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-08/#stencil">Stencil：认证式冲突跨题迁移</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-08/#snowball">SnowBall：执行经验递归复用</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-08/#nogo">NoGo：冲突驱动式失败约束</a> · 2026-12-08</li>
@@ -429,6 +430,7 @@ Agent 推理时自进化（inference-time / deployment-time agent self-evolution
 <li><a href="../../updates/2026-12-09/#pipa">PIPA：画像推断式主动适配</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-09/#llm-poker-agents">LLM Poker Agents：分层记忆与置信门控</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-09/#gwskills-jev">gwskills：低成本Jev技能路由</a> · 2026-12-09</li>
+<li><a href="../../updates/2026-12-09/#edgar">EDGAR：经验图引导执行恢复</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-09/#claude-skills-token">Claude Skills：三级按需加载省Token</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-08/#memrx">MemRx：探针感知的记忆路由</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-05/#pass-critic">Pass-Critic：阶段语义评判与双记忆</a> · 2026-12-05</li>
@@ -498,6 +500,7 @@ Agent 推理时自进化（inference-time / deployment-time agent self-evolution
 </li>
 <li><strong>确定性技能程序化</strong>：将确定性步骤编译为带适用条件的可验证程序，只把歧义决策留给模型，可提升稳定性、审计性和复用率。
 <ul>
+<li><a href="../../updates/2026-12-09/#kinex">Kinex：自改进机器人脚手架</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-08/#skillrsi">SkillRSI：技能编排预编译</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-08/#decompile-to-learn">Decompile to Learn：长轨迹技能蒸馏</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-05/#usdcraft-v2">USDCraft v2：物理类型化自改进建模</a> · 2026-12-05</li>
@@ -559,6 +562,7 @@ Agent 推理时自进化（inference-time / deployment-time agent self-evolution
 <ul>
 <li><a href="../../updates/2026-12-09/#rvd">RVD：事后证据蒸馏验证器</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-09/#pesco-rsi">PESCO-RSI：统计门控式递归自改进</a> · 2026-12-09</li>
+<li><a href="../../updates/2026-12-09/#item-108">数字孪生验证驱动自进化</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-09/#agentblackbox">AgentBlackBox：反事实世界模型修复</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-08/#skill-adherence">Skill Adherence：技能遵循度奖励</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-08/#prompt-prove-patch">Prompt, Prove, Patch：反例驱动策略合成</a> · 2026-12-08</li>
@@ -713,6 +717,7 @@ Agent 推理时自进化（inference-time / deployment-time agent self-evolution
 </li>
 <li><strong>代理模型预筛搜索</strong>：真实执行或状态更新成本、风险高时，先用世界模型或统计代理预测后果、收益与不确定性，再按价值分配执行预算。
 <ul>
+<li><a href="../../updates/2026-12-09/#item-108">数字孪生验证驱动自进化</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-09/#bayesianagent">BayesianAgent：贝叶斯优化引导演化</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-09/#agentblackbox">AgentBlackBox：反事实世界模型修复</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-05/#handoffselect">HandoffSelect：世界模型引导技能选择</a> · 2026-12-05</li>
@@ -736,7 +741,7 @@ Agent 推理时自进化（inference-time / deployment-time agent self-evolution
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-02/alpha-kitten 2026-12-02/ctrlb-recall 2026-12-02/eva 2026-12-02/paperanchor 2026-12-02/remvp 2026-12-03/adapt 2026-12-03/anchor 2026-12-03/ask-forget-repair 2026-12-03/continual-orchestration-bench 2026-12-03/e2sg 2026-12-03/freehand 2026-12-03/gigaevo-robotics 2026-12-03/item-47 2026-12-03/mov-evol 2026-12-03/proactive-compute 2026-12-03/reagent 2026-12-03/rebranch 2026-12-03/sc2se 2026-12-03/self-context 2026-12-03/tapmem 2026-12-03/tierflow 2026-12-03/when-does-feedback-help 2026-12-04/agenticevolve 2026-12-04/embodievo 2026-12-04/race 2026-12-05/agentevolver 2026-12-05/agentic-geometric-perception 2026-12-05/arise-gs 2026-12-05/autonomous-safety-control 2026-12-05/counterplay 2026-12-05/e2mem 2026-12-05/esta-mem 2026-12-05/evomap 2026-12-05/handoffselect 2026-12-05/i2s 2026-12-05/mem 2026-12-05/notetaker 2026-12-05/pandaprobe 2026-12-05/pass-critic 2026-12-05/skilltide 2026-12-05/stagegate-rsi 2026-12-05/usdcraft-v2 2026-12-08/agentcr 2026-12-08/anydev-auto 2026-12-08/asynchronous-agentic-poisoning 2026-12-08/b-skill 2026-12-08/badcoevo 2026-12-08/compactskills 2026-12-08/decompile-to-learn 2026-12-08/dejavubench 2026-12-08/ebm 2026-12-08/embrsi-bench 2026-12-08/evorepair 2026-12-08/idea-gap 2026-12-08/item-107 2026-12-08/item-116 2026-12-08/item-30 2026-12-08/item-62 2026-12-08/memrx 2026-12-08/nogo 2026-12-08/ouroboros 2026-12-08/prompt-prove-patch 2026-12-08/s-code 2026-12-08/skill-adherence 2026-12-08/skillrsi 2026-12-08/snowball 2026-12-08/steeringrsi 2026-12-08/stencil 2026-12-09/agentblackbox 2026-12-09/asgm 2026-12-09/bayesianagent 2026-12-09/claude-skills-token 2026-12-09/enmem 2026-12-09/evoskillqa 2026-12-09/forth-and-back 2026-12-09/gwskills-jev 2026-12-09/llm-poker-agents 2026-12-09/migar 2026-12-09/nomi-mem 2026-12-09/pairs 2026-12-09/pesco-rsi 2026-12-09/pipa 2026-12-09/retry-repeat-or-quit 2026-12-09/rsi-2026 2026-12-09/rvd 2026-12-09/seed-agent 2026-12-09/selas 2026-12-09/skillopt-gdp 2026-12-09/somem 2026-12-09/trace-triage -->
+<!-- experience-seen: 2026-12-02/alpha-kitten 2026-12-02/ctrlb-recall 2026-12-02/eva 2026-12-02/paperanchor 2026-12-02/remvp 2026-12-03/adapt 2026-12-03/anchor 2026-12-03/ask-forget-repair 2026-12-03/continual-orchestration-bench 2026-12-03/e2sg 2026-12-03/freehand 2026-12-03/gigaevo-robotics 2026-12-03/item-47 2026-12-03/mov-evol 2026-12-03/proactive-compute 2026-12-03/reagent 2026-12-03/rebranch 2026-12-03/sc2se 2026-12-03/self-context 2026-12-03/tapmem 2026-12-03/tierflow 2026-12-03/when-does-feedback-help 2026-12-04/agenticevolve 2026-12-04/embodievo 2026-12-04/race 2026-12-05/agentevolver 2026-12-05/agentic-geometric-perception 2026-12-05/arise-gs 2026-12-05/autonomous-safety-control 2026-12-05/counterplay 2026-12-05/e2mem 2026-12-05/esta-mem 2026-12-05/evomap 2026-12-05/handoffselect 2026-12-05/i2s 2026-12-05/mem 2026-12-05/notetaker 2026-12-05/pandaprobe 2026-12-05/pass-critic 2026-12-05/skilltide 2026-12-05/stagegate-rsi 2026-12-05/usdcraft-v2 2026-12-08/agentcr 2026-12-08/anydev-auto 2026-12-08/asynchronous-agentic-poisoning 2026-12-08/b-skill 2026-12-08/badcoevo 2026-12-08/compactskills 2026-12-08/decompile-to-learn 2026-12-08/dejavubench 2026-12-08/ebm 2026-12-08/embrsi-bench 2026-12-08/evorepair 2026-12-08/idea-gap 2026-12-08/item-107 2026-12-08/item-116 2026-12-08/item-30 2026-12-08/item-62 2026-12-08/memrx 2026-12-08/nogo 2026-12-08/ouroboros 2026-12-08/prompt-prove-patch 2026-12-08/s-code 2026-12-08/skill-adherence 2026-12-08/skillrsi 2026-12-08/snowball 2026-12-08/steeringrsi 2026-12-08/stencil 2026-12-09/agentblackbox 2026-12-09/asgm 2026-12-09/bayesianagent 2026-12-09/claude-skills-token 2026-12-09/edgar 2026-12-09/enmem 2026-12-09/evoskillqa 2026-12-09/forth-and-back 2026-12-09/gwskills-jev 2026-12-09/item-108 2026-12-09/kinex 2026-12-09/llm-poker-agents 2026-12-09/migar 2026-12-09/nomi-mem 2026-12-09/pairs 2026-12-09/patch-don-t-retrain 2026-12-09/pesco-rsi 2026-12-09/pipa 2026-12-09/retry-repeat-or-quit 2026-12-09/rsi-2026 2026-12-09/rvd 2026-12-09/seed-agent 2026-12-09/selas 2026-12-09/skillopt-gdp 2026-12-09/somem 2026-12-09/trace-triage -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
