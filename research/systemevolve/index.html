@@ -16,8 +16,8 @@
   <meta itemprop="description" content="SystemEvolve 研究方向：AI 系统级自进化——不止改模型权重，而是让 Agent 系统的架构、工作流、工具链与自身代码成为被进化的对象。
 研究范畴 系统级自进化（system-level self-evolution）把优化对象从单个模型扩展到整个 AI 系统：Agent 的编排结构、工作流图、提示与工具配置、运行时 harness，乃至系统自身的源代码，都可以由系统自己提出修改、实验验证并择优保留，形成达尔文-哥德尔机式的开放式演化。本方向涵盖：自动化 Agent 系统设计（ADAS / AFlow 类元搜索）、以文本或执行轨迹为&#34;梯度&#34;的生成式优化（TextGrad / Trace / DSPy）、自指式递归自改进框架（Gödel Agent、Darwin Gödel Machine）、程序进化型发现系统（AlphaEvolve / ShinkaEvolve / OpenEvolve），以及系统演化的档案管理、分支选择与回滚机制。社区关注的核心问题包括：系统级改动的搜索空间巨大且不可微，如何高效评估与择优；进化出的系统是否只在基准上过拟合；自修改系统的可解释性、可审计性与安全边界；以及如何让&#34;改进改进机制本身&#34;的元层也被纳入闭环而不失控。">
   <meta itemprop="datePublished" content="2026-10-18T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-11T10:26:51+08:00">
-  <meta itemprop="wordCount" content="11536">
+  <meta itemprop="dateModified" content="2026-12-11T10:58:16+08:00">
+  <meta itemprop="wordCount" content="11624">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/systemevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="SystemEvolve">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-18T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-11T10:26:51+08:00">
+    <meta property="article:modified_time" content="2026-12-11T10:58:16+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/systemevolve\/"
-    },"genre": "research","wordcount":  11536 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/systemevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-11T10:26:51+08:00","publisher": {
+    },"genre": "research","wordcount":  11624 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/systemevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-11T10:58:16+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -277,6 +277,7 @@
 <ol>
 <li><strong>冻结模型进化外层</strong>：模型权重冻结时，优先改写提示、潜上下文、工具、记忆、控制流与部署配置；强模型少预设、弱模型多脚手架，外层方案须跨模型重验并设不可破坏约束。
 <ul>
+<li><a href="../../updates/2026-12-11/#searchevo">SearchEvo：递归式搜索脚手架演化</a> · 2026-12-11</li>
 <li><a href="../../updates/2026-12-11/#activation-contexts">Activation Contexts：可编程潜上下文</a> · 2026-12-11</li>
 <li><a href="../../updates/2026-12-09/#harness-audit">harness-audit：过时脚手架自动审计</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-08/#item-24">程序搜索：强模型胜过复杂搜索</a> · 2026-12-08</li>
@@ -319,6 +320,7 @@
 <li><strong>优化器同步进化</strong>：不要只搜索任务工作流；将提议策略、反馈聚合器、反思器和搜索脚手架纳入迭代，以跨样本累积、跨代归因和机制多样性减少停滞。
 <ul>
 <li><a href="../../updates/2026-12-11/#stextgrad">STextGrad：文本梯度加权累积</a> · 2026-12-11</li>
+<li><a href="../../updates/2026-12-11/#searchevo">SearchEvo：递归式搜索脚手架演化</a> · 2026-12-11</li>
 <li><a href="../../updates/2026-12-11/#harnessworld">HarnessWorld：多步前瞻式脚手架演化</a> · 2026-12-11</li>
 <li><a href="../../updates/2026-12-11/#evohint">EvoHint：可学习提示协同演化</a> · 2026-12-11</li>
 <li><a href="../../updates/2026-12-10/#rhi">RHI：逐代评测脚手架协同演化</a> · 2026-12-10</li>
@@ -424,6 +426,7 @@
 </li>
 <li><strong>验证随搜索加严</strong>：搜索预算越大，指标漏洞、偶然收益与遗忘越易放大；须以同预算固定驱动基线证明增益，并经覆盖关键表面的差分探针、冻结重放、独立审计和旧任务回归后晋升。
 <ul>
+<li><a href="../../updates/2026-12-11/#searchevo">SearchEvo：递归式搜索脚手架演化</a> · 2026-12-11</li>
 <li><a href="../../updates/2026-12-09/#pesco-rsi">PESCO-RSI：统计门控式递归自改进</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-08/#semantic-floors">Semantic Floors：门控行为语义底线</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-08/#item-24">程序搜索：强模型胜过复杂搜索</a> · 2026-12-08</li>
@@ -498,6 +501,7 @@
 </li>
 <li><strong>证据归因式修复</strong>：结合轨迹、分支、反事实与候选溯源，将成败归因到偏离点或具体修改；据此窄化验证分歧区、保护稳定区、去除重复探索，并保留失败中的可执行成果。
 <ul>
+<li><a href="../../updates/2026-12-11/#searchevo">SearchEvo：递归式搜索脚手架演化</a> · 2026-12-11</li>
 <li><a href="../../updates/2026-12-09/#search-pathology-diagnosis">Search Pathology Diagnosis：溯源超图诊断搜索病态</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-09/#agentblackbox">AgentBlackBox：反事实世界模型修复</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-08/#sks">SKS：预算感知备份搜索</a> · 2026-12-08</li>
@@ -751,7 +755,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-04/harnessminusminus 2026-12-04/remas 2026-12-04/sim 2026-12-04/spatialdarwin 2026-12-05/agos 2026-12-05/ark 2026-12-05/babr 2026-12-05/biscuit 2026-12-05/claude-code-bm25 2026-12-05/drift-monitor 2026-12-05/hybrid-recast 2026-12-05/i2s 2026-12-05/kacobench 2026-12-05/longmemos 2026-12-05/minimax-m4 2026-12-05/pickpack 2026-12-05/recurloop-transformer 2026-12-05/rrl-ac 2026-12-05/rsinfer 2026-12-05/self-applying-improvers 2026-12-05/sfpg 2026-12-05/spikersi 2026-12-05/tmin 2026-12-05/unwrite 2026-12-08/adage 2026-12-08/anydev-auto 2026-12-08/armil 2026-12-08/awe-bench 2026-12-08/calkv 2026-12-08/coevo-rsi 2026-12-08/compactskills 2026-12-08/cotap 2026-12-08/crossreplay 2026-12-08/edgerock-4b 2026-12-08/effimem 2026-12-08/harness-shift 2026-12-08/her-bench 2026-12-08/item-165 2026-12-08/item-24 2026-12-08/item-35 2026-12-08/mflashkv-ssd-kv 2026-12-08/minimax-m4 2026-12-08/morphflow 2026-12-08/msa2 2026-12-08/nova 2026-12-08/semantic-floors 2026-12-08/skillrsi 2026-12-08/sks 2026-12-08/spirit 2026-12-08/statetier 2026-12-09/agentblackbox 2026-12-09/ai-math-ai 2026-12-09/arc 2026-12-09/asgm 2026-12-09/bayesianagent 2026-12-09/claude-skills-token 2026-12-09/corrected-fisher 2026-12-09/decidergraph 2026-12-09/flashmem-kv 2026-12-09/glancedrive 2026-12-09/harness-audit 2026-12-09/item-32 2026-12-09/kinex 2026-12-09/loopmax 2026-12-09/nullspan 2026-12-09/pesco-rsi 2026-12-09/puq-code 2026-12-09/qscientist 2026-12-09/rider 2026-12-09/rvd 2026-12-09/scale 2026-12-09/search-pathology-diagnosis 2026-12-10/a2si 2026-12-10/carta 2026-12-10/graph-grounded-llm-agent 2026-12-10/hidraft-kv 2026-12-10/kvbytepack 2026-12-10/minimax-code 2026-12-10/rfs 2026-12-10/rhi 2026-12-10/shadowsched 2026-12-10/sophon-realtime-v2 2026-12-11/activation-contexts 2026-12-11/causalvit 2026-12-11/evohint 2026-12-11/harnessworld 2026-12-11/mimimo 2026-12-11/stextgrad -->
+<!-- experience-seen: 2026-12-04/harnessminusminus 2026-12-04/remas 2026-12-04/sim 2026-12-04/spatialdarwin 2026-12-05/agos 2026-12-05/ark 2026-12-05/babr 2026-12-05/biscuit 2026-12-05/claude-code-bm25 2026-12-05/drift-monitor 2026-12-05/hybrid-recast 2026-12-05/i2s 2026-12-05/kacobench 2026-12-05/longmemos 2026-12-05/minimax-m4 2026-12-05/pickpack 2026-12-05/recurloop-transformer 2026-12-05/rrl-ac 2026-12-05/rsinfer 2026-12-05/self-applying-improvers 2026-12-05/sfpg 2026-12-05/spikersi 2026-12-05/tmin 2026-12-05/unwrite 2026-12-08/adage 2026-12-08/anydev-auto 2026-12-08/armil 2026-12-08/awe-bench 2026-12-08/calkv 2026-12-08/coevo-rsi 2026-12-08/compactskills 2026-12-08/cotap 2026-12-08/crossreplay 2026-12-08/edgerock-4b 2026-12-08/effimem 2026-12-08/harness-shift 2026-12-08/her-bench 2026-12-08/item-165 2026-12-08/item-24 2026-12-08/item-35 2026-12-08/mflashkv-ssd-kv 2026-12-08/minimax-m4 2026-12-08/morphflow 2026-12-08/msa2 2026-12-08/nova 2026-12-08/semantic-floors 2026-12-08/skillrsi 2026-12-08/sks 2026-12-08/spirit 2026-12-08/statetier 2026-12-09/agentblackbox 2026-12-09/ai-math-ai 2026-12-09/arc 2026-12-09/asgm 2026-12-09/bayesianagent 2026-12-09/claude-skills-token 2026-12-09/corrected-fisher 2026-12-09/decidergraph 2026-12-09/flashmem-kv 2026-12-09/glancedrive 2026-12-09/harness-audit 2026-12-09/item-32 2026-12-09/kinex 2026-12-09/loopmax 2026-12-09/nullspan 2026-12-09/pesco-rsi 2026-12-09/puq-code 2026-12-09/qscientist 2026-12-09/rider 2026-12-09/rvd 2026-12-09/scale 2026-12-09/search-pathology-diagnosis 2026-12-10/a2si 2026-12-10/carta 2026-12-10/graph-grounded-llm-agent 2026-12-10/hidraft-kv 2026-12-10/kvbytepack 2026-12-10/minimax-code 2026-12-10/rfs 2026-12-10/rhi 2026-12-10/shadowsched 2026-12-10/sophon-realtime-v2 2026-12-11/activation-contexts 2026-12-11/causalvit 2026-12-11/evohint 2026-12-11/harnessworld 2026-12-11/mimimo 2026-12-11/searchevo 2026-12-11/stextgrad -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
