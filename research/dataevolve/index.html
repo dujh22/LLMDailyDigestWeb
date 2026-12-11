@@ -16,8 +16,8 @@
   <meta itemprop="description" content="DataEvolve 研究方向：数据自进化——以数据为中心的自进化训练数据 / 合成与迭代。
 研究范畴 数据自进化（data-centric self-evolution）以&#34;数据&#34;为核心驱动，让模型自主生成、筛选、配比并迭代训练数据，从而在尽量少依赖人工标注的情况下持续提升。本方向涵盖：合成数据生成、指令进化（Evol-Instruct 类）、自奖励 / 自评判偏好数据、数据飞轮（data flywheel）、以数据为中心的 Agent 自进化。社区关注的核心问题包括：合成数据的质量 / 多样性 / 覆盖度如何度量与保证、自迭代是否会引发模型崩溃（model collapse）或分布坍缩、数据污染与配比对下游能力的边际影响，以及如何量化&#34;数据价值&#34;并据此做主动筛选。">
   <meta itemprop="datePublished" content="2026-08-07T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-11T10:18:27+08:00">
-  <meta itemprop="wordCount" content="4765">
+  <meta itemprop="dateModified" content="2026-12-11T10:25:51+08:00">
+  <meta itemprop="wordCount" content="4840">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/dataevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="DataEvolve">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-08-07T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-11T10:18:27+08:00">
+    <meta property="article:modified_time" content="2026-12-11T10:25:51+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/dataevolve\/"
-    },"genre": "research","wordcount":  4765 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/dataevolve\/","datePublished": "2026-08-07T00:00:00+08:00","dateModified": "2026-12-11T10:18:27+08:00","publisher": {
+    },"genre": "research","wordcount":  4840 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/dataevolve\/","datePublished": "2026-08-07T00:00:00+08:00","dateModified": "2026-12-11T10:25:51+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -339,6 +339,7 @@
 </li>
 <li><strong>靶向合成并刷新题池</strong>：零外部数据时可围绕目标能力及当前未知边界自合成任务，再按有效优势、正确率变化、模型分歧或风险预测刷新，避免静态题池失效。
 <ul>
+<li><a href="../../updates/2026-12-11/#c-vis">C-Vis：自主课程定向自进化</a> · 2026-12-11</li>
 <li><a href="../../updates/2026-12-08/#case">CASE：能力边界靶向课程生成</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-03/#opse">OPSE：零数据在策略自进化</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-12-01/#mllm-as-an-annotator">MLLM-as-an-Annotator：在线闭环视频标注</a> · 2026-12-01</li>
@@ -365,8 +366,9 @@
 <li><a href="../../updates/2026-10-29/#gepa-curator">GEPA-Curator：面向自改进智能体的经验策展学习</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>数据收益分型评估</strong>：评估数据应区分覆盖、收敛加速与最终上限，并控制去重划分、类别先验与决策阈值；还须计入筛选成本、训练预算和跨任务复用，校正幸存者偏差。
+<li><strong>数据收益分型评估</strong>：评估数据应区分覆盖、收敛加速与最终上限，并控制去重划分、类别先验与决策阈值；递归训练还应报告逐轮边际收益并设算力匹配对照，避免把追加迭代误判为自增强。
 <ul>
+<li><a href="../../updates/2026-12-11/#rsi">RSI元分析：递归增益不加速</a> · 2026-12-11</li>
 <li><a href="../../updates/2026-12-05/#item-109">稀有攻击数据增强评测：先验偏移伪增益审计</a> · 2026-12-05</li>
 <li><a href="../../updates/2026-12-03/#parity-replay">Parity Replay：奇偶条件式无偏重放</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-12-03/#item-98">固定预算下的数据选择价值</a> · 2026-12-03</li>
@@ -437,8 +439,9 @@
 <li><a href="../../updates/2026-11-08/#topsd">TOPSD：从可教前缀进行多语言推理蒸馏</a> · 2026-11-08</li>
 </ul>
 </li>
-<li><strong>训练样本归因审计</strong>：数据审计不能只看难度、正确率或裁判一致性：先核验标签及裁判信息集对应的测量构念，再结合梯度归因、过程探测与跨模型副作用回溯责任样本。
+<li><strong>训练样本归因审计</strong>：数据审计不能只看难度、正确率或相似度；去污染应校准误删预算并设置拒绝条件，责任样本回溯则须核验标签与裁判构念，再结合梯度归因、过程探测及跨模型副作用。
 <ul>
+<li><a href="../../updates/2026-12-11/#safedecontam">SafeDecontam：风险受控基准去污染</a> · 2026-12-11</li>
 <li><a href="../../updates/2026-12-10/#double-take-grpo">Double Take：可验证感知与多轮GRPO</a> · 2026-12-10</li>
 <li><a href="../../updates/2026-12-08/#style-not-capability">Style, Not Capability：蒸馏风格迁移审计</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-05/#item-77">裁判视野审计：可见答案改变测量构念</a> · 2026-12-05</li>
@@ -464,7 +467,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-05/item-109 2026-12-05/item-77 2026-12-08/blip-3d 2026-12-08/case 2026-12-08/echo-distillation 2026-12-08/item-165 2026-12-08/reagent 2026-12-08/robocodeverse 2026-12-08/spirit-v1-8 2026-12-08/style-not-capability 2026-12-09/draft 2026-12-09/migar 2026-12-09/officerl 2026-12-09/pixelproof 2026-12-09/reembody 2026-12-10/dexwam 2026-12-10/double-take-grpo 2026-12-10/g-rft 2026-12-10/readmi 2026-12-11/samtok-v2 -->
+<!-- experience-seen: 2026-12-05/item-109 2026-12-05/item-77 2026-12-08/blip-3d 2026-12-08/case 2026-12-08/echo-distillation 2026-12-08/item-165 2026-12-08/reagent 2026-12-08/robocodeverse 2026-12-08/spirit-v1-8 2026-12-08/style-not-capability 2026-12-09/draft 2026-12-09/migar 2026-12-09/officerl 2026-12-09/pixelproof 2026-12-09/reembody 2026-12-10/dexwam 2026-12-10/double-take-grpo 2026-12-10/g-rft 2026-12-10/readmi 2026-12-11/c-vis 2026-12-11/rsi 2026-12-11/safedecontam 2026-12-11/samtok-v2 -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
