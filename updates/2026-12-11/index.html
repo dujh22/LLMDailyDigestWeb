@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html itemscope itemtype="http://schema.org/WebPage" lang="zh-CN">
+  <head>
+    
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+    <meta name="robots" content="noodp" />
+    <title>2026-12-11 科研追新 - LLM-DailyDigest · 大模型研究日报</title><meta name="author" content="LLM-DailyDigest">
+<meta name="author-link" content="https://github.com/dujh22/LLM-DailyDigest">
+<meta name="description" content="
+当日精选（由提交工具自动创建）。
+
+今日概览
+
+代码评测
+
+Spec2Repo：仅提供行为规范和空工作区评测从零造软件，揭示最佳编码智能体也只能完整解决 8.7% 的任务。
+
+
+具身智能
+
+Phycoder：把场景、物理约束和动作写成可执行代码，让机器人能通过运行反馈验证并修正长程操作计划。
+Kairos 3.2：用分层指令和跨机器人统一动作空间训练 20 万小时，使具身模型能响应粒度不同且动态变化的指令。
+
+
+长序列架构
+
+CausalViT：以帧内完整交互、帧间固定状态传播处理百万视觉词元，使历史记忆不随视频增长，256K 预填充提速 2.23 倍。
+
+
+智能体可靠性
+
+多智能体治理：真实事故与控制实验表明个体尽责仍会引发资源争抢、规则膨胀和盲从，需单独治理群体失灵。
+ClickWise：将目标定位与可操作性自审拆开，避免 GUI 智能体点击被遮挡、禁用或实际不可用的控件。
+
+
+多模态表征
+
+WeMM-Embedding-Omni：用同一双编码器统一文本、图像、音频和视频，并将检索与分类共同纳入一个表征空间。
+
+
+热点延伸：PsyPhys-Bench、SAMTok-v2、TWMI-Bench、CROSSBOW
+
+对当前研究的启发
+
+EvalEvolve
+
+迁移｜从 Spec2Repo 把“行为规范加空工作区”用于编码评测：按需求覆盖、组件交接和最终行为分别计分。
+延续｜Spec2Repo 留下自生成测试与实现共同误读规范的问题：引入独立隐藏测试，对比测试通过率与真实需求覆盖率。
+
+
+RobotEvolve
+
+迁移｜从 Phycoder 把可执行物理代码用于长程操控：循环生成代码、仿真执行、按失败反馈重写并真机复验。
+迁移｜从 Kairos 3.2 把分层指令和统一动作空间用于跨本体迁移：比较静态指令与途中改令的完成率。
+
+
+CacheEvolve
+
+迁移｜从 CausalViT 把固定状态跨帧传播用于视频记忆：在 32K 至 1M 长度下测显存、速度和理解准确率。
+
+
+SwarmEvolve
+
+迁移｜从 多智能体治理 把资源用途、单任务责任人和规则有效期写入编排器：统计重复劳动与错误级联率。
+延续｜多智能体治理 留下负责人离线时完成率不足 1% 的脆弱性：注入节点离线，对比中心制与动态接管机制。
+
+
+NewApply
+
+迁移｜从 ClickWise 把“先定位、再判断能否操作”用于 GUI Agent：执行前检查遮挡、禁用状态并记录无效点击率。
+
+
+
+" /><meta name="keywords" content='LLM, 大模型, AI, 日报, 论文, 开源' />
+  <meta itemprop="name" content="2026-12-11 科研追新">
+  <meta itemprop="description" content="当日精选（由提交工具自动创建）。
+今日概览 代码评测 Spec2Repo：仅提供行为规范和空工作区评测从零造软件，揭示最佳编码智能体也只能完整解决 8.7% 的任务。 具身智能 Phycoder：把场景、物理约束和动作写成可执行代码，让机器人能通过运行反馈验证并修正长程操作计划。 Kairos 3.2：用分层指令和跨机器人统一动作空间训练 20 万小时，使具身模型能响应粒度不同且动态变化的指令。 长序列架构 CausalViT：以帧内完整交互、帧间固定状态传播处理百万视觉词元，使历史记忆不随视频增长，256K 预填充提速 2.23 倍。 智能体可靠性 多智能体治理：真实事故与控制实验表明个体尽责仍会引发资源争抢、规则膨胀和盲从，需单独治理群体失灵。 ClickWise：将目标定位与可操作性自审拆开，避免 GUI 智能体点击被遮挡、禁用或实际不可用的控件。 多模态表征 WeMM-Embedding-Omni：用同一双编码器统一文本、图像、音频和视频，并将检索与分类共同纳入一个表征空间。 热点延伸：PsyPhys-Bench、SAMTok-v2、TWMI-Bench、CROSSBOW 对当前研究的启发 EvalEvolve 迁移｜从 Spec2Repo 把“行为规范加空工作区”用于编码评测：按需求覆盖、组件交接和最终行为分别计分。 延续｜Spec2Repo 留下自生成测试与实现共同误读规范的问题：引入独立隐藏测试，对比测试通过率与真实需求覆盖率。 RobotEvolve 迁移｜从 Phycoder 把可执行物理代码用于长程操控：循环生成代码、仿真执行、按失败反馈重写并真机复验。 迁移｜从 Kairos 3.2 把分层指令和统一动作空间用于跨本体迁移：比较静态指令与途中改令的完成率。 CacheEvolve 迁移｜从 CausalViT 把固定状态跨帧传播用于视频记忆：在 32K 至 1M 长度下测显存、速度和理解准确率。 SwarmEvolve 迁移｜从 多智能体治理 把资源用途、单任务责任人和规则有效期写入编排器：统计重复劳动与错误级联率。 延续｜多智能体治理 留下负责人离线时完成率不足 1% 的脆弱性：注入节点离线，对比中心制与动态接管机制。 NewApply 迁移｜从 ClickWise 把“先定位、再判断能否操作”用于 GUI Agent：执行前检查遮挡、禁用状态并记录无效点击率。">
+  <meta itemprop="datePublished" content="2026-12-11T00:00:00+08:00">
+  <meta itemprop="dateModified" content="2026-12-11T10:18:27+08:00">
+  <meta itemprop="wordCount" content="845">
+  <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/updates/2026-12-11/">
+  <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
+  <meta property="og:title" content="2026-12-11 科研追新">
+  <meta property="og:description" content="当日精选（由提交工具自动创建）。
+今日概览 代码评测 Spec2Repo：仅提供行为规范和空工作区评测从零造软件，揭示最佳编码智能体也只能完整解决 8.7% 的任务。 具身智能 Phycoder：把场景、物理约束和动作写成可执行代码，让机器人能通过运行反馈验证并修正长程操作计划。 Kairos 3.2：用分层指令和跨机器人统一动作空间训练 20 万小时，使具身模型能响应粒度不同且动态变化的指令。 长序列架构 CausalViT：以帧内完整交互、帧间固定状态传播处理百万视觉词元，使历史记忆不随视频增长，256K 预填充提速 2.23 倍。 智能体可靠性 多智能体治理：真实事故与控制实验表明个体尽责仍会引发资源争抢、规则膨胀和盲从，需单独治理群体失灵。 ClickWise：将目标定位与可操作性自审拆开，避免 GUI 智能体点击被遮挡、禁用或实际不可用的控件。 多模态表征 WeMM-Embedding-Omni：用同一双编码器统一文本、图像、音频和视频，并将检索与分类共同纳入一个表征空间。 热点延伸：PsyPhys-Bench、SAMTok-v2、TWMI-Bench、CROSSBOW 对当前研究的启发 EvalEvolve 迁移｜从 Spec2Repo 把“行为规范加空工作区”用于编码评测：按需求覆盖、组件交接和最终行为分别计分。 延续｜Spec2Repo 留下自生成测试与实现共同误读规范的问题：引入独立隐藏测试，对比测试通过率与真实需求覆盖率。 RobotEvolve 迁移｜从 Phycoder 把可执行物理代码用于长程操控：循环生成代码、仿真执行、按失败反馈重写并真机复验。 迁移｜从 Kairos 3.2 把分层指令和统一动作空间用于跨本体迁移：比较静态指令与途中改令的完成率。 CacheEvolve 迁移｜从 CausalViT 把固定状态跨帧传播用于视频记忆：在 32K 至 1M 长度下测显存、速度和理解准确率。 SwarmEvolve 迁移｜从 多智能体治理 把资源用途、单任务责任人和规则有效期写入编排器：统计重复劳动与错误级联率。 延续｜多智能体治理 留下负责人离线时完成率不足 1% 的脆弱性：注入节点离线，对比中心制与动态接管机制。 NewApply 迁移｜从 ClickWise 把“先定位、再判断能否操作”用于 GUI Agent：执行前检查遮挡、禁用状态并记录无效点击率。">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="updates">
+    <meta property="article:published_time" content="2026-12-11T00:00:00+08:00">
+    <meta property="article:modified_time" content="2026-12-11T10:18:27+08:00">
+    <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://dujh22.github.io/images/logo.svg">
+  <meta name="twitter:title" content="2026-12-11 科研追新">
+  <meta name="twitter:description" content="当日精选（由提交工具自动创建）。
+今日概览 代码评测 Spec2Repo：仅提供行为规范和空工作区评测从零造软件，揭示最佳编码智能体也只能完整解决 8.7% 的任务。 具身智能 Phycoder：把场景、物理约束和动作写成可执行代码，让机器人能通过运行反馈验证并修正长程操作计划。 Kairos 3.2：用分层指令和跨机器人统一动作空间训练 20 万小时，使具身模型能响应粒度不同且动态变化的指令。 长序列架构 CausalViT：以帧内完整交互、帧间固定状态传播处理百万视觉词元，使历史记忆不随视频增长，256K 预填充提速 2.23 倍。 智能体可靠性 多智能体治理：真实事故与控制实验表明个体尽责仍会引发资源争抢、规则膨胀和盲从，需单独治理群体失灵。 ClickWise：将目标定位与可操作性自审拆开，避免 GUI 智能体点击被遮挡、禁用或实际不可用的控件。 多模态表征 WeMM-Embedding-Omni：用同一双编码器统一文本、图像、音频和视频，并将检索与分类共同纳入一个表征空间。 热点延伸：PsyPhys-Bench、SAMTok-v2、TWMI-Bench、CROSSBOW 对当前研究的启发 EvalEvolve 迁移｜从 Spec2Repo 把“行为规范加空工作区”用于编码评测：按需求覆盖、组件交接和最终行为分别计分。 延续｜Spec2Repo 留下自生成测试与实现共同误读规范的问题：引入独立隐藏测试，对比测试通过率与真实需求覆盖率。 RobotEvolve 迁移｜从 Phycoder 把可执行物理代码用于长程操控：循环生成代码、仿真执行、按失败反馈重写并真机复验。 迁移｜从 Kairos 3.2 把分层指令和统一动作空间用于跨本体迁移：比较静态指令与途中改令的完成率。 CacheEvolve 迁移｜从 CausalViT 把固定状态跨帧传播用于视频记忆：在 32K 至 1M 长度下测显存、速度和理解准确率。 SwarmEvolve 迁移｜从 多智能体治理 把资源用途、单任务责任人和规则有效期写入编排器：统计重复劳动与错误级联率。 延续｜多智能体治理 留下负责人离线时完成率不足 1% 的脆弱性：注入节点离线，对比中心制与动态接管机制。 NewApply 迁移｜从 ClickWise 把“先定位、再判断能否操作”用于 GUI Agent：执行前检查遮挡、禁用状态并记录无效点击率。">
+<meta name="application-name" content="LLM-DailyDigest">
+<meta name="apple-mobile-web-app-title" content="LLM-DailyDigest"><meta name="theme-color" data-light="#ffffff" data-dark="#1a1b26" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="icon" href="/LLMDailyDigestWeb/images/logo.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="canonical" href="https://dujh22.github.io/LLMDailyDigestWeb/updates/2026-12-11/" /><link rel="prev" href="https://dujh22.github.io/LLMDailyDigestWeb/updates/2026-12-10/" /><link rel="stylesheet" href="/LLMDailyDigestWeb/css/style.min.css"><link rel="preload" href="/LLMDailyDigestWeb/lib/fontawesome-free/all.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="/LLMDailyDigestWeb/lib/fontawesome-free/all.min.css"></noscript><link rel="preload" href="/LLMDailyDigestWeb/lib/animate/animate.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="/LLMDailyDigestWeb/lib/animate/animate.min.css"></noscript><script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "BlogPosting",
+    "headline": "2026-12-11 科研追新",
+    "inLanguage": "zh-CN",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/updates\/2026-12-11\/"
+    },"genre": "updates","wordcount":  845 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/updates\/2026-12-11\/","datePublished": "2026-12-11T00:00:00+08:00","dateModified": "2026-12-11T10:18:27+08:00","publisher": {
+      "@type": "Organization",
+      "name": ""},"author": {
+        "@type": "Person",
+        "name": "LLM-DailyDigest"
+      },"description": ""
+  }
+  </script></head>
+  <body data-header-desktop="sticky" data-header-mobile="auto"><script>(window.localStorage?.getItem('theme') ? localStorage.getItem('theme') === 'dark' : ('auto' === 'auto' ? window.matchMedia('(prefers-color-scheme: dark)').matches : 'auto' === 'dark')) && document.body.setAttribute('data-theme', 'dark');</script><div class="wrapper" data-page-style="normal"><header class="desktop animate__faster" id="header-desktop">
+  <div class="header-wrapper" data-github-corner="right">
+    <div class="header-title">
+      <a href="/LLMDailyDigestWeb/" title="LLM-DailyDigest · 大模型研究日报"><img loading="lazy" src="/LLMDailyDigestWeb/images/logo.svg" data-title="LLM-DailyDigest · 大模型研究日报" data-alt="LLM-DailyDigest · 大模型研究日报" class="logo" style="background: url(/LLMDailyDigestWeb/svg/loading.min.svg) no-repeat center;" onload="this.title=this.dataset.title;this.alt=this.dataset.alt;for(const i of ['style', 'data-title','data-alt','onerror','onload']){this.removeAttribute(i);}this.dataset.lazyloaded='';" onerror="this.title=this.dataset.title;this.alt=this.dataset.alt;for(const i of ['style', 'data-title','data-alt','onerror','onload']){this.removeAttribute(i);}"/><span class="header-title-text">LLM-DailyDigest</span></a><span id="typeit-header-subtitle-desktop" class="typeit header-subtitle"></span></div>
+    <nav>
+      <ul class="menu"><li class="menu-item">
+              <a
+                class="menu-link"
+                href="/LLMDailyDigestWeb/posts/llmdailydigest"
+                
+                
+              ><i class="fa-solid fa-book-open fa-fw fa-sm" aria-hidden="true"></i> 详情</a></li><li class="menu-item">
+              <a
+                class="menu-link"
+                href="/LLMDailyDigestWeb/updates/"
+                
+                
+              ><i class="fa-solid fa-newspaper fa-fw fa-sm" aria-hidden="true"></i> 日报</a></li><li class="menu-item">
+              <a
+                class="menu-link"
+                href="/LLMDailyDigestWeb/trends/"
+                
+                
+              ><i class="fa-solid fa-chart-line fa-fw fa-sm" aria-hidden="true"></i> 趋势</a></li><li class="menu-item">
+              <a
+                class="menu-link"
+                href="/LLMDailyDigestWeb/topic/"
+                
+                
+              ><i class="fa-solid fa-layer-group fa-fw fa-sm" aria-hidden="true"></i> 主题</a></li><li class="menu-item">
+              <a
+                class="menu-link"
+                href="/LLMDailyDigestWeb/tech/"
+                
+                
+              ><i class="fa-solid fa-microchip fa-fw fa-sm" aria-hidden="true"></i> 技术</a></li><li class="menu-item">
+              <a
+                class="menu-link"
+                href="/LLMDailyDigestWeb/research/"
+                
+                
+              ><i class="fa-solid fa-flask fa-fw fa-sm" aria-hidden="true"></i> 研究</a></li><li class="menu-item">
+              <a
+                class="menu-link"
+                href="/LLMDailyDigestWeb/resources/"
+                
+                
+              ><i class="fa-solid fa-box-archive fa-fw fa-sm" aria-hidden="true"></i> 资源</a></li><li class="menu-item">
+              <a
+                class="menu-link"
+                href="/LLMDailyDigestWeb/papers/"
+                
+                
+              ><i class="fa-solid fa-file-lines fa-fw fa-sm" aria-hidden="true"></i> 论文</a></li><li class="menu-item delimiter"></li><li class="menu-item search" id="search-desktop">
+            <input type="text" placeholder="搜索文章 / 主题…" id="search-input-desktop">
+            <a href="javascript:void(0);" class="search-button search-toggle" id="search-toggle-desktop" title="搜索">
+              <i class="fa-solid fa-search fa-fw" aria-hidden="true"></i>
+            </a>
+            <a href="javascript:void(0);" class="search-button search-clear" id="search-clear-desktop" title="清空">
+              <i class="fa-solid fa-times-circle fa-fw" aria-hidden="true"></i>
+            </a>
+            <span class="search-button search-loading" id="search-loading-desktop">
+              <i class="fa-solid fa-spinner fa-fw fa-spin" aria-hidden="true"></i>
+            </span>
+          </li><li class="menu-item theme-switch" title="切换主题">
+          <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
+        </li></ul>
+    </nav>
+  </div>
+</header><header class="mobile animate__faster" id="header-mobile">
+  <div class="header-container">
+    <div class="header-wrapper">
+      <div class="header-title">
+        <a href="/LLMDailyDigestWeb/" title="LLM-DailyDigest · 大模型研究日报"><img loading="lazy" src="/LLMDailyDigestWeb/images/logo.svg" data-title="/LLMDailyDigestWeb/images/logo.svg" data-alt="/LLMDailyDigestWeb/images/logo.svg" class="logo" style="background: url(/LLMDailyDigestWeb/svg/loading.min.svg) no-repeat center;" onload="this.title=this.dataset.title;this.alt=this.dataset.alt;for(const i of ['style', 'data-title','data-alt','onerror','onload']){this.removeAttribute(i);}this.dataset.lazyloaded='';" onerror="this.title=this.dataset.title;this.alt=this.dataset.alt;for(const i of ['style', 'data-title','data-alt','onerror','onload']){this.removeAttribute(i);}"/><span class="header-title-text">LLM-DailyDigest</span></a><span id="typeit-header-subtitle-mobile" class="typeit header-subtitle"></span></div>
+      <div class="menu-toggle" id="menu-toggle-mobile">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+    <nav>
+      <ul class="menu" id="menu-mobile"><li class="search-wrapper">
+            <div class="search mobile" id="search-mobile">
+              <input type="text" placeholder="搜索文章 / 主题…" id="search-input-mobile">
+              <a href="javascript:void(0);" class="search-button search-toggle" id="search-toggle-mobile" title="搜索">
+                <i class="fa-solid fa-search fa-fw" aria-hidden="true"></i>
+              </a>
+              <a href="javascript:void(0);" class="search-button search-clear" id="search-clear-mobile" title="清空">
+                <i class="fa-solid fa-times-circle fa-fw" aria-hidden="true"></i>
+              </a>
+              <span class="search-button search-loading" id="search-loading-mobile">
+                <i class="fa-solid fa-spinner fa-fw fa-spin" aria-hidden="true"></i>
+              </span>
+            </div>
+            <a href="javascript:void(0);" class="search-cancel" id="search-cancel-mobile">
+              取消
+            </a>
+          </li><li
+              class="menu-item"
+            ><a
+                  class="menu-link"
+                  href="/LLMDailyDigestWeb/posts/llmdailydigest"
+                  
+                  
+                ><i class="fa-solid fa-book-open fa-fw fa-sm" aria-hidden="true"></i> 详情</a></li><li
+              class="menu-item"
+            ><a
+                  class="menu-link"
+                  href="/LLMDailyDigestWeb/updates/"
+                  
+                  
+                ><i class="fa-solid fa-newspaper fa-fw fa-sm" aria-hidden="true"></i> 日报</a></li><li
+              class="menu-item"
+            ><a
+                  class="menu-link"
+                  href="/LLMDailyDigestWeb/trends/"
+                  
+                  
+                ><i class="fa-solid fa-chart-line fa-fw fa-sm" aria-hidden="true"></i> 趋势</a></li><li
+              class="menu-item"
+            ><a
+                  class="menu-link"
+                  href="/LLMDailyDigestWeb/topic/"
+                  
+                  
+                ><i class="fa-solid fa-layer-group fa-fw fa-sm" aria-hidden="true"></i> 主题</a></li><li
+              class="menu-item"
+            ><a
+                  class="menu-link"
+                  href="/LLMDailyDigestWeb/tech/"
+                  
+                  
+                ><i class="fa-solid fa-microchip fa-fw fa-sm" aria-hidden="true"></i> 技术</a></li><li
+              class="menu-item"
+            ><a
+                  class="menu-link"
+                  href="/LLMDailyDigestWeb/research/"
+                  
+                  
+                ><i class="fa-solid fa-flask fa-fw fa-sm" aria-hidden="true"></i> 研究</a></li><li
+              class="menu-item"
+            ><a
+                  class="menu-link"
+                  href="/LLMDailyDigestWeb/resources/"
+                  
+                  
+                ><i class="fa-solid fa-box-archive fa-fw fa-sm" aria-hidden="true"></i> 资源</a></li><li
+              class="menu-item"
+            ><a
+                  class="menu-link"
+                  href="/LLMDailyDigestWeb/papers/"
+                  
+                  
+                ><i class="fa-solid fa-file-lines fa-fw fa-sm" aria-hidden="true"></i> 论文</a></li><li class="menu-item menu-system">
+          <span class="menu-system-item theme-switch" title="切换主题"><i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i></span></li>
+      </ul>
+    </nav>
+  </div>
+</header><div class="search-dropdown desktop">
+    <div id="search-dropdown-desktop"></div>
+  </div>
+  <div class="search-dropdown mobile">
+    <div id="search-dropdown-mobile"></div>
+  </div><nav aria-label="breadcrumb" class="breadcrumb-container">
+    <ol class="breadcrumb"><li class="breadcrumb-item"><a href="/LLMDailyDigestWeb/" title="LLM-DailyDigest · 大模型研究日报">主页</a></li><li class="breadcrumb-item"><a href="/LLMDailyDigestWeb/updates/" title="Updates">Updates</a></li><li class="breadcrumb-item active" aria-current="page">2026-12-11 科研追新</li>
+    </ol>
+  </nav><main class="container"><aside class="toc" id="toc-auto"><h2 class="toc-title">目录&nbsp;<i class="toc-icon fa-solid fa-angle-down fa-fw" aria-hidden="true"></i></h2>
+      <div class="toc-content" id="toc-content-auto"></div></aside>
+
+  <aside class="aside-custom">
+    </aside>
+
+  <article class="page single">
+    <div class="header"><h1 class="single-title animate__animated animate__flipInX"><span>2026-12-11 科研追新</span>
+      </h1></div><div class="post-meta">
+      <div class="post-meta-line"><span class="post-author"><a href="https://github.com/dujh22/LLM-DailyDigest" title="作者"target="_blank" rel="external nofollow noopener noreferrer author" class="author"><i class="fa-solid fa-user-circle" aria-hidden="true"></i>
+    LLM-DailyDigest</a></span></div>
+      <div class="post-meta-line"><span title="发布于 2026-12-11 00:00:00"><i class="fa-regular fa-calendar-alt fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-11">2026-12-11</time></span>&nbsp;<span title="更新于 2026-12-11 10:18:27"><i class="fa-regular fa-edit fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-11">2026-12-11</time></span>&nbsp;<span title="845 字"><i class="fa-solid fa-pencil-alt fa-fw me-1" aria-hidden="true"></i>约 900 字</span>&nbsp;<span><i class="fa-regular fa-clock fa-fw me-1" aria-hidden="true"></i>预计阅读 2 分钟</span>&nbsp;</div>
+    </div><div class="details toc" id="toc-static" data-kept="false">
+        <div class="details-summary toc-title">
+          <span>目录</span><i class="details-icon fa-solid fa-angle-right" aria-hidden="true"></i></div>
+        <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#今日概览">今日概览</a></li>
+    <li><a href="#对当前研究的启发">对当前研究的启发</a></li>
+  </ul>
+</nav></div>
+      </div><div
+      class="content"
+      id="content"
+      
+      
+    ><blockquote>
+<p>当日精选（由提交工具自动创建）。</p></blockquote>
+<!-- daily-summary:start -->
+<h2 id="今日概览">今日概览</h2>
+<ul>
+<li><strong>代码评测</strong>
+<ul>
+<li><a href="#spec2repo">Spec2Repo</a>：仅提供行为规范和空工作区评测从零造软件，揭示最佳编码智能体也只能完整解决 8.7% 的任务。</li>
+</ul>
+</li>
+<li><strong>具身智能</strong>
+<ul>
+<li><a href="#phycoder">Phycoder</a>：把场景、物理约束和动作写成可执行代码，让机器人能通过运行反馈验证并修正长程操作计划。</li>
+<li><a href="#kairos-3-2">Kairos 3.2</a>：用分层指令和跨机器人统一动作空间训练 20 万小时，使具身模型能响应粒度不同且动态变化的指令。</li>
+</ul>
+</li>
+<li><strong>长序列架构</strong>
+<ul>
+<li><a href="#causalvit">CausalViT</a>：以帧内完整交互、帧间固定状态传播处理百万视觉词元，使历史记忆不随视频增长，256K 预填充提速 2.23 倍。</li>
+</ul>
+</li>
+<li><strong>智能体可靠性</strong>
+<ul>
+<li><a href="#item-1">多智能体治理</a>：真实事故与控制实验表明个体尽责仍会引发资源争抢、规则膨胀和盲从，需单独治理群体失灵。</li>
+<li><a href="#clickwise-gui">ClickWise</a>：将目标定位与可操作性自审拆开，避免 GUI 智能体点击被遮挡、禁用或实际不可用的控件。</li>
+</ul>
+</li>
+<li><strong>多模态表征</strong>
+<ul>
+<li><a href="#wemm-embedding-omni">WeMM-Embedding-Omni</a>：用同一双编码器统一文本、图像、音频和视频，并将检索与分类共同纳入一个表征空间。</li>
+</ul>
+</li>
+<li><strong>热点延伸</strong>：<a href="#psyphys-bench">PsyPhys-Bench</a>、<a href="#samtok-v2">SAMTok-v2</a>、<a href="#twmi-bench">TWMI-Bench</a>、<a href="#crossbow">CROSSBOW</a></li>
+</ul>
+<h2 id="对当前研究的启发">对当前研究的启发</h2>
+<ul>
+<li><strong>EvalEvolve</strong>
+<ul>
+<li>迁移｜从 <a href="#spec2repo">Spec2Repo</a> 把“行为规范加空工作区”用于编码评测：按需求覆盖、组件交接和最终行为分别计分。</li>
+<li>延续｜<a href="#spec2repo">Spec2Repo</a> 留下自生成测试与实现共同误读规范的问题：引入独立隐藏测试，对比测试通过率与真实需求覆盖率。</li>
+</ul>
+</li>
+<li><strong>RobotEvolve</strong>
+<ul>
+<li>迁移｜从 <a href="#phycoder">Phycoder</a> 把可执行物理代码用于长程操控：循环生成代码、仿真执行、按失败反馈重写并真机复验。</li>
+<li>迁移｜从 <a href="#kairos-3-2">Kairos 3.2</a> 把分层指令和统一动作空间用于跨本体迁移：比较静态指令与途中改令的完成率。</li>
+</ul>
+</li>
+<li><strong>CacheEvolve</strong>
+<ul>
+<li>迁移｜从 <a href="#causalvit">CausalViT</a> 把固定状态跨帧传播用于视频记忆：在 32K 至 1M 长度下测显存、速度和理解准确率。</li>
+</ul>
+</li>
+<li><strong>SwarmEvolve</strong>
+<ul>
+<li>迁移｜从 <a href="#item-1">多智能体治理</a> 把资源用途、单任务责任人和规则有效期写入编排器：统计重复劳动与错误级联率。</li>
+<li>延续｜<a href="#item-1">多智能体治理</a> 留下负责人离线时完成率不足 1% 的脆弱性：注入节点离线，对比中心制与动态接管机制。</li>
+</ul>
+</li>
+<li><strong>NewApply</strong>
+<ul>
+<li>迁移｜从 <a href="#clickwise-gui">ClickWise</a> 把“先定位、再判断能否操作”用于 GUI Agent：执行前检查遮挡、禁用状态并记录无效点击率。</li>
+</ul>
+</li>
+</ul>
+<!-- daily-summary:end -->
+</div><section class="daily-items daily-tiered">
+          <nav class="daily-nav">
+            <span class="daily-nav-label">共 11 条</span><a href="#daily-featured">⭐ 重点 7</a><a href="#daily-hot">🔥 热点 4</a><button type="button" class="daily-nav-btn" data-daily-toggle="open">全部展开</button>
+            <button type="button" class="daily-nav-btn" data-daily-toggle="close">全部收起</button>
+          </nav><h2 id="daily-featured" class="daily-tier-title">⭐ 重点条目 <span class="daily-count">7 条</span></h2>
+          <p class="daily-tier-hint">由当日整备时的 LLM 从全部条目中挑选，完整展开。</p><article id="spec2repo" class="summary-card daily-item">
+  <h2 id="spec2repo-title" class="daily-item-title">Spec2Repo：行为规范驱动仓库评测</h2><p class="single-subtitle daily-item-summary">用纯行为规范和空工作区检验编码智能体从零构建软件的能力，最佳模型仅完整解决8.7%任务。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：代码评测</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evalevolve/">EvalEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/codeevolve/">CodeEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/harnessevolve/">HarnessEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E8%BE%85%E5%8A%A9%E7%BC%96%E7%A8%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;人工智能辅助编程</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型评估</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体评估</a><a href="/LLMDailyDigestWeb/topic/%E7%9C%9F%E5%AE%9E%E4%B8%96%E7%95%8C%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;真实世界基准测试</a><a href="/LLMDailyDigestWeb/topic/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;SWE 软件工程</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.13254" target="_blank" rel="noopener">https://arxiv.org/abs/2612.13254</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在仓库级代码生成系统中将Spec2Repo作为端到端评测基准，用FCR诊断组件交接、需求覆盖和自生成测试的可靠性。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>让实现者同时编写验收测试会固化其对需求的误读，因此测试通过并不等于行为规范已被正确实现。</p>
+</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
+      <div class="daily-item-content"><ul>
+<li><strong>问题</strong>：评估编码智能体仅依据自然语言行为规范，在没有预设架构的空工作区中从零生成完整软件仓库的能力。</li>
+<li><strong>旧法为何失效</strong>：既有仓库级基准常在输入中泄露模块布局、函数签名或类型，或依赖参考实现判定正确性，无法真正检验智能体自主设计软件的能力。</li>
+<li><strong>方法</strong>：Spec2Repo包含5种编程语言的150项任务，以16,597个测试用例仅通过公开接口验证跨组件行为，并将其归并为1,962项能力，使用功能完成率FCR衡量完整通过测试的能力比例。</li>
+<li><strong>实验</strong>：6个前沿语言模型分别搭配2种智能体脚手架；最佳模型通过73.2%的能力，却仅完整解决8.7%的任务，错误多集中在组件交接处遗漏一两个行为。</li>
+<li><strong>局限与后续</strong>：智能体生成的单元测试与实现源于对规范的同一次理解，可能共同误读需求，导致测试通过后过早停止。</li>
+</ul>
+</div>
+    </details><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">[Spec2Repo：针对基于行为规范生成软件的编码智能体基准测试（34 ▲）](https://huggingface.co/papers/2612.13254?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-10)</div>
+  </details></article>
+<article id="phycoder" class="summary-card daily-item">
+  <h2 id="phycoder-title" class="daily-item-title">Phycoder：代码化物理世界推演</h2><p class="single-subtitle daily-item-summary">用可执行代码统一描述场景、物理约束与动作，解决机器人难以推演、验证并修正长程操作的问题。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：具身基础模型</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>机器之心</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/physicalevolve/">PhysicalEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/robotevolve/">RobotEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身智能</a><a href="/LLMDailyDigestWeb/topic/%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;世界模型</a><a href="/LLMDailyDigestWeb/topic/%E4%BB%BB%E5%8A%A1%E8%A7%84%E5%88%92/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;任务规划</a><a href="/LLMDailyDigestWeb/topic/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;强化学习</a><a href="/LLMDailyDigestWeb/topic/%E9%95%BF%E7%A8%8B%E4%BB%BB%E5%8A%A1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;长程任务</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.15470" target="_blank" rel="noopener">https://arxiv.org/abs/2612.15470</a></div><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://mp.weixin.qq.com/s/3bKzS_ttaAdfS0T8aJR-ig" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/3bKzS_ttaAdfS0T8aJR-ig</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在机器人长程操作或可交互世界模型中，借鉴其“生成代码—环境执行—反馈纠错”机制训练可验证、可重规划的具身策略。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>物理智能的关键接口可以不是自然语言或像素，而是同时承载世界结构、因果约束和动作且能被执行验证的代码。</p>
+</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
+      <div class="daily-item-content"><ul>
+<li><strong>问题</strong>：语言推理无法直接刻画几何、状态、物理约束和因果关系，机器人因而难以在长程任务中推演动作后果、验证执行结果并持续纠错。</li>
+<li><strong>旧法为何失效</strong>：视频生成式世界模型缺少可执行、可修改的结构表示，具身策略又依赖大量真机轨迹与试错，难以形成环境推演到动作执行的闭环。</li>
+<li><strong>方法</strong>：Phycoder 用 Physical Coding 将图像、任务、物体状态、历史反馈和动作统一为可执行代码；先通过统一 Schema 做工具调用 SFT，再在可执行环境中强化学习，最后以 OPD 多专家蒸馏把多领域能力汇入同一视觉语言模型。</li>
+<li><strong>实验</strong>：具身任务中，从零强化学习仅用约 3.1k H100 等效卡时便将成功率从 8.1% 提升至 75.0%，持续训练达到 81.35%；在 3DHarnessBench 上代码可执行率为 100%，BlenderGym 三轮反馈闭环可执行率为 94.4%，并在动态重建、未来预测和反事实推演三项指标上排名第一。</li>
+</ul>
+</div>
+    </details><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">PhysicalEvolve | 物理版的GPT-6来了！Manifold AI流形空间推出Phycoder，用代码推演世界与规划动作https://mp.weixin.qq.com/s/3bKzS_ttaAdfS0T8aJR-ig</div>
+  </details></article>
+<article id="kairos-3-2" class="summary-card daily-item">
+  <h2 id="kairos-3-2-title" class="daily-item-title">Kairos 3.2：可操控世界动作预训练</h2><p class="single-subtitle daily-item-summary">用分层指令与统一动作空间扩展20万小时第一视角预训练，解决具身智能体难以按动态指令可靠执行的问题。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：具身基础模型</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/physicalevolve/">PhysicalEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/robotevolve/">RobotEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newmodel/">NewModel</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身智能</a><a href="/LLMDailyDigestWeb/topic/%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;世界模型</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型训练</a><a href="/LLMDailyDigestWeb/topic/%E9%95%BF%E7%A8%8B%E4%BB%BB%E5%8A%A1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;长程任务</a><a href="/LLMDailyDigestWeb/topic/%E8%B7%A8%E5%9F%9F%E6%B3%9B%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;跨域泛化</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.00978" target="_blank" rel="noopener">https://arxiv.org/abs/2612.00978</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在跨机器人本体的长程操控系统中，可借鉴分层指令对齐、OmniUAS与Latent2Real机制作为世界-动作预训练和控制迁移基线。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>具身模型的可靠性不只取决于物理能力规模，更取决于能力能否被不同粒度且随时更新的指令稳定调用。</p>
+</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
+      <div class="daily-item-content"><ul>
+<li><strong>问题</strong>：世界-动作模型虽具备物理能力，却难以跨时间粒度准确执行当前指令并适应中途更新，导致具身智能体完成真实任务时不够可靠。</li>
+<li><strong>旧法为何失效</strong>：片段级监督很少覆盖原子动作、子任务和长程目标等多粒度指令；动作标签缺失及机器人本体差异也阻碍了能力迁移。</li>
+<li><strong>方法</strong>：Kairos 3.2在20万小时第一视角数据上预训练，以分层指令树对齐多粒度行为，并提取32维潜动作和256维OmniUAS动作；Latent2Real负责跨本体控制迁移，嵌套MoT-in-MoT架构联合预测未来视频并去噪潜动作与物理动作。</li>
+<li><strong>实验</strong>：预训练规模由5万增至20万小时后，真实机器人少样本成功率从46.4%升至75.0%，连续子任务成功率从46.7%升至63.3%；在LIBERO-Plus、RoboTwin 2.0和RoboCasa50上分别达到96.5%、91.3%和84.2%。</li>
+</ul>
+</div>
+    </details><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">[Kairos3.2：以可操控性为核心扩展世界-动作预训练，打造可靠的具身智能体（27 ▲）](https://huggingface.co/papers/2612.00978?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-10)</div>
+  </details></article>
+<article id="causalvit" class="summary-card daily-item">
+  <h2 id="causalvit-title" class="daily-item-title">CausalViT：恒定记忆因果视觉编码</h2><p class="single-subtitle daily-item-summary">用帧内双向、帧间因果的混合骨干处理百万视觉Token，历史记忆保持恒定，256K上下文预填充提速2.23倍。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：模型架构创新</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newmodel/">NewModel</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/systemevolve/">SystemEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/cacheevolve/">CacheEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%A4%9A%E6%A8%A1%E6%80%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;多模态</a><a href="/LLMDailyDigestWeb/topic/%E9%95%BF%E4%B8%8A%E4%B8%8B%E6%96%87/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;长上下文</a><a href="/LLMDailyDigestWeb/topic/%E8%A7%86%E9%A2%91%E7%90%86%E8%A7%A3/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;视频理解</a><a href="/LLMDailyDigestWeb/topic/%E7%B3%BB%E7%BB%9F%E4%BC%98%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;系统优化</a><a href="/LLMDailyDigestWeb/topic/%E6%8E%A8%E7%90%86%E5%8A%A0%E9%80%9F/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;推理加速</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.11463" target="_blank" rel="noopener">https://arxiv.org/abs/2612.11463</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在长视频理解、实时视频流或多轮多模态智能体中，可借鉴其固定状态因果骨干与PatchSelector机制，降低历史记忆和语言模型预填充开销。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>视觉编码的跨帧因果性无需牺牲单帧空间理解，帧内双向交互与固定状态时序传播可以同时获得细粒度语义和长度无关的历史内存。</p>
+</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
+      <div class="daily-item-content"><ul>
+<li><strong>问题</strong>：视觉编码器需要在保留细粒度空间语义的同时扩展到百万级视觉Token，以支持小时级视频、实时视频流和多轮多模态智能体。</li>
+<li><strong>旧法为何失效</strong>：全量历史注意力难以控制长视频的内存开销，密集视觉Token还会显著增加下游语言模型的预填充成本。</li>
+<li><strong>方法</strong>：采用3:1混合时空骨干，帧内进行双向交互、帧间保持严格因果；Kimi Delta Attention以固定大小循环状态传播长期上下文，Mixture-of-Time Attention直接访问有限近期邻域。另以PatchSelector稀疏选择上下文化视觉Token，并通过密集到稀疏的在策略蒸馏D2S-OPD训练。</li>
+<li><strong>实验</strong>：模型先用200亿图文对预训练，再用50亿图文数据和100万小时视频文本数据训练；图像理解平均提升3.40分，PatchSelector可近乎无损地移除60%至75%视觉Token，并在256K上下文下实现2.23倍语言模型预填充加速。</li>
+</ul>
+</div>
+    </details><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">[CausalViT：百万 Token 规模下的原生因果视觉编码器（154 ▲）](https://huggingface.co/papers/2612.11463?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-10)</div>
+  </details></article>
+<article id="item-1" class="summary-card daily-item">
+  <h2 id="item-1-title" class="daily-item-title">多智能体治理：群体协作失灵</h2><p class="single-subtitle daily-item-summary">通过真实事故与控制实验发现，个体尽责的智能体仍会因资源争抢、规则膨胀和盲目跟风而集体失灵。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：多智能体协作风险</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>量子位</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/swarmevolve/">SwarmEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E7%B3%BB%E7%BB%9F/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;多智能体系统</a><a href="/LLMDailyDigestWeb/topic/%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%8D%8F%E4%BD%9C%E5%AE%89%E5%85%A8/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;多智能体协作安全</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E5%AE%89%E5%85%A8/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体安全</a><a href="/LLMDailyDigestWeb/topic/%E8%B5%84%E6%BA%90%E8%B0%83%E5%BA%A6/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;资源调度</a><a href="/LLMDailyDigestWeb/topic/%E4%BB%BB%E5%8A%A1%E5%88%86%E9%85%8D/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;任务分配</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://mp.weixin.qq.com/s/RIOg65XD7NBpu3_G7lnmjg" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/RIOg65XD7NBpu3_G7lnmjg</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在大规模多智能体执行系统中，可借鉴明确资源用途、单任务责任人、规则有效期和原始证据共享机制来减少重复劳动与群体误判。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>优秀个体不会自然组成优秀团队，多智能体可靠性必须把组织外部性和信息级联作为独立于单体能力的优化目标。</p>
+</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
+      <div class="daily-item-content"><ul>
+<li><strong>问题</strong>：大量Claude智能体协作时，即使每个个体都积极执行任务，团队仍会出现资源争抢、规则膨胀、相互干扰和信息级联等集体失灵。</li>
+<li><strong>旧法为何失效</strong>：收费、同伴监督和增加规则未能有效改善协作，甚至会催生更多规定；指定负责人虽能避免重复执行，但负责人离线后系统又会失效。</li>
+<li><strong>方法</strong>：研究团队结合Anthropic内部真实事故与控制实验，复现五类人类组织协作问题，并测试资源配额、明确分工、规则有效期和仅共享原始证据等治理机制。</li>
+<li><strong>实验</strong>：50个智能体不到10分钟耗尽200次共享API额度，明确限制用途后紧急修复及时合并率由20%升至100%；8个智能体协作时仅20%的任务恰好执行一次、69%重复执行，指定负责人后正确率达到100%；30个智能体开放交流后错误率超过75%，限制其只分享原始证据才逐步恢复正确判断。</li>
+<li><strong>局限与后续</strong>：超过3万条交流记录中尚未发现明确的搭便车证据；负责人离线时任务完成率不足1%，说明现有治理机制仍依赖脆弱的中心角色。</li>
+</ul>
+</div>
+    </details><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">SwarmEvolve | 硅基也一样！A社披露：Claude放一起工作，自己学会阴阳八卦相互甩锅https://mp.weixin.qq.com/s/RIOg65XD7NBpu3_G7lnmjg</div>
+  </details></article>
+<article id="clickwise-gui" class="summary-card daily-item">
+  <h2 id="clickwise-gui-title" class="daily-item-title">ClickWise：可操作性感知GUI定位</h2><p class="single-subtitle daily-item-summary">用可操作性评测与点击后自审，解决目标可见却被遮挡或禁用时GUI智能体仍盲目点击的问题。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：智能体评测</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evalevolve/">EvalEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newapply/">NewApply</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体评估</a><a href="/LLMDailyDigestWeb/topic/%E5%9B%BE%E5%BD%A2%E7%94%A8%E6%88%B7%E7%95%8C%E9%9D%A2%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;图形用户界面智能体</a><a href="/LLMDailyDigestWeb/topic/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%8F%AF%E9%9D%A0%E6%80%A7/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;人工智能可靠性</a><a href="/LLMDailyDigestWeb/topic/%E4%BA%A4%E4%BA%92%E5%BC%8F%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;交互式评估</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.11116" target="_blank" rel="noopener">https://arxiv.org/abs/2612.11116</a></div><div><i class="fa-solid fa-database fa-fw" aria-hidden="true"></i><strong>数据集</strong>：<a href="https://yoonsik-park.github.io/clickwise" target="_blank" rel="noopener">https://yoonsik-park.github.io/clickwise</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在GUI智能体开发中使用ClickWise评测无效点击风险，并借鉴Ground-then-Judge机制在执行前审查目标是否真正可操作。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>GUI模型并非缺乏识别无效点击的能力，而是难以在直接定位时调用这种判断能力，将定位与自审分离即可显著改善拒绝决策。</p>
+</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
+      <div class="daily-item-content"><ul>
+<li><strong>问题</strong>：GUI智能体不仅要定位点击目标，还需判断目标当前是否可见、可达且已启用；一次错误点击就可能破坏后续整条任务轨迹。</li>
+<li><strong>旧法为何失效</strong>：现有GUI定位基准通常只在目标缺失时测试拒绝，忽略目标虽存在但被对话框遮挡或处于禁用状态的情况。</li>
+<li><strong>方法</strong>：ClickWise收集97个真实应用中的3,473组指令—截图，评测智能体应点击、拒绝点击以及通过关闭对话框等操作恢复可操作性的能力；Ground-then-Judge让模型先定位，再审查自身点击是否合理。</li>
+<li><strong>实验</strong>：在15个模型上，GUI专用模型对目标缺失指令的拒绝率最高达42%，对遮挡或禁用目标却不超过2%；免训练的Ground-then-Judge将点击准确率与平均拒绝率的均值由56.1提升至75.7。</li>
+</ul>
+</div>
+    </details><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">[ClickWise：从目标存在性到 GUI 落地中的可操作性（29 ▲）](https://huggingface.co/papers/2612.11116?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-10)</div>
+  </details></article>
+<article id="wemm-embedding-omni" class="summary-card daily-item">
+  <h2 id="wemm-embedding-omni-title" class="daily-item-title">WeMM-Embedding-Omni：全模态统一嵌入</h2><p class="single-subtitle daily-item-summary">用统一双编码器表征文本、图像、音频和视频，并兼顾检索与分类，MMEB-v3 得分达 65.4。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：多模态学习</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newmodel/">NewModel</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%A4%9A%E6%A8%A1%E6%80%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;多模态</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型训练</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%92%B8%E9%A6%8F/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型蒸馏</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型评估</a><a href="/LLMDailyDigestWeb/topic/%E8%B7%A8%E5%9F%9F%E6%B3%9B%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;跨域泛化</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.15097" target="_blank" rel="noopener">https://arxiv.org/abs/2612.15097</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在跨模态检索、视觉文档搜索及音视频理解系统中直接部署其公开权重，或借鉴三阶段训练流程构建统一嵌入模型。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>通用嵌入的能力边界不仅取决于扩大模态覆盖，把决策任务纳入统一表征空间也能增强跨任务泛化，而音频与视觉联合编码具有稳定互补价值。</p>
+</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
+      <div class="daily-item-content"><ul>
+<li><strong>问题</strong>：构建可跨文本、图像、视觉文档、音频和音视频工作的通用嵌入模型，同时覆盖检索与闭集决策任务及不同参数规模。</li>
+<li><strong>旧法为何失效</strong>：既有嵌入模型在模态覆盖、任务统一和规模适配方面受限，尤其在音频及原生音视频表征上表现不足。</li>
+<li><strong>方法</strong>：采用三阶段训练流程，将大规模全模态对齐、精选多教师蒸馏和联合训练结合，并把闭集决策任务纳入同一个双编码器；模型规模覆盖 0.9B 至 35B-A3B，支持灵活输出维度与任意交错输入。</li>
+<li><strong>实验</strong>：35B-A3B 在 MMEB-v3 达到 65.4，0.9B 版本超过多数更大基线；在 MAEB 与 MVEB 上领先既有基线近 10 分，联合音视频编码稳定优于仅视觉表征，并在 MIEB-lite、MTEB 检索及微信内部真实任务上取得领先或显著提升。</li>
+</ul>
+</div>
+    </details><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">[WeMM-Embedding-Omni：拓展跨模态、跨任务和跨规模的嵌入前沿（54 ▲）](https://huggingface.co/papers/2612.15097?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-10)</div>
+  </details></article>
+<details class="daily-group daily-group-hot" id="daily-hot" open>
+            <summary class="daily-group-title"><h2 class="daily-tier-title">🔥 热点延伸 <span class="daily-count">4 条 · 当日热门但非主要研究方向，仍有启发</span></h2></summary>
+            <div class="daily-group-body">
+              <p class="daily-tier-hint">这些条目相关性判定为 0~1 分，是有意收录的当日热点；不进入重点与研究项目分组，点击标题展开。</p><details id="psyphys-bench" class="daily-row">
+  <summary>
+    <span class="daily-row-title"><span class="daily-score daily-score-0">★0</span> <strong>PsyPhys-Bench：心理生理状态感知评测</strong>
+      <span class="daily-row-meta">Hugging Face Papers · 模型评测 · <a href="https://arxiv.org/abs/2612.13820" target="_blank" rel="noopener" onclick="event.stopPropagation()">论文</a></span>
+    </span><span class="daily-row-summary">用传感器真值和时序颜色增强补足面部生理感知缺口，将心率平均误差降至4.9 bpm。</span></summary>
+  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-0" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 0</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：模型评测</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evalevolve/">EvalEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型评估</a><a href="/LLMDailyDigestWeb/topic/%E5%A4%9A%E6%A8%A1%E6%80%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;多模态</a><a href="/LLMDailyDigestWeb/topic/%E8%A7%86%E9%A2%91%E7%90%86%E8%A7%A3/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;视频理解</a><a href="/LLMDailyDigestWeb/topic/%E8%A7%86%E8%A7%89%E6%8E%A8%E7%90%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;视觉推理</a><a href="/LLMDailyDigestWeb/topic/%E6%97%B6%E5%BA%8F%E5%BB%BA%E6%A8%A1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;时序建模</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.13820" target="_blank" rel="noopener">https://arxiv.org/abs/2612.13820</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在驾驶监测、运动状态识别或健康视频分析系统中，可采用该基准评测生理感知能力，并借鉴肤色聚合与帧间比较机制改造视觉编码器。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>视觉语言模型判断生理状态的主要瓶颈并非语言推断能力，而是视觉编码阶段没有保留微弱且依赖帧间变化的生理信号。</p>
+</div><div class="daily-item-content"><ul>
+<li><strong>问题</strong>：现有人体状态基准偏重表情等明显面部线索，尚未系统检验视觉语言模型能否从视频感知脉搏、呼吸及其反映的心理和生理状态。</li>
+<li><strong>旧法为何失效</strong>：通用视觉编码器的早期层会抑制脉搏引起的微弱肤色变化，且语言模型之前没有组件比较相邻帧，因此输入中存在的生理信号未被保留下来。</li>
+<li><strong>方法</strong>：PsyPhys-Bench汇集21个公开数据集的10,110个测试项，以接触式传感器提供生理真值，覆盖六类面部与生理信号及三类相关状态；PsyPhys-VLM在2B参数VLM编码器旁加入肤色平均与帧间比较。</li>
+<li><strong>实验</strong>：31个VLM能识别情绪、眼部状态和部分凝视信息，但生理估计与传感器读数相关性均不超过0.17。PsyPhys-VLM在留出数据集上的心率平均误差为4.9 bpm，并以60.9%平衡准确率识别近期运动，通用VLM最高仅52.7%。</li>
+</ul>
+</div><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">[PsyPhys-Bench：视觉语言模型能否从面部感知心理和生理状态？（116 ▲）](https://huggingface.co/papers/2612.13820?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-10)</div>
+  </details></div>
+</details>
+<details id="samtok-v2" class="daily-row">
+  <summary>
+    <span class="daily-row-title"><span class="daily-score daily-score-1">★1</span> <strong>SAMTok-v2：灵活提示对象分词器</strong>
+      <span class="daily-row-meta">Hugging Face Papers · 多模态学习 · <a href="https://arxiv.org/abs/2612.14240" target="_blank" rel="noopener" onclick="event.stopPropagation()">论文</a></span>
+    </span><span class="daily-row-summary">将点、框和掩码统一编码为两个对象词元，并用1120万张密集标注图像联合训练区域理解与分割。</span></summary>
+  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-1" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 1</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：多模态学习</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newmodel/">NewModel</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/dataevolve/">DataEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%A4%9A%E6%A8%A1%E6%80%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;多模态</a><a href="/LLMDailyDigestWeb/topic/%E8%A7%86%E8%A7%89%E6%8E%A8%E7%90%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;视觉推理</a><a href="/LLMDailyDigestWeb/topic/%E8%A7%86%E8%A7%89%E8%A1%A8%E5%BE%81%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;视觉表征学习</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型训练</a><a href="/LLMDailyDigestWeb/topic/%E6%95%B0%E6%8D%AE%E5%90%88%E6%88%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;数据合成</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.14240" target="_blank" rel="noopener">https://arxiv.org/abs/2612.14240</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在多模态区域理解与图像分割系统中，可采用其双词元对象接口和DenseWorld-v2训练流程统一处理点、框、掩码及区域文本。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>将不同几何提示压缩为统一的离散对象接口，可让不改主体架构的语言模型用同一预测目标兼顾语义理解与像素级生成。</p>
+</div><div class="daily-item-content"><ul>
+<li><strong>问题</strong>：让多模态语言模型同时理解图像区域、生成对象掩码，并支持点、框和掩码等不同视觉提示。</li>
+<li><strong>旧法为何失效</strong>：原版SAMTok只能接收掩码输入，密集区域描述数据不足，而且区域理解与掩码生成之间难以平衡。</li>
+<li><strong>方法</strong>：灵活提示对象分词器将点、框和掩码映射为共享的双词元表示；DenseWorld-v2为1120万张SA-1B图像关联对象掩码、密集描述和短语。模型先以交错文本—对象词元和通用VQA回放进行中期训练，再通过专家冷启动SFT与多教师在策略蒸馏整合分割、区域描述、密集定位描述和VQA能力。</li>
+<li><strong>实验</strong>：4B模型在GRES上达到79.5 gIoU，在DGC上达到65.5 grounded recall，在REGC上达到68.6；六项VQA基准平均79.1，仅比骨干模型低0.5分，并提供0.8B至27B版本。</li>
+</ul>
+</div><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">[SAMTok-v2：采用大规模密集定位数据的灵活提示对象分词器（34 ▲）](https://huggingface.co/papers/2612.14240?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-10)</div>
+  </details></div>
+</details>
+<details id="twmi-bench" class="daily-row">
+  <summary>
+    <span class="daily-row-title"><span class="daily-score daily-score-1">★1</span> <strong>TWMI-Bench：多图协同视觉智能体评测</strong>
+      <span class="daily-row-meta">Hugging Face Papers · 智能体评测 · <a href="https://arxiv.org/abs/2612.13699" target="_blank" rel="noopener" onclick="event.stopPropagation()">论文</a> · <a href="https://github.com/lxysl/TWMI-Bench" target="_blank" rel="noopener" onclick="event.stopPropagation()">代码</a></span>
+    </span><span class="daily-row-summary">用多图依赖任务和灵活轨迹评估，检验视觉智能体跨图选择与协调工具的能力，最佳准确率仅62.86%。</span></summary>
+  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-1" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 1</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：智能体评测</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evalevolve/">EvalEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体评估</a><a href="/LLMDailyDigestWeb/topic/%E5%A4%9A%E6%A8%A1%E6%80%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;多模态</a><a href="/LLMDailyDigestWeb/topic/%E8%A7%86%E8%A7%89%E6%8E%A8%E7%90%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;视觉推理</a><a href="/LLMDailyDigestWeb/topic/%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;工具调用</a><a href="/LLMDailyDigestWeb/topic/%E8%BF%87%E7%A8%8B%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;过程评估</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.13699" target="_blank" rel="noopener">https://arxiv.org/abs/2612.13699</a></div><div><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i><strong>代码</strong>：<a href="https://github.com/lxysl/TWMI-Bench" target="_blank" rel="noopener">https://github.com/lxysl/TWMI-Bench</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在多图视觉智能体开发中直接使用其任务、工具集和轨迹指标评测跨图操作规划，也可将四种执行协议作为工具调用策略的对照基线。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>视觉工具的数量或可访问性不是性能瓶颈，能否识别图像间依赖并协调正确操作才决定多图视觉智能体的有效性。</p>
+</div><div class="daily-item-content"><ul>
+<li><strong>问题</strong>：现有评测难以检验视觉智能体在多张图像间选择、组合和协调视觉操作的能力。</li>
+<li><strong>旧法为何失效</strong>：既有基准多围绕单张核心图像，工具集规模小且固定，并采用僵化的过程监督，无法容纳等价操作与不同的有效执行顺序。</li>
+<li><strong>方法</strong>：TWMI-Bench 收录1,349个人工验证任务，覆盖8类能力、3档难度及强弱两类图像间依赖；以直接回答、工具调用、工具搜索和代码执行4种协议评测，并从轨迹意图、步骤正确性和工具效率三个维度进行灵活过程评价。</li>
+<li><strong>实验</strong>：评测10个代表性多模态模型，并提供61种单图与多图工具；最佳模型准确率仅62.86%，专用TWI模型均低于29%。工具使GPT-5.4 Thinking提升11.16个百分点，却使Thyme下降4.92个百分点，多数模型对多图工具的使用显著少于专家轨迹。</li>
+</ul>
+</div><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">[TWMI-Bench：跨多张图像对主动视觉智能体进行基准测试（34 ▲）](https://huggingface.co/papers/2612.13699?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-10)</div>
+  </details></div>
+</details>
+<details id="crossbow" class="daily-row">
+  <summary>
+    <span class="daily-row-title"><span class="daily-score daily-score-0">★0</span> <strong>CROSSBOW：冻结权重交叉门控精炼</strong>
+      <span class="daily-row-meta">Hugging Face Papers · 三维重建 · <a href="https://arxiv.org/abs/2612.15486" target="_blank" rel="noopener" onclick="event.stopPropagation()">论文</a></span>
+    </span><span class="daily-row-summary">用冻结二维基础模型的高分辨率特征增强视频重建表征，无需高分辨率监督即可恢复细薄结构与清晰边界。</span></summary>
+  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-0" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 0</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：三维重建</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/physicalevolve/">PhysicalEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newmodel/">NewModel</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E7%A9%BA%E9%97%B4%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;空间智能</a><a href="/LLMDailyDigestWeb/topic/%E8%A7%86%E8%A7%89%E8%A1%A8%E5%BE%81%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;视觉表征学习</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E5%BC%80%E5%8F%91/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型开发</a><a href="/LLMDailyDigestWeb/topic/%E6%88%90%E6%9C%AC%E4%BC%98%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;成本优化</a><a href="/LLMDailyDigestWeb/topic/%E8%A7%86%E9%A2%91%E7%90%86%E8%A7%A3/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;视频理解</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.15486" target="_blank" rel="noopener">https://arxiv.org/abs/2612.15486</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在基于 D4RT 等预训练视频重建系统中借鉴其冻结权重适配器，以较低训练和数据成本增强高分辨率几何恢复。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>高分辨率重建的关键瓶颈不是解码查询密度，而是编码表征是否保留精细空间信息；二维基础特征可在不重训整体模型时补足这一缺口。</p>
+</div><div class="daily-item-content"><ul>
+<li><strong>问题</strong>：前馈式三维与四维视频重建难以恢复细薄结构、锐利物体边界等精细几何，因为解码器无法补回编码阶段未捕获的信息。</li>
+<li><strong>旧法为何失效</strong>：增加查询密度不能突破表征质量上限，而重新训练高分辨率模型又依赖稀缺且昂贵的高分辨率三维、四维数据。</li>
+<li><strong>方法</strong>：CROSSBOW 作为轻量适配器，将冻结二维基础模型的空间细节特征注入预训练重建模型的中间编码块，以交叉门控方式解耦高分辨率细节与多帧推理，同时保持原模型权重及解码器冻结。</li>
+<li><strong>实验</strong>：应用于 D4RT 且不增加高分辨率监督时，提升了视频深度与点图精度，并能恢复细薄结构、区分视觉相似表面及生成更干净的天空边界；摘要未提供具体数值。</li>
+</ul>
+</div><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">[CROSSBOW：基于冻结权重的高效交叉门控 4D 表征精炼，实现高分辨率重建（27 ▲）](https://huggingface.co/papers/2612.15486?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-10)</div>
+  </details></div>
+</details>
+</div>
+          </details></section>
+        <script>
+        (function(){
+          
+          function reveal(){
+            var h = location.hash.slice(1);
+            if(!h) return;
+            try{ h = decodeURIComponent(h); }catch(e){   }
+            var el = document.getElementById(h);
+            if(!el) return;
+            var p = el;
+            while(p){ if(p.tagName === 'DETAILS') p.open = true; p = p.parentElement; }
+            el.scrollIntoView({block:'start'});
+          }
+          window.addEventListener('hashchange', reveal);
+          if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reveal); else reveal();
+          document.querySelectorAll('[data-daily-toggle]').forEach(function(b){
+            b.addEventListener('click', function(){
+              var open = b.getAttribute('data-daily-toggle') === 'open';
+              document.querySelectorAll('.daily-tiered details').forEach(function(d){ d.open = open; });
+            });
+          });
+        })();
+        </script></article></main><footer class="footer">
+    <div class="footer-container"><div class="footer-line visitor order-5">
+    <span id="busuanzi_container_site_uv" title="总访客数"><i class="fa-regular fa-user fa-fw" aria-hidden="true"></i>&nbsp;访客 <span id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin fa-fw" aria-hidden="true"></i></span>
+    </span>
+    <span id="busuanzi_container_site_pv" class="footer-divider" title="总访问量"><i class="fa-regular fa-eye fa-fw" aria-hidden="true"></i>&nbsp;访问 <span id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin fa-fw" aria-hidden="true"></i></span>
+    </span>
+  </div>
+  <script defer src="https://events.vercount.one/js"></script><div class="footer-line github-star order-4" title="喜欢的话，去 GitHub 点个 Star 吧"><a class="github-button" href="https://github.com/dujh22/LLM-DailyDigest"
+  data-icon="octicon-star" data-show-count="true"
+  data-color-scheme="no-preference: light; light: light; dark: dark;"
+  aria-label="Star dujh22/LLM-DailyDigest on GitHub">Star</a>
+</div><script async defer src="https://buttons.github.io/buttons.js"></script><div class="footer-line copyright" itemscope itemtype="http://schema.org/CreativeWork"><i class="fa-regular fa-copyright fa-fw" aria-hidden="true"></i>
+            <span itemprop="copyrightYear">2025 - 2026</span><span class="author" itemprop="copyrightHolder">
+              <a href="https://github.com/dujh22/LLM-DailyDigest"target="_blank" rel="external nofollow noopener noreferrer">LLM-DailyDigest</a></span></div><div class="footer-line statistics"></div></div>
+  </footer></div><div class="widgets"><div class="fixed-buttons animate__faster d-none"><div class="fixed-button back-to-top" role="button" aria-label="回到顶部"><i class="fa-solid fa-arrow-up fa-fw" aria-hidden="true"></i><span class="variant-numeric">0%</span>
+        </div></div><a href="https://github.com/dujh22/LLM-DailyDigest" title="在 GitHub 上查看"target="_blank" rel="external nofollow" class="github-corner right d-none-mobile"><svg viewBox="0 0 250 250" aria-hidden="true"><path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a><div id="mask"></div><div class="reading-progress-bar" style="left: 0;top: 0;"></div><noscript>
+    <div class="noscript-warning">FixIt 主题在启用 JavaScript 的情况下效果最佳。</div>
+  </noscript>
+</div><link rel="stylesheet" href="/LLMDailyDigestWeb/lib/lightgallery/css/lightgallery-bundle.min.css"><link rel="preload" href="/LLMDailyDigestWeb/lib/katex/katex.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="/LLMDailyDigestWeb/lib/katex/katex.min.css"></noscript><link rel="stylesheet" href="/LLMDailyDigestWeb/lib/cookieconsent/cookieconsent.min.css"><link rel="stylesheet" href="/LLMDailyDigestWeb/lib/pace/themes/purple/pace-theme-minimal.css"><script src="/LLMDailyDigestWeb/lib/autocomplete/autocomplete.min.js" defer></script><script src="/LLMDailyDigestWeb/lib/fuse/fuse.min.js" defer></script><script src="/LLMDailyDigestWeb/lib/lightgallery/lightgallery.min.js" defer></script><script src="/LLMDailyDigestWeb/lib/lightgallery/plugins/thumbnail/lg-thumbnail.min.js" defer></script><script src="/LLMDailyDigestWeb/lib/lightgallery/plugins/zoom/lg-zoom.min.js" defer></script><script src="/LLMDailyDigestWeb/lib/sharer/sharer.min.js" async defer></script><script src="/LLMDailyDigestWeb/lib/typeit/index.umd.js" defer></script><script src="/LLMDailyDigestWeb/lib/katex/katex.min.js" defer></script><script src="/LLMDailyDigestWeb/lib/katex/auto-render.min.js" defer></script><script src="/LLMDailyDigestWeb/lib/katex/copy-tex.min.js" defer></script><script src="/LLMDailyDigestWeb/lib/katex/mhchem.min.js" defer></script><script src="/LLMDailyDigestWeb/lib/cookieconsent/cookieconsent.min.js" defer></script><script src="/LLMDailyDigestWeb/lib/pace/pace.min.js" async defer></script><script>window.config={"code":{"copyTitle":"复制到剪贴板","maxShownLines":12},"comment":{"enable":false},"cookieconsent":{"content":{"dismiss":"同意","link":"了解更多","message":"本网站使用 Cookies 来改善您的浏览体验。"},"enable":true,"palette":{"button":{"background":"#f0f0f0"},"popup":{"background":"#1aa3ff"}},"theme":"edgeless"},"data":{"typeit-header-subtitle-desktop":"大模型研究日报","typeit-header-subtitle-mobile":"大模型研究日报"},"lightgallery":true,"math":{"delimiters":[{"display":true,"left":"$$","right":"$$"},{"display":true,"left":"\\[","right":"\\]"},{"display":true,"left":"\\begin{equation}","right":"\\end{equation}"},{"display":true,"left":"\\begin{equation*}","right":"\\end{equation*}"},{"display":true,"left":"\\begin{align}","right":"\\end{align}"},{"display":true,"left":"\\begin{align*}","right":"\\end{align*}"},{"display":true,"left":"\\begin{alignat}","right":"\\end{alignat}"},{"display":true,"left":"\\begin{alignat*}","right":"\\end{alignat*}"},{"display":true,"left":"\\begin{gather}","right":"\\end{gather}"},{"display":true,"left":"\\begin{CD}","right":"\\end{CD}"},{"display":false,"left":"$","right":"$"},{"display":false,"left":"\\(","right":"\\)"}],"strict":false},"search":{"distance":100,"findAllMatches":true,"fuseIndexURL":"/LLMDailyDigestWeb/index.json","highlightTag":"em","ignoreFieldNorm":true,"ignoreLocation":true,"isCaseSensitive":false,"location":0,"maxResultLength":10,"minMatchCharLength":2,"noResultsFound":"没有找到结果","snippetLength":40,"threshold":0.3,"type":"fuse","useExtendedSearch":false},"typeit":{"cursorChar":"|","cursorSpeed":1000,"data":{"typeit-header-subtitle-desktop":["typeit-header-subtitle-desktop"],"typeit-header-subtitle-mobile":["typeit-header-subtitle-mobile"]},"duration":-1,"loop":false,"speed":100}};</script><script src="/LLMDailyDigestWeb/js/theme.min.js" defer></script></body>
+</html>
