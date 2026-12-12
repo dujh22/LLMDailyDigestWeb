@@ -16,8 +16,8 @@
   <meta itemprop="description" content="NewModel 研究方向：新模型——基础模型新版本、新架构与新训练范式的跟踪与剖析，关注&#34;模型本身变了什么&#34;，而非某个自进化机制。
 研究范畴 新模型（new model watch）是本站的横向跟踪方向，与各 *Evolve 方向互补：*Evolve 关心&#34;如何让模型自己变强&#34;的方法论，NewModel 关心&#34;新发布的模型在架构、数据、训练配方与能力边界上到底改了什么&#34;。本方向涵盖：开源与闭源基础模型的新版本（通用 / 推理 / 多模态 / 小尺寸端侧）、注意力与序列建模架构创新（线性注意力、稀疏注意力、混合 Mamba-Transformer、循环记忆层）、MoE 稀疏化与专家路由设计、训练配方与优化器（数据配比、课程、Muon 类二阶优化、长上下文训练）、推理模型的后训练范式（RLVR、可验证奖励、测试时扩展），以及扩散语言模型等非自回归路线的进展。社区关注的核心问题包括：新架构的收益能否在同等算力下复现、benchmark 分数与真实能力之间的落差、开源权重与训练细节披露的不对称、模型谱系与蒸馏关系难以追溯，以及新模型发布节奏下如何做有效的横向对比而非简单刷榜。">
   <meta itemprop="datePublished" content="2026-10-21T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-12T10:42:25+08:00">
-  <meta itemprop="wordCount" content="8520">
+  <meta itemprop="dateModified" content="2026-12-12T10:44:09+08:00">
+  <meta itemprop="wordCount" content="8544">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/newmodel/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="NewModel">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-21T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-12T10:42:25+08:00">
+    <meta property="article:modified_time" content="2026-12-12T10:44:09+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/newmodel\/"
-    },"genre": "research","wordcount":  8520 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/newmodel\/","datePublished": "2026-10-21T00:00:00+08:00","dateModified": "2026-12-12T10:42:25+08:00","publisher": {
+    },"genre": "research","wordcount":  8544 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/newmodel\/","datePublished": "2026-10-21T00:00:00+08:00","dateModified": "2026-12-12T10:44:09+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -594,8 +594,9 @@
 <li><a href="../../updates/2026-11-03/#frameforge">FrameForge：借助视频基础模型先验统一图像生成</a> · 2026-11-03</li>
 </ul>
 </li>
-<li><strong>推理预算应可调</strong>：循环模型应把递归作为训练偏置并按输入调节深度；共享核心专家可在少增参数下正则化循环、抑制死记硬背。缓存须支持跨轮更新。
+<li><strong>推理预算应可调</strong>：循环模型应把递归作为训练偏置并按输入调节深度；共享核心可抑制死记硬背。极低比特下，可用逐轮低秩纠错以额外计算换回长链推理，少增权重。
 <ul>
+<li><a href="../../updates/2026-12-12/#loopbit">LoopBit：低比特循环精炼</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-11/#mimimo">MiMiMo：专家绑定式循环架构</a> · 2026-12-11</li>
 <li><a href="../../updates/2026-12-09/#lt-flt-kv">LT/FLT：跨循环更新揭示冻结KV瓶颈</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-08/#latent-depth-recursion">Latent Depth Recursion：递归感知后训练</a> · 2026-12-08</li>
@@ -624,7 +625,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-05/anyflow-2-0 2026-12-05/ark 2026-12-05/flung 2026-12-05/hy4 2026-12-05/hybrid-recast 2026-12-05/manina-4b-hd-1-0 2026-12-05/minimax-m4 2026-12-05/pickpack 2026-12-05/proact-vl2 2026-12-05/recurloop-transformer 2026-12-05/swm2 2026-12-08/blip-3d 2026-12-08/easyswitch 2026-12-08/edgerock-4b 2026-12-08/latent-depth-recursion 2026-12-08/minimax-m4 2026-12-08/msa2 2026-12-08/pok-world 2026-12-08/spirit-v1-8 2026-12-08/vlx-decide 2026-12-08/zoooo-wm 2026-12-09/causilo-1-5 2026-12-09/lt-flt-kv 2026-12-09/manyup 2026-12-09/nullspan 2026-12-09/relpo 2026-12-09/rv-wsp 2026-12-09/scale 2026-12-09/sda 2026-12-09/unified-continuous-diffusion 2026-12-09/unigaussiangpt 2026-12-09/vidu-s3 2026-12-10/code-any-shape 2026-12-10/edenlive 2026-12-10/fuxi 2026-12-10/metromesh 2026-12-10/rfs 2026-12-10/sophon-realtime-v2 2026-12-10/vectaix-c1 2026-12-11/activation-contexts 2026-12-11/causalvit 2026-12-11/crossbow 2026-12-11/kairos-3-2 2026-12-11/mimimo 2026-12-11/samtok-v2 2026-12-11/wemm-embedding-omni 2026-12-12/aixdecision-4b 2026-12-12/fm-pochi-32b 2026-12-12/gpt-6-3-astra 2026-12-12/joyai-retail-vl 2026-12-12/midivla 2026-12-12/object-anchor 2026-12-12/pyrua-coder-1-0 2026-12-12/qbs 2026-12-12/qwen-svg 2026-12-12/struc-svg -->
+<!-- experience-seen: 2026-12-05/anyflow-2-0 2026-12-05/ark 2026-12-05/flung 2026-12-05/hy4 2026-12-05/hybrid-recast 2026-12-05/manina-4b-hd-1-0 2026-12-05/minimax-m4 2026-12-05/pickpack 2026-12-05/proact-vl2 2026-12-05/recurloop-transformer 2026-12-05/swm2 2026-12-08/blip-3d 2026-12-08/easyswitch 2026-12-08/edgerock-4b 2026-12-08/latent-depth-recursion 2026-12-08/minimax-m4 2026-12-08/msa2 2026-12-08/pok-world 2026-12-08/spirit-v1-8 2026-12-08/vlx-decide 2026-12-08/zoooo-wm 2026-12-09/causilo-1-5 2026-12-09/lt-flt-kv 2026-12-09/manyup 2026-12-09/nullspan 2026-12-09/relpo 2026-12-09/rv-wsp 2026-12-09/scale 2026-12-09/sda 2026-12-09/unified-continuous-diffusion 2026-12-09/unigaussiangpt 2026-12-09/vidu-s3 2026-12-10/code-any-shape 2026-12-10/edenlive 2026-12-10/fuxi 2026-12-10/metromesh 2026-12-10/rfs 2026-12-10/sophon-realtime-v2 2026-12-10/vectaix-c1 2026-12-11/activation-contexts 2026-12-11/causalvit 2026-12-11/crossbow 2026-12-11/kairos-3-2 2026-12-11/mimimo 2026-12-11/samtok-v2 2026-12-11/wemm-embedding-omni 2026-12-12/aixdecision-4b 2026-12-12/fm-pochi-32b 2026-12-12/gpt-6-3-astra 2026-12-12/joyai-retail-vl 2026-12-12/loopbit 2026-12-12/midivla 2026-12-12/object-anchor 2026-12-12/pyrua-coder-1-0 2026-12-12/qbs 2026-12-12/qwen-svg 2026-12-12/struc-svg -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架 / 模型权重</strong></p>
@@ -1318,7 +1319,9 @@
                 <span class="archive-item-date" title='2026-11-16'>11-16</span>&nbsp;<a href="https://arxiv.org/abs/2611.17780" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a>&nbsp;<a href="https://github.com/IAMIbrahimmemon/luthorsql" target="_blank" rel="noopener" title="代码"><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i></a>&nbsp;<a href="https://github.com/IAMIbrahimmemon/luthorsql" target="_blank" rel="noopener" title="数据集"><i class="fa-solid fa-database fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-15/#gemini-4-hydrogen" class="archive-item-link">Gemini 4 Hydrogen：高效模型与动态路由</a>
                 <span class="archive-item-date" title='2026-11-15'>11-15</span></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>模型轻量化 <sup>13</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>模型轻量化 <sup>14</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-12/#loopbit" class="archive-item-link">LoopBit：低比特循环精炼</a>
+                <span class="archive-item-date" title='2026-12-12'>12-12</span>&nbsp;<a href="https://arxiv.org/abs/2612.15928" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-10/#rfs" class="archive-item-link">RFS：结构感知量化梯度估计</a>
                 <span class="archive-item-date" title='2026-12-10'>12-10</span>&nbsp;<a href="https://arxiv.org/abs/2612.00568" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-20/#drift" class="archive-item-link">DRIFT：可拆卸语言推理驾驶</a>
