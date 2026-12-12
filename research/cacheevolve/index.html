@@ -13,8 +13,8 @@
   <meta itemprop="name" content="CacheEvolve">
   <meta itemprop="description" content="CacheEvolve 研究方向：缓存自进化——让推理记忆从&#34;随长度线性膨胀&#34;转向&#34;固定预算下自适应取舍&#34;，并自动学习记住什么、压缩什么、丢弃什么。">
   <meta itemprop="datePublished" content="2026-10-21T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-11T10:25:51+08:00">
-  <meta itemprop="wordCount" content="6627">
+  <meta itemprop="dateModified" content="2026-12-12T10:32:53+08:00">
+  <meta itemprop="wordCount" content="6779">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/cacheevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="CacheEvolve">
@@ -23,7 +23,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-21T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-11T10:25:51+08:00">
+    <meta property="article:modified_time" content="2026-12-12T10:32:53+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -42,8 +42,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/cacheevolve\/"
-    },"genre": "research","wordcount":  6627 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/cacheevolve\/","datePublished": "2026-10-21T00:00:00+08:00","dateModified": "2026-12-11T10:25:51+08:00","publisher": {
+    },"genre": "research","wordcount":  6779 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/cacheevolve\/","datePublished": "2026-10-21T00:00:00+08:00","dateModified": "2026-12-12T10:32:53+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -272,6 +272,7 @@
 <ol>
 <li><strong>混合记忆分工</strong>：长上下文用滑窗保局部、快慢循环承载全局，以结构锚点或内容记忆补检索；须防局部捷径，以因果干预和服务测量核验恒定记忆收益。树路由解耦容量与延迟，跨层状态须可重置。
 <ul>
+<li><a href="../../updates/2026-12-12/#sgf">SGF：定长语义场与轨道召回</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-11/#causalvit">CausalViT：恒定记忆因果视觉编码</a> · 2026-12-11</li>
 <li><a href="../../updates/2026-12-08/#edgerock-4b">EdgeRock-4B：恒定记忆混合推理审计</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-05/#ark">Ark：逐词元注意力核路由</a> · 2026-12-05</li>
@@ -301,8 +302,9 @@
 <li><a href="../../updates/2026-10-29/#dckv-kv-cache">DCKV：混合语言模型提示词 KV Cache 的学习式变换编码</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>冗余表示与重建</strong>：免改基础权重时，优先利用跨层共享基、低秩或K/V冗余重建；压缩后的系统性偏移用全层联合校准的小补偿器修复，但不能替代被删信息。组合方案须核算重建、通信及内核开销。
+<li><strong>冗余表示与重建</strong>：免改基础权重时，优先用跨层共享基、低秩或K/V冗余重建；系统偏移可联合校准，但不能替代被删信息。组合方案须核算重建、通信与内核，并以稳定原语接入引擎。
 <ul>
+<li><a href="../../updates/2026-12-12/#kvcc-kv">KVCC：KV缓存优化编译</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-11/#healing-kv">Healing：跨层潜变量KV缓存压缩</a> · 2026-12-11</li>
 <li><a href="../../updates/2026-12-08/#calkv">CalKV：联合校准缓存补偿</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-05/#autocache">AutoCache：智能体搜索前缀缓存压缩</a> · 2026-12-05</li>
@@ -320,8 +322,10 @@
 <li><a href="../../updates/2026-11-05/#seed">SEED：浅层编码生成深层记忆</a> · 2026-11-05</li>
 </ul>
 </li>
-<li><strong>状态演化感知量化</strong>：量化前消除不影响精确注意力的键通道偏移，再沿状态演化轴校准、分块密封，并按层、寿命和未来影响混精。循环状态保护长期误差方向；评估看预测损失，勿只看重建或注意力散度。
+<li><strong>状态演化感知量化</strong>：KV量化应按注意力投影几何选择变换，沿状态演化轴校准，并按层、寿命和未来影响混精；循环状态须保护长期误差方向。低位收益须用原生执行链路与预测损失核验。
 <ul>
+<li><a href="../../updates/2026-12-12/#trans-kv">Trans-KV：几何解耦双制式量化</a> · 2026-12-12</li>
+<li><a href="../../updates/2026-12-12/#bitonic-fp8-nvfp4">BiTonic：FP8直算NVFP4缓存</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-08/#statetier">StateTier：动静态分精度缓存</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-03/#sealkv">SealKV：密封分块低比特缓存压缩</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-12-03/#local-affine-quantization-kv">Local Affine Quantization：偏移中心化KV量化</a> · 2026-12-03</li>
@@ -369,6 +373,7 @@
 </li>
 <li><strong>自适应压缩决策</strong>：按读出、风险与条件增益决定保留、刷新或压缩，未知查询用代理前瞻；校准跨度匹配目标记忆。低冗余证据连续留存、几何任务保留稳定锚；优化计入算力、漂移与未来可压缩占用，并保护前缀复用。
 <ul>
+<li><a href="../../updates/2026-12-12/#refill">REFILL：答后补全式视觉缓存</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-10/#carta">CARTA：压缩感知式联合调度</a> · 2026-12-10</li>
 <li><a href="../../updates/2026-12-09/#corrected-fisher">Corrected Fisher：记忆长度感知状态剪枝</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-08/#refmem-kv">RefMem：可刷新自适应KV记忆</a> · 2026-12-08</li>
@@ -407,6 +412,7 @@
 </li>
 <li><strong>层头稀疏配置</strong>：稀疏预算应随词元、层、头和阶段动态配置，关键层保留全局通路；用位置重映射和高熵刷新修复失效头。提速须匹配GPU计算、通信及分层存储，并训练访问模式以掩护慢存储。
 <ul>
+<li><a href="../../updates/2026-12-12/#aptmem">AptMem：逐头自适应记忆</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-08/#msa2">MSA2：软硬件协同稀疏注意力</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-08/#mflashkv-ssd-kv">MFlashKV：SSD分层KV缓存</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-05/#pickpack">PickPack：稀疏注意力扩展百万上下文</a> · 2026-12-05</li>
@@ -451,15 +457,17 @@
 <li><a href="../../updates/2026-10-30/#coral">CORAL：面向长程智能体的认知资源自分配</a> · 2026-10-30</li>
 </ul>
 </li>
-<li><strong>规则记忆隔离</strong>：摘要保留规则不等于保留授权边界；规则、权限及共享系统或工具提示应设不可淘汰区，按实际释放的物理内存决策，并在真实工具链评测违规率与格式合规。
+<li><strong>规则身份隔离</strong>：压缩须保留可执行规则身份、带标签参数与授权边界，而非只留答案或摘要；规则、权限及系统/工具提示设不可淘汰区，并以修订重算和真实工具违规率评测。
 <ul>
+<li><a href="../../updates/2026-12-12/#revision-ready-memory">Revision-Ready Memory：规则身份保持式记忆</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-10/#authoritykv">AuthorityKV：权限保持式缓存压缩</a> · 2026-12-10</li>
 <li><a href="../../updates/2026-12-03/#item-65">共享系统提示免驱逐</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-11-06/#arcbench">ARCBench：智能体上下文压缩后的规则遵循评测</a> · 2026-11-06</li>
 </ul>
 </li>
-<li><strong>缓存复用契约</strong>：缓存复用先验证输入字节、位置与上下文兼容性；序列化须确定且可观测，语义等价不足以保证命中。回滚或修订区按需刷新或投机后精确验证，并以完整请求效率评估。
+<li><strong>缓存复用契约</strong>：缓存复用先验证输入字节、位置与上下文兼容性；多实例按全局可访问的连续前缀收益分配驻留预算，而非局部命中率。回滚或修订区须刷新或投机后精确验证。
 <ul>
+<li><a href="../../updates/2026-12-12/#core-app">CoRE与APP：全局缓存驻留与自适应淘汰</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-10/#kvbytepack">KVBytePack：字节级缓存诊断与压缩</a> · 2026-12-10</li>
 <li><a href="../../updates/2026-12-09/#rider">Rider：回滚感知缓存加速</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-01/#pic">PIC重访：位移校正式缓存复用</a> · 2026-12-01</li>
@@ -470,6 +478,7 @@
 </li>
 <li><strong>分支状态复用</strong>：共享前缀、多问题或树状探索应把缓存组织成可分叉DAG并精确零拷贝复用；共享骨干后只重算分支读出。
 <ul>
+<li><a href="../../updates/2026-12-12/#tree-msa">Tree-MSA：树式前缀共享训练</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-11-19/#mbt">MBT：并行分支与共享缓存</a> · 2026-11-19</li>
 <li><a href="../../updates/2026-11-12/#flide">Flide：以精确状态分叉加速决策推理</a> · 2026-11-12</li>
 <li><a href="../../updates/2026-11-06/#q64">Q64：共享上下文候选评分与联合适配读出网络</a> · 2026-11-06</li>
@@ -512,7 +521,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-04/policy-forcing-kv 2026-12-05/ark 2026-12-05/autocache 2026-12-05/minimax-m4 2026-12-05/murl 2026-12-05/pickpack 2026-12-05/unwrite 2026-12-08/calkv 2026-12-08/crossreplay 2026-12-08/edgerock-4b 2026-12-08/effimem 2026-12-08/gala-kv 2026-12-08/memento 2026-12-08/mflashkv-ssd-kv 2026-12-08/msa2 2026-12-08/ovggt 2026-12-08/quill 2026-12-08/refmem-kv 2026-12-08/statetier 2026-12-09/corrected-fisher 2026-12-09/exact-diff 2026-12-09/flashmem-kv 2026-12-09/item-123 2026-12-09/item-27 2026-12-09/lt-flt-kv 2026-12-09/rider 2026-12-09/scale 2026-12-09/sda 2026-12-10/authoritykv 2026-12-10/carta 2026-12-10/hidraft-kv 2026-12-10/kvbytepack 2026-12-10/proofkv-kv 2026-12-11/causalvit 2026-12-11/healing-kv -->
+<!-- experience-seen: 2026-12-05/ark 2026-12-05/autocache 2026-12-05/minimax-m4 2026-12-05/murl 2026-12-05/pickpack 2026-12-05/unwrite 2026-12-08/calkv 2026-12-08/crossreplay 2026-12-08/edgerock-4b 2026-12-08/effimem 2026-12-08/gala-kv 2026-12-08/memento 2026-12-08/mflashkv-ssd-kv 2026-12-08/msa2 2026-12-08/ovggt 2026-12-08/quill 2026-12-08/refmem-kv 2026-12-08/statetier 2026-12-09/corrected-fisher 2026-12-09/exact-diff 2026-12-09/flashmem-kv 2026-12-09/item-123 2026-12-09/item-27 2026-12-09/lt-flt-kv 2026-12-09/rider 2026-12-09/scale 2026-12-09/sda 2026-12-10/authoritykv 2026-12-10/carta 2026-12-10/hidraft-kv 2026-12-10/kvbytepack 2026-12-10/proofkv-kv 2026-12-11/causalvit 2026-12-11/healing-kv 2026-12-12/aptmem 2026-12-12/bitonic-fp8-nvfp4 2026-12-12/core-app 2026-12-12/kvcc-kv 2026-12-12/refill 2026-12-12/revision-ready-memory 2026-12-12/sgf 2026-12-12/trans-kv 2026-12-12/tree-msa -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
@@ -759,7 +768,9 @@
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>端侧模型 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#millie-2" class="archive-item-link">Millie 2：驻留偏置流式推理</a>
                 <span class="archive-item-date" title='2026-12-01'>12-01</span>&nbsp;<a href="https://arxiv.org/abs/2611.41874" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>系统优化 <sup>9</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>系统优化 <sup>10</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-12/#tree-msa" class="archive-item-link">Tree-MSA：树式前缀共享训练</a>
+                <span class="archive-item-date" title='2026-12-12'>12-12</span>&nbsp;<a href="https://arxiv.org/abs/2612.16864" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-03/#cudnn-linear-attention" class="archive-item-link">cuDNN Linear Attention：持久融合线性注意力</a>
                 <span class="archive-item-date" title='2026-12-03'>12-03</span>&nbsp;<a href="https://arxiv.org/abs/2611.36424" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#indexserve" class="archive-item-link">IndexServe：索引器服务化解耦</a>
@@ -778,7 +789,19 @@
                 <span class="archive-item-date" title='2026-10-27'>10-27</span>&nbsp;<a href="https://arxiv.org/abs/2610.34824" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-10-22/#item-246" class="archive-item-link">面向智能体的 KV 缓存工程</a>
                 <span class="archive-item-date" title='2026-10-22'>10-22</span>&nbsp;<a href="https://arxiv.org/abs/2610.28577" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a>&nbsp;<a href="https://github.com/thu-nics/AKV" target="_blank" rel="noopener" title="代码"><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>缓存优化 <sup>98</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>缓存优化 <sup>104</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-12/#sgf" class="archive-item-link">SGF：定长语义场与轨道召回</a>
+                <span class="archive-item-date" title='2026-12-12'>12-12</span>&nbsp;<a href="https://arxiv.org/abs/2612.17084" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-12/#trans-kv" class="archive-item-link">Trans-KV：几何解耦双制式量化</a>
+                <span class="archive-item-date" title='2026-12-12'>12-12</span>&nbsp;<a href="https://arxiv.org/abs/2612.16389" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-12/#kvcc-kv" class="archive-item-link">KVCC：KV缓存优化编译</a>
+                <span class="archive-item-date" title='2026-12-12'>12-12</span>&nbsp;<a href="https://arxiv.org/abs/2612.16243" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-12/#core-app" class="archive-item-link">CoRE与APP：全局缓存驻留与自适应淘汰</a>
+                <span class="archive-item-date" title='2026-12-12'>12-12</span>&nbsp;<a href="https://arxiv.org/abs/2612.16206" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-12/#refill" class="archive-item-link">REFILL：答后补全式视觉缓存</a>
+                <span class="archive-item-date" title='2026-12-12'>12-12</span>&nbsp;<a href="https://arxiv.org/abs/2612.14464" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-12/#bitonic-fp8-nvfp4" class="archive-item-link">BiTonic：FP8直算NVFP4缓存</a>
+                <span class="archive-item-date" title='2026-12-12'>12-12</span>&nbsp;<a href="https://arxiv.org/abs/2612.13790" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-11/#healing-kv" class="archive-item-link">Healing：跨层潜变量KV缓存压缩</a>
                 <span class="archive-item-date" title='2026-12-11'>12-11</span>&nbsp;<a href="https://arxiv.org/abs/2612.15818" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-10/#hidraft-kv" class="archive-item-link">HiDraft：分层草稿KV远程取页</a>
@@ -986,7 +1009,11 @@
                 <span class="archive-item-date" title='2026-12-08'>12-08</span>&nbsp;<a href="https://arxiv.org/abs/2612.10981" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-03/#generic-not-wrong" class="archive-item-link">Generic, Not Wrong：视觉缓存剪枝行为漂移</a>
                 <span class="archive-item-date" title='2026-12-03'>12-03</span>&nbsp;<a href="https://arxiv.org/abs/2611.37419" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>长期记忆 <sup>18</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>长期记忆 <sup>20</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-12/#revision-ready-memory" class="archive-item-link">Revision-Ready Memory：规则身份保持式记忆</a>
+                <span class="archive-item-date" title='2026-12-12'>12-12</span>&nbsp;<a href="https://arxiv.org/abs/2612.16362" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-12/#aptmem" class="archive-item-link">AptMem：逐头自适应记忆</a>
+                <span class="archive-item-date" title='2026-12-12'>12-12</span>&nbsp;<a href="https://arxiv.org/abs/2612.13504" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-09/#exact-diff" class="archive-item-link">Exact-Diff：解耦擦写扩展记忆容量</a>
                 <span class="archive-item-date" title='2026-12-09'>12-09</span>&nbsp;<a href="https://arxiv.org/abs/2612.13272" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-09/#flashmem-kv" class="archive-item-link">FlashMEM：按需取证与KV复用</a>

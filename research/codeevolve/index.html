@@ -16,8 +16,8 @@
   <meta itemprop="description" content="CodeEvolve 研究方向：代码自进化——以代码为载体的自进化：进化式程序搜索与算法发现、自改进编码 Agent、以及软件工程 Agent 的自训练闭环。
 研究范畴 代码自进化（code self-evolution）把&#34;代码&#34;同时视为自进化的对象与手段：一方面，LLM 驱动的进化式程序搜索（FunSearch、AlphaEvolve、ShinkaEvolve、OpenEvolve、CodeEvolve）在可自动验证的问题上发现新算法与更优实现；另一方面，编码 Agent 可以修改自身的脚手架与工具（Self-Improving Coding Agent、Darwin Gödel Machine、Live-SWE-agent），形成&#34;写代码的 Agent 改进写代码的 Agent&#34;的递归闭环；再一方面，软件工程 Agent 的训练数据与环境本身也在自动生成与规模化（SWE-smith、SWE-Gym、R2E-Gym、SWE-RL 从开源演化历史学习）。本方向涵盖：自调试与自修复、流程工程（AlphaCodium）、进化式代码优化与算法发现、自改进编码 Agent 的档案与择优策略、可验证奖励下的代码 RL、以及软件工程环境的程序化合成。代码天然具备可执行、可测试、可度量的特点，是自进化闭环最易闭合也最易被作弊的领域，社区关注的核心问题包括：测试用例被&#34;针对性通过&#34;而非真正正确、进化出的代码可读性与可维护性、自修改 Agent 的安全边界，以及从竞赛题到真实仓库级任务的泛化。">
   <meta itemprop="datePublished" content="2026-10-18T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-11T10:33:46+08:00">
-  <meta itemprop="wordCount" content="7397">
+  <meta itemprop="dateModified" content="2026-12-12T10:32:53+08:00">
+  <meta itemprop="wordCount" content="7535">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/codeevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="CodeEvolve">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-18T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-11T10:33:46+08:00">
+    <meta property="article:modified_time" content="2026-12-12T10:32:53+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/codeevolve\/"
-    },"genre": "research","wordcount":  7397 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/codeevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-11T10:33:46+08:00","publisher": {
+    },"genre": "research","wordcount":  7535 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/codeevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-12T10:32:53+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -303,6 +303,7 @@
 </li>
 <li><strong>证据边界校准</strong>：代码评判不能只看单一参考、模型分、可执行性或测试；测试须与实现独立生成，并联合规格、中间状态、产品质量和跨窗口复验。行为不可见或恢复失败，不等于底层信息已清除。
 <ul>
+<li><a href="../../updates/2026-12-12/#rubric-reward">Rubric Reward：超越正确性的奖励设计</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-11/#spec2repo">Spec2Repo：行为规范驱动仓库评测</a> · 2026-12-11</li>
 <li><a href="../../updates/2026-12-11/#item-32">编码智能体的权重事实隐藏与恢复</a> · 2026-12-11</li>
 <li><a href="../../updates/2026-12-09/#item-119">编程智能体自诊断验证：区分性执行验证补丁</a> · 2026-12-09</li>
@@ -355,6 +356,7 @@
 </li>
 <li><strong>脚手架共同演化</strong>：不要只搜索最终代码；将工具、工作流和干预策略纳入可修改脚手架，并用成败轨迹锚定修改、在留出任务检验迁移，固定权重也能获得能力增益。
 <ul>
+<li><a href="../../updates/2026-12-12/#auto-evolved-kits">Auto-Evolved Kits：反思进化核酸工具库</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-08/#decompile-to-learn">Decompile to Learn：长轨迹技能蒸馏</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-05/#agentic-geometric-perception">Agentic Geometric Perception：按样本搜索推理程序</a> · 2026-12-05</li>
 <li><a href="../../updates/2026-12-01/#solution-factory">Solution Factory：人类门控递归改进</a> · 2026-12-01</li>
@@ -425,6 +427,7 @@
 </li>
 <li><strong>执行轨迹自训练</strong>：执行反馈应沉淀为可复用决策单元：从高价值检查点分支，以多实现估计中间想法质量，并保留可执行局部成果与历史最佳解。失败程序可投影为已验证见证。
 <ul>
+<li><a href="../../updates/2026-12-12/#flip-graphs">Flip Graphs：决策变换器引导降秩</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-08/#sks">SKS：预算感知备份搜索</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-08/#looplab">LoopLab：执行反馈驱动代码自适应</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-08/#evosva">EvoSVA：验证轨迹技能演化</a> · 2026-12-08</li>
@@ -439,6 +442,8 @@
 </li>
 <li><strong>持续演化防漂移</strong>：长程执行、上下文压缩与脚手架改写会漂移或遗忘；压缩须保留决策与行动痕迹，高噪声更新须做阶段归因，并由统计门控、独立监控和历史回归约束。
 <ul>
+<li><a href="../../updates/2026-12-12/#labevolve">LabEvolve：证据驱动程序进化</a> · 2026-12-12</li>
+<li><a href="../../updates/2026-12-12/#errorbook-rsi">ErrorBook-RSI：双账本回归控制</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-05/#stagegate-rsi">StageGate-RSI：阶段解耦归因与统计门控</a> · 2026-12-05</li>
 <li><a href="../../updates/2026-12-01/#item-132">TC：保持元认知连续性的上下文压缩</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-28/#ooas">OOAS：聚合反馈驱动的动态转向</a> · 2026-11-28</li>
@@ -489,8 +494,9 @@
 <li><a href="../../updates/2026-10-30/#soei">Soei：面向多智能体软件工程的证据与意图结构化可观测性</a> · 2026-10-30</li>
 </ul>
 </li>
-<li><strong>机制引导搜索</strong>：先把机制假设和设计意图编码为可编辑中间表示，再以领域语言、方向性问题或结构化反例约束搜索，比直接改任意代码更省预算且便于跨分支复用。
+<li><strong>机制引导搜索</strong>：先把机制假设和设计意图编码为可编辑中间表示；高度耦合参数问题优先搜索求解算法，并用低层数值反馈或结构化反例约束，比直接改代码或猜参数更稳。
 <ul>
+<li><a href="../../updates/2026-12-12/#physcoder">PhysCoder：智能体发现重建算法</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-10/#graph-grounded-llm-agent">Graph-grounded LLM Agent：图谱锚定测试台自进化</a> · 2026-12-10</li>
 <li><a href="../../updates/2026-12-09/#cf-ahd">CF-AHD：反事实反馈式启发式进化</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-09/#ai-math-ai">AI-Math-AI：数学分解式视觉令牌筛选</a> · 2026-12-09</li>
@@ -551,13 +557,14 @@
 </li>
 <li><strong>义务驱动终止</strong>：补丁满足全部任务义务后应触发独立终止判定；无上限的继续探索会浪费预算，甚至撤销已正确的解。
 <ul>
+<li><a href="../../updates/2026-12-12/#bcos">BCOS：预算约束算子调度</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-08/#short-branching">Short Branching：短分支诊断早期可解性</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-11-19/#evidence-interpretation">Evidence Interpretation：检查证据边界判定</a> · 2026-11-19</li>
 <li><a href="../../updates/2026-11-13/#item-32">终止滞后：编程智能体早已解题却迟迟不停</a> · 2026-11-13</li>
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-04/agenticevolve 2026-12-04/programgen 2026-12-04/reproboundary 2026-12-05/agent-memory-scaling-laws 2026-12-05/agentic-geometric-perception 2026-12-05/ascendinfrabench 2026-12-05/generative-cryptography 2026-12-05/item-99 2026-12-05/self-applying-improvers 2026-12-05/sfpg 2026-12-05/stagegate-rsi 2026-12-05/tmin 2026-12-05/veripower 2026-12-08/3agamefactory-vfx 2026-12-08/adage 2026-12-08/ascendllm 2026-12-08/beyond-brute-force-automl 2026-12-08/cuda 2026-12-08/decompile-to-learn 2026-12-08/evorepair 2026-12-08/evosva 2026-12-08/item-107 2026-12-08/item-24 2026-12-08/lab-games 2026-12-08/looplab 2026-12-08/oisa 2026-12-08/popevo 2026-12-08/riemann-proof-atlas 2026-12-08/s-code 2026-12-08/short-branching 2026-12-08/sks 2026-12-09/ai-math-ai 2026-12-09/bayesianagent 2026-12-09/cf-ahd 2026-12-09/item-119 2026-12-09/patch-don-t-retrain 2026-12-09/search-pathology-diagnosis 2026-12-10/graph-grounded-llm-agent 2026-12-10/revolta 2026-12-11/acemd-engine 2026-12-11/auto-kforge 2026-12-11/coding2anything 2026-12-11/item-32 2026-12-11/mars 2026-12-11/openfrognano 2026-12-11/spec2repo -->
+<!-- experience-seen: 2026-12-05/agent-memory-scaling-laws 2026-12-05/agentic-geometric-perception 2026-12-05/ascendinfrabench 2026-12-05/generative-cryptography 2026-12-05/item-99 2026-12-05/self-applying-improvers 2026-12-05/sfpg 2026-12-05/stagegate-rsi 2026-12-05/tmin 2026-12-05/veripower 2026-12-08/3agamefactory-vfx 2026-12-08/adage 2026-12-08/ascendllm 2026-12-08/beyond-brute-force-automl 2026-12-08/cuda 2026-12-08/decompile-to-learn 2026-12-08/evorepair 2026-12-08/evosva 2026-12-08/item-107 2026-12-08/item-24 2026-12-08/lab-games 2026-12-08/looplab 2026-12-08/oisa 2026-12-08/popevo 2026-12-08/riemann-proof-atlas 2026-12-08/s-code 2026-12-08/short-branching 2026-12-08/sks 2026-12-09/ai-math-ai 2026-12-09/bayesianagent 2026-12-09/cf-ahd 2026-12-09/item-119 2026-12-09/patch-don-t-retrain 2026-12-09/search-pathology-diagnosis 2026-12-10/graph-grounded-llm-agent 2026-12-10/revolta 2026-12-11/acemd-engine 2026-12-11/auto-kforge 2026-12-11/coding2anything 2026-12-11/item-32 2026-12-11/mars 2026-12-11/openfrognano 2026-12-11/spec2repo 2026-12-12/auto-evolved-kits 2026-12-12/bcos 2026-12-12/errorbook-rsi 2026-12-12/flip-graphs 2026-12-12/item-19 2026-12-12/labevolve 2026-12-12/physcoder 2026-12-12/rubric-reward -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
@@ -623,6 +630,9 @@
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>三维生成 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-10-18/#3dcodeverse-3d" class="archive-item-link">3DCodeVerse：以可执行代码生成与验证 3D 世界</a>
                 <span class="archive-item-date" title='2026-10-18'>10-18</span>&nbsp;<a href="https://arxiv.org/abs/2610.22341" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>三维重建 <sup>1</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-12/#physcoder" class="archive-item-link">PhysCoder：智能体发现重建算法</a>
+                <span class="archive-item-date" title='2026-12-12'>12-12</span>&nbsp;<a href="https://arxiv.org/abs/2612.16566" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a>&nbsp;<a href="https://github.com/davidfox-66/PhysCoder" target="_blank" rel="noopener" title="代码"><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>上下文压缩 <sup>2</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-01/#item-132" class="archive-item-link">TC：保持元认知连续性的上下文压缩</a>
                 <span class="archive-item-date" title='2026-12-01'>12-01</span>&nbsp;<a href="https://arxiv.org/abs/2611.38421" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
@@ -739,7 +749,9 @@
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>多智能体系统 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-08/#swarmevolve" class="archive-item-link">SwarmEvolve：潜空间智能体群的进化发现与优化</a>
                 <span class="archive-item-date" title='2026-11-08'>11-08</span>&nbsp;<a href="https://arxiv.org/abs/2611.08483" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>奖励机制设计 <sup>1</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>奖励机制设计 <sup>2</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-12/#rubric-reward" class="archive-item-link">Rubric Reward：超越正确性的奖励设计</a>
+                <span class="archive-item-date" title='2026-12-12'>12-12</span>&nbsp;<a href="https://arxiv.org/abs/2612.16829" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-10-18/#aescode" class="archive-item-link">AesCode：以解耦跨模态奖励生成美学代码</a>
                 <span class="archive-item-date" title='2026-10-18'>10-18</span>&nbsp;<a href="https://arxiv.org/abs/2610.18860" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>安全评测 <sup>1</sup></h3><article class="archive-item">
@@ -890,7 +902,9 @@
                 <span class="archive-item-date" title='2026-12-09'>12-09</span>&nbsp;<a href="https://arxiv.org/abs/2612.13312" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a>&nbsp;<a href="https://github.com/newLLing/AI-Math-AI" target="_blank" rel="noopener" title="代码"><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-06/#compressionbench-llm" class="archive-item-link">CompressionBench：编码智能体自主压缩 LLM 评测</a>
                 <span class="archive-item-date" title='2026-11-06'>11-06</span>&nbsp;<a href="https://arxiv.org/abs/2611.06858" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>测试时优化 <sup>1</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>测试时优化 <sup>2</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-12/#bcos" class="archive-item-link">BCOS：预算约束算子调度</a>
+                <span class="archive-item-date" title='2026-12-12'>12-12</span>&nbsp;<a href="https://arxiv.org/abs/2612.14209" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-12/#item-150" class="archive-item-link">基于视觉-代码诊断的绘图代码测试时迭代优化</a>
                 <span class="archive-item-date" title='2026-11-12'>11-12</span>&nbsp;<a href="https://arxiv.org/abs/2611.10840" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>游戏生成 <sup>3</sup></h3><article class="archive-item">
@@ -942,7 +956,11 @@
                 <span class="archive-item-date" title='2026-10-22'>10-22</span>&nbsp;<a href="https://arxiv.org/abs/2610.29870" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-10-22/#regomender-rego" class="archive-item-link">RegoMender：自动化 Rego 策略修复的多智能体框架</a>
                 <span class="archive-item-date" title='2026-10-22'>10-22</span>&nbsp;<a href="https://arxiv.org/abs/2610.29456" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>程序进化 <sup>26</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>程序进化 <sup>28</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-12/#auto-evolved-kits" class="archive-item-link">Auto-Evolved Kits：反思进化核酸工具库</a>
+                <span class="archive-item-date" title='2026-12-12'>12-12</span>&nbsp;<a href="https://arxiv.org/abs/2612.13014" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-12/#labevolve" class="archive-item-link">LabEvolve：证据驱动程序进化</a>
+                <span class="archive-item-date" title='2026-12-12'>12-12</span>&nbsp;<a href="https://arxiv.org/abs/2612.12168" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-11/#acemd-engine" class="archive-item-link">acemd-engine：物理验证驱动代码演化</a>
                 <span class="archive-item-date" title='2026-12-11'>12-11</span>&nbsp;<a href="https://arxiv.org/abs/2612.15283" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-08/#item-24" class="archive-item-link">程序搜索：强模型胜过复杂搜索</a>
@@ -1072,7 +1090,9 @@
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>自主智能体 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-26/#dots" class="archive-item-link">dots：常驻智能体自建系统</a>
                 <span class="archive-item-date" title='2026-11-26'>11-26</span></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>自动化科学研究 <sup>13</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>自动化科学研究 <sup>14</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-12/#flip-graphs" class="archive-item-link">Flip Graphs：决策变换器引导降秩</a>
+                <span class="archive-item-date" title='2026-12-12'>12-12</span>&nbsp;<a href="https://arxiv.org/abs/2612.14593" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-08/#beyond-brute-force-automl" class="archive-item-link">Beyond Brute-Force AutoML：测量门控式时序发现</a>
                 <span class="archive-item-date" title='2026-12-08'>12-08</span>&nbsp;<a href="https://arxiv.org/abs/2612.07372" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-05/#generative-cryptography" class="archive-item-link">Generative Cryptography：多智能体密码算法生成</a>
@@ -1147,7 +1167,11 @@
                 <span class="archive-item-date" title='2026-12-08'>12-08</span>&nbsp;<a href="https://arxiv.org/abs/2612.08921" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-18/#agent-trajectories" class="archive-item-link">Agent Trajectories：轨迹证据化质量审查</a>
                 <span class="archive-item-date" title='2026-11-18'>11-18</span>&nbsp;<a href="https://arxiv.org/abs/2611.22323" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>递归自我改进 <sup>20</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>递归自我改进 <sup>22</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-12/#item-19" class="archive-item-link">递归自我改进与AI进步速度：代码反馈加速迭代</a>
+                <span class="archive-item-date" title='2026-12-12'>12-12</span></article><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-12/#errorbook-rsi" class="archive-item-link">ErrorBook-RSI：双账本回归控制</a>
+                <span class="archive-item-date" title='2026-12-12'>12-12</span>&nbsp;<a href="https://arxiv.org/abs/2612.16674" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a>&nbsp;<a href="https://github.com/zampttt/rsi-recursion-audit" target="_blank" rel="noopener" title="代码"><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-08/#decompile-to-learn" class="archive-item-link">Decompile to Learn：长轨迹技能蒸馏</a>
                 <span class="archive-item-date" title='2026-12-08'>12-08</span>&nbsp;<a href="https://arxiv.org/abs/2612.11310" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-08/#ascendllm" class="archive-item-link">AscendLLM：经验驱动内核后训练</a>

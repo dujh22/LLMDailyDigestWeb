@@ -13,8 +13,8 @@
   <meta itemprop="name" content="EvolveLLM">
   <meta itemprop="description" content="EvolveLLM 研究方向：大语言模型（LLM）的自我进化 / 自我改进——在尽量少依赖人工标注的前提下，让基础模型持续提升自身能力。与聚焦&#34;推理&#34;的 [[EvolveLRM]] 互补，覆盖更通用的基础模型自进化。">
   <meta itemprop="datePublished" content="2026-08-12T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-11T10:25:51+08:00">
-  <meta itemprop="wordCount" content="5612">
+  <meta itemprop="dateModified" content="2026-12-12T10:32:53+08:00">
+  <meta itemprop="wordCount" content="5671">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/evolvellm/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="EvolveLLM">
@@ -23,7 +23,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-08-12T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-11T10:25:51+08:00">
+    <meta property="article:modified_time" content="2026-12-12T10:32:53+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -42,8 +42,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/evolvellm\/"
-    },"genre": "research","wordcount":  5612 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/evolvellm\/","datePublished": "2026-08-12T00:00:00+08:00","dateModified": "2026-12-11T10:25:51+08:00","publisher": {
+    },"genre": "research","wordcount":  5671 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/evolvellm\/","datePublished": "2026-08-12T00:00:00+08:00","dateModified": "2026-12-12T10:32:53+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -348,8 +348,10 @@
 <li><a href="../../updates/2026-10-29/#callm">CaLLM：基于非参数适配器路由的持续适应</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>巩固与能力回放</strong>：持续更新要区分表征平移、读出错配、塑性丧失与真实遗忘；停止回答不等于擦除，重学成本须结合生成完整性与多种子对照审计，并用回放或锚定巩固旧能力。
+<li><strong>巩固与能力回放</strong>：持续更新要区分表征平移、读出错配、塑性丧失与真实遗忘；除回放与锚定外，可按拓扑变化冻结稳定参数，动态重配并复活低秩方向，在固定容量内兼顾巩固与迁移。
 <ul>
+<li><a href="../../updates/2026-12-12/#topolearner">TopoLearner：拓扑引导持续学习</a> · 2026-12-12</li>
+<li><a href="../../updates/2026-12-12/#r-lora-lora">R³-LoRA：LoRA方向动态重配</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-11/#erasure-index">Erasure Index：以重学成本审计机器遗忘</a> · 2026-12-11</li>
 <li><a href="../../updates/2026-12-10/#rgsp">RGSP：原则保持式递归自博弈</a> · 2026-12-10</li>
 <li><a href="../../updates/2026-12-09/#trsd">TRSD：信赖域约束自蒸馏</a> · 2026-12-09</li>
@@ -389,8 +391,9 @@
 <li><a href="../../updates/2026-10-30/#item-52">重新审视合成数据预预训练</a> · 2026-10-30</li>
 </ul>
 </li>
-<li><strong>选择性轨迹蒸馏</strong>：蒸馏应按学生收益选择轨迹与词元，并校准外推目标，避免探索熵降得快于教师支持；错误轨迹与行为特质仍可内化，长轨迹宜分块回传并让教师随学生更新。
+<li><strong>选择性轨迹蒸馏</strong>：蒸馏应按学生收益选择轨迹与词元，并校准外推目标，避免探索熵或推理长度过快收缩；须按难度与恶意上下文验收，长轨迹分块回传且教师随学生更新。
 <ul>
+<li><a href="../../updates/2026-12-12/#opsd">OPSD：自动化诱发思维坍缩</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-10/#knack">Knack：异步教师在线蒸馏</a> · 2026-12-10</li>
 <li><a href="../../updates/2026-12-09/#ecos">ECOS：探索校准式在策略自蒸馏</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-08/#item-165">按词元能力增益优化</a> · 2026-12-08</li>
@@ -504,7 +507,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-04/gemini 2026-12-05/crossexam 2026-12-05/grc 2026-12-05/item-77 2026-12-05/recurloop-transformer 2026-12-05/seqsc 2026-12-08/ascendllm 2026-12-08/case 2026-12-08/coevo-rsi 2026-12-08/echo-distillation 2026-12-08/grsp 2026-12-08/item-165 2026-12-08/zgcm-1-5-27b 2026-12-09/ecos 2026-12-09/item-71 2026-12-09/recentering 2026-12-09/sled-lora 2026-12-09/trsd 2026-12-10/double-take-grpo 2026-12-10/knack 2026-12-10/rgsp 2026-12-11/c-vis 2026-12-11/cored 2026-12-11/erasure-index 2026-12-11/rsi -->
+<!-- experience-seen: 2026-12-05/crossexam 2026-12-05/grc 2026-12-05/item-77 2026-12-05/recurloop-transformer 2026-12-05/seqsc 2026-12-08/ascendllm 2026-12-08/case 2026-12-08/coevo-rsi 2026-12-08/echo-distillation 2026-12-08/grsp 2026-12-08/item-165 2026-12-08/zgcm-1-5-27b 2026-12-09/ecos 2026-12-09/item-71 2026-12-09/recentering 2026-12-09/sled-lora 2026-12-09/trsd 2026-12-10/double-take-grpo 2026-12-10/knack 2026-12-10/rgsp 2026-12-11/c-vis 2026-12-11/cored 2026-12-11/erasure-index 2026-12-11/rsi 2026-12-12/opsd 2026-12-12/r-lora-lora 2026-12-12/topolearner -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架 / 资源仓库</strong></p>
@@ -629,7 +632,9 @@
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>可信执行 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-03/#item-69" class="archive-item-link">QC：段落质检与无快照回退</a>
                 <span class="archive-item-date" title='2026-12-03'>12-03</span>&nbsp;<a href="https://arxiv.org/abs/2612.00779" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>在策略蒸馏 <sup>36</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>在策略蒸馏 <sup>37</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-12/#opsd" class="archive-item-link">OPSD：自动化诱发思维坍缩</a>
+                <span class="archive-item-date" title='2026-12-12'>12-12</span>&nbsp;<a href="https://arxiv.org/abs/2612.17319" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-09/#recentering" class="archive-item-link">Recentering：推理时激活再中心化</a>
                 <span class="archive-item-date" title='2026-12-09'>12-09</span>&nbsp;<a href="https://arxiv.org/abs/2612.04920" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-09/#ecos" class="archive-item-link">ECOS：探索校准式在策略自蒸馏</a>
@@ -811,7 +816,11 @@
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>持续后训练 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-08-27/#vda" class="archive-item-link">VDA：面向多模态无监督持续后训练的视觉依赖框架</a>
                 <span class="archive-item-date" title='2026-08-27'>08-27</span>&nbsp;<a href="https://arxiv.org/abs/2608.26095" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>持续学习 <sup>32</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>持续学习 <sup>34</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-12/#r-lora-lora" class="archive-item-link">R³-LoRA：LoRA方向动态重配</a>
+                <span class="archive-item-date" title='2026-12-12'>12-12</span>&nbsp;<a href="https://arxiv.org/abs/2612.15207" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-12/#topolearner" class="archive-item-link">TopoLearner：拓扑引导持续学习</a>
+                <span class="archive-item-date" title='2026-12-12'>12-12</span>&nbsp;<a href="https://arxiv.org/abs/2612.12846" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-10/#knack" class="archive-item-link">Knack：异步教师在线蒸馏</a>
                 <span class="archive-item-date" title='2026-12-10'>12-10</span>&nbsp;<a href="https://arxiv.org/abs/2612.14239" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-09/#trsd" class="archive-item-link">TRSD：信赖域约束自蒸馏</a>

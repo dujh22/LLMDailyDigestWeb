@@ -13,8 +13,8 @@
   <meta itemprop="name" content="InfraEvolve">
   <meta itemprop="description" content="InfraEvolve 研究方向：基础设施自进化——让 Agent 自己写出、验证并迭代推理引擎，把&#34;某个模型在某块卡上怎么跑最快&#34;从人工调优变成可自动搜索、可沉淀复用的进化闭环。">
   <meta itemprop="datePublished" content="2026-10-23T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-11T10:33:46+08:00">
-  <meta itemprop="wordCount" content="5811">
+  <meta itemprop="dateModified" content="2026-12-12T10:32:53+08:00">
+  <meta itemprop="wordCount" content="5885">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/infraevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="InfraEvolve">
@@ -23,7 +23,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-23T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-11T10:33:46+08:00">
+    <meta property="article:modified_time" content="2026-12-12T10:32:53+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -42,8 +42,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/infraevolve\/"
-    },"genre": "research","wordcount":  5811 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/infraevolve\/","datePublished": "2026-10-23T00:00:00+08:00","dateModified": "2026-12-11T10:33:46+08:00","publisher": {
+    },"genre": "research","wordcount":  5885 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/infraevolve\/","datePublished": "2026-10-23T00:00:00+08:00","dateModified": "2026-12-12T10:32:53+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -310,8 +310,9 @@
 <li><a href="../../updates/2026-11-06/#compressionbench-llm">CompressionBench：编码智能体自主压缩 LLM 评测</a> · 2026-11-06</li>
 </ul>
 </li>
-<li><strong>跨栈联合优化</strong>：先建模引擎层级依赖和硬件能力，再联动模型、算法、内核、存储、通信与调度；单层最优常非端到端最优。
+<li><strong>跨栈联合优化</strong>：先建模层级依赖和硬件能力，以稳定原语和编译接口解耦算法创新与引擎演进，再联动各层优化；单层最优常非端到端最优。
 <ul>
+<li><a href="../../updates/2026-12-12/#kvcc-kv">KVCC：KV缓存优化编译</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-09/#sda">SDA：通道分组衰减门控</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-09/#qscientist">QScientist：智能体搜索部署量化方案</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-08/#mflashkv-ssd-kv">MFlashKV：SSD分层KV缓存</a> · 2026-12-08</li>
@@ -393,8 +394,9 @@
 <li><a href="../../updates/2026-11-05/#rsigym">RSIGym：面向递归自我改进的真实训练环境</a> · 2026-11-05</li>
 </ul>
 </li>
-<li><strong>端到端SLO调度</strong>：智能体服务应按端到端SLO联合决定准入、放置、路由、缓存与在线训练；缓存调度看未来可压缩状态并守住前缀复用，训练仅在剩余流量期可回本时运行。
+<li><strong>端到端SLO调度</strong>：智能体服务应按端到端SLO联合决定准入、放置、路由、缓存与在线训练；多实例缓存须按全局预算共享KV块，优先保留可跨实例复用的连续前缀。
 <ul>
+<li><a href="../../updates/2026-12-12/#core-app">CoRE与APP：全局缓存驻留与自适应淘汰</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-10/#carta">CARTA：压缩感知式联合调度</a> · 2026-12-10</li>
 <li><a href="../../updates/2026-12-03/#item-86">负载感知式投机训练调度</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-12-03/#car-kv-kv">CAR-KV：条件式视觉KV增量传输</a> · 2026-12-03</li>
@@ -424,8 +426,9 @@
 <li><a href="../../updates/2026-11-05/#llm">无需重训练的大规模混合 LLM 长上下文解码加速</a> · 2026-11-05</li>
 </ul>
 </li>
-<li><strong>低比特软硬协同</strong>：低比特注意力需联合设计误差判别、位操作与GPU流水线；只精炼可能改变检索胜者的窄边际项，比全面提高精度更易兑现吞吐。
+<li><strong>低比特软硬协同</strong>：低比特注意力需联合设计量化格式、误差判别与GPU流水线；优先消除反量化和重排，再精炼可能改变检索胜者的窄边际项，比只降位宽更易兑现吞吐。
 <ul>
+<li><a href="../../updates/2026-12-12/#bitonic-fp8-nvfp4">BiTonic：FP8直算NVFP4缓存</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-03/#sealkv">SealKV：密封分块低比特缓存压缩</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-12-01/#zenmargin-fp4">ZenMargin：边际精炼双肢FP4注意力</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-25/#hopper-4-bit-kv">Hopper 4-bit KV解码：访存计算重叠</a> · 2026-11-25</li>
@@ -468,7 +471,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-04/seed-scaling 2026-12-05/agent-memory-scaling-laws 2026-12-05/ascendinfrabench 2026-12-05/autocache 2026-12-05/kacobench 2026-12-05/rsinfer 2026-12-08/anydev-auto 2026-12-08/armil 2026-12-08/ascendllm 2026-12-08/cuda 2026-12-08/ewokos-kuda-gpu 2026-12-08/item-57 2026-12-08/mflashkv-ssd-kv 2026-12-08/nacra 2026-12-08/oak-forge 2026-12-08/sks 2026-12-08/spirit 2026-12-08/statetier 2026-12-09/qscientist 2026-12-09/rider 2026-12-09/sda 2026-12-10/carta 2026-12-10/revolta 2026-12-10/shadowsched 2026-12-11/acemd-engine 2026-12-11/auto-kforge -->
+<!-- experience-seen: 2026-12-05/agent-memory-scaling-laws 2026-12-05/ascendinfrabench 2026-12-05/autocache 2026-12-05/kacobench 2026-12-05/rsinfer 2026-12-08/anydev-auto 2026-12-08/armil 2026-12-08/ascendllm 2026-12-08/cuda 2026-12-08/ewokos-kuda-gpu 2026-12-08/item-57 2026-12-08/mflashkv-ssd-kv 2026-12-08/nacra 2026-12-08/oak-forge 2026-12-08/sks 2026-12-08/spirit 2026-12-08/statetier 2026-12-09/qscientist 2026-12-09/rider 2026-12-09/sda 2026-12-10/carta 2026-12-10/revolta 2026-12-10/shadowsched 2026-12-11/acemd-engine 2026-12-11/auto-kforge 2026-12-12/bitonic-fp8-nvfp4 2026-12-12/core-app 2026-12-12/kvcc-kv -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
@@ -744,7 +747,13 @@
                 <span class="archive-item-date" title='2026-10-27'>10-27</span>&nbsp;<a href="https://arxiv.org/abs/2610.34824" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-10-23/#agent" class="archive-item-link">芯生代融资数千万元，打造Agent自进化推理引擎</a>
                 <span class="archive-item-date" title='2026-10-23'>10-23</span></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>缓存优化 <sup>19</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>缓存优化 <sup>22</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-12/#kvcc-kv" class="archive-item-link">KVCC：KV缓存优化编译</a>
+                <span class="archive-item-date" title='2026-12-12'>12-12</span>&nbsp;<a href="https://arxiv.org/abs/2612.16243" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-12/#core-app" class="archive-item-link">CoRE与APP：全局缓存驻留与自适应淘汰</a>
+                <span class="archive-item-date" title='2026-12-12'>12-12</span>&nbsp;<a href="https://arxiv.org/abs/2612.16206" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-12/#bitonic-fp8-nvfp4" class="archive-item-link">BiTonic：FP8直算NVFP4缓存</a>
+                <span class="archive-item-date" title='2026-12-12'>12-12</span>&nbsp;<a href="https://arxiv.org/abs/2612.13790" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-10/#carta" class="archive-item-link">CARTA：压缩感知式联合调度</a>
                 <span class="archive-item-date" title='2026-12-10'>12-10</span>&nbsp;<a href="https://arxiv.org/abs/2612.14381" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-09/#rider" class="archive-item-link">Rider：回滚感知缓存加速</a>
