@@ -13,8 +13,8 @@
   <meta itemprop="name" content="ReasoningEvolve">
   <meta itemprop="description" content="ReasoningEvolve 研究方向：推理中的自进化——“推理&#34;取双重含义：既指推理服务（inference）过程，让模型利用服务中的前向计算与真实交互持续自适应；也指思维推理（reasoning）过程，让模型在思考、求解、反思中不断改进自己的推理能力与推理策略。两者共同指向&#34;边推理、边进化”。">
   <meta itemprop="datePublished" content="2026-11-21T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-11T10:26:51+08:00">
-  <meta itemprop="wordCount" content="7541">
+  <meta itemprop="dateModified" content="2026-12-12T10:34:04+08:00">
+  <meta itemprop="wordCount" content="7643">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/reasoningevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="ReasoningEvolve">
@@ -23,7 +23,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-11-21T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-11T10:26:51+08:00">
+    <meta property="article:modified_time" content="2026-12-12T10:34:04+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -42,8 +42,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/reasoningevolve\/"
-    },"genre": "research","wordcount":  7541 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/reasoningevolve\/","datePublished": "2026-11-21T00:00:00+08:00","dateModified": "2026-12-11T10:26:51+08:00","publisher": {
+    },"genre": "research","wordcount":  7643 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/reasoningevolve\/","datePublished": "2026-11-21T00:00:00+08:00","dateModified": "2026-12-12T10:34:04+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -287,6 +287,7 @@
 <ol>
 <li><strong>无梯度能力写入</strong>：无梯度写入可局部改写激活或表示，也可由可诊断交互轨迹直接生成参数补丁；上限取决于目标子空间可分性与冻结表征覆盖度，新增能力须审计解码可达性。
 <ul>
+<li><a href="../../updates/2026-12-12/#rti">RTI：残差式不确定性注入</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-10/#edit">EDIT：大模型直接编辑策略权重</a> · 2026-12-10</li>
 <li><a href="../../updates/2026-12-09/#rv-wsp">RV-WSP：仅编辑类别词表行</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-09/#recentering">Recentering：推理时激活再中心化</a> · 2026-12-09</li>
@@ -301,8 +302,10 @@
 <li><a href="../../updates/2026-11-21/#forward-only-passes">Forward-Only Passes：角度集中度引导降秩</a> · 2026-11-21</li>
 </ul>
 </li>
-<li><strong>测试时更新安全</strong>：测试时参数可作离窗记忆；更新持久性应按误差跨回合复现性分层。监督优先用确定或反事实接地标签，用户驱动通道须隔离审计。
+<li><strong>测试时更新安全</strong>：测试时参数可作离窗记忆；状态与规则宜快慢解耦，并检测漂移、淘汰旧经验。监督优先用接地标签；被动基准不足以证明主动适应，用户通道须隔离审计。
 <ul>
+<li><a href="../../updates/2026-12-12/#item-46">反事实剖析非平稳适应</a> · 2026-12-12</li>
+<li><a href="../../updates/2026-12-12/#heco">HeCo：快慢赫布状态记忆</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-10/#vec-tta">VEC-TTA：视觉证据校准式测试时适应</a> · 2026-12-10</li>
 <li><a href="../../updates/2026-11-28/#sft-jepa">sft-JEPA：快慢分治测试时训练</a> · 2026-11-28</li>
 <li><a href="../../updates/2026-11-25/#p-tap">P-TAP：会话适配器渐进投毒</a> · 2026-11-25</li>
@@ -366,8 +369,9 @@
 <li><a href="../../updates/2026-11-23/#orion">ORION：精确规范状态监督</a> · 2026-11-23</li>
 </ul>
 </li>
-<li><strong>预算塑造停止策略</strong>：长度上限会内化停止策略；推理长度非有效计算，应按因果影响与状态收益早停，续想用配对轨迹审计。实时交互可先说安全过渡语，最终承诺须待证据确认；循环模型约束记忆衰减
+<li><strong>预算塑造停止策略</strong>：长度上限与自蒸馏会内化停止策略；短链不等于有效计算，过度压缩会削弱难题投入与恶意上下文核验。应按因果收益早停并审计续想，实时承诺须待证据确认。
 <ul>
+<li><a href="../../updates/2026-12-12/#opsd">OPSD：自动化诱发思维坍缩</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-10/#sophon-realtime-v2">Sophon-Realtime v2：主播—制片人边想边说</a> · 2026-12-10</li>
 <li><a href="../../updates/2026-12-08/#commit-then-explore">Commit Then Explore：推理早承诺晚探索</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-03/#seder">SeDER：自教学推理重定向与早停</a> · 2026-12-03</li>
@@ -399,8 +403,9 @@
 <li><a href="../../updates/2026-11-20/#roam-grpo">ROAM-GRPO：离模策略挖掘</a> · 2026-11-20</li>
 </ul>
 </li>
-<li><strong>局部信用分配</strong>：奖励应对齐规划、风险语义段、步骤与决策分叉，并区分语义纠错与格式合规；终局监督下比较同状态兄弟动作。结果可严格验证时，过程奖励未必优于成功模仿。
+<li><strong>局部信用分配</strong>：奖励应对齐规划、步骤和决策分叉，区分语义纠错与格式合规；内部表征几何可作低成本逐步信号，但须由可验证结果校准。终局可严格验证时，过程奖励未必优于成功模仿。
 <ul>
+<li><a href="../../updates/2026-12-12/#processlid">ProcessLID：内在维度逐步奖励</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-10/#double-take-grpo">Double Take：可验证感知与多轮GRPO</a> · 2026-12-10</li>
 <li><a href="../../updates/2026-12-09/#visor">VISOR：分段强化与自反思蒸馏</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-09/#relpo">ReLPO：共享势能信用分配</a> · 2026-12-09</li>
@@ -503,8 +508,9 @@
 <li><a href="../../updates/2026-11-23/#structure-over-scale">Structure Over Scale：结构化适配防秩坍缩</a> · 2026-11-23</li>
 </ul>
 </li>
-<li><strong>成本与稳健评测</strong>：评测应同时报告准确率、Token、端到端时延、峰值显存和单位成本；用等价表述、题目扰动、新题及模态消融排查答案先验与语言捷径，系统优化按完整请求效率比较。
+<li><strong>成本与稳健评测</strong>：评测应同时报告准确率、Token、时延、峰值显存和单位成本；用等价表述、题目扰动、新题、模态及响应格式消融排查捷径，拒答须在后训练实际输出格式中复测。
 <ul>
+<li><a href="../../updates/2026-12-12/#explain-first-abstain-less">Explain First, Abstain Less：解释前置绕过拒答</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-09/#loopmax">LoopMax：循环深度推测解码</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-08/#commit-then-explore">Commit Then Explore：推理早承诺晚探索</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-08/#blind-rl">Blind RL：无视觉训练检验视觉接地</a> · 2026-12-08</li>
@@ -518,7 +524,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-04/grokking 2026-12-04/math-perturb-rlvr 2026-12-04/quartet4d 2026-12-04/spatialdarwin 2026-12-05/cair 2026-12-05/cumath 2026-12-05/item-123 2026-12-05/item-125 2026-12-05/passive-vlms 2026-12-05/rlvr 2026-12-05/rlvr-2 2026-12-05/semcdcl 2026-12-05/sparsecheck 2026-12-05/tracepiler 2026-12-08/4b-lean-prover-ei-grpo 2026-12-08/agn 2026-12-08/algescope-rl 2026-12-08/arg 2026-12-08/blind-rl 2026-12-08/commit-then-explore 2026-12-08/echo-distillation 2026-12-08/ft-grpo 2026-12-08/grsp 2026-12-08/hedge 2026-12-08/ipd 2026-12-08/item-153 2026-12-08/item-165 2026-12-08/item-22 2026-12-08/item-64 2026-12-08/item-90 2026-12-08/latent-depth-recursion 2026-12-08/minrsi 2026-12-08/nogo 2026-12-08/pac 2026-12-08/splice 2026-12-08/stencil 2026-12-08/tandem-training 2026-12-08/twin 2026-12-08/verst 2026-12-08/vista 2026-12-09/ager 2026-12-09/carat 2026-12-09/item-116 2026-12-09/item-71 2026-12-09/loopmax 2026-12-09/lore 2026-12-09/lt-flt-kv 2026-12-09/pairs 2026-12-09/push 2026-12-09/recentering 2026-12-09/relpo 2026-12-09/rv-wsp 2026-12-09/valuebranch 2026-12-09/visor 2026-12-10/double-take-grpo 2026-12-10/edit 2026-12-10/knack 2026-12-10/proofkv-kv 2026-12-10/readmi 2026-12-10/sophon-realtime-v2 2026-12-10/stopped-sum 2026-12-10/vec-tta 2026-12-10/vectaix-c1 2026-12-11/cored 2026-12-11/mimimo -->
+<!-- experience-seen: 2026-12-05/cair 2026-12-05/cumath 2026-12-05/item-123 2026-12-05/item-125 2026-12-05/passive-vlms 2026-12-05/rlvr 2026-12-05/rlvr-2 2026-12-05/semcdcl 2026-12-05/sparsecheck 2026-12-05/tracepiler 2026-12-08/4b-lean-prover-ei-grpo 2026-12-08/agn 2026-12-08/algescope-rl 2026-12-08/arg 2026-12-08/blind-rl 2026-12-08/commit-then-explore 2026-12-08/echo-distillation 2026-12-08/ft-grpo 2026-12-08/grsp 2026-12-08/hedge 2026-12-08/ipd 2026-12-08/item-153 2026-12-08/item-165 2026-12-08/item-22 2026-12-08/item-64 2026-12-08/item-90 2026-12-08/latent-depth-recursion 2026-12-08/minrsi 2026-12-08/nogo 2026-12-08/pac 2026-12-08/splice 2026-12-08/stencil 2026-12-08/tandem-training 2026-12-08/twin 2026-12-08/verst 2026-12-08/vista 2026-12-09/ager 2026-12-09/carat 2026-12-09/item-116 2026-12-09/item-71 2026-12-09/loopmax 2026-12-09/lore 2026-12-09/lt-flt-kv 2026-12-09/pairs 2026-12-09/push 2026-12-09/recentering 2026-12-09/relpo 2026-12-09/rv-wsp 2026-12-09/valuebranch 2026-12-09/visor 2026-12-10/double-take-grpo 2026-12-10/edit 2026-12-10/knack 2026-12-10/proofkv-kv 2026-12-10/readmi 2026-12-10/sophon-realtime-v2 2026-12-10/stopped-sum 2026-12-10/vec-tta 2026-12-10/vectaix-c1 2026-12-11/cored 2026-12-11/mimimo 2026-12-12/explain-first-abstain-less 2026-12-12/heco 2026-12-12/item-46 2026-12-12/opsd 2026-12-12/processlid 2026-12-12/rti -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>

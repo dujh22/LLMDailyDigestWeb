@@ -16,8 +16,8 @@
   <meta itemprop="description" content="JevEvolve 研究方向：快决策模型自进化——以 Jev 为代表的低延迟结构化判断 / 决策模型，及其在智能体中&#34;快决策—慢思考&#34;分工的持续进化。
 研究范畴 快决策模型（Jev-style fast decision models）不生成开放式文本，而是对有限候选（动作、选项、路由目标）直接返回评分或概率，把单次决策压到百毫秒乃至几十毫秒级、成本压到普通推理调用的百分之一以下。本方向关注这类模型自身及其使用方式的自进化：如何从智能体交互日志中持续校准判断质量、如何自动学习&#34;哪些决策交给快模型、哪些升级到慢思考推理模型&#34;的路由边界、如何在动作选择 / 工具路由 / 上下文压缩 / 风险检查 / 结果评判等高频环节嵌入并迭代。社区关注的核心问题包括：跳过自回归 Decode、直接利用 Prefill 隐状态打分的推理脚手架设计，快决策与实时环境闭环（观察—决策—执行）的时延预算分配，以及&#34;不生成候选外内容&#34;与&#34;判断正确&#34;之间的评估鸿沟。">
   <meta itemprop="datePublished" content="2026-09-24T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-11T10:33:46+08:00">
-  <meta itemprop="wordCount" content="6655">
+  <meta itemprop="dateModified" content="2026-12-12T10:34:04+08:00">
+  <meta itemprop="wordCount" content="6762">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/jevevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="JevEvolve">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-09-24T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-11T10:33:46+08:00">
+    <meta property="article:modified_time" content="2026-12-12T10:34:04+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/jevevolve\/"
-    },"genre": "research","wordcount":  6655 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/jevevolve\/","datePublished": "2026-09-24T00:00:00+08:00","dateModified": "2026-12-11T10:33:46+08:00","publisher": {
+    },"genre": "research","wordcount":  6762 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/jevevolve\/","datePublished": "2026-09-24T00:00:00+08:00","dateModified": "2026-12-12T10:34:04+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -276,6 +276,7 @@
 <ol>
 <li><strong>约束空间直接评分</strong>：输出可约束时，优先把合法动作、原文跨度等候选空间外置并单次前向评分；仍须评估候选召回，并为缺失或无证据设置出口。
 <ul>
+<li><a href="../../updates/2026-12-12/#decision-sink">Decision Sink：证据无关选项抑制误判</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-11/#decisionscore">DecisionScore：决策概率评摘要</a> · 2026-12-11</li>
 <li><a href="../../updates/2026-12-09/#nullspan">Nullspan：零生成单遍结构提取</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-09/#decidergraph">DeciderGraph：程序图约束的低成本执行</a> · 2026-12-09</li>
@@ -349,6 +350,7 @@
 </li>
 <li><strong>逐域校准验证</strong>：概率训练应使用Brier等适当评分规则，避免仅奖正确性造成置信度坍缩。阈值仍须按任务、版本和部署分布，在保留标注分歧的真实日志上分层重测。
 <ul>
+<li><a href="../../updates/2026-12-12/#typed-decision-models">Typed Decision Models：概率级联式钓鱼检测</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-08/#tabjev">TabJEV：类型化决策模型表格评测</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-08/#jev-brier">Jev：温度缩放与Brier校准</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-08/#jev-2">Jev：分域指令与级联护栏</a> · 2026-12-08</li>
@@ -379,6 +381,8 @@
 </li>
 <li><strong>按需路由与程序搜索</strong>：路由前先审计候选互补性、宿主能力与工作流结构；升级应按整条后继轨迹的续推净收益，在风险、覆盖和按题上限约束下更新边界。
 <ul>
+<li><a href="../../updates/2026-12-12/#typed-decision-models">Typed Decision Models：概率级联式钓鱼检测</a> · 2026-12-12</li>
+<li><a href="../../updates/2026-12-12/#aixdecision-4b">aiXdecision-4B：软工专用决策引擎</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-09/#gwskills-jev">gwskills：低成本Jev技能路由</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-08/#lotis">LoTIS：工具边界修复性评估</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-08/#jasco">JASCO：误差受控在线级联评判</a> · 2026-12-08</li>
@@ -505,8 +509,9 @@
 <li><a href="../../updates/2026-10-29/#jevrec">JevRec：生成式推荐的变长语言编码与决策建模</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>系统级能力评测</strong>：不能只报单题准确率或任务成功率；还应测信息效率、状态一致性、缺失答案、联合分布、证据定位、稳定性及全流程风险。
+<li><strong>系统级能力评测</strong>：不能只报单题准确率或任务成功率；应分开测选择与核验，并覆盖信息效率、状态一致性、缺失答案、证据定位、稳定性及全流程风险。
 <ul>
+<li><a href="../../updates/2026-12-12/#decision-models">Decision Models：选择与验证能力解耦</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-08/#item-75">视觉关系变化下的安全授权评测</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-03/#bac-77">BaC-77：信息效率式博弈评测</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-12-01/#system-one">System One应用安全：全流程漏洞测量</a> · 2026-12-01</li>
@@ -551,7 +556,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-04/jev-digital-twin 2026-12-04/jevlm 2026-12-04/optio-audio-jev 2026-12-04/visual-jev 2026-12-05/babr 2026-12-05/drift-monitor 2026-12-05/i2s 2026-12-05/manina-4b-hd-1-0 2026-12-05/writer-not-reader 2026-12-08/finjev 2026-12-08/item-111 2026-12-08/item-75 2026-12-08/jasco 2026-12-08/jev 2026-12-08/jev-2 2026-12-08/jev-brier 2026-12-08/jev-medical 2026-12-08/lotis 2026-12-08/system-one 2026-12-08/tabjev 2026-12-08/vlx-decide 2026-12-09/adm 2026-12-09/decidergraph 2026-12-09/glancedrive 2026-12-09/gwskills-jev 2026-12-09/nullspan 2026-12-10/knack 2026-12-10/safety-gates 2026-12-11/decisionscore 2026-12-11/jevpts -->
+<!-- experience-seen: 2026-12-05/babr 2026-12-05/drift-monitor 2026-12-05/i2s 2026-12-05/manina-4b-hd-1-0 2026-12-05/writer-not-reader 2026-12-08/finjev 2026-12-08/item-111 2026-12-08/item-75 2026-12-08/jasco 2026-12-08/jev 2026-12-08/jev-2 2026-12-08/jev-brier 2026-12-08/jev-medical 2026-12-08/lotis 2026-12-08/system-one 2026-12-08/tabjev 2026-12-08/vlx-decide 2026-12-09/adm 2026-12-09/decidergraph 2026-12-09/glancedrive 2026-12-09/gwskills-jev 2026-12-09/nullspan 2026-12-10/knack 2026-12-10/safety-gates 2026-12-11/decisionscore 2026-12-11/jevpts 2026-12-12/aixdecision-4b 2026-12-12/decision-models 2026-12-12/decision-sink 2026-12-12/typed-decision-models -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>

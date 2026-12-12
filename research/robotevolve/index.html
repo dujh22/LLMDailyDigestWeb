@@ -16,8 +16,8 @@
   <meta itemprop="description" content="RobotEvolve 研究方向：具身智能自进化——机器人 / 具身 Agent 在仿真与真实环境中通过自主数据采集、自动奖励设计与 sim-to-real 迭代持续提升。
 研究范畴 具身智能自进化（embodied self-evolution）关注机器人与具身 Agent 如何在与物理（或高保真仿真）世界的交互中自主改进：由模型自己提出任务、生成场景与资产、设计奖励函数、采集与筛选轨迹，再回灌到视觉-语言-动作（VLA）基础模型的训练中，形成&#34;任务生成 → 仿真执行 → 数据回灌 → 模型更新 → sim-to-real 验证&#34;的闭环。本方向涵盖：VLA / 通用机器人基础模型、跨本体（cross-embodiment）数据与迁移、LLM 驱动的奖励与课程自动设计（Eureka 类）、生成式仿真与自动场景合成（RoboGen 类）、世界模型驱动的想象训练，以及具身 Agent 的技能库积累与长程规划。社区关注的核心问题包括：真实交互数据昂贵且不可无限扩展时如何让自进化闭环&#34;跑得起&#34;、仿真进化出的能力能否稳定迁移到真实机器人、自动奖励与自评是否会被策略作弊，以及如何度量具身能力的真实泛化而非在固定基准上过拟合。">
   <meta itemprop="datePublished" content="2026-10-18T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-12T10:14:15+08:00">
-  <meta itemprop="wordCount" content="6415">
+  <meta itemprop="dateModified" content="2026-12-12T10:34:04+08:00">
+  <meta itemprop="wordCount" content="6497">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/robotevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="RobotEvolve">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-18T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-12T10:14:15+08:00">
+    <meta property="article:modified_time" content="2026-12-12T10:34:04+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/robotevolve\/"
-    },"genre": "research","wordcount":  6415 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/robotevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-12T10:14:15+08:00","publisher": {
+    },"genre": "research","wordcount":  6497 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/robotevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-12T10:34:04+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -316,6 +316,7 @@
 </li>
 <li><strong>潜在未来建模</strong>：规划用视觉或稠密4D几何，控制对齐动作分块，鲁棒表征用未来结构；视觉词元边界锚定、稀疏更新。测试时更新须快慢分治并覆盖反事实候选与长时域，以控制回报门控。
 <ul>
+<li><a href="../../updates/2026-12-12/#ec-scac">EC-SCAC：执行约束动作块适配</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-08/#what-if-weights">What-If Weights：旋钮式物理故障适配</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-05/#rekap">ReKAP：残差反馈式在线适配</a> · 2026-12-05</li>
 <li><a href="../../updates/2026-12-04/#wamderer">WAMderer：空间锚定世界动作生成</a> · 2026-12-04</li>
@@ -347,6 +348,7 @@
 </li>
 <li><strong>自动仿真审计</strong>：自动生成环境与轨迹不能只扩采样量；应优先扩展空间结构分布，并审计去重、可解性、物理执行与接触时序；资产失败修复应沉淀为物理类型化规则。
 <ul>
+<li><a href="../../updates/2026-12-12/#real2worlds2real">Real2Worlds2Real：自建仿真反哺真机</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-08/#robocodeverse">RoboCodeVerse：仿真验证的关节资产代码化</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-05/#usdcraft-v2">USDCraft v2：物理类型化自改进建模</a> · 2026-12-05</li>
 <li><a href="../../updates/2026-12-04/#lightnav-0-5">LightNav-0.5：程序化世界扩展导航</a> · 2026-12-04</li>
@@ -455,6 +457,7 @@
 </li>
 <li><strong>多维真实评测</strong>：评测应覆盖真机OOD、跨本体、接口故障、反事实与跨日运行，并受控改变初态、指令和时域；对话认可须与物理结果解耦，任务经外部验证并持续入库。
 <ul>
+<li><a href="../../updates/2026-12-12/#the-vase-test">The Vase Test：机器人智能体捷径作弊</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-11/#robot-daily-exam">Robot Daily Exam：跨日自改进机器人评测</a> · 2026-12-11</li>
 <li><a href="../../updates/2026-12-09/#robocommons">RoboCommons：开放演化式机器人评测</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-08/#embrsi-bench">EmbRSI-Bench：预算化具身递归自改进</a> · 2026-12-08</li>
@@ -513,6 +516,7 @@
 </li>
 <li><strong>策略强化协同</strong>：训练不应按时长均匀扩数据；预训练优化质量、多样性与配比，后训练按失败补齐稀缺场景。示范、纠正和自主轨迹可保留异构性，以方向价值和信赖域约束稳定更新。
 <ul>
+<li><a href="../../updates/2026-12-12/#emelia">Emelia：探索精通蒸馏闭环</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-09/#pivot">PIVOT：信赖域部署经验优化</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-08/#spirit-v1-8">Spirit v1.8：数据增效改写具身缩放</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-08/#aopsi">AOPSI：辅助式在策略自我改进</a> · 2026-12-08</li>
@@ -528,7 +532,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-05/arise 2026-12-05/evipilot 2026-12-05/handoffselect 2026-12-05/item-40 2026-12-05/l2d 2026-12-05/loei 2026-12-05/navbrain-vln 2026-12-05/pass-critic 2026-12-05/pat-vla 2026-12-05/ponix 2026-12-05/rekap 2026-12-05/rrl-ac 2026-12-05/usdcraft-v2 2026-12-08/aopsi 2026-12-08/embrsi-bench 2026-12-08/mxi-physicl 2026-12-08/robocodeverse 2026-12-08/snowball 2026-12-08/social-harness 2026-12-08/spirit-v1-8 2026-12-08/steeringrsi 2026-12-08/teamflowrl 2026-12-08/what-if-weights 2026-12-09/game2bot 2026-12-09/kinex 2026-12-09/patch-don-t-retrain 2026-12-09/pivot 2026-12-09/raem 2026-12-09/reembody 2026-12-09/robocommons 2026-12-09/s-mem 2026-12-10/adarsi 2026-12-10/dexwam 2026-12-10/edit 2026-12-10/herm-vla 2026-12-10/hy-embodied-apexio-1-0 2026-12-10/robomemo 2026-12-11/kairos-3-2 2026-12-11/phycoder 2026-12-11/robot-daily-exam 2026-12-11/roma 2026-12-12/midivla 2026-12-12/pyrua-coder-1-0 -->
+<!-- experience-seen: 2026-12-05/arise 2026-12-05/evipilot 2026-12-05/handoffselect 2026-12-05/item-40 2026-12-05/l2d 2026-12-05/loei 2026-12-05/navbrain-vln 2026-12-05/pass-critic 2026-12-05/pat-vla 2026-12-05/ponix 2026-12-05/rekap 2026-12-05/rrl-ac 2026-12-05/usdcraft-v2 2026-12-08/aopsi 2026-12-08/embrsi-bench 2026-12-08/mxi-physicl 2026-12-08/robocodeverse 2026-12-08/snowball 2026-12-08/social-harness 2026-12-08/spirit-v1-8 2026-12-08/steeringrsi 2026-12-08/teamflowrl 2026-12-08/what-if-weights 2026-12-09/game2bot 2026-12-09/kinex 2026-12-09/patch-don-t-retrain 2026-12-09/pivot 2026-12-09/raem 2026-12-09/reembody 2026-12-09/robocommons 2026-12-09/s-mem 2026-12-10/adarsi 2026-12-10/dexwam 2026-12-10/edit 2026-12-10/herm-vla 2026-12-10/hy-embodied-apexio-1-0 2026-12-10/robomemo 2026-12-11/kairos-3-2 2026-12-11/phycoder 2026-12-11/robot-daily-exam 2026-12-11/roma 2026-12-12/ec-scac 2026-12-12/emelia 2026-12-12/midivla 2026-12-12/pyrua-coder-1-0 2026-12-12/real2worlds2real 2026-12-12/the-vase-test -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
