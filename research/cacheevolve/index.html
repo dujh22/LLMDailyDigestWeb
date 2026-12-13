@@ -13,8 +13,8 @@
   <meta itemprop="name" content="CacheEvolve">
   <meta itemprop="description" content="CacheEvolve 研究方向：缓存自进化——让推理记忆从&#34;随长度线性膨胀&#34;转向&#34;固定预算下自适应取舍&#34;，并自动学习记住什么、压缩什么、丢弃什么。">
   <meta itemprop="datePublished" content="2026-10-21T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-12T10:32:53+08:00">
-  <meta itemprop="wordCount" content="6779">
+  <meta itemprop="dateModified" content="2026-12-13T11:58:36+08:00">
+  <meta itemprop="wordCount" content="6793">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/cacheevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="CacheEvolve">
@@ -23,7 +23,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-21T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-12T10:32:53+08:00">
+    <meta property="article:modified_time" content="2026-12-13T11:58:36+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -42,8 +42,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/cacheevolve\/"
-    },"genre": "research","wordcount":  6779 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/cacheevolve\/","datePublished": "2026-10-21T00:00:00+08:00","dateModified": "2026-12-12T10:32:53+08:00","publisher": {
+    },"genre": "research","wordcount":  6793 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/cacheevolve\/","datePublished": "2026-10-21T00:00:00+08:00","dateModified": "2026-12-13T11:58:36+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -508,8 +508,9 @@
 <li><a href="../../updates/2026-11-02/#falcon">Falcon快速权重注意力实现持续学习</a> · 2026-11-02</li>
 </ul>
 </li>
-<li><strong>递归深度共享缓存</strong>：深度递归可跨层、跨轮共享潜变量或同组KV，但冻结原始KV会限制多步状态通信。训练匹配共享拓扑并随机深度，调度贴合轮转；按任务权衡预上下文化与逐轮刷新。
+<li><strong>递归深度共享缓存</strong>：深度递归可共享潜变量或同组KV，但冻结KV会阻碍多步通信；训练匹配共享拓扑并随机深度。长提示预填充可早退，后段仅留末端滑窗以降首词延迟。
 <ul>
+<li><a href="../../updates/2026-12-13/#loopexit">LoopExit：预填充早退与缓存共享</a> · 2026-12-13</li>
 <li><a href="../../updates/2026-12-09/#lt-flt-kv">LT/FLT：跨循环更新揭示冻结KV瓶颈</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-08/#gala-kv">GALA：跨循环共享式KV压缩</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-03/#dla-kv">DLA：跨循环KV分解压缩</a> · 2026-12-03</li>
@@ -521,7 +522,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-05/ark 2026-12-05/autocache 2026-12-05/minimax-m4 2026-12-05/murl 2026-12-05/pickpack 2026-12-05/unwrite 2026-12-08/calkv 2026-12-08/crossreplay 2026-12-08/edgerock-4b 2026-12-08/effimem 2026-12-08/gala-kv 2026-12-08/memento 2026-12-08/mflashkv-ssd-kv 2026-12-08/msa2 2026-12-08/ovggt 2026-12-08/quill 2026-12-08/refmem-kv 2026-12-08/statetier 2026-12-09/corrected-fisher 2026-12-09/exact-diff 2026-12-09/flashmem-kv 2026-12-09/item-123 2026-12-09/item-27 2026-12-09/lt-flt-kv 2026-12-09/rider 2026-12-09/scale 2026-12-09/sda 2026-12-10/authoritykv 2026-12-10/carta 2026-12-10/hidraft-kv 2026-12-10/kvbytepack 2026-12-10/proofkv-kv 2026-12-11/causalvit 2026-12-11/healing-kv 2026-12-12/aptmem 2026-12-12/bitonic-fp8-nvfp4 2026-12-12/core-app 2026-12-12/kvcc-kv 2026-12-12/refill 2026-12-12/revision-ready-memory 2026-12-12/sgf 2026-12-12/trans-kv 2026-12-12/tree-msa -->
+<!-- experience-seen: 2026-12-08/calkv 2026-12-08/crossreplay 2026-12-08/edgerock-4b 2026-12-08/effimem 2026-12-08/gala-kv 2026-12-08/memento 2026-12-08/mflashkv-ssd-kv 2026-12-08/msa2 2026-12-08/ovggt 2026-12-08/quill 2026-12-08/refmem-kv 2026-12-08/statetier 2026-12-09/corrected-fisher 2026-12-09/exact-diff 2026-12-09/flashmem-kv 2026-12-09/item-123 2026-12-09/item-27 2026-12-09/lt-flt-kv 2026-12-09/rider 2026-12-09/scale 2026-12-09/sda 2026-12-10/authoritykv 2026-12-10/carta 2026-12-10/hidraft-kv 2026-12-10/kvbytepack 2026-12-10/proofkv-kv 2026-12-11/causalvit 2026-12-11/healing-kv 2026-12-12/aptmem 2026-12-12/bitonic-fp8-nvfp4 2026-12-12/core-app 2026-12-12/kvcc-kv 2026-12-12/refill 2026-12-12/revision-ready-memory 2026-12-12/sgf 2026-12-12/trans-kv 2026-12-12/tree-msa 2026-12-13/loopexit -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
