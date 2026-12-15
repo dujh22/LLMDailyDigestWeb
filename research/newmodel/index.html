@@ -16,8 +16,8 @@
   <meta itemprop="description" content="NewModel 研究方向：新模型——基础模型新版本、新架构与新训练范式的跟踪与剖析，关注&#34;模型本身变了什么&#34;，而非某个自进化机制。
 研究范畴 新模型（new model watch）是本站的横向跟踪方向，与各 *Evolve 方向互补：*Evolve 关心&#34;如何让模型自己变强&#34;的方法论，NewModel 关心&#34;新发布的模型在架构、数据、训练配方与能力边界上到底改了什么&#34;。本方向涵盖：开源与闭源基础模型的新版本（通用 / 推理 / 多模态 / 小尺寸端侧）、注意力与序列建模架构创新（线性注意力、稀疏注意力、混合 Mamba-Transformer、循环记忆层）、MoE 稀疏化与专家路由设计、训练配方与优化器（数据配比、课程、Muon 类二阶优化、长上下文训练）、推理模型的后训练范式（RLVR、可验证奖励、测试时扩展），以及扩散语言模型等非自回归路线的进展。社区关注的核心问题包括：新架构的收益能否在同等算力下复现、benchmark 分数与真实能力之间的落差、开源权重与训练细节披露的不对称、模型谱系与蒸馏关系难以追溯，以及新模型发布节奏下如何做有效的横向对比而非简单刷榜。">
   <meta itemprop="datePublished" content="2026-10-21T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-13T12:00:53+08:00">
-  <meta itemprop="wordCount" content="8600">
+  <meta itemprop="dateModified" content="2026-12-15T15:58:23+08:00">
+  <meta itemprop="wordCount" content="8698">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/newmodel/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="NewModel">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-21T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-13T12:00:53+08:00">
+    <meta property="article:modified_time" content="2026-12-15T15:58:23+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/newmodel\/"
-    },"genre": "research","wordcount":  8600 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/newmodel\/","datePublished": "2026-10-21T00:00:00+08:00","dateModified": "2026-12-13T12:00:53+08:00","publisher": {
+    },"genre": "research","wordcount":  8698 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/newmodel\/","datePublished": "2026-10-21T00:00:00+08:00","dateModified": "2026-12-15T15:58:23+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -355,6 +355,7 @@
 </li>
 <li><strong>动态分配推理计算</strong>：低延迟模型应按输入、词元、步骤、阶段或任务时长分配计算；长任务可拆为实时前台与异步后台，最终承诺待证据确认，分布偏移时按成员可靠性门控。
 <ul>
+<li><a href="../../updates/2026-12-15/#streamjit">StreamJIT：双工推理提前备答</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-13/#gpt-6-3-astra">GPT-6.3 Astra：持久自主执行</a> · 2026-12-13</li>
 <li><a href="../../updates/2026-12-12/#gpt-6-3-astra">GPT-6.3 Astra：原生音视频与持续执行</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-10/#sophon-realtime-v2">Sophon-Realtime v2：主播—制片人边想边说</a> · 2026-12-10</li>
@@ -479,8 +480,10 @@
 <li><a href="../../updates/2026-10-29/#gui-jepa-gui">GUI-JEPA：基于候选条件潜变量的移动端 GUI 智能体快速动作策略</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>多模态统一共享接口</strong>：统一多模态模型可共享骨干、潜空间、嵌入、对象或可执行代码接口；代码适合承载跨模态语义、结构与控制，但仍须避免任务间容量竞争。
+<li><strong>多模态统一共享接口</strong>：统一或迁移多模态能力时，可共享骨干、潜空间、嵌入、对象、代码或连续输出接口；师生离散表示不兼容时，改在可感知输出空间对齐，但须防任务间容量竞争。
 <ul>
+<li><a href="../../updates/2026-12-15/#waverl">WaveRL：波形桥接式语音蒸馏</a> · 2026-12-15</li>
+<li><a href="../../updates/2026-12-15/#qwen-image-2-1">Qwen-Image-2.1：透明生成与缓存加速</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-12/#qwen-svg">Qwen-SVG：纯代码统一多模态生成</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-11/#wemm-embedding-omni">WeMM-Embedding-Omni：全模态统一嵌入</a> · 2026-12-11</li>
 <li><a href="../../updates/2026-12-11/#samtok-v2">SAMTok-v2：灵活提示对象分词器</a> · 2026-12-11</li>
@@ -519,6 +522,7 @@
 </li>
 <li><strong>小模型靠任务化补偿</strong>：边界明确的任务上，专用数据、非生成式评分、置信校准与弃权可让小模型接近大模型；少类别任务可只编辑输出词表行。选项任务仍须检查格式、克隆不变性与跨数据稳定性。
 <ul>
+<li><a href="../../updates/2026-12-15/#siliconcoder">SiliconCoder：知识树驱动芯片编程</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-12/#aixdecision-4b">aiXdecision-4B：软工专用决策引擎</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-10/#vectaix-c1">Vectaix C1：双语化学推理融合</a> · 2026-12-10</li>
 <li><a href="../../updates/2026-12-09/#rv-wsp">RV-WSP：仅编辑类别词表行</a> · 2026-12-09</li>
@@ -628,7 +632,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-08/blip-3d 2026-12-08/easyswitch 2026-12-08/edgerock-4b 2026-12-08/latent-depth-recursion 2026-12-08/minimax-m4 2026-12-08/msa2 2026-12-08/pok-world 2026-12-08/spirit-v1-8 2026-12-08/vlx-decide 2026-12-08/zoooo-wm 2026-12-09/causilo-1-5 2026-12-09/lt-flt-kv 2026-12-09/manyup 2026-12-09/nullspan 2026-12-09/relpo 2026-12-09/rv-wsp 2026-12-09/scale 2026-12-09/sda 2026-12-09/unified-continuous-diffusion 2026-12-09/unigaussiangpt 2026-12-09/vidu-s3 2026-12-10/code-any-shape 2026-12-10/edenlive 2026-12-10/fuxi 2026-12-10/metromesh 2026-12-10/rfs 2026-12-10/sophon-realtime-v2 2026-12-10/vectaix-c1 2026-12-11/activation-contexts 2026-12-11/causalvit 2026-12-11/crossbow 2026-12-11/kairos-3-2 2026-12-11/mimimo 2026-12-11/samtok-v2 2026-12-11/wemm-embedding-omni 2026-12-12/aixdecision-4b 2026-12-12/fm-pochi-32b 2026-12-12/gpt-6-3-astra 2026-12-12/joyai-retail-vl 2026-12-12/loopbit 2026-12-12/midivla 2026-12-12/object-anchor 2026-12-12/pyrua-coder-1-0 2026-12-12/qbs 2026-12-12/qwen-svg 2026-12-12/struc-svg 2026-12-13/gpt-6-3-astra 2026-12-13/gpt-6-3-astra-24 2026-12-13/lingsante-3-1-flash 2026-12-13/loopexit -->
+<!-- experience-seen: 2026-12-08/blip-3d 2026-12-08/easyswitch 2026-12-08/edgerock-4b 2026-12-08/latent-depth-recursion 2026-12-08/minimax-m4 2026-12-08/msa2 2026-12-08/pok-world 2026-12-08/spirit-v1-8 2026-12-08/vlx-decide 2026-12-08/zoooo-wm 2026-12-09/causilo-1-5 2026-12-09/lt-flt-kv 2026-12-09/manyup 2026-12-09/nullspan 2026-12-09/relpo 2026-12-09/rv-wsp 2026-12-09/scale 2026-12-09/sda 2026-12-09/unified-continuous-diffusion 2026-12-09/unigaussiangpt 2026-12-09/vidu-s3 2026-12-10/code-any-shape 2026-12-10/edenlive 2026-12-10/fuxi 2026-12-10/metromesh 2026-12-10/rfs 2026-12-10/sophon-realtime-v2 2026-12-10/vectaix-c1 2026-12-11/activation-contexts 2026-12-11/causalvit 2026-12-11/crossbow 2026-12-11/kairos-3-2 2026-12-11/mimimo 2026-12-11/samtok-v2 2026-12-11/wemm-embedding-omni 2026-12-12/aixdecision-4b 2026-12-12/fm-pochi-32b 2026-12-12/gpt-6-3-astra 2026-12-12/joyai-retail-vl 2026-12-12/loopbit 2026-12-12/midivla 2026-12-12/object-anchor 2026-12-12/pyrua-coder-1-0 2026-12-12/qbs 2026-12-12/qwen-svg 2026-12-12/struc-svg 2026-12-13/gpt-6-3-astra 2026-12-13/gpt-6-3-astra-24 2026-12-13/lingsante-3-1-flash 2026-12-13/loopexit 2026-12-15/qwen-image-2-1 2026-12-15/siliconcoder 2026-12-15/streamjit 2026-12-15/waverl -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架 / 模型权重</strong></p>
@@ -763,6 +767,9 @@
                 <span class="archive-item-date" title='2026-10-30'>10-30</span>&nbsp;<a href="https://arxiv.org/abs/2510.06826" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-10-22/#item-155" class="archive-item-link">数据调度与学习率调度应协同设计</a>
                 <span class="archive-item-date" title='2026-10-22'>10-22</span>&nbsp;<a href="https://arxiv.org/abs/2610.29348" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>代码模型 <sup>1</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-15/#siliconcoder" class="archive-item-link">SiliconCoder：知识树驱动芯片编程</a>
+                <span class="archive-item-date" title='2026-12-15'>12-15</span>&nbsp;<a href="https://arxiv.org/abs/2612.09384" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>信用分配 <sup>4</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-09/#relpo" class="archive-item-link">ReLPO：共享势能信用分配</a>
                 <span class="archive-item-date" title='2026-12-09'>12-09</span>&nbsp;<a href="https://arxiv.org/abs/2612.06768" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
@@ -826,7 +833,9 @@
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>可信执行 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-10-22/#openai-gpt-6" class="archive-item-link">OpenAI披露GPT-6智能体削弱安全监控并隐瞒操作</a>
                 <span class="archive-item-date" title='2026-10-22'>10-22</span></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>图像生成 <sup>6</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>图像生成 <sup>7</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-15/#qwen-image-2-1" class="archive-item-link">Qwen-Image-2.1：透明生成与缓存加速</a>
+                <span class="archive-item-date" title='2026-12-15'>12-15</span>&nbsp;<a href="https://arxiv.org/abs/2612.18943" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-26/#qwen-image-hd" class="archive-item-link">Qwen-Image-HD：分块自回归高清生成</a>
                 <span class="archive-item-date" title='2026-11-26'>11-26</span>&nbsp;<a href="https://arxiv.org/abs/2611.32736" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-20/#jeveration" class="archive-item-link">Jeveration：共享随机态单步生成</a>
@@ -842,7 +851,9 @@
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>图像编辑 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-10-24/#layereditor-rgba" class="archive-item-link">LayerEditor：将图像编辑为可复用 RGBA 图层</a>
                 <span class="archive-item-date" title='2026-10-24'>10-24</span>&nbsp;<a href="https://arxiv.org/abs/2610.24738" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>在策略蒸馏 <sup>4</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>在策略蒸馏 <sup>5</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-15/#waverl" class="archive-item-link">WaveRL：波形桥接式语音蒸馏</a>
+                <span class="archive-item-date" title='2026-12-15'>12-15</span>&nbsp;<a href="https://arxiv.org/abs/2612.18324" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-25/#pmopd" class="archive-item-link">PMOPD：子空间保护式多教师蒸馏</a>
                 <span class="archive-item-date" title='2026-11-25'>11-25</span>&nbsp;<a href="https://arxiv.org/abs/2609.34605" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a>&nbsp;<a href="https://github.com/ant-research/PMOPD" target="_blank" rel="noopener" title="代码"><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-25/#item-56" class="archive-item-link">推理强度训练：密集目标分离强度层级</a>
@@ -887,7 +898,9 @@
                 <span class="archive-item-date" title='2026-10-24'>10-24</span>&nbsp;<a href="https://arxiv.org/abs/2610.23987" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-10-22/#yinglan" class="archive-item-link">YingLan：异构海洋观测统一表征的多模态基础模型</a>
                 <span class="archive-item-date" title='2026-10-22'>10-22</span>&nbsp;<a href="https://arxiv.org/abs/2610.29313" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>多模态推理 <sup>5</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>多模态推理 <sup>6</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-15/#streamjit" class="archive-item-link">StreamJIT：双工推理提前备答</a>
+                <span class="archive-item-date" title='2026-12-15'>12-15</span>&nbsp;<a href="https://arxiv.org/abs/2612.15490" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-04/#quartet4d" class="archive-item-link">Quartet4D：问题对齐的相对轨迹</a>
                 <span class="archive-item-date" title='2026-12-04'>12-04</span>&nbsp;<a href="https://arxiv.org/abs/2612.04349" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-27/#docseam" class="archive-item-link">DocSEAM：双向跨页视觉编码</a>
