@@ -16,8 +16,8 @@
   <meta itemprop="description" content="CodeEvolve 研究方向：代码自进化——以代码为载体的自进化：进化式程序搜索与算法发现、自改进编码 Agent、以及软件工程 Agent 的自训练闭环。
 研究范畴 代码自进化（code self-evolution）把&#34;代码&#34;同时视为自进化的对象与手段：一方面，LLM 驱动的进化式程序搜索（FunSearch、AlphaEvolve、ShinkaEvolve、OpenEvolve、CodeEvolve）在可自动验证的问题上发现新算法与更优实现；另一方面，编码 Agent 可以修改自身的脚手架与工具（Self-Improving Coding Agent、Darwin Gödel Machine、Live-SWE-agent），形成&#34;写代码的 Agent 改进写代码的 Agent&#34;的递归闭环；再一方面，软件工程 Agent 的训练数据与环境本身也在自动生成与规模化（SWE-smith、SWE-Gym、R2E-Gym、SWE-RL 从开源演化历史学习）。本方向涵盖：自调试与自修复、流程工程（AlphaCodium）、进化式代码优化与算法发现、自改进编码 Agent 的档案与择优策略、可验证奖励下的代码 RL、以及软件工程环境的程序化合成。代码天然具备可执行、可测试、可度量的特点，是自进化闭环最易闭合也最易被作弊的领域，社区关注的核心问题包括：测试用例被&#34;针对性通过&#34;而非真正正确、进化出的代码可读性与可维护性、自修改 Agent 的安全边界，以及从竞赛题到真实仓库级任务的泛化。">
   <meta itemprop="datePublished" content="2026-10-18T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-12T10:42:25+08:00">
-  <meta itemprop="wordCount" content="7581">
+  <meta itemprop="dateModified" content="2026-12-15T16:08:36+08:00">
+  <meta itemprop="wordCount" content="7767">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/codeevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="CodeEvolve">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-18T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-12T10:42:25+08:00">
+    <meta property="article:modified_time" content="2026-12-15T16:08:36+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/codeevolve\/"
-    },"genre": "research","wordcount":  7581 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/codeevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-12T10:42:25+08:00","publisher": {
+    },"genre": "research","wordcount":  7767 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/codeevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-15T16:08:36+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -277,6 +277,7 @@
 <ol>
 <li><strong>可执行验证优先</strong>：自进化优先用于可自动执行验证且模型具备工具能力的任务；分布漂移时按验证结果级联微调与脚手架。验证器须权限分离、只门控任务义务，代码在无密钥隔离环境运行。
 <ul>
+<li><a href="../../updates/2026-12-15/#agentic-ai">Agentic AI：验证闭环量子电路优化</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-12/#stackevolve">StackEvolve：验证优先的全栈优化</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-11/#acemd-engine">acemd-engine：物理验证驱动代码演化</a> · 2026-12-11</li>
 <li><a href="../../updates/2026-12-05/#veripower">VeriPower：设计验证螺旋协同</a> · 2026-12-05</li>
@@ -332,8 +333,10 @@
 <li><a href="../../updates/2026-11-03/#item-39">不可能代码，评分几乎不变：代码评判模型复现实验</a> · 2026-11-03</li>
 </ul>
 </li>
-<li><strong>目标硬件闭环</strong>：系统性能搜索须闭环到目标硬件实测；跨后端迁移与评测不能只报相对加速比，还须联合硬件能力、生产语义契约、跨形状覆盖与成本。
+<li><strong>目标硬件闭环</strong>：系统性能搜索须闭环到目标硬件实测，并按测量方差分配复测；功能正确后报告跨形状性能门槛覆盖率，不能只报相对加速比，且须联合硬件能力、生产语义契约与成本。
 <ul>
+<li><a href="../../updates/2026-12-15/#marlin">Marlin：变异成本感知采样</a> · 2026-12-15</li>
+<li><a href="../../updates/2026-12-15/#dragstrip-gpu">Dragstrip：GPU代码加速评测</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-12/#stackevolve">StackEvolve：验证优先的全栈优化</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-11/#auto-kforge">Auto-KForge：内核能力正确覆盖评测</a> · 2026-12-11</li>
 <li><a href="../../updates/2026-12-10/#revolta">Revolta：跨指令集内核验证</a> · 2026-12-10</li>
@@ -429,6 +432,7 @@
 </li>
 <li><strong>执行轨迹自训练</strong>：执行反馈应沉淀为可复用决策单元：从高价值检查点分支，以多实现估计中间想法质量，并保留可执行局部成果与历史最佳解。失败程序可投影为已验证见证。
 <ul>
+<li><a href="../../updates/2026-12-15/#rescue">RESCUE：执行认证式事后重标</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-12/#flip-graphs">Flip Graphs：决策变换器引导降秩</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-08/#sks">SKS：预算感知备份搜索</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-08/#looplab">LoopLab：执行反馈驱动代码自适应</a> · 2026-12-08</li>
@@ -459,6 +463,7 @@
 </li>
 <li><strong>真实长程环境</strong>：评测与自训练环境应覆盖状态化、多步骤、资源受限且上下文不完整的端到端任务；用真实记录或结构指标分级构建，并随当前策略校准难度，在未见实例检验迁移。
 <ul>
+<li><a href="../../updates/2026-12-15/#claude-code-eval-builder-bug">Claude Code /eval-builder：历史Bug驱动审查评测</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-11/#openfrognano">OpenFrogNano：循环强化学习训练编码智能体</a> · 2026-12-11</li>
 <li><a href="../../updates/2026-12-04/#reproboundary">ReproBoundary：科研复现边界评测</a> · 2026-12-04</li>
 <li><a href="../../updates/2026-12-04/#programgen">ProgramGen：双向编程环境构造</a> · 2026-12-04</li>
@@ -498,6 +503,7 @@
 </li>
 <li><strong>机制引导搜索</strong>：先把机制假设和设计意图编码为可编辑中间表示；高度耦合参数问题优先搜索求解算法，并用低层数值反馈或结构化反例约束，比直接改代码或猜参数更稳。
 <ul>
+<li><a href="../../updates/2026-12-15/#qimeng-kernelagent">QiMeng-KernelAgent：反馈动作闭环优化</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-12/#physcoder">PhysCoder：智能体发现重建算法</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-10/#graph-grounded-llm-agent">Graph-grounded LLM Agent：图谱锚定测试台自进化</a> · 2026-12-10</li>
 <li><a href="../../updates/2026-12-09/#cf-ahd">CF-AHD：反事实反馈式启发式进化</a> · 2026-12-09</li>
@@ -523,6 +529,7 @@
 </li>
 <li><strong>端到端收益核算</strong>：比较模型、搜索策略或技能自改写时，应固定其余脚手架，纳入强基线、无技能基线并消除参数偏差；统一有效计算口径，报告逐题重合、方差与边际收益。
 <ul>
+<li><a href="../../updates/2026-12-15/#premortem">PreMortem：代码变更收益预判</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-08/#oisa">OISA：动态核集参数优化</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-08/#item-24">程序搜索：强模型胜过复杂搜索</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-08/#item-107">编码智能体技能优化：简单重写胜过智能体搜索</a> · 2026-12-08</li>
@@ -539,8 +546,9 @@
 <li><a href="../../updates/2026-11-12/#pdb-bash-pass-x-k">Pdb 还是 Bash：用 Pass_X@k 比较智能体调试接口</a> · 2026-11-12</li>
 </ul>
 </li>
-<li><strong>证明携带代码</strong>：机器证书只保证相对公理与形式语法的正确，不能替代预期数学语义；大型形式化重构须锁定可执行语义契约、标明覆盖，并将证明分块做可追踪人工审计。
+<li><strong>证明携带代码</strong>：机器证书只保证相对公理与形式语法正确，不能替代预期数学语义；开放生成可限制在已证变换通道的组合内，大型重构仍须锁定语义契约、标明覆盖并分块审计。
 <ul>
+<li><a href="../../updates/2026-12-15/#kcert-gpu">KCert：验证式GPU内核优化</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-08/#riemann-proof-atlas">Riemann Proof Atlas：分布式形式证明审计</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-02/#opal">OPAL：指标驱动的库级证明优化</a> · 2026-12-02</li>
 <li><a href="../../updates/2026-12-01/#par-for-the-proof">Par for the Proof：精确反馈驱动证明压缩</a> · 2026-12-01</li>
@@ -566,7 +574,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-05/agent-memory-scaling-laws 2026-12-05/agentic-geometric-perception 2026-12-05/ascendinfrabench 2026-12-05/generative-cryptography 2026-12-05/item-99 2026-12-05/self-applying-improvers 2026-12-05/sfpg 2026-12-05/stagegate-rsi 2026-12-05/tmin 2026-12-05/veripower 2026-12-08/3agamefactory-vfx 2026-12-08/adage 2026-12-08/ascendllm 2026-12-08/beyond-brute-force-automl 2026-12-08/cuda 2026-12-08/decompile-to-learn 2026-12-08/evorepair 2026-12-08/evosva 2026-12-08/item-107 2026-12-08/item-24 2026-12-08/lab-games 2026-12-08/looplab 2026-12-08/oisa 2026-12-08/popevo 2026-12-08/riemann-proof-atlas 2026-12-08/s-code 2026-12-08/short-branching 2026-12-08/sks 2026-12-09/ai-math-ai 2026-12-09/bayesianagent 2026-12-09/cf-ahd 2026-12-09/item-119 2026-12-09/patch-don-t-retrain 2026-12-09/search-pathology-diagnosis 2026-12-10/graph-grounded-llm-agent 2026-12-10/revolta 2026-12-11/acemd-engine 2026-12-11/auto-kforge 2026-12-11/coding2anything 2026-12-11/item-32 2026-12-11/mars 2026-12-11/openfrognano 2026-12-11/spec2repo 2026-12-12/auto-evolved-kits 2026-12-12/bcos 2026-12-12/errorbook-rsi 2026-12-12/flip-graphs 2026-12-12/item-19 2026-12-12/labevolve 2026-12-12/physcoder 2026-12-12/rubric-reward 2026-12-12/stackevolve -->
+<!-- experience-seen: 2026-12-08/3agamefactory-vfx 2026-12-08/adage 2026-12-08/ascendllm 2026-12-08/beyond-brute-force-automl 2026-12-08/cuda 2026-12-08/decompile-to-learn 2026-12-08/evorepair 2026-12-08/evosva 2026-12-08/item-107 2026-12-08/item-24 2026-12-08/lab-games 2026-12-08/looplab 2026-12-08/oisa 2026-12-08/popevo 2026-12-08/riemann-proof-atlas 2026-12-08/s-code 2026-12-08/short-branching 2026-12-08/sks 2026-12-09/ai-math-ai 2026-12-09/bayesianagent 2026-12-09/cf-ahd 2026-12-09/item-119 2026-12-09/patch-don-t-retrain 2026-12-09/search-pathology-diagnosis 2026-12-10/graph-grounded-llm-agent 2026-12-10/revolta 2026-12-11/acemd-engine 2026-12-11/auto-kforge 2026-12-11/coding2anything 2026-12-11/item-32 2026-12-11/mars 2026-12-11/openfrognano 2026-12-11/spec2repo 2026-12-12/auto-evolved-kits 2026-12-12/bcos 2026-12-12/errorbook-rsi 2026-12-12/flip-graphs 2026-12-12/item-19 2026-12-12/labevolve 2026-12-12/physcoder 2026-12-12/rubric-reward 2026-12-12/stackevolve 2026-12-15/agentic-ai 2026-12-15/claude-code-eval-builder-bug 2026-12-15/deepseek-v4-1-flash-1214 2026-12-15/dragstrip-gpu 2026-12-15/kcert-gpu 2026-12-15/marlin 2026-12-15/premortem 2026-12-15/qimeng-kernelagent 2026-12-15/rescue 2026-12-15/sakana-code-fugu-max-v2 -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>

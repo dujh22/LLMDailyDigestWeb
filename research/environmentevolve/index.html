@@ -16,8 +16,8 @@
   <meta itemprop="description" content="EnvironmentEvolve 研究方向：环境自进化——智能体训练环境的自动合成、难度进化与智能体—环境协同演化。
 研究范畴 环境自进化（environment self-evolution / environment engineering）把训练环境本身当作可进化对象：环境 E 由任务生成器、执行载体和验证器组成，是一台可扩展的经验数据生产机器（d = (E, q, τ, v)）。本方向涵盖：训练环境与任务的自动合成（API 池 / 工具图 / 代码化环境）、环境逐组件自纠错、同一策略兼任环境生成器与求解器的协同进化（EvoEnv 类）、存量 benchmark 的插件化改装复用，以及 Environment-as-a-Service 等基础设施形态。社区关注的核心问题包括：环境必须同时满足可执行与可验证这一质量底线、任务难度如何持续对准模型能力边界（自动课程）、环境规模是否存在 scaling law，以及智能体进化与环境进化如何形成稳定的共同进化闭环。">
   <meta itemprop="datePublished" content="2026-09-24T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-13T11:58:36+08:00">
-  <meta itemprop="wordCount" content="5416">
+  <meta itemprop="dateModified" content="2026-12-15T16:08:36+08:00">
+  <meta itemprop="wordCount" content="5472">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/environmentevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="EnvironmentEvolve">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-09-24T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-13T11:58:36+08:00">
+    <meta property="article:modified_time" content="2026-12-15T16:08:36+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/environmentevolve\/"
-    },"genre": "research","wordcount":  5416 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/environmentevolve\/","datePublished": "2026-09-24T00:00:00+08:00","dateModified": "2026-12-13T11:58:36+08:00","publisher": {
+    },"genre": "research","wordcount":  5472 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/environmentevolve\/","datePublished": "2026-09-24T00:00:00+08:00","dateModified": "2026-12-15T16:08:36+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -326,6 +326,7 @@
 </li>
 <li><strong>闭环环境修复</strong>：环境上线前应用探测执行、质量锚点和对抗审计排查缺陷；按错误的反事实影响排序修复，并将修复沉淀为可复用规则，训练中异步修补验证器。
 <ul>
+<li><a href="../../updates/2026-12-15/#rsi-audit">RSI-Audit：可执行反例式环境审计</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-12/#physcoder">PhysCoder：智能体发现重建算法</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-09/#item-108">数字孪生验证驱动自进化</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-08/#robocodeverse">RoboCodeVerse：仿真验证的关节资产代码化</a> · 2026-12-08</li>
@@ -360,8 +361,9 @@
 <li><a href="../../updates/2026-10-29/#the-trinity">The Trinity：能力驱动的多模态智能体递归自我改进</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>学习信号驱动课程</strong>：课程应按底层技能覆盖、失败率和优势变化动态选题；将经可解性与失败性验证的反例改造成能力边界练习，并以反例搜索饱和作为停止信号，收益停滞时刷新题池。
+<li><strong>学习信号驱动课程</strong>：课程应按底层技能覆盖、失败率和优势变化动态选题或在线改写难度；将可解但失败的反例改造成能力边界练习，收益停滞时刷新题池。
 <ul>
+<li><a href="../../updates/2026-12-15/#artrl">ArtRL：在线自适应任务重写</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-08/#zgcm-1-5-27b">ZGCM-1.5-27B：环境任务递归后训练</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-08/#rte">RTE：学习者引导的递归任务构造</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-08/#prompt-prove-patch">Prompt, Prove, Patch：反例驱动策略合成</a> · 2026-12-08</li>
@@ -378,8 +380,9 @@
 <li><a href="../../updates/2026-10-30/#item-41">四足机器人无监督环境设计与课程学习基准</a> · 2026-10-30</li>
 </ul>
 </li>
-<li><strong>内在结构度量难度</strong>：长程任务难度宜用必要工作量、实现范围、结构耦合和最短顺序交互深度等内在指标度量；这些即时代理可减少昂贵求解反馈。
+<li><strong>内在难度与过程</strong>：长程任务应用必要工作量、结构耦合和最短交互深度等内在指标度量；代码审计还须控制缺陷结构并分析探索穷尽性，避免只看终态结果。
 <ul>
+<li><a href="../../updates/2026-12-15/#cyberplayground">CyberPlayground：可控仓库漏洞评测</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-08/#dayafter">DayAfter：组合式网络靶场合成</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-11-27/#repofactory">RepoFactory：低成本代理指标驱动环境进化</a> · 2026-11-27</li>
 <li><a href="../../updates/2026-11-20/#buggymle">BuggyMLE：可控注错扩展工程难度</a> · 2026-11-20</li>
@@ -474,7 +477,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-08/badcoevo 2026-12-08/case 2026-12-08/dayafter 2026-12-08/nacra 2026-12-08/prompt-prove-patch 2026-12-08/robocodeverse 2026-12-08/rte 2026-12-08/zgcm-1-5-27b 2026-12-09/item-108 2026-12-09/migar 2026-12-09/officerl 2026-12-09/seoul-drive-model 2026-12-11/roma 2026-12-12/crestal 2026-12-12/physcoder 2026-12-12/real2worlds2real 2026-12-13/agentopt 2026-12-13/driveverse -->
+<!-- experience-seen: 2026-12-08/badcoevo 2026-12-08/case 2026-12-08/dayafter 2026-12-08/nacra 2026-12-08/prompt-prove-patch 2026-12-08/robocodeverse 2026-12-08/rte 2026-12-08/zgcm-1-5-27b 2026-12-09/item-108 2026-12-09/migar 2026-12-09/officerl 2026-12-09/seoul-drive-model 2026-12-11/roma 2026-12-12/crestal 2026-12-12/physcoder 2026-12-12/real2worlds2real 2026-12-13/agentopt 2026-12-13/driveverse 2026-12-15/artrl 2026-12-15/cyberplayground 2026-12-15/rsi-audit -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
