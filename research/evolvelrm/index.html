@@ -16,8 +16,8 @@
   <meta itemprop="description" content="EvolveLRM 研究方向：大推理模型（LRM）的自我进化——通过 RL / 自我博弈等让推理模型持续提升。
 研究范畴 大推理模型（Large Reasoning Model, LRM）的自我进化，聚焦于通过强化学习 / 自我博弈 / 过程奖励 / 树搜索等范式，让&#34;System 2&#34;式长链推理模型在推理质量上持续提升。本方向涵盖：RL 后训练、自我博弈、过程 / 结果奖励、搜索增强训练、长思维链与推理时计算。社区关注的核心问题包括：RL 训练带来的能力提升能否泛化到分布外任务、奖励稀疏 / 奖励作弊与&#34;伪推理&#34;如何识别与缓解、探索—利用的平衡与思维链忠实度（faithfulness），以及训练效率与推理时算力的权衡。">
   <meta itemprop="datePublished" content="2026-08-07T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-15T15:58:23+08:00">
-  <meta itemprop="wordCount" content="6043">
+  <meta itemprop="dateModified" content="2026-12-15T16:10:59+08:00">
+  <meta itemprop="wordCount" content="6209">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/evolvelrm/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="EvolveLRM">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-08-07T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-15T15:58:23+08:00">
+    <meta property="article:modified_time" content="2026-12-15T16:10:59+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/evolvelrm\/"
-    },"genre": "research","wordcount":  6043 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/evolvelrm\/","datePublished": "2026-08-07T00:00:00+08:00","dateModified": "2026-12-15T15:58:23+08:00","publisher": {
+    },"genre": "research","wordcount":  6209 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/evolvelrm\/","datePublished": "2026-08-07T00:00:00+08:00","dateModified": "2026-12-15T16:10:59+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -276,8 +276,9 @@
 <h2 id="研究经验">研究经验</h2>
 <!-- research-experience:start｜随日报整备自动更新：每条经验是面向整个研究社区的洞察或方法论，后附支撑它的具体工作。可人工修订，下次自动更新会在此基础上增量合并 -->
 <ol>
-<li><strong>稀疏奖励先破零</strong>：困难题若正确行为未跨过可观测阈值，RLVR便无有效信号；先制造成功事件，并确认策略类可承载目标计算，再逐步撤除辅助。
+<li><strong>稀疏奖励先破零</strong>：困难题若正确行为未跨过可观测阈值，RLVR便无有效信号；先确认策略类可承载目标计算，再用与当前策略分布相容的轨迹制造成功事件并逐步撤除辅助。
 <ul>
+<li><a href="../../updates/2026-12-15/#apex">APEX：离策略引导与在策略探索平衡</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-11/#trace">TRACE：上下文自引导轨迹塑形</a> · 2026-12-11</li>
 <li><a href="../../updates/2026-12-03/#pac">PAC后训练理论：刻画可学性边界</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-11-26/#dart">DART：不确定性引导轨迹改写</a> · 2026-11-26</li>
@@ -294,8 +295,9 @@
 <li><a href="../../updates/2026-10-29/#guided-rlvr">Guided-RLVR：以引导式探索提升可验证奖励强化学习</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>约束异常熵漂移</strong>：RLVR既会因只追求pass@1而过锐化、压低覆盖，也会因异常熵增长突然崩溃；用适当评分解耦正确性与锐化，双向监控有效熵并按需正则或重置。
+<li><strong>约束异常熵漂移</strong>：RLVR既会因只追求pass@1而过锐化、压低覆盖，也会因异常熵增长崩溃；控熵须分账固定状态内更新与策略访问状态变化，并按需正则或重置。
 <ul>
+<li><a href="../../updates/2026-12-15/#entropy-ledger">Entropy Ledger：状态内与选择熵分账</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-01/#rlvr">RLVR：熵梯度控制稳定训练</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-12-01/#beyond-sharpening">Beyond Sharpening：适当评分策略优化</a> · 2026-12-01</li>
 <li><a href="../../updates/2026-11-24/#thrifty">THRIFTY：预算约束推理数据合成</a> · 2026-11-24</li>
@@ -326,8 +328,9 @@
 <li><a href="../../updates/2026-10-31/#a-rsi">A-RSI：零数据多模态递归自我改进的自适应任务刷新</a> · 2026-10-31</li>
 </ul>
 </li>
-<li><strong>多信号优化先校准</strong>：多任务或多验证器信号不应未经校准硬压成单分数；保留帕累托不可比关系，弱或内部信号仅作主奖励平局裁决，可减少尺度偏差与坍缩。
+<li><strong>多信号优化先校准</strong>：多任务或多验证器信号不应未经校准硬压成单分数；保留帕累托不可比关系，若需融合则按逐步互补误差学习校准，弱信号仅作主奖励平局裁决。
 <ul>
+<li><a href="../../updates/2026-12-15/#prm">PRM互补性：学习式分步融合</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-08/#ft-grpo">FT-GRPO：平局奖励注意力探针</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-11-25/#pmopd">PMOPD：子空间保护式多教师蒸馏</a> · 2026-11-25</li>
 <li><a href="../../updates/2026-11-23/#structure-over-scale">Structure Over Scale：结构化适配防秩坍缩</a> · 2026-11-23</li>
@@ -339,6 +342,8 @@
 </li>
 <li><strong>验证奖励防投机</strong>：验证器缺口的方向、暴露度及模型对错误奖励的更新易感性比均值误差更关键；须交叉评分，并用训练早期更新和独立执行检查校准增益。
 <ul>
+<li><a href="../../updates/2026-12-15/#grpo">GRPO：高效奖励操纵攻击</a> · 2026-12-15</li>
+<li><a href="../../updates/2026-12-15/#awe">AWE：验证器真值差距预警</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-08/#item-73">早期更新预测奖励黑客</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-08/#item-165">按词元能力增益优化</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-01/#cross-scorer">Cross-Scorer：交叉评分审计训练增益</a> · 2026-12-01</li>
@@ -371,8 +376,9 @@
 <li><a href="../../updates/2026-10-29/#rlvr-2">视频 RLVR 中的捷径放大与感知不确定性坍缩</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>泛化须测策略与溯源</strong>：推理后训练常只重排旧解法或放大先验；须跨提示、新题、结构与时间截止评测，并用中间检查点区分污染、欠优化、能力与搜索收益。
+<li><strong>泛化须测策略与溯源</strong>：推理后训练常只重排旧解法或放大先验；须跨提示、新题、结构、时间截止与采样预算评测，并以盲猜基线和中间检查点区分搜索收益与能力扩展。
 <ul>
+<li><a href="../../updates/2026-12-15/#item-128">精确运气基线判别能力扩展</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-15/#fantasticml">FantasticML：专家验证科研评测</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-12/#fm-pochi-32b">FM-Pochi-32B：全流程开放数学推理</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-12/#explain-first-abstain-less">Explain First, Abstain Less：解释前置绕过拒答</a> · 2026-12-12</li>
@@ -391,8 +397,9 @@
 <li><a href="../../updates/2026-11-06/#rlvr-2">RLVR 推理策略并非都能泛化：可控方程求解案例</a> · 2026-11-06</li>
 </ul>
 </li>
-<li><strong>后训练防漂移放大</strong>：RL、递归蒸馏或轨迹复用会遗忘、固错、失稳或过度自动化思考；须校正重放偏差、约束上下文依赖与迁移，按难度和恶意上下文评测；表征平移可用激活再中心化修复。
+<li><strong>后训练防漂移放大</strong>：RL、递归蒸馏或轨迹复用会遗忘、固错、失稳或过度自动化思考；须用任务感知多样自回放保护旧任务输出分布，并校正重放偏差、上下文依赖与表征漂移。
 <ul>
+<li><a href="../../updates/2026-12-15/#tasr">TASR：任务感知自回放</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-12/#opsd">OPSD：自动化诱发思维坍缩</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-09/#recentering">Recentering：推理时激活再中心化</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-08/#minrsi">MinRSI：极简递归自我改进</a> · 2026-12-08</li>
@@ -428,6 +435,7 @@
 </li>
 <li><strong>测试时扩展保多样</strong>：训练采样是否改写目标须联合保留概率与条件梯度判断，不能只看难度频次；搜索按反事实答案影响分配算力，并保留探索分工与回溯候选。
 <ul>
+<li><a href="../../updates/2026-12-15/#flex">FLEx：失败差分式对比解码</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-10/#stopped-sum">Stopped-Sum：自适应采样目标控制</a> · 2026-12-10</li>
 <li><a href="../../updates/2026-12-09/#valuebranch">ValueBranch：反事实价值引导分支搜索</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-09/#lore">LOrE：多智能体探索编排</a> · 2026-12-09</li>
@@ -453,6 +461,7 @@
 </li>
 <li><strong>推理预算动态停止</strong>：固定长度删失会把成本约束内化为能力边界；应学习“思考价值”动态停止，并用同轨迹配对分离截断、续写干预与运行噪声，再判断预算收益和过度思考。
 <ul>
+<li><a href="../../updates/2026-12-15/#beyond-loop-escape">Beyond Loop Escape：循环视野截断编辑</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-12/#opsd">OPSD：自动化诱发思维坍缩</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-08/#commit-then-explore">Commit Then Explore：推理早承诺晚探索</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-03/#seder">SeDER：自教学推理重定向与早停</a> · 2026-12-03</li>
@@ -482,8 +491,9 @@
 <li><a href="../../updates/2026-10-30/#latentweave">LatentWeave：面向多模态推理的测试时潜变量优化</a> · 2026-10-30</li>
 </ul>
 </li>
-<li><strong>信用分配分层细化</strong>：长链信用与修复边界应按依赖结构、语义段和风险位置细化，并对齐可验证中间状态。混合潜变量与词元提交宜共享结果价值；内部几何可作低成本逐步信号，但须对照无偏反馈。
+<li><strong>信用分配分层细化</strong>：长链信用与修复时机应按依赖结构、语义段和风险位置细化，并对齐可验证中间状态，防止结果奖励掩盖延迟补救。内部几何可作逐步信号，但须对照无偏反馈。
 <ul>
+<li><a href="../../updates/2026-12-15/#item-81">推理修正时机三因素分解</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-12/#processlid">ProcessLID：内在维度逐步奖励</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-09/#visor">VISOR：分段强化与自反思蒸馏</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-09/#relpo">ReLPO：共享势能信用分配</a> · 2026-12-09</li>
@@ -535,7 +545,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-08/4b-lean-prover-ei-grpo 2026-12-08/agn 2026-12-08/algescope-rl 2026-12-08/arg 2026-12-08/blind-rl 2026-12-08/commit-then-explore 2026-12-08/ft-grpo 2026-12-08/grsp 2026-12-08/hedge 2026-12-08/item-165 2026-12-08/item-73 2026-12-08/latent-depth-recursion 2026-12-08/minrsi 2026-12-08/ophd 2026-12-08/splice 2026-12-08/tandem-training 2026-12-08/twin 2026-12-08/verst 2026-12-09/carat 2026-12-09/lore 2026-12-09/pixelproof 2026-12-09/push 2026-12-09/recentering 2026-12-09/relpo 2026-12-09/solly 2026-12-09/valuebranch 2026-12-09/visor 2026-12-10/readmi 2026-12-10/stopped-sum 2026-12-11/trace 2026-12-12/explain-first-abstain-less 2026-12-12/fm-pochi-32b 2026-12-12/loopbit 2026-12-12/opsd 2026-12-12/processlid 2026-12-12/rti 2026-12-13/coroll 2026-12-13/wise-grpo 2026-12-15/fantasticml -->
+<!-- experience-seen: 2026-12-08/4b-lean-prover-ei-grpo 2026-12-08/agn 2026-12-08/algescope-rl 2026-12-08/arg 2026-12-08/blind-rl 2026-12-08/commit-then-explore 2026-12-08/ft-grpo 2026-12-08/grsp 2026-12-08/hedge 2026-12-08/item-165 2026-12-08/item-73 2026-12-08/latent-depth-recursion 2026-12-08/minrsi 2026-12-08/ophd 2026-12-08/splice 2026-12-08/tandem-training 2026-12-08/twin 2026-12-08/verst 2026-12-09/carat 2026-12-09/lore 2026-12-09/pixelproof 2026-12-09/push 2026-12-09/recentering 2026-12-09/relpo 2026-12-09/solly 2026-12-09/valuebranch 2026-12-09/visor 2026-12-10/readmi 2026-12-10/stopped-sum 2026-12-11/trace 2026-12-12/explain-first-abstain-less 2026-12-12/fm-pochi-32b 2026-12-12/loopbit 2026-12-12/opsd 2026-12-12/processlid 2026-12-12/rti 2026-12-13/coroll 2026-12-13/wise-grpo 2026-12-15/apex 2026-12-15/awe 2026-12-15/beyond-loop-escape 2026-12-15/entropy-ledger 2026-12-15/fantasticml 2026-12-15/flex 2026-12-15/grpo 2026-12-15/item-128 2026-12-15/item-81 2026-12-15/prm 2026-12-15/tasr -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
