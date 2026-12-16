@@ -13,8 +13,8 @@
   <meta itemprop="name" content="Groom">
   <meta itemprop="description" content="Groom 研究方向：面向 Agent Harness 的过程级 token 利用评测——把自主智能体的评测从&#34;做对没 / 花了多少&#34;重述为&#34;token 是否被有效利用&#34;，以证据驱动的方式对异构 Agent / Harness 做过程级 token 归因与横向比较。">
   <meta itemprop="datePublished" content="2026-08-07T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-16T09:52:33+08:00">
-  <meta itemprop="wordCount" content="5338">
+  <meta itemprop="dateModified" content="2026-12-16T09:57:17+08:00">
+  <meta itemprop="wordCount" content="5359">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/groom/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="Groom">
@@ -23,7 +23,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-08-07T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-16T09:52:33+08:00">
+    <meta property="article:modified_time" content="2026-12-16T09:57:17+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -42,8 +42,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/groom\/"
-    },"genre": "research","wordcount":  5338 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/groom\/","datePublished": "2026-08-07T00:00:00+08:00","dateModified": "2026-12-16T09:52:33+08:00","publisher": {
+    },"genre": "research","wordcount":  5359 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/groom\/","datePublished": "2026-08-07T00:00:00+08:00","dateModified": "2026-12-16T09:57:17+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -423,8 +423,9 @@
 <li><a href="../../updates/2026-11-03/#receipt">RECEIPT：测量并修复智能体工具调用的返回假设</a> · 2026-11-03</li>
 </ul>
 </li>
-<li><strong>首次解题到终止</strong>：应回放定位首次满足任务状态与实际停止，并在预算耗尽时验证遗留产物而非只看提交；早停和续跑都须验证，因续跑可能无益甚至破坏结果。
+<li><strong>首次解题到终止</strong>：应回放定位首次满足任务状态与实际停止，并在预算耗尽时验证遗留产物；早停评测还须覆盖多个候选停点并控制预算分配，续跑可能无益甚至破坏结果。
 <ul>
+<li><a href="../../updates/2026-12-16/#kerf">Kerf：配对评估轨迹级早停</a> · 2026-12-16</li>
 <li><a href="../../updates/2026-12-08/#short-branching">Short Branching：短分支诊断早期可解性</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-08/#curve">CURVE：停止状态校正步限排名</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-11-19/#score">SCoRe：停机突发式上下文压缩</a> · 2026-11-19</li>
@@ -489,7 +490,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-09/claude-skills-token 2026-12-09/harness-audit 2026-12-09/harnesstax 2026-12-09/item-63 2026-12-09/minimax-code 2026-12-09/puq-code 2026-12-09/retry-repeat-or-quit 2026-12-09/trace-aligned-diagnostics 2026-12-09/tracemetis 2026-12-10/minimax-code 2026-12-11/item-18 2026-12-12/item-78 2026-12-15/item-105 2026-12-15/item-48 2026-12-15/rsi 2026-12-15/swarms-as-hot-molecules 2026-12-16/scaling-agents -->
+<!-- experience-seen: 2026-12-09/claude-skills-token 2026-12-09/harness-audit 2026-12-09/harnesstax 2026-12-09/item-63 2026-12-09/minimax-code 2026-12-09/puq-code 2026-12-09/retry-repeat-or-quit 2026-12-09/trace-aligned-diagnostics 2026-12-09/tracemetis 2026-12-10/minimax-code 2026-12-11/item-18 2026-12-12/item-78 2026-12-15/item-105 2026-12-15/item-48 2026-12-15/rsi 2026-12-15/swarms-as-hot-molecules 2026-12-16/kerf 2026-12-16/scaling-agents -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <blockquote>
@@ -627,7 +628,9 @@
                 <span class="archive-item-date" title='2026-10-19'>10-19</span>&nbsp;<a href="https://arxiv.org/abs/2610.23246" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-10-08/#gemini-3-flash-gpt-5-2" class="archive-item-link">低价模型未必省钱：Gemini 3 Flash部分任务总成本反超GPT-5.2</a>
                 <span class="archive-item-date" title='2026-10-08'>10-08</span></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>推理早停 <sup>5</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>推理早停 <sup>6</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-16/#kerf" class="archive-item-link">Kerf：配对评估轨迹级早停</a>
+                <span class="archive-item-date" title='2026-12-16'>12-16</span>&nbsp;<a href="https://arxiv.org/abs/2612.19764" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-13/#item-32" class="archive-item-link">终止滞后：编程智能体早已解题却迟迟不停</a>
                 <span class="archive-item-date" title='2026-11-13'>11-13</span>&nbsp;<a href="https://arxiv.org/abs/2611.14960" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-08/#item-48" class="archive-item-link">代码生成中的推理轨迹溢出：显式推理模型实证研究</a>

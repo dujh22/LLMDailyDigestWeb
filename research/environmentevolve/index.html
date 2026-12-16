@@ -16,8 +16,8 @@
   <meta itemprop="description" content="EnvironmentEvolve 研究方向：环境自进化——智能体训练环境的自动合成、难度进化与智能体—环境协同演化。
 研究范畴 环境自进化（environment self-evolution / environment engineering）把训练环境本身当作可进化对象：环境 E 由任务生成器、执行载体和验证器组成，是一台可扩展的经验数据生产机器（d = (E, q, τ, v)）。本方向涵盖：训练环境与任务的自动合成（API 池 / 工具图 / 代码化环境）、环境逐组件自纠错、同一策略兼任环境生成器与求解器的协同进化（EvoEnv 类）、存量 benchmark 的插件化改装复用，以及 Environment-as-a-Service 等基础设施形态。社区关注的核心问题包括：环境必须同时满足可执行与可验证这一质量底线、任务难度如何持续对准模型能力边界（自动课程）、环境规模是否存在 scaling law，以及智能体进化与环境进化如何形成稳定的共同进化闭环。">
   <meta itemprop="datePublished" content="2026-09-24T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-15T16:08:36+08:00">
-  <meta itemprop="wordCount" content="5472">
+  <meta itemprop="dateModified" content="2026-12-16T09:57:17+08:00">
+  <meta itemprop="wordCount" content="5551">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/environmentevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="EnvironmentEvolve">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-09-24T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-15T16:08:36+08:00">
+    <meta property="article:modified_time" content="2026-12-16T09:57:17+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/environmentevolve\/"
-    },"genre": "research","wordcount":  5472 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/environmentevolve\/","datePublished": "2026-09-24T00:00:00+08:00","dateModified": "2026-12-15T16:08:36+08:00","publisher": {
+    },"genre": "research","wordcount":  5551 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/environmentevolve\/","datePublished": "2026-09-24T00:00:00+08:00","dateModified": "2026-12-16T09:57:17+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -361,8 +361,10 @@
 <li><a href="../../updates/2026-10-29/#the-trinity">The Trinity：能力驱动的多模态智能体递归自我改进</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>学习信号驱动课程</strong>：课程应按底层技能覆盖、失败率和优势变化动态选题或在线改写难度；将可解但失败的反例改造成能力边界练习，收益停滞时刷新题池。
+<li><strong>学习信号驱动课程</strong>：课程应按技能覆盖、失败率和策略—专家差距动态选题；海量题池中用任务描述符传播稀疏反馈、补全能力地图，将可解但失败的反例改造成边界练习，停滞时刷新题池。
 <ul>
+<li><a href="../../updates/2026-12-16/#gist">GIST：描述符泛化成功追踪</a> · 2026-12-16</li>
+<li><a href="../../updates/2026-12-16/#evo-mapf">Evo-MAPF：性能差距引导场景演化</a> · 2026-12-16</li>
 <li><a href="../../updates/2026-12-15/#artrl">ArtRL：在线自适应任务重写</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-08/#zgcm-1-5-27b">ZGCM-1.5-27B：环境任务递归后训练</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-08/#rte">RTE：学习者引导的递归任务构造</a> · 2026-12-08</li>
@@ -452,8 +454,9 @@
 <li><a href="../../updates/2026-10-30/#workrover">WorkRover：递归环境演化扩展长程协同智能体训练</a> · 2026-10-30</li>
 </ul>
 </li>
-<li><strong>持续状态评测</strong>：静态终态任务不足以评估适应性；应让前序动作持续影响后续状态，并用跨动作分支一致性与闭环重访约束检验环境记忆和动态改计划能力。
+<li><strong>持续状态评测</strong>：静态终态任务不足以评估适应性；生成与评测均应持久维护对象级状态，使前序动作影响后续，并用跨分支一致性与闭环重访检验环境记忆和动态改计划。
 <ul>
+<li><a href="../../updates/2026-12-16/#jit-world">JiT-World：对象框驱动即时世界</a> · 2026-12-16</li>
 <li><a href="../../updates/2026-12-09/#seoul-drive-model">Seoul Drive Model：可编程真实交通世界</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-03/#cohereworld">CohereWorld：双重奖励强化时空一致性</a> · 2026-12-03</li>
 <li><a href="../../updates/2026-11-24/#scape">γ-Scape：智能体中心具身世界</a> · 2026-11-24</li>
@@ -477,7 +480,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-08/badcoevo 2026-12-08/case 2026-12-08/dayafter 2026-12-08/nacra 2026-12-08/prompt-prove-patch 2026-12-08/robocodeverse 2026-12-08/rte 2026-12-08/zgcm-1-5-27b 2026-12-09/item-108 2026-12-09/migar 2026-12-09/officerl 2026-12-09/seoul-drive-model 2026-12-11/roma 2026-12-12/crestal 2026-12-12/physcoder 2026-12-12/real2worlds2real 2026-12-13/agentopt 2026-12-13/driveverse 2026-12-15/artrl 2026-12-15/cyberplayground 2026-12-15/rsi-audit -->
+<!-- experience-seen: 2026-12-09/item-108 2026-12-09/migar 2026-12-09/officerl 2026-12-09/seoul-drive-model 2026-12-11/roma 2026-12-12/crestal 2026-12-12/physcoder 2026-12-12/real2worlds2real 2026-12-13/agentopt 2026-12-13/driveverse 2026-12-15/artrl 2026-12-15/cyberplayground 2026-12-15/rsi-audit 2026-12-16/camel 2026-12-16/evo-mapf 2026-12-16/gist 2026-12-16/jit-world -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
@@ -537,7 +540,9 @@
                 <span class="archive-item-date" title='2026-12-12'>12-12</span>&nbsp;<a href="https://arxiv.org/abs/2612.16566" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a>&nbsp;<a href="https://github.com/davidfox-66/PhysCoder" target="_blank" rel="noopener" title="代码"><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-10-21/#scenerig" class="archive-item-link">SceneRig：从单图像重建仿真就绪的三维场景</a>
                 <span class="archive-item-date" title='2026-10-21'>10-21</span>&nbsp;<a href="https://arxiv.org/abs/2610.28585" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>世界模型 <sup>14</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>世界模型 <sup>15</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-16/#jit-world" class="archive-item-link">JiT-World：对象框驱动即时世界</a>
+                <span class="archive-item-date" title='2026-12-16'>12-16</span>&nbsp;<a href="https://arxiv.org/abs/2612.22951" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-13/#driveverse" class="archive-item-link">DriveVerse：闭环驾驶世界模型</a>
                 <span class="archive-item-date" title='2026-12-13'>12-13</span>&nbsp;<a href="https://arxiv.org/abs/2612.17071" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-09/#seoul-drive-model" class="archive-item-link">Seoul Drive Model：可编程真实交通世界</a>
@@ -677,7 +682,9 @@
                 <span class="archive-item-date" title='2026-10-18'>10-18</span>&nbsp;<a href="https://arxiv.org/abs/2610.13166" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-10-18/#grads" class="archive-item-link">GRADS：可控难度的图调控智能体数据合成框架</a>
                 <span class="archive-item-date" title='2026-10-18'>10-18</span>&nbsp;<a href="https://arxiv.org/abs/2610.21167" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>智能体框架 <sup>4</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>智能体框架 <sup>5</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-16/#camel" class="archive-item-link">CAMEL：可演化多智能体框架</a>
+                <span class="archive-item-date" title='2026-12-16'>12-16</span>&nbsp;<a href="https://arxiv.org/abs/2612.18082" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-08/#nacra" class="archive-item-link">Nacra：确定性智能体评测控制面</a>
                 <span class="archive-item-date" title='2026-12-08'>12-08</span>&nbsp;<a href="https://arxiv.org/abs/2612.06559" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-24/#scape" class="archive-item-link">γ-Scape：智能体中心具身世界</a>
@@ -762,7 +769,9 @@
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>环境优化 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-06/#envopt" class="archive-item-link">EnvOpt：自动优化智能体的固定环境</a>
                 <span class="archive-item-date" title='2026-11-06'>11-06</span>&nbsp;<a href="https://arxiv.org/abs/2611.07372" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>环境合成 <sup>56</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>环境合成 <sup>57</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-16/#evo-mapf" class="archive-item-link">Evo-MAPF：性能差距引导场景演化</a>
+                <span class="archive-item-date" title='2026-12-16'>12-16</span>&nbsp;<a href="https://arxiv.org/abs/2612.20811" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-12/#real2worlds2real" class="archive-item-link">Real2Worlds2Real：自建仿真反哺真机</a>
                 <span class="archive-item-date" title='2026-12-12'>12-12</span>&nbsp;<a href="https://arxiv.org/abs/2611.31098" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-08/#dayafter" class="archive-item-link">DayAfter：组合式网络靶场合成</a>
@@ -956,7 +965,9 @@
                 <span class="archive-item-date" title='2026-10-30'>10-30</span>&nbsp;<a href="https://arxiv.org/abs/2610.40246" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-10-08/#appworld-workarena" class="archive-item-link">AppWorld 与 WorkArena 任务验证器盲点审计</a>
                 <span class="archive-item-date" title='2026-10-08'>10-08</span>&nbsp;<a href="https://arxiv.org/abs/2610.09142" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>课程学习 <sup>4</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>课程学习 <sup>5</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-16/#gist" class="archive-item-link">GIST：描述符泛化成功追踪</a>
+                <span class="archive-item-date" title='2026-12-16'>12-16</span>&nbsp;<a href="https://arxiv.org/abs/2612.22333" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-08/#case" class="archive-item-link">CASE：能力边界靶向课程生成</a>
                 <span class="archive-item-date" title='2026-12-08'>12-08</span>&nbsp;<a href="https://arxiv.org/abs/2612.06757" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-17/#spg-select" class="archive-item-link">SPG-Select：潜在画像引导任务选择</a>
