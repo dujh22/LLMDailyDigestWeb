@@ -16,8 +16,8 @@
   <meta itemprop="description" content="HarnessEvolve 研究方向：评测 harness 的演进——围绕 lm-evaluation-harness / SWE-bench 类工具的扩展与进化（本站已 fork 相关仓库）。
 研究范畴 评测 / Agent harness 的演进，围绕 lm-evaluation-harness、SWE-bench 类工具及其扩展与进化展开。harness（含 Agent-Computer Interface、运行环境、工具与提示约定）显著影响甚至主导模型在 Agent 任务上的表现，因此其工程化与标准化日益重要。本方向涵盖：harness engineering、ACI 设计、真实运行环境构建，以及 harness 效应的度量和披露。社区关注的核心问题包括：harness 设计在多大程度上改变了模型间的相对排名、如何标准化披露 harness 配置以保证可比与可复现、环境真实度（realism）与隔离 / 安全的权衡，以及动态 / 长周期环境下的 harness 演进。">
   <meta itemprop="datePublished" content="2026-08-07T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-15T17:03:32+08:00">
-  <meta itemprop="wordCount" content="11211">
+  <meta itemprop="dateModified" content="2026-12-16T09:58:33+08:00">
+  <meta itemprop="wordCount" content="11327">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/harnessevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="HarnessEvolve">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-08-07T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-15T17:03:32+08:00">
+    <meta property="article:modified_time" content="2026-12-16T09:58:33+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/harnessevolve\/"
-    },"genre": "research","wordcount":  11211 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/harnessevolve\/","datePublished": "2026-08-07T00:00:00+08:00","dateModified": "2026-12-15T17:03:32+08:00","publisher": {
+    },"genre": "research","wordcount":  11327 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/harnessevolve\/","datePublished": "2026-08-07T00:00:00+08:00","dateModified": "2026-12-16T09:58:33+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -353,6 +353,7 @@
 </li>
 <li><strong>环境与基准认证</strong>：环境与基准须逐任务认证并隔离跨运行状态，校验评分器、动作通道、版本资源及取消后的资源回收；计分模式、工具链和提示协议须随分数披露，并跨缓存、设备与服务状态复跑。
 <ul>
+<li><a href="../../updates/2026-12-16/#inframaint-npu">InfraMaint：NPU仓库级维护评测</a> · 2026-12-16</li>
 <li><a href="../../updates/2026-12-15/#swe-kernel-bench">SWE-KERNEL-BENCH：生产级动态内核评测</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-15/#cyberplayground">CyberPlayground：可控仓库漏洞评测</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-15/#claude-code-eval-builder-bug">Claude Code /eval-builder：历史Bug驱动审查评测</a> · 2026-12-15</li>
@@ -392,8 +393,10 @@
 <li><a href="../../updates/2026-10-30/#envos">EnvOS：动态环境下计算机使用智能体的审计与证据评估</a> · 2026-10-30</li>
 </ul>
 </li>
-<li><strong>过程结果双验</strong>：可执行生成或工具任务不能只验最终输出；须用独立验收与语义变异分别验证中间状态、流程、权限和证据义务。代码另验合并就绪度，不可逆操作隔离试运行并以执行证据门控。
+<li><strong>过程结果双验</strong>：工具任务不能只验最终输出；须以独立验收和语义变异验证中间状态、流程、权限与证据义务。代码须在累积状态上验选择性修订、非回归和合并就绪；不可逆写操作隔离试运行并以执行证据门控。
 <ul>
+<li><a href="../../updates/2026-12-16/#toolvisor">ToolVisor：接口虚拟化推测执行</a> · 2026-12-16</li>
+<li><a href="../../updates/2026-12-16/#item-30">累积状态下的软件智能体评测</a> · 2026-12-16</li>
 <li><a href="../../updates/2026-12-15/#swe-kernel-bench">SWE-KERNEL-BENCH：生产级动态内核评测</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-12/#search-engine-bench">Search-Engine Bench：搜索引擎开发评测</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-12/#item-78">编码流程遵循的语义变异审计</a> · 2026-12-12</li>
@@ -480,6 +483,7 @@
 </li>
 <li><strong>全栈模块演化</strong>：先冻结模型，外置并模块化演化提示、工具、记忆、控制流与上下文；瓶颈跨层时再联动技能、训练环境和评测。各模块须独立归因、校准与回滚。
 <ul>
+<li><a href="../../updates/2026-12-16/#camel">CAMEL：可演化多智能体框架</a> · 2026-12-16</li>
 <li><a href="../../updates/2026-12-15/#thinker-rsi">Thinker-RSI：双环递归自我改进</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-15/#sakana-code-fugu-max-v2">Sakana Code 与 Fugu Max v2：模型框架协同编排</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-15/#ich">ICH：闭环反馈优化上下文脚手架</a> · 2026-12-15</li>
@@ -654,8 +658,9 @@
 <li><a href="../../updates/2026-10-30/#cmu-hermit-harness-rsi">CMU开源Hermit：统一Harness层RSI与持续学习框架</a> · 2026-10-30</li>
 </ul>
 </li>
-<li><strong>工具执行协议</strong>：Harness应将指令来源、数据可见性与权限作为可验证上下文，由本地执行层强制授权及数据边界；须分测越权拒绝与合法完成，避免以过度拒绝冒充安全。
+<li><strong>工具执行协议</strong>：Harness应将指令来源、数据可见性、权限及跨工具累计委托编码为可验证状态，由执行层强制授权与数据边界；分测越权拒绝和合法完成，避免过度拒绝冒充安全。
 <ul>
+<li><a href="../../updates/2026-12-16/#item-54">跨工具委托状态追踪</a> · 2026-12-16</li>
 <li><a href="../../updates/2026-12-02/#openshell">OpenShell：可定制权限的智能体安全运行时</a> · 2026-12-02</li>
 <li><a href="../../updates/2026-12-02/#data-isolated-agent-harness">Data-Isolated Agent Harness：冻结流水线本地执行</a> · 2026-12-02</li>
 <li><a href="../../updates/2026-11-30/#sudobench">SudoBench：上下文授权评测</a> · 2026-11-30</li>
@@ -679,6 +684,7 @@
 </li>
 <li><strong>长程运行时架构</strong>：长程运行时应分离协调、路由、执行与验收，持久化状态并可恢复；外部验证须设停滞检测、通道轮换和退出条件。多智能体先复用拓扑，扩员前验可解耦，压缩须单测关键约束。
 <ul>
+<li><a href="../../updates/2026-12-16/#camel">CAMEL：可演化多智能体框架</a> · 2026-12-16</li>
 <li><a href="../../updates/2026-12-15/#endless-harness">Endless-Harness：并行记忆与技能路由</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-09/#d-mtd">D-MTD：委托通道轮换防活锁</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-09/#arc">ARC智能体：多组件协同解题</a> · 2026-12-09</li>
@@ -738,7 +744,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-08/anydev-auto 2026-12-08/autoresearch-arena 2026-12-08/coevo-rsi 2026-12-08/curve 2026-12-08/deepseek-super-agent 2026-12-08/harness-shift 2026-12-08/her-bench 2026-12-08/hsa 2026-12-08/item-57 2026-12-08/item-77 2026-12-08/looplab 2026-12-08/morphflow 2026-12-08/nacra 2026-12-08/researchworld 2026-12-08/semantic-floors 2026-12-08/short-branching 2026-12-08/social-harness 2026-12-08/tradecraft 2026-12-08/videopkg 2026-12-08/when-do-agents-go-wrong 2026-12-09/arc 2026-12-09/d-mtd 2026-12-09/evalspec 2026-12-09/harness-adapters-agent 2026-12-09/harness-audit 2026-12-09/harnessnet 2026-12-09/harnesstax 2026-12-09/item-108 2026-12-09/item-32 2026-12-09/kinex 2026-12-09/office-98 2026-12-09/puq-code 2026-12-09/retry-repeat-or-quit 2026-12-10/a2si 2026-12-10/minimax-code 2026-12-10/rhi 2026-12-11/activation-contexts 2026-12-11/evohint 2026-12-11/harnessworld 2026-12-11/searchevo 2026-12-11/spec2repo 2026-12-12/assay 2026-12-12/harnessweaver 2026-12-12/item-78 2026-12-12/penguinharness-harness 2026-12-12/rsigames-play 2026-12-12/search-engine-bench 2026-12-13/agentopt 2026-12-15/airun-mcp 2026-12-15/claude-code-eval-builder-bug 2026-12-15/cogrow 2026-12-15/colorgui 2026-12-15/cyberplayground 2026-12-15/endless-harness 2026-12-15/harnesskg 2026-12-15/ich 2026-12-15/item-105 2026-12-15/m-rsi 2026-12-15/onus 2026-12-15/ps-harness 2026-12-15/rsi 2026-12-15/rsi-icd 2026-12-15/rsi-verifier 2026-12-15/sakana-code-fugu-max-v2 2026-12-15/swe-kernel-bench 2026-12-15/thinker-rsi -->
+<!-- experience-seen: 2026-12-09/arc 2026-12-09/d-mtd 2026-12-09/evalspec 2026-12-09/harness-adapters-agent 2026-12-09/harness-audit 2026-12-09/harnessnet 2026-12-09/harnesstax 2026-12-09/item-108 2026-12-09/item-32 2026-12-09/kinex 2026-12-09/office-98 2026-12-09/puq-code 2026-12-09/retry-repeat-or-quit 2026-12-10/a2si 2026-12-10/minimax-code 2026-12-10/rhi 2026-12-11/activation-contexts 2026-12-11/evohint 2026-12-11/harnessworld 2026-12-11/searchevo 2026-12-11/spec2repo 2026-12-12/assay 2026-12-12/harnessweaver 2026-12-12/item-78 2026-12-12/penguinharness-harness 2026-12-12/rsigames-play 2026-12-12/search-engine-bench 2026-12-13/agentopt 2026-12-15/airun-mcp 2026-12-15/claude-code-eval-builder-bug 2026-12-15/cogrow 2026-12-15/colorgui 2026-12-15/cyberplayground 2026-12-15/endless-harness 2026-12-15/harnesskg 2026-12-15/ich 2026-12-15/item-105 2026-12-15/m-rsi 2026-12-15/onus 2026-12-15/ps-harness 2026-12-15/rsi 2026-12-15/rsi-icd 2026-12-15/rsi-verifier 2026-12-15/sakana-code-fugu-max-v2 2026-12-15/swe-kernel-bench 2026-12-15/thinker-rsi 2026-12-16/camel 2026-12-16/inframaint-npu 2026-12-16/item-30 2026-12-16/item-54 2026-12-16/toolvisor -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
