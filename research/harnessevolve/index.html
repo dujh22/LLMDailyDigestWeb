@@ -16,8 +16,8 @@
   <meta itemprop="description" content="HarnessEvolve 研究方向：评测 harness 的演进——围绕 lm-evaluation-harness / SWE-bench 类工具的扩展与进化（本站已 fork 相关仓库）。
 研究范畴 评测 / Agent harness 的演进，围绕 lm-evaluation-harness、SWE-bench 类工具及其扩展与进化展开。harness（含 Agent-Computer Interface、运行环境、工具与提示约定）显著影响甚至主导模型在 Agent 任务上的表现，因此其工程化与标准化日益重要。本方向涵盖：harness engineering、ACI 设计、真实运行环境构建，以及 harness 效应的度量和披露。社区关注的核心问题包括：harness 设计在多大程度上改变了模型间的相对排名、如何标准化披露 harness 配置以保证可比与可复现、环境真实度（realism）与隔离 / 安全的权衡，以及动态 / 长周期环境下的 harness 演进。">
   <meta itemprop="datePublished" content="2026-08-07T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-16T10:13:05+08:00">
-  <meta itemprop="wordCount" content="11371">
+  <meta itemprop="dateModified" content="2026-12-16T10:15:12+08:00">
+  <meta itemprop="wordCount" content="11396">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/harnessevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="HarnessEvolve">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-08-07T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-16T10:13:05+08:00">
+    <meta property="article:modified_time" content="2026-12-16T10:15:12+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/harnessevolve\/"
-    },"genre": "research","wordcount":  11371 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/harnessevolve\/","datePublished": "2026-08-07T00:00:00+08:00","dateModified": "2026-12-16T10:13:05+08:00","publisher": {
+    },"genre": "research","wordcount":  11396 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/harnessevolve\/","datePublished": "2026-08-07T00:00:00+08:00","dateModified": "2026-12-16T10:15:12+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -659,9 +659,10 @@
 <li><a href="../../updates/2026-10-30/#cmu-hermit-harness-rsi">CMU开源Hermit：统一Harness层RSI与持续学习框架</a> · 2026-10-30</li>
 </ul>
 </li>
-<li><strong>工具执行协议</strong>：Harness应将指令来源、数据可见性、权限及跨工具累计委托编码为可验证状态，由执行层强制授权与数据边界；分测越权拒绝和合法完成，避免过度拒绝冒充安全。
+<li><strong>工具执行协议</strong>：Harness应将来源、可见性、权限及累计委托编码为可验证状态，由执行层强制边界；逐调用核验允许/拒绝与宿主真实副作用一致，并分测越权拒绝和合法完成，证据不足不判安全。
 <ul>
 <li><a href="../../updates/2026-12-16/#item-54">跨工具委托状态追踪</a> · 2026-12-16</li>
+<li><a href="../../updates/2026-12-16/#aeif">AEIF：逐调用执行完整性验证</a> · 2026-12-16</li>
 <li><a href="../../updates/2026-12-02/#openshell">OpenShell：可定制权限的智能体安全运行时</a> · 2026-12-02</li>
 <li><a href="../../updates/2026-12-02/#data-isolated-agent-harness">Data-Isolated Agent Harness：冻结流水线本地执行</a> · 2026-12-02</li>
 <li><a href="../../updates/2026-11-30/#sudobench">SudoBench：上下文授权评测</a> · 2026-11-30</li>
@@ -746,7 +747,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-09/arc 2026-12-09/d-mtd 2026-12-09/evalspec 2026-12-09/harness-adapters-agent 2026-12-09/harness-audit 2026-12-09/harnessnet 2026-12-09/harnesstax 2026-12-09/item-108 2026-12-09/item-32 2026-12-09/kinex 2026-12-09/office-98 2026-12-09/puq-code 2026-12-09/retry-repeat-or-quit 2026-12-10/a2si 2026-12-10/minimax-code 2026-12-10/rhi 2026-12-11/activation-contexts 2026-12-11/evohint 2026-12-11/harnessworld 2026-12-11/searchevo 2026-12-11/spec2repo 2026-12-12/assay 2026-12-12/harnessweaver 2026-12-12/item-78 2026-12-12/penguinharness-harness 2026-12-12/rsigames-play 2026-12-12/search-engine-bench 2026-12-13/agentopt 2026-12-15/airun-mcp 2026-12-15/claude-code-eval-builder-bug 2026-12-15/cogrow 2026-12-15/colorgui 2026-12-15/cyberplayground 2026-12-15/endless-harness 2026-12-15/harnesskg 2026-12-15/ich 2026-12-15/item-105 2026-12-15/m-rsi 2026-12-15/onus 2026-12-15/ps-harness 2026-12-15/rsi 2026-12-15/rsi-icd 2026-12-15/rsi-verifier 2026-12-15/sakana-code-fugu-max-v2 2026-12-15/swe-kernel-bench 2026-12-15/thinker-rsi 2026-12-16/atomharness 2026-12-16/camel 2026-12-16/inframaint-npu 2026-12-16/item-30 2026-12-16/item-54 2026-12-16/toolvisor -->
+<!-- experience-seen: 2026-12-09/arc 2026-12-09/d-mtd 2026-12-09/evalspec 2026-12-09/harness-adapters-agent 2026-12-09/harness-audit 2026-12-09/harnessnet 2026-12-09/harnesstax 2026-12-09/item-108 2026-12-09/item-32 2026-12-09/kinex 2026-12-09/office-98 2026-12-09/puq-code 2026-12-09/retry-repeat-or-quit 2026-12-10/a2si 2026-12-10/minimax-code 2026-12-10/rhi 2026-12-11/activation-contexts 2026-12-11/evohint 2026-12-11/harnessworld 2026-12-11/searchevo 2026-12-11/spec2repo 2026-12-12/assay 2026-12-12/harnessweaver 2026-12-12/item-78 2026-12-12/penguinharness-harness 2026-12-12/rsigames-play 2026-12-12/search-engine-bench 2026-12-13/agentopt 2026-12-15/airun-mcp 2026-12-15/claude-code-eval-builder-bug 2026-12-15/cogrow 2026-12-15/colorgui 2026-12-15/cyberplayground 2026-12-15/endless-harness 2026-12-15/harnesskg 2026-12-15/ich 2026-12-15/item-105 2026-12-15/m-rsi 2026-12-15/onus 2026-12-15/ps-harness 2026-12-15/rsi 2026-12-15/rsi-icd 2026-12-15/rsi-verifier 2026-12-15/sakana-code-fugu-max-v2 2026-12-15/swe-kernel-bench 2026-12-15/thinker-rsi 2026-12-16/aeif 2026-12-16/atomharness 2026-12-16/camel 2026-12-16/inframaint-npu 2026-12-16/item-30 2026-12-16/item-54 2026-12-16/toolvisor -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
