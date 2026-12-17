@@ -14,84 +14,114 @@
 
 自进化评测
 
-Sage Evolve：用与训练隔离、持续换题的黑盒评测发现真实能力缺口，避免自进化被固定基准带偏。
-When Does Continual Learning Require Learning：用领域接入和时间漂移两条轴判断模型何时必须更新权重、何时提示等外部工具已足够。
-AV-DuplexBench：用八类视听交互状态同时检查助手何时响应、何时保持不变，暴露及时性与稳定性难以兼得的问题。
+Sage Evolve：以训练隔离的动态黑盒评测持续暴露能力缺口，避免自进化被固定题库和刷分带偏。
+When Does Continual Learning Require Learning：用领域接入与时间漂移双轴实验，判断环境变化应靠更新权重还是提示等外部支架。
 
 
-模型与系统
+长上下文
 
-MSA2：让稀疏注意力配合跨层预取，把百万词元的缓存卸载到 SSD 而不损失吞吐。
-EvoReasoner：按推理隐状态的几何分区训练并调用难例专家，使数独错误减少69.13%、推理步数减少55.06%。
-InnovatorVL-v2：按失败递归补充训练数据，并把奖励归给真正依赖图像证据的词元，提升科学与工业视觉理解。
+MSA2：以硬件感知稀疏注意力和跨层预取把百万词元KV缓存卸载到SSD，同时保持吞吐。
 
 
-智能体科研
+数据进化
 
-Roller：用统一接口贯通多种智能体环境的执行、轨迹记录、现场评分和训练数据导出，消除重复适配。
-AI Science Navigator：用跨领域文献证据筛出适合人工智能攻克但尚未充分探索的科学问题，并据此改进研究计划。
+InnovatorVL-v2：用递归筛选、失败驱动合成和视觉证据信用分配，解决多模态数据扩量却不增能的问题。
 
 
-热点延伸：TouchCompass、Anneal
+推理路由
+
+EvoReasoner：按隐状态几何识别并路由难题专家，使数独错误减少69.13%、推理步数减少55.06%。
+
+
+Agent基建
+
+Roller：用统一接口贯通多种Agent环境的执行、轨迹采集、评分和训练导出，消除重复适配。
+
+
+科研选题
+
+AI Science Navigator：用跨领域文献证据筛出适合AI攻克但进展有限的科学问题，并据此生成和评审研究计划。
+
+
+具身系统
+
+Edge-Expert VLA：让轻量相机专家绕过大型主干整合额外视角，把五相机算力增幅从214.5%降至25.0%。
+
+
+交互评测
+
+AV-DuplexBench：用八类视听交互状态同时检验及时响应与稳定保持，补足全双工助手只测响应的缺口。
+
+
+热点延伸：TouchCompass、Anneal、360°-JEPA、灵巧操作
 
 对当前研究的启发
 
-EvalEvolve
-
-迁移｜从 Sage Evolve 把“训练隔离的动态评测”用到本研究的基准更新：每轮按失败生成留出题，跟踪跨轮增益与回退率。
-迁移｜从 When Does Continual Learning Require Learning 把双轴协议用到持续评测：组合领域接入与时间漂移，比较提示、压缩、微调和强化学习。
-
-
 CacheEvolve
 
-迁移｜从 MSA2 把跨层预取、SSD 卸载和前缀复用用到本研究的长上下文缓存：在百万词元下测吞吐、时延与显存。
+迁移｜从 MSA2 把稀疏访问、跨层预取和SSD卸载用于固定缓存预算：测吞吐、显存与预取命中率。
 
 
-ReasoningEvolve
+EvalEvolve
 
-延续｜EvoReasoner 留下 PCA 路由跨任务不稳：固定专家，对比 PCA、线性探针和 MLP，以正确率、失败召回率和时延选型。
+迁移｜从 Sage Evolve 把训练与动态黑盒评测隔离：每轮用未见题定位缺口，再按缺口生成训练任务。
+
+
+GeneralizeEvolve
+
+延续｜When Does Continual Learning Require Learning 未解决变化到更新机制的映射：构造双轴数据，对比提示、压缩与微调的准确率、遗忘和成本。
 
 
 DataEvolve
 
-迁移｜从 InnovatorVL-v2 把失败驱动合成和视觉证据信用分配用到本研究的数据飞轮：按失败类型补题，只奖励有图像依据的词元。
+迁移｜从 InnovatorVL-v2 把失败驱动合成用于数据飞轮：按错误类型补题，并以视觉证据覆盖率筛选。
+
+
+ReasoningEvolve
+
+延续｜EvoReasoner 的PCA路由并非总是最优：对比PCA、线性探针和质心路由的成功率、步数与时延。
 
 
 Groom
 
-迁移｜从 Roller 把统一轨迹接口用到本研究的跨 Harness 归因：记录可见上下文、工具调用和环境评分，再统一核算各阶段 token。
+迁移｜从 Roller 把可见上下文、工具事件和环境评分统一入轨迹：按阶段归因token消耗与有效证据。
 
 
 ResearchEvolve
 
-迁移｜从 AI Science Navigator 把证据化选题用到本研究的立项环节：按科学就绪度与 AI 探索饱和度排序，并为每项结论绑定文献。
+迁移｜从 AI Science Navigator 把“高研究就绪度、低AI进展”用于选题：建立证据表并盲评计划质量。
+
+
+PhysicalEvolve
+
+迁移｜从 Edge-Expert VLA 把动作相关轻量视觉专家用于多相机控制：对比遮挡成功率、时延和算力增幅。
 
 
 
 " /><meta name="keywords" content='LLM, 大模型, AI, 日报, 论文, 开源' />
   <meta itemprop="name" content="2026-12-17 科研追新">
   <meta itemprop="description" content="当日精选（由提交工具自动创建）。
-今日概览 自进化评测 Sage Evolve：用与训练隔离、持续换题的黑盒评测发现真实能力缺口，避免自进化被固定基准带偏。 When Does Continual Learning Require Learning：用领域接入和时间漂移两条轴判断模型何时必须更新权重、何时提示等外部工具已足够。 AV-DuplexBench：用八类视听交互状态同时检查助手何时响应、何时保持不变，暴露及时性与稳定性难以兼得的问题。 模型与系统 MSA2：让稀疏注意力配合跨层预取，把百万词元的缓存卸载到 SSD 而不损失吞吐。 EvoReasoner：按推理隐状态的几何分区训练并调用难例专家，使数独错误减少69.13%、推理步数减少55.06%。 InnovatorVL-v2：按失败递归补充训练数据，并把奖励归给真正依赖图像证据的词元，提升科学与工业视觉理解。 智能体科研 Roller：用统一接口贯通多种智能体环境的执行、轨迹记录、现场评分和训练数据导出，消除重复适配。 AI Science Navigator：用跨领域文献证据筛出适合人工智能攻克但尚未充分探索的科学问题，并据此改进研究计划。 热点延伸：TouchCompass、Anneal 对当前研究的启发 EvalEvolve 迁移｜从 Sage Evolve 把“训练隔离的动态评测”用到本研究的基准更新：每轮按失败生成留出题，跟踪跨轮增益与回退率。 迁移｜从 When Does Continual Learning Require Learning 把双轴协议用到持续评测：组合领域接入与时间漂移，比较提示、压缩、微调和强化学习。 CacheEvolve 迁移｜从 MSA2 把跨层预取、SSD 卸载和前缀复用用到本研究的长上下文缓存：在百万词元下测吞吐、时延与显存。 ReasoningEvolve 延续｜EvoReasoner 留下 PCA 路由跨任务不稳：固定专家，对比 PCA、线性探针和 MLP，以正确率、失败召回率和时延选型。 DataEvolve 迁移｜从 InnovatorVL-v2 把失败驱动合成和视觉证据信用分配用到本研究的数据飞轮：按失败类型补题，只奖励有图像依据的词元。 Groom 迁移｜从 Roller 把统一轨迹接口用到本研究的跨 Harness 归因：记录可见上下文、工具调用和环境评分，再统一核算各阶段 token。 ResearchEvolve 迁移｜从 AI Science Navigator 把证据化选题用到本研究的立项环节：按科学就绪度与 AI 探索饱和度排序，并为每项结论绑定文献。">
+今日概览 自进化评测 Sage Evolve：以训练隔离的动态黑盒评测持续暴露能力缺口，避免自进化被固定题库和刷分带偏。 When Does Continual Learning Require Learning：用领域接入与时间漂移双轴实验，判断环境变化应靠更新权重还是提示等外部支架。 长上下文 MSA2：以硬件感知稀疏注意力和跨层预取把百万词元KV缓存卸载到SSD，同时保持吞吐。 数据进化 InnovatorVL-v2：用递归筛选、失败驱动合成和视觉证据信用分配，解决多模态数据扩量却不增能的问题。 推理路由 EvoReasoner：按隐状态几何识别并路由难题专家，使数独错误减少69.13%、推理步数减少55.06%。 Agent基建 Roller：用统一接口贯通多种Agent环境的执行、轨迹采集、评分和训练导出，消除重复适配。 科研选题 AI Science Navigator：用跨领域文献证据筛出适合AI攻克但进展有限的科学问题，并据此生成和评审研究计划。 具身系统 Edge-Expert VLA：让轻量相机专家绕过大型主干整合额外视角，把五相机算力增幅从214.5%降至25.0%。 交互评测 AV-DuplexBench：用八类视听交互状态同时检验及时响应与稳定保持，补足全双工助手只测响应的缺口。 热点延伸：TouchCompass、Anneal、360°-JEPA、灵巧操作 对当前研究的启发 CacheEvolve 迁移｜从 MSA2 把稀疏访问、跨层预取和SSD卸载用于固定缓存预算：测吞吐、显存与预取命中率。 EvalEvolve 迁移｜从 Sage Evolve 把训练与动态黑盒评测隔离：每轮用未见题定位缺口，再按缺口生成训练任务。 GeneralizeEvolve 延续｜When Does Continual Learning Require Learning 未解决变化到更新机制的映射：构造双轴数据，对比提示、压缩与微调的准确率、遗忘和成本。 DataEvolve 迁移｜从 InnovatorVL-v2 把失败驱动合成用于数据飞轮：按错误类型补题，并以视觉证据覆盖率筛选。 ReasoningEvolve 延续｜EvoReasoner 的PCA路由并非总是最优：对比PCA、线性探针和质心路由的成功率、步数与时延。 Groom 迁移｜从 Roller 把可见上下文、工具事件和环境评分统一入轨迹：按阶段归因token消耗与有效证据。 ResearchEvolve 迁移｜从 AI Science Navigator 把“高研究就绪度、低AI进展”用于选题：建立证据表并盲评计划质量。 PhysicalEvolve 迁移｜从 Edge-Expert VLA 把动作相关轻量视觉专家用于多相机控制：对比遮挡成功率、时延和算力增幅。">
   <meta itemprop="datePublished" content="2026-12-17T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-17T17:33:24+08:00">
-  <meta itemprop="wordCount" content="857">
+  <meta itemprop="dateModified" content="2026-12-17T17:38:01+08:00">
+  <meta itemprop="wordCount" content="915">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/updates/2026-12-17/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="2026-12-17 科研追新">
   <meta property="og:description" content="当日精选（由提交工具自动创建）。
-今日概览 自进化评测 Sage Evolve：用与训练隔离、持续换题的黑盒评测发现真实能力缺口，避免自进化被固定基准带偏。 When Does Continual Learning Require Learning：用领域接入和时间漂移两条轴判断模型何时必须更新权重、何时提示等外部工具已足够。 AV-DuplexBench：用八类视听交互状态同时检查助手何时响应、何时保持不变，暴露及时性与稳定性难以兼得的问题。 模型与系统 MSA2：让稀疏注意力配合跨层预取，把百万词元的缓存卸载到 SSD 而不损失吞吐。 EvoReasoner：按推理隐状态的几何分区训练并调用难例专家，使数独错误减少69.13%、推理步数减少55.06%。 InnovatorVL-v2：按失败递归补充训练数据，并把奖励归给真正依赖图像证据的词元，提升科学与工业视觉理解。 智能体科研 Roller：用统一接口贯通多种智能体环境的执行、轨迹记录、现场评分和训练数据导出，消除重复适配。 AI Science Navigator：用跨领域文献证据筛出适合人工智能攻克但尚未充分探索的科学问题，并据此改进研究计划。 热点延伸：TouchCompass、Anneal 对当前研究的启发 EvalEvolve 迁移｜从 Sage Evolve 把“训练隔离的动态评测”用到本研究的基准更新：每轮按失败生成留出题，跟踪跨轮增益与回退率。 迁移｜从 When Does Continual Learning Require Learning 把双轴协议用到持续评测：组合领域接入与时间漂移，比较提示、压缩、微调和强化学习。 CacheEvolve 迁移｜从 MSA2 把跨层预取、SSD 卸载和前缀复用用到本研究的长上下文缓存：在百万词元下测吞吐、时延与显存。 ReasoningEvolve 延续｜EvoReasoner 留下 PCA 路由跨任务不稳：固定专家，对比 PCA、线性探针和 MLP，以正确率、失败召回率和时延选型。 DataEvolve 迁移｜从 InnovatorVL-v2 把失败驱动合成和视觉证据信用分配用到本研究的数据飞轮：按失败类型补题，只奖励有图像依据的词元。 Groom 迁移｜从 Roller 把统一轨迹接口用到本研究的跨 Harness 归因：记录可见上下文、工具调用和环境评分，再统一核算各阶段 token。 ResearchEvolve 迁移｜从 AI Science Navigator 把证据化选题用到本研究的立项环节：按科学就绪度与 AI 探索饱和度排序，并为每项结论绑定文献。">
+今日概览 自进化评测 Sage Evolve：以训练隔离的动态黑盒评测持续暴露能力缺口，避免自进化被固定题库和刷分带偏。 When Does Continual Learning Require Learning：用领域接入与时间漂移双轴实验，判断环境变化应靠更新权重还是提示等外部支架。 长上下文 MSA2：以硬件感知稀疏注意力和跨层预取把百万词元KV缓存卸载到SSD，同时保持吞吐。 数据进化 InnovatorVL-v2：用递归筛选、失败驱动合成和视觉证据信用分配，解决多模态数据扩量却不增能的问题。 推理路由 EvoReasoner：按隐状态几何识别并路由难题专家，使数独错误减少69.13%、推理步数减少55.06%。 Agent基建 Roller：用统一接口贯通多种Agent环境的执行、轨迹采集、评分和训练导出，消除重复适配。 科研选题 AI Science Navigator：用跨领域文献证据筛出适合AI攻克但进展有限的科学问题，并据此生成和评审研究计划。 具身系统 Edge-Expert VLA：让轻量相机专家绕过大型主干整合额外视角，把五相机算力增幅从214.5%降至25.0%。 交互评测 AV-DuplexBench：用八类视听交互状态同时检验及时响应与稳定保持，补足全双工助手只测响应的缺口。 热点延伸：TouchCompass、Anneal、360°-JEPA、灵巧操作 对当前研究的启发 CacheEvolve 迁移｜从 MSA2 把稀疏访问、跨层预取和SSD卸载用于固定缓存预算：测吞吐、显存与预取命中率。 EvalEvolve 迁移｜从 Sage Evolve 把训练与动态黑盒评测隔离：每轮用未见题定位缺口，再按缺口生成训练任务。 GeneralizeEvolve 延续｜When Does Continual Learning Require Learning 未解决变化到更新机制的映射：构造双轴数据，对比提示、压缩与微调的准确率、遗忘和成本。 DataEvolve 迁移｜从 InnovatorVL-v2 把失败驱动合成用于数据飞轮：按错误类型补题，并以视觉证据覆盖率筛选。 ReasoningEvolve 延续｜EvoReasoner 的PCA路由并非总是最优：对比PCA、线性探针和质心路由的成功率、步数与时延。 Groom 迁移｜从 Roller 把可见上下文、工具事件和环境评分统一入轨迹：按阶段归因token消耗与有效证据。 ResearchEvolve 迁移｜从 AI Science Navigator 把“高研究就绪度、低AI进展”用于选题：建立证据表并盲评计划质量。 PhysicalEvolve 迁移｜从 Edge-Expert VLA 把动作相关轻量视觉专家用于多相机控制：对比遮挡成功率、时延和算力增幅。">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="article">
     <meta property="article:section" content="updates">
     <meta property="article:published_time" content="2026-12-17T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-17T17:33:24+08:00">
+    <meta property="article:modified_time" content="2026-12-17T17:38:01+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://dujh22.github.io/images/logo.svg">
   <meta name="twitter:title" content="2026-12-17 科研追新">
   <meta name="twitter:description" content="当日精选（由提交工具自动创建）。
-今日概览 自进化评测 Sage Evolve：用与训练隔离、持续换题的黑盒评测发现真实能力缺口，避免自进化被固定基准带偏。 When Does Continual Learning Require Learning：用领域接入和时间漂移两条轴判断模型何时必须更新权重、何时提示等外部工具已足够。 AV-DuplexBench：用八类视听交互状态同时检查助手何时响应、何时保持不变，暴露及时性与稳定性难以兼得的问题。 模型与系统 MSA2：让稀疏注意力配合跨层预取，把百万词元的缓存卸载到 SSD 而不损失吞吐。 EvoReasoner：按推理隐状态的几何分区训练并调用难例专家，使数独错误减少69.13%、推理步数减少55.06%。 InnovatorVL-v2：按失败递归补充训练数据，并把奖励归给真正依赖图像证据的词元，提升科学与工业视觉理解。 智能体科研 Roller：用统一接口贯通多种智能体环境的执行、轨迹记录、现场评分和训练数据导出，消除重复适配。 AI Science Navigator：用跨领域文献证据筛出适合人工智能攻克但尚未充分探索的科学问题，并据此改进研究计划。 热点延伸：TouchCompass、Anneal 对当前研究的启发 EvalEvolve 迁移｜从 Sage Evolve 把“训练隔离的动态评测”用到本研究的基准更新：每轮按失败生成留出题，跟踪跨轮增益与回退率。 迁移｜从 When Does Continual Learning Require Learning 把双轴协议用到持续评测：组合领域接入与时间漂移，比较提示、压缩、微调和强化学习。 CacheEvolve 迁移｜从 MSA2 把跨层预取、SSD 卸载和前缀复用用到本研究的长上下文缓存：在百万词元下测吞吐、时延与显存。 ReasoningEvolve 延续｜EvoReasoner 留下 PCA 路由跨任务不稳：固定专家，对比 PCA、线性探针和 MLP，以正确率、失败召回率和时延选型。 DataEvolve 迁移｜从 InnovatorVL-v2 把失败驱动合成和视觉证据信用分配用到本研究的数据飞轮：按失败类型补题，只奖励有图像依据的词元。 Groom 迁移｜从 Roller 把统一轨迹接口用到本研究的跨 Harness 归因：记录可见上下文、工具调用和环境评分，再统一核算各阶段 token。 ResearchEvolve 迁移｜从 AI Science Navigator 把证据化选题用到本研究的立项环节：按科学就绪度与 AI 探索饱和度排序，并为每项结论绑定文献。">
+今日概览 自进化评测 Sage Evolve：以训练隔离的动态黑盒评测持续暴露能力缺口，避免自进化被固定题库和刷分带偏。 When Does Continual Learning Require Learning：用领域接入与时间漂移双轴实验，判断环境变化应靠更新权重还是提示等外部支架。 长上下文 MSA2：以硬件感知稀疏注意力和跨层预取把百万词元KV缓存卸载到SSD，同时保持吞吐。 数据进化 InnovatorVL-v2：用递归筛选、失败驱动合成和视觉证据信用分配，解决多模态数据扩量却不增能的问题。 推理路由 EvoReasoner：按隐状态几何识别并路由难题专家，使数独错误减少69.13%、推理步数减少55.06%。 Agent基建 Roller：用统一接口贯通多种Agent环境的执行、轨迹采集、评分和训练导出，消除重复适配。 科研选题 AI Science Navigator：用跨领域文献证据筛出适合AI攻克但进展有限的科学问题，并据此生成和评审研究计划。 具身系统 Edge-Expert VLA：让轻量相机专家绕过大型主干整合额外视角，把五相机算力增幅从214.5%降至25.0%。 交互评测 AV-DuplexBench：用八类视听交互状态同时检验及时响应与稳定保持，补足全双工助手只测响应的缺口。 热点延伸：TouchCompass、Anneal、360°-JEPA、灵巧操作 对当前研究的启发 CacheEvolve 迁移｜从 MSA2 把稀疏访问、跨层预取和SSD卸载用于固定缓存预算：测吞吐、显存与预取命中率。 EvalEvolve 迁移｜从 Sage Evolve 把训练与动态黑盒评测隔离：每轮用未见题定位缺口，再按缺口生成训练任务。 GeneralizeEvolve 延续｜When Does Continual Learning Require Learning 未解决变化到更新机制的映射：构造双轴数据，对比提示、压缩与微调的准确率、遗忘和成本。 DataEvolve 迁移｜从 InnovatorVL-v2 把失败驱动合成用于数据飞轮：按错误类型补题，并以视觉证据覆盖率筛选。 ReasoningEvolve 延续｜EvoReasoner 的PCA路由并非总是最优：对比PCA、线性探针和质心路由的成功率、步数与时延。 Groom 迁移｜从 Roller 把可见上下文、工具事件和环境评分统一入轨迹：按阶段归因token消耗与有效证据。 ResearchEvolve 迁移｜从 AI Science Navigator 把“高研究就绪度、低AI进展”用于选题：建立证据表并盲评计划质量。 PhysicalEvolve 迁移｜从 Edge-Expert VLA 把动作相关轻量视觉专家用于多相机控制：对比遮挡成功率、时延和算力增幅。">
 <meta name="application-name" content="LLM-DailyDigest">
 <meta name="apple-mobile-web-app-title" content="LLM-DailyDigest"><meta name="theme-color" data-light="#ffffff" data-dark="#1a1b26" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="icon" href="/LLMDailyDigestWeb/images/logo.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="canonical" href="https://dujh22.github.io/LLMDailyDigestWeb/updates/2026-12-17/" /><link rel="prev" href="https://dujh22.github.io/LLMDailyDigestWeb/updates/2026-12-16/" /><link rel="stylesheet" href="/LLMDailyDigestWeb/css/style.min.css"><link rel="preload" href="/LLMDailyDigestWeb/lib/fontawesome-free/all.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="/LLMDailyDigestWeb/lib/fontawesome-free/all.min.css"></noscript><link rel="preload" href="/LLMDailyDigestWeb/lib/animate/animate.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
@@ -104,8 +134,8 @@ ResearchEvolve
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/updates\/2026-12-17\/"
-    },"genre": "updates","wordcount":  857 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/updates\/2026-12-17\/","datePublished": "2026-12-17T00:00:00+08:00","dateModified": "2026-12-17T17:33:24+08:00","publisher": {
+    },"genre": "updates","wordcount":  915 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/updates\/2026-12-17\/","datePublished": "2026-12-17T00:00:00+08:00","dateModified": "2026-12-17T17:38:01+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -288,7 +318,7 @@ ResearchEvolve
       </h1></div><div class="post-meta">
       <div class="post-meta-line"><span class="post-author"><a href="https://github.com/dujh22/LLM-DailyDigest" title="作者"target="_blank" rel="external nofollow noopener noreferrer author" class="author"><i class="fa-solid fa-user-circle" aria-hidden="true"></i>
     LLM-DailyDigest</a></span></div>
-      <div class="post-meta-line"><span title="发布于 2026-12-17 00:00:00"><i class="fa-regular fa-calendar-alt fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-17">2026-12-17</time></span>&nbsp;<span title="更新于 2026-12-17 17:33:24"><i class="fa-regular fa-edit fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-17">2026-12-17</time></span>&nbsp;<span title="857 字"><i class="fa-solid fa-pencil-alt fa-fw me-1" aria-hidden="true"></i>约 900 字</span>&nbsp;<span><i class="fa-regular fa-clock fa-fw me-1" aria-hidden="true"></i>预计阅读 2 分钟</span>&nbsp;</div>
+      <div class="post-meta-line"><span title="发布于 2026-12-17 00:00:00"><i class="fa-regular fa-calendar-alt fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-17">2026-12-17</time></span>&nbsp;<span title="更新于 2026-12-17 17:38:01"><i class="fa-regular fa-edit fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-17">2026-12-17</time></span>&nbsp;<span title="915 字"><i class="fa-solid fa-pencil-alt fa-fw me-1" aria-hidden="true"></i>约 1000 字</span>&nbsp;<span><i class="fa-regular fa-clock fa-fw me-1" aria-hidden="true"></i>预计阅读 2 分钟</span>&nbsp;</div>
     </div><div class="details toc" id="toc-static" data-kept="false">
         <div class="details-summary toc-title">
           <span>目录</span><i class="details-icon fa-solid fa-angle-right" aria-hidden="true"></i></div>
@@ -310,66 +340,96 @@ ResearchEvolve
 <ul>
 <li><strong>自进化评测</strong>
 <ul>
-<li><a href="#sage-evolve">Sage Evolve</a>：用与训练隔离、持续换题的黑盒评测发现真实能力缺口，避免自进化被固定基准带偏。</li>
-<li><a href="#when-does-continual-learning-require-lea">When Does Continual Learning Require Learning</a>：用领域接入和时间漂移两条轴判断模型何时必须更新权重、何时提示等外部工具已足够。</li>
-<li><a href="#av-duplexbench">AV-DuplexBench</a>：用八类视听交互状态同时检查助手何时响应、何时保持不变，暴露及时性与稳定性难以兼得的问题。</li>
+<li><a href="#sage-evolve">Sage Evolve</a>：以训练隔离的动态黑盒评测持续暴露能力缺口，避免自进化被固定题库和刷分带偏。</li>
+<li><a href="#when-does-continual-learning-require-lea">When Does Continual Learning Require Learning</a>：用领域接入与时间漂移双轴实验，判断环境变化应靠更新权重还是提示等外部支架。</li>
 </ul>
 </li>
-<li><strong>模型与系统</strong>
+<li><strong>长上下文</strong>
 <ul>
-<li><a href="#msa2">MSA2</a>：让稀疏注意力配合跨层预取，把百万词元的缓存卸载到 SSD 而不损失吞吐。</li>
-<li><a href="#evoreasoner">EvoReasoner</a>：按推理隐状态的几何分区训练并调用难例专家，使数独错误减少69.13%、推理步数减少55.06%。</li>
-<li><a href="#innovatorvl-v2">InnovatorVL-v2</a>：按失败递归补充训练数据，并把奖励归给真正依赖图像证据的词元，提升科学与工业视觉理解。</li>
+<li><a href="#msa2">MSA2</a>：以硬件感知稀疏注意力和跨层预取把百万词元KV缓存卸载到SSD，同时保持吞吐。</li>
 </ul>
 </li>
-<li><strong>智能体科研</strong>
+<li><strong>数据进化</strong>
 <ul>
-<li><a href="#roller-harness">Roller</a>：用统一接口贯通多种智能体环境的执行、轨迹记录、现场评分和训练数据导出，消除重复适配。</li>
-<li><a href="#ai-science-navigator">AI Science Navigator</a>：用跨领域文献证据筛出适合人工智能攻克但尚未充分探索的科学问题，并据此改进研究计划。</li>
+<li><a href="#innovatorvl-v2">InnovatorVL-v2</a>：用递归筛选、失败驱动合成和视觉证据信用分配，解决多模态数据扩量却不增能的问题。</li>
 </ul>
 </li>
-<li><strong>热点延伸</strong>：<a href="#touchcompass">TouchCompass</a>、<a href="#anneal">Anneal</a></li>
+<li><strong>推理路由</strong>
+<ul>
+<li><a href="#evoreasoner">EvoReasoner</a>：按隐状态几何识别并路由难题专家，使数独错误减少69.13%、推理步数减少55.06%。</li>
+</ul>
+</li>
+<li><strong>Agent基建</strong>
+<ul>
+<li><a href="#roller-harness">Roller</a>：用统一接口贯通多种Agent环境的执行、轨迹采集、评分和训练导出，消除重复适配。</li>
+</ul>
+</li>
+<li><strong>科研选题</strong>
+<ul>
+<li><a href="#ai-science-navigator">AI Science Navigator</a>：用跨领域文献证据筛出适合AI攻克但进展有限的科学问题，并据此生成和评审研究计划。</li>
+</ul>
+</li>
+<li><strong>具身系统</strong>
+<ul>
+<li><a href="#edge-expert-vla">Edge-Expert VLA</a>：让轻量相机专家绕过大型主干整合额外视角，把五相机算力增幅从214.5%降至25.0%。</li>
+</ul>
+</li>
+<li><strong>交互评测</strong>
+<ul>
+<li><a href="#av-duplexbench">AV-DuplexBench</a>：用八类视听交互状态同时检验及时响应与稳定保持，补足全双工助手只测响应的缺口。</li>
+</ul>
+</li>
+<li><strong>热点延伸</strong>：<a href="#touchcompass">TouchCompass</a>、<a href="#anneal">Anneal</a>、<a href="#360-jepa">360°-JEPA</a>、<a href="#item-13">灵巧操作</a></li>
 </ul>
 <h2 id="对当前研究的启发">对当前研究的启发</h2>
 <ul>
-<li><strong>EvalEvolve</strong>
-<ul>
-<li>迁移｜从 <a href="#sage-evolve">Sage Evolve</a> 把“训练隔离的动态评测”用到本研究的基准更新：每轮按失败生成留出题，跟踪跨轮增益与回退率。</li>
-<li>迁移｜从 <a href="#when-does-continual-learning-require-lea">When Does Continual Learning Require Learning</a> 把双轴协议用到持续评测：组合领域接入与时间漂移，比较提示、压缩、微调和强化学习。</li>
-</ul>
-</li>
 <li><strong>CacheEvolve</strong>
 <ul>
-<li>迁移｜从 <a href="#msa2">MSA2</a> 把跨层预取、SSD 卸载和前缀复用用到本研究的长上下文缓存：在百万词元下测吞吐、时延与显存。</li>
+<li>迁移｜从 <a href="#msa2">MSA2</a> 把稀疏访问、跨层预取和SSD卸载用于固定缓存预算：测吞吐、显存与预取命中率。</li>
 </ul>
 </li>
-<li><strong>ReasoningEvolve</strong>
+<li><strong>EvalEvolve</strong>
 <ul>
-<li>延续｜<a href="#evoreasoner">EvoReasoner</a> 留下 PCA 路由跨任务不稳：固定专家，对比 PCA、线性探针和 MLP，以正确率、失败召回率和时延选型。</li>
+<li>迁移｜从 <a href="#sage-evolve">Sage Evolve</a> 把训练与动态黑盒评测隔离：每轮用未见题定位缺口，再按缺口生成训练任务。</li>
+</ul>
+</li>
+<li><strong>GeneralizeEvolve</strong>
+<ul>
+<li>延续｜<a href="#when-does-continual-learning-require-lea">When Does Continual Learning Require Learning</a> 未解决变化到更新机制的映射：构造双轴数据，对比提示、压缩与微调的准确率、遗忘和成本。</li>
 </ul>
 </li>
 <li><strong>DataEvolve</strong>
 <ul>
-<li>迁移｜从 <a href="#innovatorvl-v2">InnovatorVL-v2</a> 把失败驱动合成和视觉证据信用分配用到本研究的数据飞轮：按失败类型补题，只奖励有图像依据的词元。</li>
+<li>迁移｜从 <a href="#innovatorvl-v2">InnovatorVL-v2</a> 把失败驱动合成用于数据飞轮：按错误类型补题，并以视觉证据覆盖率筛选。</li>
+</ul>
+</li>
+<li><strong>ReasoningEvolve</strong>
+<ul>
+<li>延续｜<a href="#evoreasoner">EvoReasoner</a> 的PCA路由并非总是最优：对比PCA、线性探针和质心路由的成功率、步数与时延。</li>
 </ul>
 </li>
 <li><strong>Groom</strong>
 <ul>
-<li>迁移｜从 <a href="#roller-harness">Roller</a> 把统一轨迹接口用到本研究的跨 Harness 归因：记录可见上下文、工具调用和环境评分，再统一核算各阶段 token。</li>
+<li>迁移｜从 <a href="#roller-harness">Roller</a> 把可见上下文、工具事件和环境评分统一入轨迹：按阶段归因token消耗与有效证据。</li>
 </ul>
 </li>
 <li><strong>ResearchEvolve</strong>
 <ul>
-<li>迁移｜从 <a href="#ai-science-navigator">AI Science Navigator</a> 把证据化选题用到本研究的立项环节：按科学就绪度与 AI 探索饱和度排序，并为每项结论绑定文献。</li>
+<li>迁移｜从 <a href="#ai-science-navigator">AI Science Navigator</a> 把“高研究就绪度、低AI进展”用于选题：建立证据表并盲评计划质量。</li>
+</ul>
+</li>
+<li><strong>PhysicalEvolve</strong>
+<ul>
+<li>迁移｜从 <a href="#edge-expert-vla">Edge-Expert VLA</a> 把动作相关轻量视觉专家用于多相机控制：对比遮挡成功率、时延和算力增幅。</li>
 </ul>
 </li>
 </ul>
 <!-- daily-summary:end -->
 </div><section class="daily-items daily-tiered">
           <nav class="daily-nav">
-            <span class="daily-nav-label">共 10 条</span><a href="#daily-featured">⭐ 重点 8</a><a href="#daily-hot">🔥 热点 2</a><button type="button" class="daily-nav-btn" data-daily-toggle="open">全部展开</button>
+            <span class="daily-nav-label">共 14 条</span><a href="#daily-featured">⭐ 重点 9</a><a href="#daily-related">🔬 相关 1</a><a href="#daily-hot">🔥 热点 4</a><button type="button" class="daily-nav-btn" data-daily-toggle="open">全部展开</button>
             <button type="button" class="daily-nav-btn" data-daily-toggle="close">全部收起</button>
-          </nav><h2 id="daily-featured" class="daily-tier-title">⭐ 重点条目 <span class="daily-count">8 条</span></h2>
+          </nav><h2 id="daily-featured" class="daily-tier-title">⭐ 重点条目 <span class="daily-count">9 条</span></h2>
           <p class="daily-tier-hint">由当日整备时的 LLM 从全部条目中挑选，完整展开。</p><article id="sage-evolve" class="summary-card daily-item">
   <h2 id="sage-evolve-title" class="daily-item-title">Sage Evolve：黑盒动态观测自进化</h2><p class="single-subtitle daily-item-summary">用与训练隔离的动态黑盒评测持续发现能力缺口，避免自进化后训练被固定基准和刷分误导。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：闭环自进化</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evolvellm/">EvolveLLM</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evalevolve/">EvalEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/generalizeevolve/">GeneralizeEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E8%87%AA%E6%BC%94%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;自演化</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型评估</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型训练</a><a href="/LLMDailyDigestWeb/topic/%E5%8A%A8%E6%80%81%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;动态基准测试</a><a href="/LLMDailyDigestWeb/topic/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%8F%AF%E9%9D%A0%E6%80%A7/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;人工智能可靠性</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.24800" target="_blank" rel="noopener">https://arxiv.org/abs/2612.24800</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在持续后训练或自进化模型系统中借鉴其双循环架构，用隔离的动态评测确定训练优先级，并以实验树记忆组织跨轮更新。</p>
 </div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>自进化能力的上限首先取决于评测能否持续暴露真实能力缺口，而不只是训练执行效率。</p>
@@ -419,6 +479,21 @@ ResearchEvolve
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">NewModel｜MiniMax M4成国产AI新顶流！论文自曝核心机密：全架构突破算力显存限制 https://mp.weixin.qq.com/s/plFTKaxOttzzrfIVhmn32Q</div>
   </details></article>
+<article id="innovatorvl-v2" class="summary-card daily-item">
+  <h2 id="innovatorvl-v2-title" class="daily-item-title">InnovatorVL-v2：全流程多模态数据策展</h2><p class="single-subtitle daily-item-summary">用递归数据筛选、失败驱动合成与视觉证据信用分配，提升科学和工业场景的多模态理解能力。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：多模态学习</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newmodel/">NewModel</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/dataevolve/">DataEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%A4%9A%E6%A8%A1%E6%80%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;多模态</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型训练</a><a href="/LLMDailyDigestWeb/topic/%E6%95%B0%E6%8D%AE%E7%AD%96%E5%B1%95/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;数据策展</a><a href="/LLMDailyDigestWeb/topic/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;强化学习</a><a href="/LLMDailyDigestWeb/topic/%E7%A7%91%E5%AD%A6%E5%8F%91%E7%8E%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;科学发现</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.21257" target="_blank" rel="noopener">https://arxiv.org/abs/2612.21257</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在科学问答、工业视觉分析或空间理解系统中，可将其作为9B多模态基线，并借鉴失败驱动指令合成与OVC词元级信用分配机制进行训练。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>多模态科学能力的关键不仅是扩大训练数据，而是让数据保留、混合比例和强化学习信用都由任务失败与视觉证据共同校准。</p>
+</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
+      <div class="daily-item-content"><ul>
+<li><strong>问题</strong>：公开多模态语料质量与配比不一，通用视觉语言模型在科学理解、空间理解和工业任务上的能力仍然不足。</li>
+<li><strong>旧法为何失效</strong>：固定数据混合比例难以识别最有价值的样本，序列级强化学习优势也无法准确定位由视觉证据支撑的词元贡献。</li>
+<li><strong>方法</strong>：基于Qwen3.5-9B-Base训练稠密9B模型；以递归自我改进完成数据评分和保留区间搜索，用失败驱动合成生成有证据支撑的指令，并通过基于排名的混合优化选择数据比例。VEC-RL进一步使用结果条件视觉信用机制OVC，将序列级优势重新分配至词元。</li>
+<li><strong>实验</strong>：在22个基准上，通用、科学和空间理解平均分分别为80.18、59.71和61.56，三类均领先对比基线；相较Qwen3.5-9B，通用与科学平均分提升3.32和17.70分，并在21项基准上胜出。</li>
+</ul>
+</div>
+    </details><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">[InnovatorVL-v2：面向科学发现与工业应用的多模态大语言模型（36 ▲）](https://huggingface.co/papers/2612.21257?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-16)</div>
+  </details></article>
 <article id="evoreasoner" class="summary-card daily-item">
   <h2 id="evoreasoner-title" class="daily-item-title">EvoReasoner：隐状态几何专家级联</h2><p class="single-subtitle daily-item-summary">用隐状态几何分区训练并路由难例专家，使数独错误减少69.13%、推理步数减少55.06%。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：模型路由</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>机器之心</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/reasoningevolve/">ReasoningEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evolvelrm/">EvolveLRM</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newmodel/">NewModel</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/logicevolve/">LogicEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%8E%A8%E7%90%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;推理</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%B7%AF%E7%94%B1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型路由</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型训练</a><a href="/LLMDailyDigestWeb/topic/%E7%B3%BB%E7%BB%9F%E4%BC%98%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;系统优化</a><a href="/LLMDailyDigestWeb/topic/%E6%88%90%E6%9C%AC%E4%BC%98%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;成本优化</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.04990" target="_blank" rel="noopener">https://arxiv.org/abs/2612.04990</a></div><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://mp.weixin.qq.com/s/OhpYS2CcgtwXgqdsOg493g" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/OhpYS2CcgtwXgqdsOg493g</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在递归推理系统中借鉴其隐状态聚类、难例专家微调和几何路由机制，为不同难度样本动态分配计算预算与专门参数。</p>
 </div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>递归模型在答案生成前暴露的隐状态几何不仅能预测失败，还能统一指导专家该学哪些弱点以及测试时何时接管。</p>
@@ -434,21 +509,6 @@ ResearchEvolve
     </details><details class="daily-item-notes">
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">Train相关｜用隐状态给自己「看病」：EvoReasoner靠PCA几何孵化专家级联，推理步数减半、错误率降近七成https://mp.weixin.qq.com/s/OhpYS2CcgtwXgqdsOg493g</div>
-  </details></article>
-<article id="innovatorvl-v2" class="summary-card daily-item">
-  <h2 id="innovatorvl-v2-title" class="daily-item-title">InnovatorVL-v2：全流程多模态数据策展</h2><p class="single-subtitle daily-item-summary">用递归数据筛选、失败驱动合成与视觉证据信用分配，提升科学和工业场景的多模态理解能力。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：多模态学习</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newmodel/">NewModel</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/dataevolve/">DataEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%A4%9A%E6%A8%A1%E6%80%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;多模态</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型训练</a><a href="/LLMDailyDigestWeb/topic/%E6%95%B0%E6%8D%AE%E7%AD%96%E5%B1%95/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;数据策展</a><a href="/LLMDailyDigestWeb/topic/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;强化学习</a><a href="/LLMDailyDigestWeb/topic/%E7%A7%91%E5%AD%A6%E5%8F%91%E7%8E%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;科学发现</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.21257" target="_blank" rel="noopener">https://arxiv.org/abs/2612.21257</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在科学问答、工业视觉分析或空间理解系统中，可将其作为9B多模态基线，并借鉴失败驱动指令合成与OVC词元级信用分配机制进行训练。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>多模态科学能力的关键不仅是扩大训练数据，而是让数据保留、混合比例和强化学习信用都由任务失败与视觉证据共同校准。</p>
-</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
-      <div class="daily-item-content"><ul>
-<li><strong>问题</strong>：公开多模态语料质量与配比不一，通用视觉语言模型在科学理解、空间理解和工业任务上的能力仍然不足。</li>
-<li><strong>旧法为何失效</strong>：固定数据混合比例难以识别最有价值的样本，序列级强化学习优势也无法准确定位由视觉证据支撑的词元贡献。</li>
-<li><strong>方法</strong>：基于Qwen3.5-9B-Base训练稠密9B模型；以递归自我改进完成数据评分和保留区间搜索，用失败驱动合成生成有证据支撑的指令，并通过基于排名的混合优化选择数据比例。VEC-RL进一步使用结果条件视觉信用机制OVC，将序列级优势重新分配至词元。</li>
-<li><strong>实验</strong>：在22个基准上，通用、科学和空间理解平均分分别为80.18、59.71和61.56，三类均领先对比基线；相较Qwen3.5-9B，通用与科学平均分提升3.32和17.70分，并在21项基准上胜出。</li>
-</ul>
-</div>
-    </details><details class="daily-item-notes">
-    <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">[InnovatorVL-v2：面向科学发现与工业应用的多模态大语言模型（36 ▲）](https://huggingface.co/papers/2612.21257?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-16)</div>
   </details></article>
 <article id="roller-harness" class="summary-card daily-item">
   <h2 id="roller-harness-title" class="daily-item-title">Roller：跨Harness轨迹采评一体化</h2><p class="single-subtitle daily-item-summary">用统一接口串联多种Agent运行环境的任务执行、轨迹采集、环境内评分与训练数据导出，免去重复适配。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：智能体框架</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>量子位</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/groom/">Groom</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/harnessevolve/">HarnessEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newharness/">NewHarness</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体评估</a><a href="/LLMDailyDigestWeb/topic/%E6%89%A7%E8%A1%8C%E8%BD%A8%E8%BF%B9/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;执行轨迹</a><a href="/LLMDailyDigestWeb/topic/%E6%95%B0%E6%8D%AE%E5%90%88%E6%88%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;数据合成</a><a href="/LLMDailyDigestWeb/topic/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E6%A1%86%E6%9E%B6/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;人工智能框架</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.40591" target="_blank" rel="noopener">https://arxiv.org/abs/2611.40591</a></div><div><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i><strong>代码</strong>：<a href="https://github.com/Valen-Team/Roller" target="_blank" rel="noopener">https://github.com/Valen-Team/Roller</a></div><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://mp.weixin.qq.com/s/StA6Z7_testvzAP-ge21Cw" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/StA6Z7_testvzAP-ge21Cw</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在Agent训练与评测流水线中直接部署Roller，以统一采集不同模型和Harness的执行轨迹、运行环境内评分，并导出可用于SFT的数据。</p>
@@ -480,6 +540,21 @@ ResearchEvolve
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">[为人工智能发现科学机遇（22 ▲）](https://huggingface.co/papers/2612.23625?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-16)</div>
   </details></article>
+<article id="edge-expert-vla" class="summary-card daily-item">
+  <h2 id="edge-expert-vla-title" class="daily-item-title">Edge-Expert VLA：轻量专家多视角集成</h2><p class="single-subtitle daily-item-summary">用绕过主视觉语言模型的轻量相机专家整合多视角，五相机推理算力增幅从214.5%降至25.0%。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：具身基础模型</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/physicalevolve/">PhysicalEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/systemevolve/">SystemEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newmodel/">NewModel</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E5%9F%BA%E7%A1%80%E6%A8%A1%E5%9E%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身基础模型</a><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身智能</a><a href="/LLMDailyDigestWeb/topic/%E5%A4%9A%E6%A8%A1%E6%80%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;多模态</a><a href="/LLMDailyDigestWeb/topic/%E7%B3%BB%E7%BB%9F%E4%BC%98%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;系统优化</a><a href="/LLMDailyDigestWeb/topic/%E6%88%90%E6%9C%AC%E4%BC%98%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;成本优化</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.15996" target="_blank" rel="noopener">https://arxiv.org/abs/2612.15996</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在多摄像头机器人操作系统中借鉴其轻量视觉专家与边缘部署机制，以较低算力接入额外视角并提升遮挡场景下的操作鲁棒性。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>额外视角无需重复经过大型视觉语言主干，只要压缩为动作相关的紧凑条件，就能保留互补感知收益并显著降低扩展成本。</p>
+</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
+      <div class="daily-item-content"><ul>
+<li><strong>问题</strong>：机器人操作需要利用互补相机视角缓解遮挡和视野限制，但增加相机会显著提高视觉编码与动作生成成本。</li>
+<li><strong>旧法为何失效</strong>：传统方案让每个视角都经过大型视觉语言模型，产生大量视觉词元，导致训练和推理的算力与延迟随相机数量快速增长。</li>
+<li><strong>方法</strong>：EE-VLA保留主VLA原有视觉—语言通路，为额外相机配置轻量视觉专家；每个专家仅提取一个紧凑词元直接调节动作生成，并可与主通路并行或部署在相机边缘。</li>
+<li><strong>实验</strong>：在三个机器人操作基准及GR00T N1.7、π0.5上，性能达到或超过完整多视角处理；RoboCasa五相机设置中，GR00T N1.7成功率为66.3%，传统方案为66.1%，单相机为51.2%；π0.5达到59.2%，传统方案为45.2%。从一台扩展至五台相机时，推理FLOPs仅增加25.0%，传统方案增加214.5%。</li>
+</ul>
+</div>
+    </details><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">[Edge-Expert VLA：面向视觉-语言-动作模型的高效多视角集成（17 ▲）](https://huggingface.co/papers/2612.15996?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-16)</div>
+  </details></article>
 <article id="av-duplexbench" class="summary-card daily-item">
   <h2 id="av-duplexbench-title" class="daily-item-title">AV-DuplexBench：全双工视听交互评测</h2><p class="single-subtitle daily-item-summary">用八类交互状态统一检验视听助手何时响应或保持行为，揭示现有系统难以兼顾及时变化与稳定保持。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：交互式评测</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evalevolve/">EvalEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型评估</a><a href="/LLMDailyDigestWeb/topic/%E5%A4%9A%E6%A8%A1%E6%80%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;多模态</a><a href="/LLMDailyDigestWeb/topic/%E4%BA%A4%E4%BA%92%E5%BC%8F%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;交互式评估</a><a href="/LLMDailyDigestWeb/topic/%E8%A7%86%E9%A2%91%E7%90%86%E8%A7%A3/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;视频理解</a><a href="/LLMDailyDigestWeb/topic/%E9%9F%B3%E9%A2%91%E6%8E%A8%E7%90%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;音频推理</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.11004" target="_blank" rel="noopener">https://arxiv.org/abs/2612.11004</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在开发实时视听对话助手时，可将该基准用于评测系统在说话与静默状态下对音频或视觉线索的响应和行为保持能力。</p>
 </div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>自然的全双工交互不仅取决于能否及时响应新线索，还取决于面对无关线索时能否维持行为，因此变化与保持必须成对评估。</p>
@@ -495,8 +570,31 @@ ResearchEvolve
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">[AV-DuplexBench：全双工视听对话交互动态基准测试（41 ▲）](https://huggingface.co/papers/2612.11004?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-16)</div>
   </details></article>
-<details class="daily-group daily-group-hot" id="daily-hot" open>
-            <summary class="daily-group-title"><h2 class="daily-tier-title">🔥 热点延伸 <span class="daily-count">2 条 · 当日热门但非主要研究方向，仍有启发</span></h2></summary>
+<h2 id="daily-related" class="daily-tier-title">🔬 相关条目 <span class="daily-count">1 条 · 按研究项目分组</span></h2>
+          <p class="daily-tier-hint">点击标题展开完整内容；同子主题 3 条以上合并为专题卡。</p><details class="daily-group" open>
+              <summary class="daily-group-title"><i class="fa-solid fa-flask fa-fw me-1" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newmodel/" onclick="event.stopPropagation()">NewModel</a><span class="daily-count">1 条</span>
+              </summary>
+              <div class="daily-group-body"><details id="tilestream" class="daily-row">
+  <summary>
+    <span class="daily-row-title"><span class="daily-score daily-score-2">★2</span> <strong>TileStream：码率引导的自适应分块</strong>
+      <span class="daily-row-meta">Hugging Face Papers · 多模态学习 · <a href="https://arxiv.org/abs/2612.24502" target="_blank" rel="noopener" onclick="event.stopPropagation()">论文</a></span>
+    </span><span class="daily-row-summary">用编解码码率动态调整画面分块，兼顾完整空间覆盖与长视频效率，视觉词元减少2.5至3.5倍。</span></summary>
+  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：多模态学习</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newmodel/">NewModel</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/systemevolve/">SystemEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E8%A7%86%E9%A2%91%E7%90%86%E8%A7%A3/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;视频理解</a><a href="/LLMDailyDigestWeb/topic/%E5%A4%9A%E6%A8%A1%E6%80%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;多模态</a><a href="/LLMDailyDigestWeb/topic/%E6%88%90%E6%9C%AC%E4%BC%98%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;成本优化</a><a href="/LLMDailyDigestWeb/topic/%E9%95%BF%E4%B8%8A%E4%B8%8B%E6%96%87/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;长上下文</a><a href="/LLMDailyDigestWeb/topic/%E6%8E%A8%E7%90%86%E5%8A%A0%E9%80%9F/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;推理加速</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.24502" target="_blank" rel="noopener">https://arxiv.org/abs/2612.24502</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在长视频问答或实时音视频助手中借鉴码率引导的自适应分块机制，以降低视觉词元数量和流式响应延迟。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>视频压缩码率可直接充当视觉信息密度信号，在不裁掉任何空间区域的前提下实现计算量与内容复杂度匹配。</p>
+</div><div class="daily-item-content"><ul>
+<li><strong>问题</strong>：离线视频问答和流式音视频交互都需要覆盖较长时间范围，但逐帧密集切块会产生大量视觉词元，显著增加首词延迟与计算成本。</li>
+<li><strong>旧法为何失效</strong>：已有编解码器方法或只选择部分图像块而遗漏空间区域，或依赖运动向量、残差的专用编码器及额外对齐阶段，难以统一处理离线与流式任务。</li>
+<li><strong>方法</strong>：TileStream依据编解码器bitcost自适应设置RGB区域粒度，将可预测区域合并为粗粒度tile，并保留高编码成本区域的细粒度表示；模型以因果的一秒窗口交错输入视觉tile、对齐音频与文本，并自主决定响应时机和输出速率。</li>
+<li><strong>实验</strong>：基于Qwen3.5-9B进行约102亿词元的单阶段后训练，在六项基准上将视觉词元减少2.5至3.5倍；256帧前缀的首词延迟由10.50秒降至3.51秒，OVO-Bench和StreamingBench分别达到63.08和57.51，较编解码器模型高逾9分。</li>
+</ul>
+</div><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">[TileStream：一种由编解码器引导、用于离线与流式视频理解的全能模型（10 ▲）](https://huggingface.co/papers/2612.24502?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-16)</div>
+  </details></div>
+</details>
+</div>
+            </details><details class="daily-group daily-group-hot" id="daily-hot" open>
+            <summary class="daily-group-title"><h2 class="daily-tier-title">🔥 热点延伸 <span class="daily-count">4 条 · 当日热门但非主要研究方向，仍有启发</span></h2></summary>
             <div class="daily-group-body">
               <p class="daily-tier-hint">这些条目相关性判定为 0~1 分，是有意收录的当日热点；不进入重点与研究项目分组，点击标题展开。</p><details id="touchcompass" class="daily-row">
   <summary>
@@ -532,6 +630,42 @@ ResearchEvolve
 </div><details class="daily-item-notes">
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">[Anneal：基于单一世界模型的自我中心视频手部姿态、相机轨迹与动作语言生成（12 ▲）](https://huggingface.co/papers/2612.24835?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-16)</div>
+  </details></div>
+</details>
+<details id="360-jepa" class="daily-row">
+  <summary>
+    <span class="daily-row-title"><span class="daily-score daily-score-1">★1</span> <strong>360°-JEPA：潜在射线对齐预测</strong>
+      <span class="daily-row-meta">Hugging Face Papers · 视觉模型 · <a href="https://arxiv.org/abs/2612.22573" target="_blank" rel="noopener" onclick="event.stopPropagation()">论文</a></span>
+    </span><span class="daily-row-summary">用旋转帧间同一物理射线的潜在表征预测，让预训练视觉编码器无需改架构即可掌握全景几何。</span></summary>
+  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-1" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 1</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：视觉模型</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newmodel/">NewModel</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E8%A7%86%E8%A7%89%E8%A1%A8%E5%BE%81%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;视觉表征学习</a><a href="/LLMDailyDigestWeb/topic/%E7%A9%BA%E9%97%B4%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;空间智能</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型训练</a><a href="/LLMDailyDigestWeb/topic/%E8%87%AA%E8%92%B8%E9%A6%8F/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;自蒸馏</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.22573" target="_blank" rel="noopener">https://arxiv.org/abs/2612.22573</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在全景分割、深度估计和图像修复系统中借鉴射线对齐的潜在预测目标，以低成本适配现有视觉编码器并增强旋转鲁棒性。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>全景几何适配的关键不是专用球面架构，而是约束同一可见物理射线在不同旋转投影下保持一致表征。</p>
+</div><div class="daily-item-content"><ul>
+<li><strong>问题</strong>：让普通预训练视觉编码器从无标注360°全景图中学习球面几何，并在视角旋转后保持稳定的语义与深度表征。</li>
+<li><strong>旧法为何失效</strong>：等距柱状投影会对球面内容产生非线性形变，导致同一物理射线在旋转前后的特征漂移和明显的方向性能差距。</li>
+<li><strong>方法</strong>：利用旋转前后物理射线的精确对应关系，预测动量教师在对齐射线上的连续嵌入或原型分布；无需任务先验、架构改造或新增推理开销。</li>
+<li><strong>实验</strong>：在8.5万张全景图上训练一遍仅需1.5 GPU小时；DINOv3-L的极区语义保持能力提升逾一倍，深度准确率提高超过10点。方法改善了16种预训练骨干中的15种，并在21M至6.7B参数的六种DINOv3上扩展至54.98直立、54.49旋转mIoU；同时提出覆盖14项任务的360RepBench及3万图像对PanoEnhance-10K。</li>
+</ul>
+</div><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">[360°-JEPA：潜在预测就是你所需要的一切（230 ▲）](https://huggingface.co/papers/2612.22573?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-16)</div>
+  </details></div>
+</details>
+<details id="item-13" class="daily-row">
+  <summary>
+    <span class="daily-row-title"><span class="daily-score daily-score-1">★1</span> <strong>灵巧操作：分层策略与接触执行</strong>
+      <span class="daily-row-meta">Hugging Face Papers · 具身规划 · <a href="https://arxiv.org/abs/2612.24999" target="_blank" rel="noopener" onclick="event.stopPropagation()">论文</a></span>
+    </span><span class="daily-row-summary">以决策、运动生成和接触执行三层框架统一灵巧操作研究，指出接触数据正成为主要瓶颈。</span></summary>
+  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-1" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 1</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：具身规划</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/robotevolve/">RobotEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/physicalevolve/">PhysicalEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身智能</a><a href="/LLMDailyDigestWeb/topic/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;强化学习</a><a href="/LLMDailyDigestWeb/topic/%E4%BB%BB%E5%8A%A1%E8%A7%84%E5%88%92/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;任务规划</a><a href="/LLMDailyDigestWeb/topic/%E6%89%A7%E8%A1%8C%E5%8F%8D%E9%A6%88/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;执行反馈</a><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E5%9F%BA%E7%A1%80%E6%A8%A1%E5%9E%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身基础模型</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.24999" target="_blank" rel="noopener">https://arxiv.org/abs/2612.24999</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在多指灵巧手或人形机器人系统设计中，借鉴 System 2/1/0 分层框架划分策略模块、反馈回路和训练数据，并将其作为方法综述与系统基线。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>灵巧操作的关键矛盾已不再主要是理解任务，而是能否用充足、可复用的接触数据把高层意图稳定转化为精细物理交互。</p>
+</div><div class="daily-item-content"><ul>
+<li><strong>问题</strong>：仿真强化学习、示范学习、VLA 与世界动作模型分别作用于灵巧操作系统的不同层级，现有综述缺少统一的系统视角。</li>
+<li><strong>旧法为何失效</strong>：既有分类未充分区分任务决策、运动生成与接触执行的职责和反馈回路，也较少分析相邻层之间的接口及各层所需数据。</li>
+<li><strong>方法</strong>：将系统划分为负责任务决策的 System 2、负责运动生成的 System 1 和负责接触执行的 System 0，并梳理任务标注、运动轨迹及接触数据对各层训练的作用。</li>
+<li><strong>局限与后续</strong>：当前能力瓶颈正从上层任务理解下移到接触执行；后续需建设可复用的接触执行层，以及配套的接触数据和评测基础设施。</li>
+</ul>
+</div><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">[灵巧操作的分层策略学习：现状与未来（14 ▲）](https://huggingface.co/papers/2612.24999?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-16)</div>
   </details></div>
 </details>
 </div>
