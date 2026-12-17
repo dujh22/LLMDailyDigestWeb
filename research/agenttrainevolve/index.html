@@ -16,8 +16,8 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
   <meta itemprop="description" content="AgentTrainEvolve 研究方向：Agent 训练侧自进化——通过多轮 Agentic RL、自博弈与自生成课程，让 Agent 的参数在与环境交互中持续进化。
 研究范畴 Agent 训练侧自进化（training-time agent self-evolution）关注如何把 Agent 在环境中的交互经验稳定地转化为参数更新：从早期的轨迹蒸馏 / 指令微调（AgentTuning），走向多轮、长程、带工具调用的 Agentic 强化学习，再到由 Agent 自己提出任务、构造课程、合成经验并自我博弈的零数据训练范式（Absolute Zero、SPIRAL、WebRL 的自进化在线课程）。本方向涵盖：面向 Agent 的 RL 训练框架与基础设施（verl、SkyRL、rLLM、Agent Lightning）、多轮交互下的信用分配与回合级奖励、自博弈与对抗式课程生成、经验合成与模拟环境放大（DreamGym 类）、训练-评测环境生态（AgentGym），以及 Agent RL 中的自进化动力学诊断（RAGEN 揭示的&#34;回声陷阱&#34;等失败模式）。社区关注的核心问题包括：长程稀疏奖励下训练是否稳定、自生成任务的难度与多样性如何自适应、训练出的能力能否跨环境迁移、以及 Agent RL 的算力与环境吞吐瓶颈如何突破。">
   <meta itemprop="datePublished" content="2026-10-18T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-17T18:31:12+08:00">
-  <meta itemprop="wordCount" content="9407">
+  <meta itemprop="dateModified" content="2026-12-17T18:36:35+08:00">
+  <meta itemprop="wordCount" content="9439">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/agenttrainevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="AgentTrainEvolve">
@@ -27,7 +27,7 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-18T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-17T18:31:12+08:00">
+    <meta property="article:modified_time" content="2026-12-17T18:36:35+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/agenttrainevolve\/"
-    },"genre": "research","wordcount":  9407 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/agenttrainevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-17T18:31:12+08:00","publisher": {
+    },"genre": "research","wordcount":  9439 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/agenttrainevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-17T18:36:35+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -385,6 +385,8 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
 <li><strong>长程信用细化</strong>：信用粒度须服从估值器在同粒度的保真度；步骤奖励应看完整后续因果，再借里程碑、动作后验或同状态比较下沉。局部惩罚由失败门控，并保留无偏终局反馈。
 <ul>
 <li><a href="../../updates/2026-12-17/#hprm">HPRM：全轨迹后见过程奖励</a> · 2026-12-17</li>
+<li><a href="../../updates/2026-12-17/#hinge">Hinge：压缩边界信用分配</a> · 2026-12-17</li>
+<li><a href="../../updates/2026-12-17/#gemta">GEMTA：推理几何信用分配</a> · 2026-12-17</li>
 <li><a href="../../updates/2026-12-17/#fidelity-resolution-principle">Fidelity-Resolution Principle：信用粒度匹配估值保真度</a> · 2026-12-17</li>
 <li><a href="../../updates/2026-12-15/#vel">VEL：可验证经验学习</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-15/#hinttrees">HintTrees：反事实引导信用分配</a> · 2026-12-15</li>
@@ -658,7 +660,7 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-10/g-rft 2026-12-10/rgsp 2026-12-11/c-vis 2026-12-11/evohint 2026-12-11/openfrognano 2026-12-11/pesto 2026-12-11/phycoder 2026-12-11/rci 2026-12-11/sg-grpo 2026-12-11/trace 2026-12-12/adabfm 2026-12-12/cf-moe 2026-12-12/crestal 2026-12-12/emelia 2026-12-12/rubric-reward 2026-12-12/tree-msa 2026-12-13/coroll 2026-12-13/rsigames-playbench 2026-12-15/artrl 2026-12-15/astraforge 2026-12-15/autorl 2026-12-15/bubbletune 2026-12-15/cogrow 2026-12-15/colorgui 2026-12-15/cowise 2026-12-15/dualcontract-bench 2026-12-15/harvest 2026-12-15/hinttrees 2026-12-15/nanbeige4-3-3b 2026-12-15/opal 2026-12-15/rescue 2026-12-15/st-dag 2026-12-15/vel 2026-12-16/agentic-cpt 2026-12-16/camel 2026-12-16/compass 2026-12-16/qwenkeep 2026-12-16/racer 2026-12-16/who-selects 2026-12-17/coco-alpha 2026-12-17/fidelity-resolution-principle 2026-12-17/hprm 2026-12-17/memforage 2026-12-17/molmoweb2 2026-12-17/morl 2026-12-17/physagentgym 2026-12-17/sage-evolve 2026-12-17/stir 2026-12-17/tracegym 2026-12-17/tutorforge -->
+<!-- experience-seen: 2026-12-10/g-rft 2026-12-10/rgsp 2026-12-11/c-vis 2026-12-11/evohint 2026-12-11/openfrognano 2026-12-11/pesto 2026-12-11/phycoder 2026-12-11/rci 2026-12-11/sg-grpo 2026-12-11/trace 2026-12-12/adabfm 2026-12-12/cf-moe 2026-12-12/crestal 2026-12-12/emelia 2026-12-12/rubric-reward 2026-12-12/tree-msa 2026-12-13/coroll 2026-12-13/rsigames-playbench 2026-12-15/artrl 2026-12-15/astraforge 2026-12-15/autorl 2026-12-15/bubbletune 2026-12-15/cogrow 2026-12-15/colorgui 2026-12-15/cowise 2026-12-15/dualcontract-bench 2026-12-15/harvest 2026-12-15/hinttrees 2026-12-15/nanbeige4-3-3b 2026-12-15/opal 2026-12-15/rescue 2026-12-15/st-dag 2026-12-15/vel 2026-12-16/agentic-cpt 2026-12-16/camel 2026-12-16/compass 2026-12-16/qwenkeep 2026-12-16/racer 2026-12-16/who-selects 2026-12-17/coco-alpha 2026-12-17/fidelity-resolution-principle 2026-12-17/gemta 2026-12-17/hinge 2026-12-17/hprm 2026-12-17/memforage 2026-12-17/molmoweb2 2026-12-17/morl 2026-12-17/physagentgym 2026-12-17/sage-evolve 2026-12-17/stir 2026-12-17/tracegym 2026-12-17/tutorforge -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
