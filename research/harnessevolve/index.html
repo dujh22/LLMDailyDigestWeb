@@ -16,8 +16,8 @@
   <meta itemprop="description" content="HarnessEvolve 研究方向：评测 harness 的演进——围绕 lm-evaluation-harness / SWE-bench 类工具的扩展与进化（本站已 fork 相关仓库）。
 研究范畴 评测 / Agent harness 的演进，围绕 lm-evaluation-harness、SWE-bench 类工具及其扩展与进化展开。harness（含 Agent-Computer Interface、运行环境、工具与提示约定）显著影响甚至主导模型在 Agent 任务上的表现，因此其工程化与标准化日益重要。本方向涵盖：harness engineering、ACI 设计、真实运行环境构建，以及 harness 效应的度量和披露。社区关注的核心问题包括：harness 设计在多大程度上改变了模型间的相对排名、如何标准化披露 harness 配置以保证可比与可复现、环境真实度（realism）与隔离 / 安全的权衡，以及动态 / 长周期环境下的 harness 演进。">
   <meta itemprop="datePublished" content="2026-08-07T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-17T17:33:24+08:00">
-  <meta itemprop="wordCount" content="11444">
+  <meta itemprop="dateModified" content="2026-12-17T17:46:34+08:00">
+  <meta itemprop="wordCount" content="11627">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/harnessevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="HarnessEvolve">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-08-07T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-17T17:33:24+08:00">
+    <meta property="article:modified_time" content="2026-12-17T17:46:34+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/harnessevolve\/"
-    },"genre": "research","wordcount":  11444 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/harnessevolve\/","datePublished": "2026-08-07T00:00:00+08:00","dateModified": "2026-12-17T17:33:24+08:00","publisher": {
+    },"genre": "research","wordcount":  11627 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/harnessevolve\/","datePublished": "2026-08-07T00:00:00+08:00","dateModified": "2026-12-17T17:46:34+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -315,8 +315,9 @@
 <li><a href="../../updates/2026-10-29/#harness">智能体接口的决策几何：策略如何内化 Harness 偏好</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>分层故障归因</strong>：分层评分结果、Harness机制、轨迹及运行时遥测，将可观察事实与原因推断分开审计；用反事实回放、只读替代或反馈锚定，区分源头失误、传播效应、执行失真及资源瓶颈。
+<li><strong>分层故障归因</strong>：分层评分结果、Harness机制、轨迹、运行时遥测及隐藏状态探针，将事实与原因推断分开审计；用反事实回放或反馈锚定，区分源头失误、传播效应、执行失真及资源瓶颈。
 <ul>
+<li><a href="../../updates/2026-12-17/#pinpatch">PinPatch：免自诊断的程序修补</a> · 2026-12-17</li>
 <li><a href="../../updates/2026-12-15/#rsi-icd">RSI-ICD：临床编码工作流自改进</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-15/#item-105">工具调用：反事实回放揭示输出盲从</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-15/#cyberplayground">CyberPlayground：可控仓库漏洞评测</a> · 2026-12-15</li>
@@ -353,6 +354,7 @@
 </li>
 <li><strong>环境与基准认证</strong>：环境与基准须逐任务认证并隔离跨运行状态，校验评分器、动作通道、版本资源及取消后的资源回收；计分模式、工具链和提示协议须随分数披露，并跨缓存、设备与服务状态复跑。
 <ul>
+<li><a href="../../updates/2026-12-17/#which-vllm-lora">Which vLLM：多LoRA基线审计</a> · 2026-12-17</li>
 <li><a href="../../updates/2026-12-17/#roller-harness">Roller：跨Harness轨迹采评一体化</a> · 2026-12-17</li>
 <li><a href="../../updates/2026-12-16/#inframaint-npu">InfraMaint：NPU仓库级维护评测</a> · 2026-12-16</li>
 <li><a href="../../updates/2026-12-15/#swe-kernel-bench">SWE-KERNEL-BENCH：生产级动态内核评测</a> · 2026-12-15</li>
@@ -428,8 +430,9 @@
 <li><a href="../../updates/2026-10-30/#tauindianbankbench">TauIndianBankBench：银行工具智能体的流程感知评测</a> · 2026-10-30</li>
 </ul>
 </li>
-<li><strong>自演化质量门</strong>：自动改写须锁定验收目标，在实际故障分叉点验证局部因果增益；隔离研究—进化循环，由独立外评在同起点、同预算下检验跨模型与环境的累积迁移及负迁移。
+<li><strong>自演化质量门</strong>：自动改写须锁定分项目标，以动态帕累托前沿搜索，避免固定加权掩盖安全或成本退化；在实际故障分叉点验局部因果增益，再由独立外评检验跨模型迁移与非回归。
 <ul>
+<li><a href="../../updates/2026-12-17/#navrsi">NavRSI：帕累托导航式脚手架进化</a> · 2026-12-17</li>
 <li><a href="../../updates/2026-12-15/#rsi-verifier">RSI-Verifier：双阶段校准验证</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-15/#rsi-icd">RSI-ICD：临床编码工作流自改进</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-15/#rsi">RSI评测：全任务词元效率优化</a> · 2026-12-15</li>
@@ -484,6 +487,8 @@
 </li>
 <li><strong>全栈模块演化</strong>：先冻结模型，外置并模块化演化提示、工具、记忆、控制流与上下文；瓶颈跨层时再联动技能、训练环境和评测。各模块须独立归因、校准与回滚。
 <ul>
+<li><a href="../../updates/2026-12-17/#foamrsi">FoamRSI：双层脚手架递归演化</a> · 2026-12-17</li>
+<li><a href="../../updates/2026-12-17/#anchoropt">AnchorOpt：结构化运行时优化</a> · 2026-12-17</li>
 <li><a href="../../updates/2026-12-16/#camel">CAMEL：可演化多智能体框架</a> · 2026-12-16</li>
 <li><a href="../../updates/2026-12-15/#thinker-rsi">Thinker-RSI：双环递归自我改进</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-15/#sakana-code-fugu-max-v2">Sakana Code 与 Fugu Max v2：模型框架协同编排</a> · 2026-12-15</li>
@@ -549,8 +554,9 @@
 <li><a href="../../updates/2026-10-29/#evo">Evo²：冻结执行器权重，协同进化工作流与演化策略</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>经验策展机制</strong>：自改进经验应拆为可独立归因、估值和淘汰的规则，保留原始轨迹、修改因果、验证证据与适用边界；按后续效用修订删汰，跨环境传播允许证据失效与授权撤销。
+<li><strong>经验策展机制</strong>：自改进经验应拆为可独立归因、估值和淘汰的规则，保留轨迹、修改因果、验证证据与适用边界；边界须用环境反事实审计，按后续效用删汰，并允许跨环境证据失效与授权撤销。
 <ul>
+<li><a href="../../updates/2026-12-17/#skillskepticbench">SkillSkepticBench：反事实技能适用性审计</a> · 2026-12-17</li>
 <li><a href="../../updates/2026-12-15/#rsi-icd">RSI-ICD：临床编码工作流自改进</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-15/#harnesskg">HarnessKG：知识超图记忆演化</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-15/#endless-harness">Endless-Harness：并行记忆与技能路由</a> · 2026-12-15</li>
@@ -600,6 +606,7 @@
 </li>
 <li><strong>环境修复闭环</strong>：长程训练及现实实验应把环境缺陷和测量反馈纳入闭环，用质量控制、确定性验证或回放将终局结果归因到具体回合。
 <ul>
+<li><a href="../../updates/2026-12-17/#auraworld">AuraWorld：智能体审修式世界演化</a> · 2026-12-17</li>
 <li><a href="../../updates/2026-12-15/#colorgui">ColorGUI：模型脚手架协同演化</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-15/#airun-mcp">AIRun：失效驱动的MCP工具演化</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-09/#item-108">数字孪生验证驱动自进化</a> · 2026-12-09</li>
@@ -647,9 +654,10 @@
 <li><a href="../../updates/2026-10-29/#llm-2">LLM 智能体脚手架演化中的评估预算分配</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>统一适配层</strong>：用可插拔适配层统一训练、评测和部署接口；语义契约须覆盖动作、应用真实状态与提交证据，共享运行时持续约束跨轮意图，并登记组件兼容关系。
+<li><strong>统一适配层</strong>：用可插拔适配层统一训练、评测和部署接口；语义契约须覆盖动作、消息出现与存储不变量、应用真实状态及提交证据，共享运行时持续约束跨轮意图并登记兼容关系。
 <ul>
 <li><a href="../../updates/2026-12-17/#roller-harness">Roller：跨Harness轨迹采评一体化</a> · 2026-12-17</li>
+<li><a href="../../updates/2026-12-17/#lcm-x">LCM-X：消息出现契约与存储审计</a> · 2026-12-17</li>
 <li><a href="../../updates/2026-12-10/#a2si">A2SI：契约化软件执行接口</a> · 2026-12-10</li>
 <li><a href="../../updates/2026-12-08/#item-57">智能体集成的契约审计</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-03/#sage-med-harness">Sage-Med-Harness：协同演进医疗组件生态</a> · 2026-12-03</li>
@@ -749,7 +757,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-10/a2si 2026-12-10/minimax-code 2026-12-10/rhi 2026-12-11/activation-contexts 2026-12-11/evohint 2026-12-11/harnessworld 2026-12-11/searchevo 2026-12-11/spec2repo 2026-12-12/assay 2026-12-12/harnessweaver 2026-12-12/item-78 2026-12-12/penguinharness-harness 2026-12-12/rsigames-play 2026-12-12/search-engine-bench 2026-12-13/agentopt 2026-12-15/airun-mcp 2026-12-15/claude-code-eval-builder-bug 2026-12-15/cogrow 2026-12-15/colorgui 2026-12-15/cyberplayground 2026-12-15/endless-harness 2026-12-15/harnesskg 2026-12-15/ich 2026-12-15/item-105 2026-12-15/m-rsi 2026-12-15/onus 2026-12-15/ps-harness 2026-12-15/rsi 2026-12-15/rsi-icd 2026-12-15/rsi-verifier 2026-12-15/sakana-code-fugu-max-v2 2026-12-15/swe-kernel-bench 2026-12-15/thinker-rsi 2026-12-16/aeif 2026-12-16/atomharness 2026-12-16/camel 2026-12-16/inframaint-npu 2026-12-16/item-30 2026-12-16/item-54 2026-12-16/toolvisor 2026-12-17/roller-harness -->
+<!-- experience-seen: 2026-12-10/a2si 2026-12-10/minimax-code 2026-12-10/rhi 2026-12-11/activation-contexts 2026-12-11/evohint 2026-12-11/harnessworld 2026-12-11/searchevo 2026-12-11/spec2repo 2026-12-12/assay 2026-12-12/harnessweaver 2026-12-12/item-78 2026-12-12/penguinharness-harness 2026-12-12/rsigames-play 2026-12-12/search-engine-bench 2026-12-13/agentopt 2026-12-15/airun-mcp 2026-12-15/claude-code-eval-builder-bug 2026-12-15/cogrow 2026-12-15/colorgui 2026-12-15/cyberplayground 2026-12-15/endless-harness 2026-12-15/harnesskg 2026-12-15/ich 2026-12-15/item-105 2026-12-15/m-rsi 2026-12-15/onus 2026-12-15/ps-harness 2026-12-15/rsi 2026-12-15/rsi-icd 2026-12-15/rsi-verifier 2026-12-15/sakana-code-fugu-max-v2 2026-12-15/swe-kernel-bench 2026-12-15/thinker-rsi 2026-12-16/aeif 2026-12-16/atomharness 2026-12-16/camel 2026-12-16/inframaint-npu 2026-12-16/item-30 2026-12-16/item-54 2026-12-16/toolvisor 2026-12-17/anchoropt 2026-12-17/auraworld 2026-12-17/foamrsi 2026-12-17/lcm-x 2026-12-17/navrsi 2026-12-17/pinpatch 2026-12-17/roller-harness 2026-12-17/skillskepticbench 2026-12-17/which-vllm-lora -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
