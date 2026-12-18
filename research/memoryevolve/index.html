@@ -16,8 +16,8 @@
   <meta itemprop="description" content="MemoryEvolve 研究方向：记忆自进化——让智能体自主构建、组织、巩固并持续演化长期记忆。
 研究范畴 记忆自进化（memory self-evolution）以&#34;记忆&#34;为核心驱动，让模型 / 智能体在交互与任务执行中自主完成记忆的写入、检索、压缩、巩固、遗忘与重组，从而突破上下文窗口限制、支撑长周期任务与持续学习。本方向涵盖：智能体长期记忆架构（分层记忆 / 记忆操作系统）、情景记忆与语义记忆的组织与索引（含时序知识图谱）、记忆巩固与反思（reflection / consolidation）、参数化记忆与非参数化记忆的协同、记忆驱动的经验复用与技能沉淀。社区关注的核心问题包括：记忆的写入 / 淘汰策略如何自动学习而非人工规则、长期记忆如何抗噪声与防止错误记忆累积、记忆检索与推理如何深度耦合、多智能体 / 多会话间记忆如何共享与隔离，以及如何评测记忆系统在长周期任务上的真实收益。">
   <meta itemprop="datePublished" content="2026-08-30T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-18T11:12:47+08:00">
-  <meta itemprop="wordCount" content="13477">
+  <meta itemprop="dateModified" content="2026-12-18T11:55:56+08:00">
+  <meta itemprop="wordCount" content="13648">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/memoryevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="MemoryEvolve">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-08-30T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-18T11:12:47+08:00">
+    <meta property="article:modified_time" content="2026-12-18T11:55:56+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/memoryevolve\/"
-    },"genre": "research","wordcount":  13477 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/memoryevolve\/","datePublished": "2026-08-30T00:00:00+08:00","dateModified": "2026-12-18T11:12:47+08:00","publisher": {
+    },"genre": "research","wordcount":  13648 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/memoryevolve\/","datePublished": "2026-08-30T00:00:00+08:00","dateModified": "2026-12-18T11:55:56+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -275,6 +275,7 @@
 <ol>
 <li><strong>决策效用选忆</strong>：固定预算下应按对当前决策的边际贡献选忆，而非表面相似度；联合评估冲突、互补、不确定性与未来可访问性，并用反事实或跨轮进展归因收益与代价。
 <ul>
+<li><a href="../../updates/2026-12-18/#verge-mem">VERGE-Mem：动作条件式记忆干预</a> · 2026-12-18</li>
 <li><a href="../../updates/2026-12-17/#t-cache">T²-Cache：风险感知记忆干预</a> · 2026-12-17</li>
 <li><a href="../../updates/2026-12-17/#selective-memory">Selective Memory：问题引导式选择记忆</a> · 2026-12-17</li>
 <li><a href="../../updates/2026-12-16/#msfc">MSFC：效用感知上下文选择</a> · 2026-12-16</li>
@@ -401,7 +402,9 @@
 </li>
 <li><strong>可恢复记忆压缩</strong>：压缩应分离原始证据与可恢复索引，按任务证据分布选择摘要、原文或定长账本，并保留规则身份、参数语义和推理依赖闭包；以证据留存而非压缩率选型。
 <ul>
+<li><a href="../../updates/2026-12-18/#wela">WeLA：可验证证据瓶颈</a> · 2026-12-18</li>
 <li><a href="../../updates/2026-12-18/#streamduo">StreamDuo：互补式在策略自蒸馏</a> · 2026-12-18</li>
+<li><a href="../../updates/2026-12-18/#rocc">ROCC：检索导向对话压缩</a> · 2026-12-18</li>
 <li><a href="../../updates/2026-12-15/#ledger">Ledger：驱逐前写入定长账本</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-15/#item-48">上下文压缩：证据留存评测</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-12/#revision-ready-memory">Revision-Ready Memory：规则身份保持式记忆</a> · 2026-12-12</li>
@@ -447,8 +450,9 @@
 <li><a href="../../updates/2026-11-02/#falcon">Falcon快速权重注意力实现持续学习</a> · 2026-11-02</li>
 </ul>
 </li>
-<li><strong>版本感知更新</strong>：记忆更新须管理版本、适用边界、强度与期限，并让结构与内容双向校验；变化时重验时间前提，按内容键和依赖路径选择性失效并局部修复。
+<li><strong>版本感知更新</strong>：记忆更新须显式记录版本、适用边界、期限及替代关系，将可检索性与当前有效性分开；变化时重验时间前提，按内容键和依赖路径选择性失效并局部修复。
 <ul>
+<li><a href="../../updates/2026-12-18/#mrp">MRP：长期对话的单调检索悖论</a> · 2026-12-18</li>
 <li><a href="../../updates/2026-12-17/#act2see">Act2See：关节结构记忆驱动操控</a> · 2026-12-17</li>
 <li><a href="../../updates/2026-12-15/#langstate">LangState：多语记忆纠错评测</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-15/#delta-softmax-attention">Delta-Softmax Attention：键选择性擦除</a> · 2026-12-15</li>
@@ -650,6 +654,7 @@
 </li>
 <li><strong>成本内化决策</strong>：记忆策略应联合优化成功率、步骤、词元、延迟和服务成本；可按命中延迟构建并复用缓存，在服务空档验收后固化，持续校准资源调度。
 <ul>
+<li><a href="../../updates/2026-12-18/#penro-loop">Penro Loop：语义成本感知上下文管理</a> · 2026-12-18</li>
 <li><a href="../../updates/2026-12-15/#redrsi-rl">RedRSI-RL：记忆工作流与运行时共设计</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-15/#build-on-recall">Build on Recall：按需构建与前缀复用</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-15/#bubbletune">BubbleTune：服务空闲算力蒸馏经验</a> · 2026-12-15</li>
@@ -768,8 +773,9 @@
 <li><a href="../../updates/2026-10-29/#cle-llm">CLE：LLM 智能体长时程持续学习与经验学习基准</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>责任化记忆治理</strong>：个人、共享及跨工具记忆须评测隐私、撤回与投毒，隔离审计读写路径，并携带能表达累计委托的最小状态；撤回还须清除派生影响并测试残留推导。
+<li><strong>责任化记忆治理</strong>：个人、共享及跨工具记忆须评测隐私、撤回与投毒，并以声明级支持来源审计读写；不得合并撤回边界不同的声明，撤回后还须清除派生影响并测试残留推导。
 <ul>
+<li><a href="../../updates/2026-12-18/#losing-track-of-sources">Losing Track of Sources：来源支持集防撤销错误</a> · 2026-12-18</li>
 <li><a href="../../updates/2026-12-16/#item-54">跨工具委托状态追踪</a> · 2026-12-16</li>
 <li><a href="../../updates/2026-12-15/#uproot">Uproot：黑盒推导路径切断</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-15/#ssgm">SSGM：可审计记忆治理</a> · 2026-12-15</li>
@@ -839,8 +845,10 @@
 <li><a href="../../updates/2026-10-29/#tam-gui">TAM：以任务推进状态与监督增强 GUI 智能体能力</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>验收后再巩固</strong>：失败后应先定位支配后续行动的假设，而非直接固化孤立动作或反思；须经反事实、留出任务或真实执行验收，并检查非目标回归，未通过则回滚隔离。
+<li><strong>验收后再巩固</strong>：失败后先定位支配行动的假设；宿主无基本成功能力时，勿靠自生成轨迹学习，改用标准答案或参数监督。固化前须经反事实、留出任务或执行验收并检查非目标回归，未通过则回滚隔离。
 <ul>
+<li><a href="../../updates/2026-12-18/#item-36">在岗学习评测：小模型工具学习潜力</a> · 2026-12-18</li>
+<li><a href="../../updates/2026-12-18/#evimem">EviMem：跨患者证据治理记忆</a> · 2026-12-18</li>
 <li><a href="../../updates/2026-12-16/#sara">SARA：反事实假设修复</a> · 2026-12-16</li>
 <li><a href="../../updates/2026-12-15/#experiencecompiler">ExperienceCompiler：可验证实例驱动经验编译</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-15/#dxskill">DxSkill：反馈驱动临床技能演化</a> · 2026-12-15</li>
@@ -871,7 +879,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-11/catch 2026-12-11/experiencereaderbench 2026-12-11/memo 2026-12-11/opsdm 2026-12-11/robot-daily-exam 2026-12-11/sacd 2026-12-12/aptmem 2026-12-12/b-mem 2026-12-12/claude 2026-12-12/fdabench2 2026-12-12/graphgit 2026-12-12/guardmem 2026-12-12/heco 2026-12-12/item-90 2026-12-12/llm 2026-12-12/loopwriter 2026-12-12/r-lora-lora 2026-12-12/revision-ready-memory 2026-12-12/romem 2026-12-12/rsigames-play 2026-12-12/sgf 2026-12-15/activim 2026-12-15/admit 2026-12-15/attention-spoils-recurrence 2026-12-15/beyond-recall 2026-12-15/bop 2026-12-15/bubbletune 2026-12-15/build-on-recall 2026-12-15/cell-cache-c 2026-12-15/cw-kdn 2026-12-15/delta-softmax-attention 2026-12-15/dgma 2026-12-15/dxskill 2026-12-15/endless-harness 2026-12-15/experiencecompiler 2026-12-15/harnesskg 2026-12-15/impliread 2026-12-15/in-place-ttt 2026-12-15/item-168 2026-12-15/item-48 2026-12-15/langstate 2026-12-15/ledger 2026-12-15/livespace 2026-12-15/notes-to-self 2026-12-15/rai 2026-12-15/redrsi-rl 2026-12-15/ssgm 2026-12-15/uproot 2026-12-15/vel 2026-12-15/workmem 2026-12-16/item-35 2026-12-16/item-54 2026-12-16/msfc 2026-12-16/sara 2026-12-17/act2see 2026-12-17/best 2026-12-17/borsi 2026-12-17/capabilitybench 2026-12-17/certmem 2026-12-17/dime 2026-12-17/fwem 2026-12-17/hebbian-update 2026-12-17/icsl 2026-12-17/item-77 2026-12-17/lcm-x 2026-12-17/looped-delta-n-gram 2026-12-17/memforage 2026-12-17/my-mom-is-not-your-mom 2026-12-17/online-context-distillation-lora 2026-12-17/selective-memory 2026-12-17/soft 2026-12-17/t-cache 2026-12-17/tacit 2026-12-17/verima 2026-12-18/streamduo -->
+<!-- experience-seen: 2026-12-11/catch 2026-12-11/experiencereaderbench 2026-12-11/memo 2026-12-11/opsdm 2026-12-11/robot-daily-exam 2026-12-11/sacd 2026-12-12/aptmem 2026-12-12/b-mem 2026-12-12/claude 2026-12-12/fdabench2 2026-12-12/graphgit 2026-12-12/guardmem 2026-12-12/heco 2026-12-12/item-90 2026-12-12/llm 2026-12-12/loopwriter 2026-12-12/r-lora-lora 2026-12-12/revision-ready-memory 2026-12-12/romem 2026-12-12/rsigames-play 2026-12-12/sgf 2026-12-15/activim 2026-12-15/admit 2026-12-15/attention-spoils-recurrence 2026-12-15/beyond-recall 2026-12-15/bop 2026-12-15/bubbletune 2026-12-15/build-on-recall 2026-12-15/cell-cache-c 2026-12-15/cw-kdn 2026-12-15/delta-softmax-attention 2026-12-15/dgma 2026-12-15/dxskill 2026-12-15/endless-harness 2026-12-15/experiencecompiler 2026-12-15/harnesskg 2026-12-15/impliread 2026-12-15/in-place-ttt 2026-12-15/item-168 2026-12-15/item-48 2026-12-15/langstate 2026-12-15/ledger 2026-12-15/livespace 2026-12-15/notes-to-self 2026-12-15/rai 2026-12-15/redrsi-rl 2026-12-15/ssgm 2026-12-15/uproot 2026-12-15/vel 2026-12-15/workmem 2026-12-16/item-35 2026-12-16/item-54 2026-12-16/msfc 2026-12-16/sara 2026-12-17/act2see 2026-12-17/best 2026-12-17/borsi 2026-12-17/capabilitybench 2026-12-17/certmem 2026-12-17/dime 2026-12-17/fwem 2026-12-17/hebbian-update 2026-12-17/icsl 2026-12-17/item-77 2026-12-17/lcm-x 2026-12-17/looped-delta-n-gram 2026-12-17/memforage 2026-12-17/my-mom-is-not-your-mom 2026-12-17/online-context-distillation-lora 2026-12-17/selective-memory 2026-12-17/soft 2026-12-17/t-cache 2026-12-17/tacit 2026-12-17/verima 2026-12-18/evimem 2026-12-18/item-36 2026-12-18/losing-track-of-sources 2026-12-18/mrp 2026-12-18/penro-loop 2026-12-18/rocc 2026-12-18/streamduo 2026-12-18/verge-mem 2026-12-18/wela -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
