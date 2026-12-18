@@ -16,8 +16,8 @@
   <meta itemprop="description" content="EnvironmentEvolve 研究方向：环境自进化——智能体训练环境的自动合成、难度进化与智能体—环境协同演化。
 研究范畴 环境自进化（environment self-evolution / environment engineering）把训练环境本身当作可进化对象：环境 E 由任务生成器、执行载体和验证器组成，是一台可扩展的经验数据生产机器（d = (E, q, τ, v)）。本方向涵盖：训练环境与任务的自动合成（API 池 / 工具图 / 代码化环境）、环境逐组件自纠错、同一策略兼任环境生成器与求解器的协同进化（EvoEnv 类）、存量 benchmark 的插件化改装复用，以及 Environment-as-a-Service 等基础设施形态。社区关注的核心问题包括：环境必须同时满足可执行与可验证这一质量底线、任务难度如何持续对准模型能力边界（自动课程）、环境规模是否存在 scaling law，以及智能体进化与环境进化如何形成稳定的共同进化闭环。">
   <meta itemprop="datePublished" content="2026-09-24T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-17T17:44:52+08:00">
-  <meta itemprop="wordCount" content="5684">
+  <meta itemprop="dateModified" content="2026-12-18T11:12:47+08:00">
+  <meta itemprop="wordCount" content="5703">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/environmentevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="EnvironmentEvolve">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-09-24T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-17T17:44:52+08:00">
+    <meta property="article:modified_time" content="2026-12-18T11:12:47+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/environmentevolve\/"
-    },"genre": "research","wordcount":  5684 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/environmentevolve\/","datePublished": "2026-09-24T00:00:00+08:00","dateModified": "2026-12-17T17:44:52+08:00","publisher": {
+    },"genre": "research","wordcount":  5703 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/environmentevolve\/","datePublished": "2026-09-24T00:00:00+08:00","dateModified": "2026-12-18T11:12:47+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -365,6 +365,7 @@
 </li>
 <li><strong>学习信号驱动课程</strong>：课程应按技能覆盖、失败率和策略—专家差距动态选题；海量题池中用任务描述符传播稀疏反馈、补全能力地图，将可解但失败的反例改造成边界练习，停滞时刷新题池。
 <ul>
+<li><a href="../../updates/2026-12-18/#apriel-agent">Apriel Agent：可验证任务驱动后训练</a> · 2026-12-18</li>
 <li><a href="../../updates/2026-12-17/#visualreasoninggym">VisualReasoningGym：自适应可验证题目生成</a> · 2026-12-17</li>
 <li><a href="../../updates/2026-12-17/#tracegym">TraceGym：失败驱动环境合成</a> · 2026-12-17</li>
 <li><a href="../../updates/2026-12-16/#gist">GIST：描述符泛化成功追踪</a> · 2026-12-16</li>
@@ -486,7 +487,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-11/roma 2026-12-12/crestal 2026-12-12/physcoder 2026-12-12/real2worlds2real 2026-12-13/agentopt 2026-12-13/driveverse 2026-12-15/artrl 2026-12-15/cyberplayground 2026-12-15/rsi-audit 2026-12-16/camel 2026-12-16/evo-mapf 2026-12-16/gist 2026-12-16/jit-world 2026-12-17/auraworld 2026-12-17/cybermaze-ctf 2026-12-17/ees 2026-12-17/physagentgym 2026-12-17/tracegym 2026-12-17/visualreasoninggym -->
+<!-- experience-seen: 2026-12-11/roma 2026-12-12/crestal 2026-12-12/physcoder 2026-12-12/real2worlds2real 2026-12-13/agentopt 2026-12-13/driveverse 2026-12-15/artrl 2026-12-15/cyberplayground 2026-12-15/rsi-audit 2026-12-16/camel 2026-12-16/evo-mapf 2026-12-16/gist 2026-12-16/jit-world 2026-12-17/auraworld 2026-12-17/cybermaze-ctf 2026-12-17/ees 2026-12-17/physagentgym 2026-12-17/tracegym 2026-12-17/visualreasoninggym 2026-12-18/apriel-agent -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
@@ -711,7 +712,9 @@
                 <span class="archive-item-date" title='2026-12-09'>12-09</span>&nbsp;<a href="https://arxiv.org/abs/2612.13520" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-10-08/#anchorloop" class="archive-item-link">AnchorLoop：历史锚点驱动的工具智能体自进化训练</a>
                 <span class="archive-item-date" title='2026-10-08'>10-08</span>&nbsp;<a href="https://arxiv.org/abs/2610.09856" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>智能体训练 <sup>8</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>智能体训练 <sup>9</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-18/#apriel-agent" class="archive-item-link">Apriel Agent：可验证任务驱动后训练</a>
+                <span class="archive-item-date" title='2026-12-18'>12-18</span>&nbsp;<a href="https://arxiv.org/abs/2612.25636" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-17/#physagentgym" class="archive-item-link">PhysAgentGym：物理定律自动验真</a>
                 <span class="archive-item-date" title='2026-12-17'>12-17</span>&nbsp;<a href="https://arxiv.org/abs/2612.23406" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-09/#officerl" class="archive-item-link">OfficeRL：可验证任务合成训练</a>
