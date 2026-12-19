@@ -16,8 +16,8 @@
   <meta itemprop="description" content="GeneralizeEvolve 研究方向：自进化中的泛化——自进化带来的提升能否跨任务、跨分布迁移而非基准过拟合，以及测试时学习与持续学习如何不遗忘。
 研究范畴 自进化中的泛化（generalization in self-evolution）追问一个核心问题：模型 / Agent 通过自迭代获得的能力，究竟是真实的能力扩展，还是对训练分布与评测基准的记忆与过拟合。本方向涵盖：SFT 与 RL 后训练的泛化差异（“SFT 记忆、RL 泛化”）、RLVR 是否扩展了基座模型的推理边界、在线 RL 为何遗忘更少、无外部奖励的自信号学习（Intuitor 类）、测试时训练与自适应（TTT、SEAL 自生成微调数据）、测试时记忆与长上下文架构（Titans）、持续学习与灾难性遗忘、弱到强泛化，以及 ARC-AGI 类强调流体智能而非知识回忆的评测。社区关注的核心问题包括：如何在自进化闭环中设计分布外（OOD）与组合泛化的检验、如何区分&#34;学到的算法&#34;与&#34;记住的模式&#34;（grokking 现象）、持续自进化下能力增益与遗忘的权衡，以及测试时计算与测试时学习在多大程度上能替代参数规模。">
   <meta itemprop="datePublished" content="2026-10-18T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-19T13:08:07+08:00">
-  <meta itemprop="wordCount" content="7434">
+  <meta itemprop="dateModified" content="2026-12-19T13:10:30+08:00">
+  <meta itemprop="wordCount" content="7448">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/generalizeevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="GeneralizeEvolve">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-18T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-19T13:08:07+08:00">
+    <meta property="article:modified_time" content="2026-12-19T13:10:30+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/generalizeevolve\/"
-    },"genre": "research","wordcount":  7434 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/generalizeevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-19T13:08:07+08:00","publisher": {
+    },"genre": "research","wordcount":  7448 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/generalizeevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-19T13:10:30+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -421,6 +421,7 @@
 <li><strong>相关记忆选择修订</strong>：在线记忆应按任务状态、下游效用及误差复现性决定写入层级、强度和期限，并用结果修订；持续写入须有界且保持衰减，同时监测状态秩以发现损失掩盖的坍缩。
 <ul>
 <li><a href="../../updates/2026-12-19/#ttt">深度TTT记忆：有界写入与秩监测</a> · 2026-12-19</li>
+<li><a href="../../updates/2026-12-19/#ffm">FFM：因式分解快速记忆</a> · 2026-12-19</li>
 <li><a href="../../updates/2026-12-19/#energygradmem">EnergyGradMem：学习能量式记忆写入</a> · 2026-12-19</li>
 <li><a href="../../updates/2026-12-17/#soft">SOFT：会话快权重自蒸馏</a> · 2026-12-17</li>
 <li><a href="../../updates/2026-12-17/#borsi">BoRSI：类脑记忆巩固式递归改进</a> · 2026-12-17</li>
@@ -598,7 +599,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-12/adabfm 2026-12-12/errorbook-rsi 2026-12-12/explain-first-abstain-less 2026-12-12/item-46 2026-12-12/item-62 2026-12-12/item-67 2026-12-12/opsd 2026-12-12/r-lora-lora 2026-12-12/rsi-exam 2026-12-12/topolearner 2026-12-13/isocal-tta 2026-12-13/scepa 2026-12-15/astraforge 2026-12-15/beyond-loop-escape 2026-12-15/delay-aware-opd 2026-12-15/illusion-of-progress 2026-12-15/in-place-ttt 2026-12-15/item-106 2026-12-15/item-128 2026-12-15/item-64 2026-12-15/ra-eval 2026-12-15/roar 2026-12-15/rsi-drift 2026-12-15/rsi-verifier 2026-12-15/sza 2026-12-15/tasr 2026-12-15/variable-loop-transformer 2026-12-16/compass 2026-12-16/freta 2026-12-16/manifold-recrystallization 2026-12-16/mras-wm 2026-12-16/post-training-arithmetic 2026-12-16/tam 2026-12-16/videogym 2026-12-17/arma 2026-12-17/borsi 2026-12-17/coordinate-mortality 2026-12-17/gpt-6-3-astra-arc 2026-12-17/gsd 2026-12-17/hebbian-update 2026-12-17/item-32 2026-12-17/item-69 2026-12-17/morl 2026-12-17/r2g 2026-12-17/roborsibench 2026-12-17/sage-evolve 2026-12-17/soft 2026-12-17/when-does-continual-learning-require-lea 2026-12-18/item-36 2026-12-18/ttt-e2e 2026-12-19/arc-agi-3d 2026-12-19/energygradmem 2026-12-19/experience-updater 2026-12-19/tangent-geometry 2026-12-19/ttt -->
+<!-- experience-seen: 2026-12-12/adabfm 2026-12-12/errorbook-rsi 2026-12-12/explain-first-abstain-less 2026-12-12/item-46 2026-12-12/item-62 2026-12-12/item-67 2026-12-12/opsd 2026-12-12/r-lora-lora 2026-12-12/rsi-exam 2026-12-12/topolearner 2026-12-13/isocal-tta 2026-12-13/scepa 2026-12-15/astraforge 2026-12-15/beyond-loop-escape 2026-12-15/delay-aware-opd 2026-12-15/illusion-of-progress 2026-12-15/in-place-ttt 2026-12-15/item-106 2026-12-15/item-128 2026-12-15/item-64 2026-12-15/ra-eval 2026-12-15/roar 2026-12-15/rsi-drift 2026-12-15/rsi-verifier 2026-12-15/sza 2026-12-15/tasr 2026-12-15/variable-loop-transformer 2026-12-16/compass 2026-12-16/freta 2026-12-16/manifold-recrystallization 2026-12-16/mras-wm 2026-12-16/post-training-arithmetic 2026-12-16/tam 2026-12-16/videogym 2026-12-17/arma 2026-12-17/borsi 2026-12-17/coordinate-mortality 2026-12-17/gpt-6-3-astra-arc 2026-12-17/gsd 2026-12-17/hebbian-update 2026-12-17/item-32 2026-12-17/item-69 2026-12-17/morl 2026-12-17/r2g 2026-12-17/roborsibench 2026-12-17/sage-evolve 2026-12-17/soft 2026-12-17/when-does-continual-learning-require-lea 2026-12-18/item-36 2026-12-18/ttt-e2e 2026-12-19/arc-agi-3d 2026-12-19/energygradmem 2026-12-19/experience-updater 2026-12-19/ffm 2026-12-19/tangent-geometry 2026-12-19/ttt -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>

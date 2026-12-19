@@ -13,8 +13,8 @@
   <meta itemprop="name" content="CacheEvolve">
   <meta itemprop="description" content="CacheEvolve 研究方向：缓存自进化——让推理记忆从&#34;随长度线性膨胀&#34;转向&#34;固定预算下自适应取舍&#34;，并自动学习记住什么、压缩什么、丢弃什么。">
   <meta itemprop="datePublished" content="2026-10-21T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-19T13:06:55+08:00">
-  <meta itemprop="wordCount" content="7922">
+  <meta itemprop="dateModified" content="2026-12-19T13:10:30+08:00">
+  <meta itemprop="wordCount" content="7951">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/cacheevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="CacheEvolve">
@@ -23,7 +23,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-21T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-19T13:06:55+08:00">
+    <meta property="article:modified_time" content="2026-12-19T13:10:30+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -42,8 +42,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/cacheevolve\/"
-    },"genre": "research","wordcount":  7922 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/cacheevolve\/","datePublished": "2026-10-21T00:00:00+08:00","dateModified": "2026-12-19T13:06:55+08:00","publisher": {
+    },"genre": "research","wordcount":  7951 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/cacheevolve\/","datePublished": "2026-10-21T00:00:00+08:00","dateModified": "2026-12-19T13:10:30+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -273,6 +273,7 @@
 <li><strong>混合记忆分工</strong>：长上下文用滑窗保局部、快慢循环承载全局，以结构锚点或内容记忆补检索；须防局部捷径，以因果干预和服务测量核验恒定记忆收益。树路由解耦容量与延迟，跨层状态须可重置。
 <ul>
 <li><a href="../../updates/2026-12-19/#kwen">Kwen：后训练模型定长递归化</a> · 2026-12-19</li>
+<li><a href="../../updates/2026-12-19/#item-95">混合语言模型：注意力与循环态记忆分工</a> · 2026-12-19</li>
 <li><a href="../../updates/2026-12-18/#streamduo">StreamDuo：互补式在策略自蒸馏</a> · 2026-12-18</li>
 <li><a href="../../updates/2026-12-18/#faithkv">FaithKV：反捷径异构缓存协作</a> · 2026-12-18</li>
 <li><a href="../../updates/2026-12-17/#best">BeST：窗口外递归状态记忆</a> · 2026-12-17</li>
@@ -506,9 +507,10 @@
 <li><a href="../../updates/2026-11-06/#arcbench">ARCBench：智能体上下文压缩后的规则遵循评测</a> · 2026-11-06</li>
 </ul>
 </li>
-<li><strong>缓存复用契约</strong>：缓存复用先验证字节、位置与上下文兼容性；成本应按字节稳定性、重写频率、命中收益与重建开销核算。插删生成须校正旋转相位与语义漂移，跨前缀工具缓存可用低维方向修正。
+<li><strong>缓存复用与准入</strong>：缓存复用先验证字节、位置与上下文兼容性，并核算命中、重建与重写成本。并发须以全未命中处理能力为准入边界，越界会触发命中自毁式抖动。
 <ul>
 <li><a href="../../updates/2026-12-19/#skillzip-pro-max">SkillZip Pro MAX：缓存感知技能压缩</a> · 2026-12-19</li>
+<li><a href="../../updates/2026-12-19/#prefix-cache-thrashing">Prefix-Cache Thrashing：并发准入抑制缓存抖动</a> · 2026-12-19</li>
 <li><a href="../../updates/2026-12-17/#tidecache-kv">TideCache：插删感知KV缓存</a> · 2026-12-17</li>
 <li><a href="../../updates/2026-12-17/#reprise">Reprise：投影转向恢复工具缓存</a> · 2026-12-17</li>
 <li><a href="../../updates/2026-12-17/#frames">Frames：可版本化提示缓存帧</a> · 2026-12-17</li>
@@ -580,7 +582,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-12/aptmem 2026-12-12/bitonic-fp8-nvfp4 2026-12-12/core-app 2026-12-12/kvcc-kv 2026-12-12/refill 2026-12-12/revision-ready-memory 2026-12-12/sgf 2026-12-12/trans-kv 2026-12-12/tree-msa 2026-12-13/loopexit 2026-12-15/activim 2026-12-15/attention-spoils-recurrence 2026-12-15/bca 2026-12-15/birch-tc 2026-12-15/build-on-recall 2026-12-15/calibrated-canary-kv 2026-12-15/canopy 2026-12-15/cell-cache-c 2026-12-15/clocked-hrm 2026-12-15/cw-kdn 2026-12-15/defect-kv 2026-12-15/delta-softmax-attention 2026-12-15/downshift-kv 2026-12-15/item-48 2026-12-15/kv-cheese-kv 2026-12-15/ledger 2026-12-15/loopdelta 2026-12-15/methodoff-kv 2026-12-15/portal 2026-12-15/premix 2026-12-15/prismcache 2026-12-15/pro-kv 2026-12-15/scaleshift 2026-12-15/sinkround 2026-12-15/st-dag 2026-12-15/tailkeep 2026-12-16/latentjoin 2026-12-16/page-parcels 2026-12-16/qwenkeep 2026-12-17/best 2026-12-17/frames 2026-12-17/item-72 2026-12-17/item-77 2026-12-17/msa2 2026-12-17/online-context-distillation-lora 2026-12-17/reprise 2026-12-17/selective-memory 2026-12-17/sinkloop-kv 2026-12-17/spillkv 2026-12-17/tally 2026-12-17/tidecache-kv 2026-12-18/aod 2026-12-18/ark 2026-12-18/faithkv 2026-12-18/item-39 2026-12-18/penro-loop 2026-12-18/rebasis 2026-12-18/rocc 2026-12-18/streamduo 2026-12-19/closed-book-thinking-kv 2026-12-19/diffcontext 2026-12-19/duck 2026-12-19/duplexkv 2026-12-19/espa 2026-12-19/fastrebase 2026-12-19/inmem 2026-12-19/kwen 2026-12-19/place 2026-12-19/rnp 2026-12-19/skillzip-pro-max -->
+<!-- experience-seen: 2026-12-12/aptmem 2026-12-12/bitonic-fp8-nvfp4 2026-12-12/core-app 2026-12-12/kvcc-kv 2026-12-12/refill 2026-12-12/revision-ready-memory 2026-12-12/sgf 2026-12-12/trans-kv 2026-12-12/tree-msa 2026-12-13/loopexit 2026-12-15/activim 2026-12-15/attention-spoils-recurrence 2026-12-15/bca 2026-12-15/birch-tc 2026-12-15/build-on-recall 2026-12-15/calibrated-canary-kv 2026-12-15/canopy 2026-12-15/cell-cache-c 2026-12-15/clocked-hrm 2026-12-15/cw-kdn 2026-12-15/defect-kv 2026-12-15/delta-softmax-attention 2026-12-15/downshift-kv 2026-12-15/item-48 2026-12-15/kv-cheese-kv 2026-12-15/ledger 2026-12-15/loopdelta 2026-12-15/methodoff-kv 2026-12-15/portal 2026-12-15/premix 2026-12-15/prismcache 2026-12-15/pro-kv 2026-12-15/scaleshift 2026-12-15/sinkround 2026-12-15/st-dag 2026-12-15/tailkeep 2026-12-16/latentjoin 2026-12-16/page-parcels 2026-12-16/qwenkeep 2026-12-17/best 2026-12-17/frames 2026-12-17/item-72 2026-12-17/item-77 2026-12-17/msa2 2026-12-17/online-context-distillation-lora 2026-12-17/reprise 2026-12-17/selective-memory 2026-12-17/sinkloop-kv 2026-12-17/spillkv 2026-12-17/tally 2026-12-17/tidecache-kv 2026-12-18/aod 2026-12-18/ark 2026-12-18/faithkv 2026-12-18/item-39 2026-12-18/penro-loop 2026-12-18/rebasis 2026-12-18/rocc 2026-12-18/streamduo 2026-12-19/closed-book-thinking-kv 2026-12-19/diffcontext 2026-12-19/duck 2026-12-19/duplexkv 2026-12-19/espa 2026-12-19/fastrebase 2026-12-19/inmem 2026-12-19/item-95 2026-12-19/kwen 2026-12-19/place 2026-12-19/prefix-cache-thrashing 2026-12-19/rnp 2026-12-19/skillzip-pro-max -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
