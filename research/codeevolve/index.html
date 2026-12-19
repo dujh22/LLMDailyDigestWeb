@@ -16,8 +16,8 @@
   <meta itemprop="description" content="CodeEvolve 研究方向：代码自进化——以代码为载体的自进化：进化式程序搜索与算法发现、自改进编码 Agent、以及软件工程 Agent 的自训练闭环。
 研究范畴 代码自进化（code self-evolution）把&#34;代码&#34;同时视为自进化的对象与手段：一方面，LLM 驱动的进化式程序搜索（FunSearch、AlphaEvolve、ShinkaEvolve、OpenEvolve、CodeEvolve）在可自动验证的问题上发现新算法与更优实现；另一方面，编码 Agent 可以修改自身的脚手架与工具（Self-Improving Coding Agent、Darwin Gödel Machine、Live-SWE-agent），形成&#34;写代码的 Agent 改进写代码的 Agent&#34;的递归闭环；再一方面，软件工程 Agent 的训练数据与环境本身也在自动生成与规模化（SWE-smith、SWE-Gym、R2E-Gym、SWE-RL 从开源演化历史学习）。本方向涵盖：自调试与自修复、流程工程（AlphaCodium）、进化式代码优化与算法发现、自改进编码 Agent 的档案与择优策略、可验证奖励下的代码 RL、以及软件工程环境的程序化合成。代码天然具备可执行、可测试、可度量的特点，是自进化闭环最易闭合也最易被作弊的领域，社区关注的核心问题包括：测试用例被&#34;针对性通过&#34;而非真正正确、进化出的代码可读性与可维护性、自修改 Agent 的安全边界，以及从竞赛题到真实仓库级任务的泛化。">
   <meta itemprop="datePublished" content="2026-10-18T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-18T12:00:53+08:00">
-  <meta itemprop="wordCount" content="8080">
+  <meta itemprop="dateModified" content="2026-12-19T13:06:55+08:00">
+  <meta itemprop="wordCount" content="8232">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/codeevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="CodeEvolve">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-18T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-18T12:00:53+08:00">
+    <meta property="article:modified_time" content="2026-12-19T13:06:55+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/codeevolve\/"
-    },"genre": "research","wordcount":  8080 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/codeevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-18T12:00:53+08:00","publisher": {
+    },"genre": "research","wordcount":  8232 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/codeevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-19T13:06:55+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -304,8 +304,10 @@
 <li><a href="../../updates/2026-11-06/#serverbench-llm">ServerBench：编码智能体设计专用 LLM 服务系统的评测基准</a> · 2026-11-06</li>
 </ul>
 </li>
-<li><strong>证据边界校准</strong>：代码评判不能只看单一参考、模型分、可执行性或测试；测试须与实现独立生成，并联合规格、中间状态、产品质量和跨窗口复验。行为不可见或恢复失败，不等于底层信息已清除。
+<li><strong>证据边界校准</strong>：代码评判不能只看单一参考、模型分、可执行性或测试数量；测试须独立于实现，并联合规格、独立行为约束、中间状态、产品质量和跨窗口复验。行为不可见不等于信息已清除。
 <ul>
+<li><a href="../../updates/2026-12-19/#rlvr">约束计数：多样验证器提升RLVR</a> · 2026-12-19</li>
+<li><a href="../../updates/2026-12-19/#3dscenebench">3DSceneBench：功能型三维世界评测</a> · 2026-12-19</li>
 <li><a href="../../updates/2026-12-12/#rubric-reward">Rubric Reward：超越正确性的奖励设计</a> · 2026-12-12</li>
 <li><a href="../../updates/2026-12-11/#spec2repo">Spec2Repo：行为规范驱动仓库评测</a> · 2026-12-11</li>
 <li><a href="../../updates/2026-12-11/#item-32">编码智能体的权重事实隐藏与恢复</a> · 2026-12-11</li>
@@ -381,8 +383,9 @@
 <li><a href="../../updates/2026-10-30/#hemo">HEMO：面向多目标组合优化的脚手架自演化</a> · 2026-10-30</li>
 </ul>
 </li>
-<li><strong>持久记忆复用</strong>：开放式演化只保存带来源、采纳状态和实测结果的结构化经验、轨迹与工具；按作用域与共享算法信息检索，并在留出任务证伪、回滚无效规则。
+<li><strong>持久记忆复用</strong>：开放式演化只保存带来源、版本谱系、采纳状态和实测结果的结构化经验、轨迹与工具；按仓库作用域检索，并在留出任务证伪、回滚无效规则。
 <ul>
+<li><a href="../../updates/2026-12-19/#evograph">EvoGraph：历史感知的作用域技能演化</a> · 2026-12-19</li>
 <li><a href="../../updates/2026-12-17/#verima">VeriMA：分层记忆与波形修复</a> · 2026-12-17</li>
 <li><a href="../../updates/2026-12-16/#autokt">AutoKT：组合优化知识迁移</a> · 2026-12-16</li>
 <li><a href="../../updates/2026-12-10/#graph-grounded-llm-agent">Graph-grounded LLM Agent：图谱锚定测试台自进化</a> · 2026-12-10</li>
@@ -412,6 +415,7 @@
 </li>
 <li><strong>群体保多样性</strong>：固定单智能体或只按平均分筛选易陷入局部最优；收益饱和后应把预算转向创意多样性。并行群体主要缩短墙钟时间，须另报算力效率。
 <ul>
+<li><a href="../../updates/2026-12-19/#gemini-helium">Gemini Helium：多代理游戏测修闭环</a> · 2026-12-19</li>
 <li><a href="../../updates/2026-12-11/#mars">MARS：三维量化自主研究性能</a> · 2026-12-11</li>
 <li><a href="../../updates/2026-12-09/#bayesianagent">BayesianAgent：贝叶斯优化引导演化</a> · 2026-12-09</li>
 <li><a href="../../updates/2026-12-08/#popevo">PopEvo：群体反馈式评估</a> · 2026-12-08</li>
@@ -517,6 +521,7 @@
 </li>
 <li><strong>机制引导搜索</strong>：先把机制假设和设计意图编码为可编辑中间表示；高度耦合参数问题优先搜索求解算法，并用低层数值反馈或结构化反例约束，比直接改代码或猜参数更稳。
 <ul>
+<li><a href="../../updates/2026-12-19/#refit">Refit：进化式路径算法适配</a> · 2026-12-19</li>
 <li><a href="../../updates/2026-12-17/#seed">SEED：执行证据引导的预取器进化</a> · 2026-12-17</li>
 <li><a href="../../updates/2026-12-16/#sara">SARA：反事实假设修复</a> · 2026-12-16</li>
 <li><a href="../../updates/2026-12-15/#qimeng-kernelagent">QiMeng-KernelAgent：反馈动作闭环优化</a> · 2026-12-15</li>
@@ -543,8 +548,9 @@
 <li><a href="../../updates/2026-11-06/#kernelseek-gpu">KernelSeek：问题驱动的 GPU 内核优化智能体</a> · 2026-11-06</li>
 </ul>
 </li>
-<li><strong>端到端收益核算</strong>：比较模型、搜索策略或技能自改写时，应固定其余脚手架，纳入强基线、无技能基线并消除参数偏差；统一有效计算口径，报告逐题重合、方差与边际收益。
+<li><strong>端到端收益核算</strong>：比较模型、搜索策略或技能自改写时，应固定脚手架与反馈数量，纳入强基线、无技能基线并消除参数偏差；统一计算口径，报告覆盖率、单位有效缺陷成本与边际收益。
 <ul>
+<li><a href="../../updates/2026-12-19/#item-84">AI代码审查：限评语成本效益评测</a> · 2026-12-19</li>
 <li><a href="../../updates/2026-12-15/#premortem">PreMortem：代码变更收益预判</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-08/#oisa">OISA：动态核集参数优化</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-08/#item-24">程序搜索：强模型胜过复杂搜索</a> · 2026-12-08</li>
@@ -562,8 +568,10 @@
 <li><a href="../../updates/2026-11-12/#pdb-bash-pass-x-k">Pdb 还是 Bash：用 Pass_X@k 比较智能体调试接口</a> · 2026-11-12</li>
 </ul>
 </li>
-<li><strong>证明携带代码</strong>：机器证书只保证相对公理与形式语法正确，不能替代预期数学语义；开放生成可限制在已证变换通道的组合内，大型重构仍须锁定语义契约、标明覆盖并分块审计。
+<li><strong>证明携带代码</strong>：机器证书只保证相对不可篡改规格与受信假设的正确性；生成代码还须审计编译后执行语义。大型重构须锁定语义契约并分块审计。
 <ul>
+<li><a href="../../updates/2026-12-19/#veritile-llm">VeriTile：LLM代理形式化验证</a> · 2026-12-19</li>
+<li><a href="../../updates/2026-12-19/#cuverflo">CuVerFlo：形式验证内核生成框架</a> · 2026-12-19</li>
 <li><a href="../../updates/2026-12-15/#kcert-gpu">KCert：验证式GPU内核优化</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-08/#riemann-proof-atlas">Riemann Proof Atlas：分布式形式证明审计</a> · 2026-12-08</li>
 <li><a href="../../updates/2026-12-02/#opal">OPAL：指标驱动的库级证明优化</a> · 2026-12-02</li>
@@ -590,7 +598,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-11/acemd-engine 2026-12-11/auto-kforge 2026-12-11/coding2anything 2026-12-11/item-32 2026-12-11/mars 2026-12-11/openfrognano 2026-12-11/spec2repo 2026-12-12/auto-evolved-kits 2026-12-12/bcos 2026-12-12/errorbook-rsi 2026-12-12/flip-graphs 2026-12-12/item-19 2026-12-12/labevolve 2026-12-12/physcoder 2026-12-12/rubric-reward 2026-12-12/stackevolve 2026-12-15/agentic-ai 2026-12-15/claude-code-eval-builder-bug 2026-12-15/deepseek-v4-1-flash-1214 2026-12-15/dragstrip-gpu 2026-12-15/kcert-gpu 2026-12-15/marlin 2026-12-15/premortem 2026-12-15/qimeng-kernelagent 2026-12-15/rescue 2026-12-15/sakana-code-fugu-max-v2 2026-12-16/agencode 2026-12-16/autokt 2026-12-16/item-30 2026-12-16/sara 2026-12-17/hinge 2026-12-17/meako 2026-12-17/physagentgym 2026-12-17/seed 2026-12-17/stir 2026-12-17/verima 2026-12-18/acumen 2026-12-18/boxbox 2026-12-18/gameevobench 2026-12-18/rtlstrategist -->
+<!-- experience-seen: 2026-12-12/auto-evolved-kits 2026-12-12/bcos 2026-12-12/errorbook-rsi 2026-12-12/flip-graphs 2026-12-12/item-19 2026-12-12/labevolve 2026-12-12/physcoder 2026-12-12/rubric-reward 2026-12-12/stackevolve 2026-12-15/agentic-ai 2026-12-15/claude-code-eval-builder-bug 2026-12-15/deepseek-v4-1-flash-1214 2026-12-15/dragstrip-gpu 2026-12-15/kcert-gpu 2026-12-15/marlin 2026-12-15/premortem 2026-12-15/qimeng-kernelagent 2026-12-15/rescue 2026-12-15/sakana-code-fugu-max-v2 2026-12-16/agencode 2026-12-16/autokt 2026-12-16/item-30 2026-12-16/sara 2026-12-17/hinge 2026-12-17/meako 2026-12-17/physagentgym 2026-12-17/seed 2026-12-17/stir 2026-12-17/verima 2026-12-18/acumen 2026-12-18/boxbox 2026-12-18/gameevobench 2026-12-18/rtlstrategist 2026-12-19/3dscenebench 2026-12-19/cuverflo 2026-12-19/evograph 2026-12-19/gemini-helium 2026-12-19/item-84 2026-12-19/refit 2026-12-19/rlvr 2026-12-19/veritile-llm -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>

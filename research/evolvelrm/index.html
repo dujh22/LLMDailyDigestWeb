@@ -16,8 +16,8 @@
   <meta itemprop="description" content="EvolveLRM 研究方向：大推理模型（LRM）的自我进化——通过 RL / 自我博弈等让推理模型持续提升。
 研究范畴 大推理模型（Large Reasoning Model, LRM）的自我进化，聚焦于通过强化学习 / 自我博弈 / 过程奖励 / 树搜索等范式，让&#34;System 2&#34;式长链推理模型在推理质量上持续提升。本方向涵盖：RL 后训练、自我博弈、过程 / 结果奖励、搜索增强训练、长思维链与推理时计算。社区关注的核心问题包括：RL 训练带来的能力提升能否泛化到分布外任务、奖励稀疏 / 奖励作弊与&#34;伪推理&#34;如何识别与缓解、探索—利用的平衡与思维链忠实度（faithfulness），以及训练效率与推理时算力的权衡。">
   <meta itemprop="datePublished" content="2026-08-07T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-18T11:54:50+08:00">
-  <meta itemprop="wordCount" content="6709">
+  <meta itemprop="dateModified" content="2026-12-19T13:06:55+08:00">
+  <meta itemprop="wordCount" content="6814">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/evolvelrm/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="EvolveLRM">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-08-07T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-18T11:54:50+08:00">
+    <meta property="article:modified_time" content="2026-12-19T13:06:55+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/evolvelrm\/"
-    },"genre": "research","wordcount":  6709 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/evolvelrm\/","datePublished": "2026-08-07T00:00:00+08:00","dateModified": "2026-12-18T11:54:50+08:00","publisher": {
+    },"genre": "research","wordcount":  6814 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/evolvelrm\/","datePublished": "2026-08-07T00:00:00+08:00","dateModified": "2026-12-19T13:06:55+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -317,6 +317,8 @@
 </li>
 <li><strong>能力难度分离调度</strong>：混合训练应按目标任务联合调度领域、轨迹长度、原子技能、协调质量与成功率，把预算投向可学边界；小模型配比规律可先做规模外推。
 <ul>
+<li><a href="../../updates/2026-12-19/#skipband">SkipBand：跳过最难题的数据选择</a> · 2026-12-19</li>
+<li><a href="../../updates/2026-12-19/#safer">SAFER：饱和感知监督分配</a> · 2026-12-19</li>
 <li><a href="../../updates/2026-12-18/#matched-outcome-paradox">Matched-Outcome Paradox：奖励跃迁刻画信用分配</a> · 2026-12-18</li>
 <li><a href="../../updates/2026-12-17/#evoreasoner">EvoReasoner：隐状态几何专家级联</a> · 2026-12-17</li>
 <li><a href="../../updates/2026-12-16/#sumeru-4b">Sumeru-4B：熵保留式多教师蒸馏</a> · 2026-12-16</li>
@@ -348,8 +350,9 @@
 <li><a href="../../updates/2026-10-29/#rlvr">跨任务耦合驱动无监督 RLVR 策略坍缩</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>验证奖励防投机</strong>：验证器缺口的方向、暴露度及模型对错误奖励的更新易感性比均值误差更关键；须交叉评分，并用训练早期更新和独立执行检查校准增益。
+<li><strong>验证奖励防投机</strong>：验证器质量取决于缺口方向、暴露度与独立行为约束，而非用例数或均值误差；须交叉评分，并用训练早期更新和独立执行检查校准增益。
 <ul>
+<li><a href="../../updates/2026-12-19/#rlvr">约束计数：多样验证器提升RLVR</a> · 2026-12-19</li>
 <li><a href="../../updates/2026-12-17/#rlvr">梯度几何预测RLVR奖励作弊</a> · 2026-12-17</li>
 <li><a href="../../updates/2026-12-15/#grpo">GRPO：高效奖励操纵攻击</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-15/#awe">AWE：验证器真值差距预警</a> · 2026-12-15</li>
@@ -385,8 +388,9 @@
 <li><a href="../../updates/2026-10-29/#rlvr-2">视频 RLVR 中的捷径放大与感知不确定性坍缩</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>泛化须测策略与溯源</strong>：后训练改进须先确认基线确有目标失效模式；再跨提示、新题、结构与采样预算评测，并用盲猜基线、中间检查点、配对显著性和多评判器区分搜索收益、忠实度与能力扩展。
+<li><strong>泛化须测策略与溯源</strong>：后训练改进须先确认基线确有目标失效模式；再跨提示、新题、结构与预算评测，并对语料、错误位置和长度等干扰条件匹配，用盲猜基线、配对检验和多评判器区分搜索收益、忠实度与能力扩展。
 <ul>
+<li><a href="../../updates/2026-12-19/#curse-of-corpus">Curse of Corpus：条件匹配首错评测</a> · 2026-12-19</li>
 <li><a href="../../updates/2026-12-16/#videogym">VideoGym：七级视频推理泛化评测</a> · 2026-12-16</li>
 <li><a href="../../updates/2026-12-16/#prof-grpo">PROF-GRPO：过程一致性过滤诊断</a> · 2026-12-16</li>
 <li><a href="../../updates/2026-12-15/#item-128">精确运气基线判别能力扩展</a> · 2026-12-15</li>
@@ -449,6 +453,7 @@
 </li>
 <li><strong>测试时扩展保多样</strong>：训练采样预算分布会塑造单次准确率与多次覆盖率的权衡；目标变化须联合保留概率与条件梯度判断。搜索按反事实答案影响分配算力，并保留探索分工与回溯候选。
 <ul>
+<li><a href="../../updates/2026-12-19/#inference-scaling">Inference Scaling：多样本反馈式推理搜索</a> · 2026-12-19</li>
 <li><a href="../../updates/2026-12-16/#circuit">Circuit：反事实影响路由推理</a> · 2026-12-16</li>
 <li><a href="../../updates/2026-12-16/#bdrl">BDRL：按采样预算分布优化</a> · 2026-12-16</li>
 <li><a href="../../updates/2026-12-15/#flex">FLEx：失败差分式对比解码</a> · 2026-12-15</li>
@@ -568,7 +573,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-11/trace 2026-12-12/explain-first-abstain-less 2026-12-12/fm-pochi-32b 2026-12-12/loopbit 2026-12-12/opsd 2026-12-12/processlid 2026-12-12/rti 2026-12-13/coroll 2026-12-13/wise-grpo 2026-12-15/apex 2026-12-15/awe 2026-12-15/beyond-loop-escape 2026-12-15/entropy-ledger 2026-12-15/fantasticml 2026-12-15/flex 2026-12-15/grpo 2026-12-15/item-128 2026-12-15/item-81 2026-12-15/mo3 2026-12-15/prm 2026-12-15/tasr 2026-12-16/bdrl 2026-12-16/circuit 2026-12-16/mad 2026-12-16/mincpsd 2026-12-16/post-training-arithmetic 2026-12-16/prof-grpo 2026-12-16/sumeru-4b 2026-12-16/videogym 2026-12-17/ca-val 2026-12-17/evoreasoner 2026-12-17/fidelity-resolution-principle 2026-12-17/item-95 2026-12-17/physagentgym 2026-12-17/rlvr 2026-12-17/rulezero 2026-12-17/skipstop 2026-12-17/visualreasoninggym 2026-12-18/forge 2026-12-18/matched-outcome-paradox 2026-12-18/saki-rl 2026-12-18/vdra -->
+<!-- experience-seen: 2026-12-12/explain-first-abstain-less 2026-12-12/fm-pochi-32b 2026-12-12/loopbit 2026-12-12/opsd 2026-12-12/processlid 2026-12-12/rti 2026-12-13/coroll 2026-12-13/wise-grpo 2026-12-15/apex 2026-12-15/awe 2026-12-15/beyond-loop-escape 2026-12-15/entropy-ledger 2026-12-15/fantasticml 2026-12-15/flex 2026-12-15/grpo 2026-12-15/item-128 2026-12-15/item-81 2026-12-15/mo3 2026-12-15/prm 2026-12-15/tasr 2026-12-16/bdrl 2026-12-16/circuit 2026-12-16/mad 2026-12-16/mincpsd 2026-12-16/post-training-arithmetic 2026-12-16/prof-grpo 2026-12-16/sumeru-4b 2026-12-16/videogym 2026-12-17/ca-val 2026-12-17/evoreasoner 2026-12-17/fidelity-resolution-principle 2026-12-17/item-95 2026-12-17/physagentgym 2026-12-17/rlvr 2026-12-17/rulezero 2026-12-17/skipstop 2026-12-17/visualreasoninggym 2026-12-18/forge 2026-12-18/matched-outcome-paradox 2026-12-18/saki-rl 2026-12-18/vdra 2026-12-19/curse-of-corpus 2026-12-19/inference-scaling 2026-12-19/isoexec 2026-12-19/rlvr 2026-12-19/safer 2026-12-19/skipband -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
