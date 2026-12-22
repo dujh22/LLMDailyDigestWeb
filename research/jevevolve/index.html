@@ -16,8 +16,8 @@
   <meta itemprop="description" content="JevEvolve 研究方向：快决策模型自进化——以 Jev 为代表的低延迟结构化判断 / 决策模型，及其在智能体中&#34;快决策—慢思考&#34;分工的持续进化。
 研究范畴 快决策模型（Jev-style fast decision models）不生成开放式文本，而是对有限候选（动作、选项、路由目标）直接返回评分或概率，把单次决策压到百毫秒乃至几十毫秒级、成本压到普通推理调用的百分之一以下。本方向关注这类模型自身及其使用方式的自进化：如何从智能体交互日志中持续校准判断质量、如何自动学习&#34;哪些决策交给快模型、哪些升级到慢思考推理模型&#34;的路由边界、如何在动作选择 / 工具路由 / 上下文压缩 / 风险检查 / 结果评判等高频环节嵌入并迭代。社区关注的核心问题包括：跳过自回归 Decode、直接利用 Prefill 隐状态打分的推理脚手架设计，快决策与实时环境闭环（观察—决策—执行）的时延预算分配，以及&#34;不生成候选外内容&#34;与&#34;判断正确&#34;之间的评估鸿沟。">
   <meta itemprop="datePublished" content="2026-09-24T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-19T13:08:07+08:00">
-  <meta itemprop="wordCount" content="7473">
+  <meta itemprop="dateModified" content="2026-12-22T19:16:24+08:00">
+  <meta itemprop="wordCount" content="7503">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/jevevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="JevEvolve">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-09-24T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-19T13:08:07+08:00">
+    <meta property="article:modified_time" content="2026-12-22T19:16:24+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/jevevolve\/"
-    },"genre": "research","wordcount":  7473 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/jevevolve\/","datePublished": "2026-09-24T00:00:00+08:00","dateModified": "2026-12-19T13:08:07+08:00","publisher": {
+    },"genre": "research","wordcount":  7503 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/jevevolve\/","datePublished": "2026-09-24T00:00:00+08:00","dateModified": "2026-12-22T19:16:24+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -468,8 +468,9 @@
 <li><a href="../../updates/2026-11-06/#rlid">RLiD：在决策平面强化学习语言智能体</a> · 2026-11-06</li>
 </ul>
 </li>
-<li><strong>呈现与注入鲁棒</strong>：答案表征与读出应绑定候选语义，并对候选数量、顺序、标签和同义拆分保持鲁棒；保留集合、距离及有效先验。低成本监控仅作首道门，须强复判兜底。
+<li><strong>呈现与注入鲁棒</strong>：答案表征与读出应绑定候选语义，对数量、顺序、标签和同义拆分鲁棒，保留集合与先验。低成本监控仅作首道门，强复判应先推理后判决：评判偏见随问询方式而非模型而定。
 <ul>
+<li><a href="../../updates/2026-12-22/#item-45">决策模型作评判：误导线索下的偏见审计</a> · 2026-12-22</li>
 <li><a href="../../updates/2026-12-17/#item-99">决策提示优化：逐选项描述改写</a> · 2026-12-17</li>
 <li><a href="../../updates/2026-12-15/#efficientjev">EfficientJev：二元均衡排列加速决策</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-08/#jev-medical">Jev-Medical：医疗选项扰动评测</a> · 2026-12-08</li>
@@ -589,7 +590,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-12/aixdecision-4b 2026-12-12/decision-models 2026-12-12/decision-sink 2026-12-12/qbs 2026-12-12/tool-prune 2026-12-12/typed-decision-models 2026-12-13/jev 2026-12-15/as1bench 2026-12-15/efficientjev 2026-12-15/glance 2026-12-15/habitcontroller 2026-12-15/martelo-1 2026-12-15/moer-moe 2026-12-15/rev 2026-12-15/shield-jev-1-0 2026-12-15/steernavy 2026-12-15/system-one 2026-12-15/tfm-as-policy 2026-12-16/apxinf-race 2026-12-16/cg-dis 2026-12-16/gemini-decision-2 2026-12-16/item-50 2026-12-16/lento-1-0 2026-12-16/nemotron-3-5-decision 2026-12-17/glancer 2026-12-17/item-72 2026-12-17/item-99 2026-12-17/jina-decision-v1 2026-12-17/lingdt-decision-extract 2026-12-17/nemotron-3-5-decision 2026-12-17/skipstop 2026-12-17/why-llm-routing-is-hard 2026-12-18/cobir 2026-12-19/j2list -->
+<!-- experience-seen: 2026-12-15/as1bench 2026-12-15/efficientjev 2026-12-15/glance 2026-12-15/habitcontroller 2026-12-15/martelo-1 2026-12-15/moer-moe 2026-12-15/rev 2026-12-15/shield-jev-1-0 2026-12-15/steernavy 2026-12-15/system-one 2026-12-15/tfm-as-policy 2026-12-16/apxinf-race 2026-12-16/cg-dis 2026-12-16/gemini-decision-2 2026-12-16/item-50 2026-12-16/lento-1-0 2026-12-16/nemotron-3-5-decision 2026-12-17/glancer 2026-12-17/item-72 2026-12-17/item-99 2026-12-17/jina-decision-v1 2026-12-17/lingdt-decision-extract 2026-12-17/nemotron-3-5-decision 2026-12-17/skipstop 2026-12-17/why-llm-routing-is-hard 2026-12-18/cobir 2026-12-19/j2list 2026-12-22/item-45 -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
