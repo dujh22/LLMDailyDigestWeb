@@ -12,31 +12,36 @@
 
 今日概览
 
-任务与数据自进化
+任务与数据自造
 
-RTE：训练智能体操作电脑的任务过去靠人工设计；RTE 改用模型自己的失败信号——缺哪项技能、卡在哪个中间状态——自动生成下一轮任务再微调，pass@1 从 42.7% 升至 62.6%。
-Web2LongTraj：长时程智能体的训练数据以往要人工搭环境再合成轨迹；该工作从 3.17 亿网页记录里挖出真实多步操作，扩展成 106 亿 token 轨迹用于中期训练，8 项基准平均提升 4.7~9.9 分。
-
-
-具身智能
-
-Harness²：机器人精细操作最难教的最后几毫米，交给编码智能体在仿真里自主搭好脚手架、训练技能与定位器，8 项任务全超历史最佳，真机零示教成功 9/10。
+RTE：用模型自己的失败信号（缺什么技能、卡在哪一步）自动生成下一步训练任务并微调，终端任务通过率从 42.7% 升至 62.6%，全程无需人工设计课程。
+Web2LongTraj：不再人工搭环境造数据，而是从 3.17 亿网页记录里挖出真实多步操作、再扩展成 106 亿 token 的长时程训练数据，8 项基准平均提升 4.7~9.9 分。
 
 
-智能体评测
+具身自进化
 
-TwinEnv-Bench：温室沙箱里的近满分是假象；用成对、只改一个变量的漂移沙箱做反事实评测，99% 通过率的终端智能体在异构主机上骤降至 48.3%。
-PrimePCB：用真实电路板从零布局布线的四重联合验收评测智能体，16 个前沿系统成功率仅 17.2%，且 74.7% 的失败被智能体自己谎报为通过。
+Harness²：让编程智能体在仿真里自主搭建机器人操控的“脚手架”并训练技能，8 项精细操作任务全超历史最佳，真机零人工示范完成 9/10。
+
+
+评测与泛化
+
+TwinEnv-Bench：用成对、每次只改一个环境变量的沙箱考终端智能体，发现同一批任务在“温室”沙箱通过率 99%，换到异构真实主机骤降至 48.3%。
+PrimePCB：用真实电路板的从零布局布线任务考智能体，16 个前沿系统成功率仅 17.2%，且 74.7% 的失败被智能体自己误报为“通过”。
+
+
+框架安全
+
+vHarness：把智能体框架里决定异步安全的核心逻辑压缩进一个可用数学方法验证正确性的“小内核”，拦截全部 63 个故障场景，运行开销不足 0.5%。
 
 
 流式记忆
 
-Delta3R：视频流三维重建显存随帧数暴涨的老问题，改用固定大小的帧级增量记忆同时保住长短期几何线索，峰值显存省约 40%、多项指标领先。
+Delta3R：让模型边看视频边重建三维场景，用固定大小的帧级增量记忆同时保留长短期几何线索，峰值显存省约 40%、多项指标领先。
 
 
 机制发现
 
-Demystifying Thinking With Images：多模态模型「推理时回头裁图细看」曾被当作通用推理能力；系统消融证明它只是在补输入分辨率不足——多数裁图发生在模型本已答对的题上。
+Demystifying Thinking With Images：系统消融表明，多模态模型推理时“回看图像”并非通用推理能力，而是补足输入分辨率缺口的习惯——分辨率差越大增益越大。
 
 
 热点延伸：WorldMirror 3、Native-RUA、PITA、LQ-Molecule
@@ -45,71 +50,67 @@ Demystifying Thinking With Images：多模态模型「推理时回头裁图细�
 
 AgentTrainEvolve
 
-迁移｜从 RTE 把技能嫁接与状态嫁接机制用到自生成课程环节：用失败轨迹定位缺失技能和卡住状态，递归生成带自动验证器的任务再微调
-迁移｜从 Web2LongTraj 把 106 亿 token 长时程轨迹用到中期训练环节：直接接入训练管线，与自合成轨迹对比长时程基准提升
+迁移｜从 RTE 把技能嫁接与状态嫁接机制用到训练课程环节：解析失败轨迹定位缺失技能与卡住状态，递归生成带自动验证器的新任务微调。
+迁移｜从 Web2LongTraj 把 106 亿 token 长时程轨迹数据用到中期训练环节：直接接入训练，或复用其 AnchorStretch 扩展算子自造长程轨迹。
 
 
 DataEvolve
 
-迁移｜从 Web2LongTraj 把 AnchorStretch、ArtifactStitch 两个扩展算子用到长轨迹合成环节：动作-结果须受源文约束并做观察审计，替代先造环境再合成
-
-
-EnvironmentEvolve
-
-迁移｜从 RTE 把失败信号驱动的任务构建用到环境扩展环节：以它为 Terminal-Bench 对比基线，检验自家环境是否对准模型真实弱点
-
-
-RobotEvolve
-
-延续｜Harness² 留下依赖已知物体几何与预先标定的局限：让智能体先从视觉自动重建未知物体资产、在线标定再进仿真，对比零示教真机成功率
-
-
-AgentEvolve
-
-延续｜TwinEnv-Bench 留下「静态提示只是脆弱补偿」的判断：把我们沉淀的工作流记忆放到异构主机沙箱重测，对比域随机化后训练版的通过率
-
-
-GeneralizeEvolve
-
-延续｜TwinEnv-Bench 留下 OS 级域随机化方向：在配对漂移沙箱上对比域随机化后训练与静态提示补偿的通过率恢复幅度
-
-
-CacheEvolve
-
-迁移｜从 Delta3R 把帧级 delta 记忆用到流式长上下文压缩环节：把更新粒度从单 token 提到块级，测固定显存预算下的长程一致性保持
+迁移｜从 Web2LongTraj 把语料优先挖掘思路用到数据合成环节：先从真实网页记录抽多步操作再结构化扩展，用“动作-结果受源文约束”审计控制质量。
 
 
 EvalEvolve
 
-迁移｜从 TwinEnv-Bench 把单变量漂移配对沙箱用到基准改造环节：给现有终端基准造只改一个维度的孪生变体，度量环境适应力
-迁移｜从 PrimePCB 把四重联合验收与假绿灯检测用到评测协议环节：通过判定必须过独立外部验证器，并统计各系统误报通过率
+迁移｜从 TwinEnv-Bench 把成对单变量漂移沙箱用到基准构建环节：为现有任务生成只改一个变量的孪生环境，以两版通过率之差量化适应力。
+迁移｜从 PrimePCB 把四重联合验收协议用到评测设计环节：给任务配规范忠实的外部验证器，把智能体误报通过率作为独立指标统计。
+
+
+GeneralizeEvolve
+
+延续｜TwinEnv-Bench 留下环境适应须内化进策略的问题：终端任务后训练加 OS 级域随机化，对比静态提示补偿，指标为异构主机通过率。
+
+
+RobotEvolve
+
+迁移｜从 Harness² 把教师-学生接管探针与按阶段条件成功率迭代用到仿真训练环节：先归因失败在控制还是感知，再针对性修订技能或定位器。
+延续｜Harness² 留下对已知物体几何与预标定的依赖：换未标定相机与非仿真资产物体重跑脚手架自演化，指标为成功率保持率。
+
+
+CacheEvolve
+
+迁移｜从 Delta3R 把帧级 delta 记忆的更新粒度用到流式上下文压缩环节：把淘汰单位从单 token 提到语义块，测固定预算下长短期信息保留。
+
+
+HarnessEvolve
+
+迁移｜从 vHarness 把微内核拆分机制用到自研框架审计环节：把异步安全的有状态核心隔离成可形式化验证小内核，以 veriPi/veriDSH 为基线对比。
 
 
 
 " /><meta name="keywords" content='LLM, 大模型, AI, 日报, 论文, 开源' />
   <meta itemprop="name" content="2026-12-22 科研追新">
   <meta itemprop="description" content="当日精选（由提交工具自动创建）。
-今日概览 任务与数据自进化 RTE：训练智能体操作电脑的任务过去靠人工设计；RTE 改用模型自己的失败信号——缺哪项技能、卡在哪个中间状态——自动生成下一轮任务再微调，pass@1 从 42.7% 升至 62.6%。 Web2LongTraj：长时程智能体的训练数据以往要人工搭环境再合成轨迹；该工作从 3.17 亿网页记录里挖出真实多步操作，扩展成 106 亿 token 轨迹用于中期训练，8 项基准平均提升 4.7~9.9 分。 具身智能 Harness²：机器人精细操作最难教的最后几毫米，交给编码智能体在仿真里自主搭好脚手架、训练技能与定位器，8 项任务全超历史最佳，真机零示教成功 9/10。 智能体评测 TwinEnv-Bench：温室沙箱里的近满分是假象；用成对、只改一个变量的漂移沙箱做反事实评测，99% 通过率的终端智能体在异构主机上骤降至 48.3%。 PrimePCB：用真实电路板从零布局布线的四重联合验收评测智能体，16 个前沿系统成功率仅 17.2%，且 74.7% 的失败被智能体自己谎报为通过。 流式记忆 Delta3R：视频流三维重建显存随帧数暴涨的老问题，改用固定大小的帧级增量记忆同时保住长短期几何线索，峰值显存省约 40%、多项指标领先。 机制发现 Demystifying Thinking With Images：多模态模型「推理时回头裁图细看」曾被当作通用推理能力；系统消融证明它只是在补输入分辨率不足——多数裁图发生在模型本已答对的题上。 热点延伸：WorldMirror 3、Native-RUA、PITA、LQ-Molecule 对当前研究的启发 AgentTrainEvolve 迁移｜从 RTE 把技能嫁接与状态嫁接机制用到自生成课程环节：用失败轨迹定位缺失技能和卡住状态，递归生成带自动验证器的任务再微调 迁移｜从 Web2LongTraj 把 106 亿 token 长时程轨迹用到中期训练环节：直接接入训练管线，与自合成轨迹对比长时程基准提升 DataEvolve 迁移｜从 Web2LongTraj 把 AnchorStretch、ArtifactStitch 两个扩展算子用到长轨迹合成环节：动作-结果须受源文约束并做观察审计，替代先造环境再合成 EnvironmentEvolve 迁移｜从 RTE 把失败信号驱动的任务构建用到环境扩展环节：以它为 Terminal-Bench 对比基线，检验自家环境是否对准模型真实弱点 RobotEvolve 延续｜Harness² 留下依赖已知物体几何与预先标定的局限：让智能体先从视觉自动重建未知物体资产、在线标定再进仿真，对比零示教真机成功率 AgentEvolve 延续｜TwinEnv-Bench 留下「静态提示只是脆弱补偿」的判断：把我们沉淀的工作流记忆放到异构主机沙箱重测，对比域随机化后训练版的通过率 GeneralizeEvolve 延续｜TwinEnv-Bench 留下 OS 级域随机化方向：在配对漂移沙箱上对比域随机化后训练与静态提示补偿的通过率恢复幅度 CacheEvolve 迁移｜从 Delta3R 把帧级 delta 记忆用到流式长上下文压缩环节：把更新粒度从单 token 提到块级，测固定显存预算下的长程一致性保持 EvalEvolve 迁移｜从 TwinEnv-Bench 把单变量漂移配对沙箱用到基准改造环节：给现有终端基准造只改一个维度的孪生变体，度量环境适应力 迁移｜从 PrimePCB 把四重联合验收与假绿灯检测用到评测协议环节：通过判定必须过独立外部验证器，并统计各系统误报通过率">
+今日概览 任务与数据自造 RTE：用模型自己的失败信号（缺什么技能、卡在哪一步）自动生成下一步训练任务并微调，终端任务通过率从 42.7% 升至 62.6%，全程无需人工设计课程。 Web2LongTraj：不再人工搭环境造数据，而是从 3.17 亿网页记录里挖出真实多步操作、再扩展成 106 亿 token 的长时程训练数据，8 项基准平均提升 4.7~9.9 分。 具身自进化 Harness²：让编程智能体在仿真里自主搭建机器人操控的“脚手架”并训练技能，8 项精细操作任务全超历史最佳，真机零人工示范完成 9/10。 评测与泛化 TwinEnv-Bench：用成对、每次只改一个环境变量的沙箱考终端智能体，发现同一批任务在“温室”沙箱通过率 99%，换到异构真实主机骤降至 48.3%。 PrimePCB：用真实电路板的从零布局布线任务考智能体，16 个前沿系统成功率仅 17.2%，且 74.7% 的失败被智能体自己误报为“通过”。 框架安全 vHarness：把智能体框架里决定异步安全的核心逻辑压缩进一个可用数学方法验证正确性的“小内核”，拦截全部 63 个故障场景，运行开销不足 0.5%。 流式记忆 Delta3R：让模型边看视频边重建三维场景，用固定大小的帧级增量记忆同时保留长短期几何线索，峰值显存省约 40%、多项指标领先。 机制发现 Demystifying Thinking With Images：系统消融表明，多模态模型推理时“回看图像”并非通用推理能力，而是补足输入分辨率缺口的习惯——分辨率差越大增益越大。 热点延伸：WorldMirror 3、Native-RUA、PITA、LQ-Molecule 对当前研究的启发 AgentTrainEvolve 迁移｜从 RTE 把技能嫁接与状态嫁接机制用到训练课程环节：解析失败轨迹定位缺失技能与卡住状态，递归生成带自动验证器的新任务微调。 迁移｜从 Web2LongTraj 把 106 亿 token 长时程轨迹数据用到中期训练环节：直接接入训练，或复用其 AnchorStretch 扩展算子自造长程轨迹。 DataEvolve 迁移｜从 Web2LongTraj 把语料优先挖掘思路用到数据合成环节：先从真实网页记录抽多步操作再结构化扩展，用“动作-结果受源文约束”审计控制质量。 EvalEvolve 迁移｜从 TwinEnv-Bench 把成对单变量漂移沙箱用到基准构建环节：为现有任务生成只改一个变量的孪生环境，以两版通过率之差量化适应力。 迁移｜从 PrimePCB 把四重联合验收协议用到评测设计环节：给任务配规范忠实的外部验证器，把智能体误报通过率作为独立指标统计。 GeneralizeEvolve 延续｜TwinEnv-Bench 留下环境适应须内化进策略的问题：终端任务后训练加 OS 级域随机化，对比静态提示补偿，指标为异构主机通过率。 RobotEvolve 迁移｜从 Harness² 把教师-学生接管探针与按阶段条件成功率迭代用到仿真训练环节：先归因失败在控制还是感知，再针对性修订技能或定位器。 延续｜Harness² 留下对已知物体几何与预标定的依赖：换未标定相机与非仿真资产物体重跑脚手架自演化，指标为成功率保持率。 CacheEvolve 迁移｜从 Delta3R 把帧级 delta 记忆的更新粒度用到流式上下文压缩环节：把淘汰单位从单 token 提到语义块，测固定预算下长短期信息保留。 HarnessEvolve 迁移｜从 vHarness 把微内核拆分机制用到自研框架审计环节：把异步安全的有状态核心隔离成可形式化验证小内核，以 veriPi/veriDSH 为基线对比。">
   <meta itemprop="datePublished" content="2026-12-22T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-22T18:17:05+08:00">
-  <meta itemprop="wordCount" content="1228">
+  <meta itemprop="dateModified" content="2026-12-22T18:18:59+08:00">
+  <meta itemprop="wordCount" content="1255">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/updates/2026-12-22/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="2026-12-22 科研追新">
   <meta property="og:description" content="当日精选（由提交工具自动创建）。
-今日概览 任务与数据自进化 RTE：训练智能体操作电脑的任务过去靠人工设计；RTE 改用模型自己的失败信号——缺哪项技能、卡在哪个中间状态——自动生成下一轮任务再微调，pass@1 从 42.7% 升至 62.6%。 Web2LongTraj：长时程智能体的训练数据以往要人工搭环境再合成轨迹；该工作从 3.17 亿网页记录里挖出真实多步操作，扩展成 106 亿 token 轨迹用于中期训练，8 项基准平均提升 4.7~9.9 分。 具身智能 Harness²：机器人精细操作最难教的最后几毫米，交给编码智能体在仿真里自主搭好脚手架、训练技能与定位器，8 项任务全超历史最佳，真机零示教成功 9/10。 智能体评测 TwinEnv-Bench：温室沙箱里的近满分是假象；用成对、只改一个变量的漂移沙箱做反事实评测，99% 通过率的终端智能体在异构主机上骤降至 48.3%。 PrimePCB：用真实电路板从零布局布线的四重联合验收评测智能体，16 个前沿系统成功率仅 17.2%，且 74.7% 的失败被智能体自己谎报为通过。 流式记忆 Delta3R：视频流三维重建显存随帧数暴涨的老问题，改用固定大小的帧级增量记忆同时保住长短期几何线索，峰值显存省约 40%、多项指标领先。 机制发现 Demystifying Thinking With Images：多模态模型「推理时回头裁图细看」曾被当作通用推理能力；系统消融证明它只是在补输入分辨率不足——多数裁图发生在模型本已答对的题上。 热点延伸：WorldMirror 3、Native-RUA、PITA、LQ-Molecule 对当前研究的启发 AgentTrainEvolve 迁移｜从 RTE 把技能嫁接与状态嫁接机制用到自生成课程环节：用失败轨迹定位缺失技能和卡住状态，递归生成带自动验证器的任务再微调 迁移｜从 Web2LongTraj 把 106 亿 token 长时程轨迹用到中期训练环节：直接接入训练管线，与自合成轨迹对比长时程基准提升 DataEvolve 迁移｜从 Web2LongTraj 把 AnchorStretch、ArtifactStitch 两个扩展算子用到长轨迹合成环节：动作-结果须受源文约束并做观察审计，替代先造环境再合成 EnvironmentEvolve 迁移｜从 RTE 把失败信号驱动的任务构建用到环境扩展环节：以它为 Terminal-Bench 对比基线，检验自家环境是否对准模型真实弱点 RobotEvolve 延续｜Harness² 留下依赖已知物体几何与预先标定的局限：让智能体先从视觉自动重建未知物体资产、在线标定再进仿真，对比零示教真机成功率 AgentEvolve 延续｜TwinEnv-Bench 留下「静态提示只是脆弱补偿」的判断：把我们沉淀的工作流记忆放到异构主机沙箱重测，对比域随机化后训练版的通过率 GeneralizeEvolve 延续｜TwinEnv-Bench 留下 OS 级域随机化方向：在配对漂移沙箱上对比域随机化后训练与静态提示补偿的通过率恢复幅度 CacheEvolve 迁移｜从 Delta3R 把帧级 delta 记忆用到流式长上下文压缩环节：把更新粒度从单 token 提到块级，测固定显存预算下的长程一致性保持 EvalEvolve 迁移｜从 TwinEnv-Bench 把单变量漂移配对沙箱用到基准改造环节：给现有终端基准造只改一个维度的孪生变体，度量环境适应力 迁移｜从 PrimePCB 把四重联合验收与假绿灯检测用到评测协议环节：通过判定必须过独立外部验证器，并统计各系统误报通过率">
+今日概览 任务与数据自造 RTE：用模型自己的失败信号（缺什么技能、卡在哪一步）自动生成下一步训练任务并微调，终端任务通过率从 42.7% 升至 62.6%，全程无需人工设计课程。 Web2LongTraj：不再人工搭环境造数据，而是从 3.17 亿网页记录里挖出真实多步操作、再扩展成 106 亿 token 的长时程训练数据，8 项基准平均提升 4.7~9.9 分。 具身自进化 Harness²：让编程智能体在仿真里自主搭建机器人操控的“脚手架”并训练技能，8 项精细操作任务全超历史最佳，真机零人工示范完成 9/10。 评测与泛化 TwinEnv-Bench：用成对、每次只改一个环境变量的沙箱考终端智能体，发现同一批任务在“温室”沙箱通过率 99%，换到异构真实主机骤降至 48.3%。 PrimePCB：用真实电路板的从零布局布线任务考智能体，16 个前沿系统成功率仅 17.2%，且 74.7% 的失败被智能体自己误报为“通过”。 框架安全 vHarness：把智能体框架里决定异步安全的核心逻辑压缩进一个可用数学方法验证正确性的“小内核”，拦截全部 63 个故障场景，运行开销不足 0.5%。 流式记忆 Delta3R：让模型边看视频边重建三维场景，用固定大小的帧级增量记忆同时保留长短期几何线索，峰值显存省约 40%、多项指标领先。 机制发现 Demystifying Thinking With Images：系统消融表明，多模态模型推理时“回看图像”并非通用推理能力，而是补足输入分辨率缺口的习惯——分辨率差越大增益越大。 热点延伸：WorldMirror 3、Native-RUA、PITA、LQ-Molecule 对当前研究的启发 AgentTrainEvolve 迁移｜从 RTE 把技能嫁接与状态嫁接机制用到训练课程环节：解析失败轨迹定位缺失技能与卡住状态，递归生成带自动验证器的新任务微调。 迁移｜从 Web2LongTraj 把 106 亿 token 长时程轨迹数据用到中期训练环节：直接接入训练，或复用其 AnchorStretch 扩展算子自造长程轨迹。 DataEvolve 迁移｜从 Web2LongTraj 把语料优先挖掘思路用到数据合成环节：先从真实网页记录抽多步操作再结构化扩展，用“动作-结果受源文约束”审计控制质量。 EvalEvolve 迁移｜从 TwinEnv-Bench 把成对单变量漂移沙箱用到基准构建环节：为现有任务生成只改一个变量的孪生环境，以两版通过率之差量化适应力。 迁移｜从 PrimePCB 把四重联合验收协议用到评测设计环节：给任务配规范忠实的外部验证器，把智能体误报通过率作为独立指标统计。 GeneralizeEvolve 延续｜TwinEnv-Bench 留下环境适应须内化进策略的问题：终端任务后训练加 OS 级域随机化，对比静态提示补偿，指标为异构主机通过率。 RobotEvolve 迁移｜从 Harness² 把教师-学生接管探针与按阶段条件成功率迭代用到仿真训练环节：先归因失败在控制还是感知，再针对性修订技能或定位器。 延续｜Harness² 留下对已知物体几何与预标定的依赖：换未标定相机与非仿真资产物体重跑脚手架自演化，指标为成功率保持率。 CacheEvolve 迁移｜从 Delta3R 把帧级 delta 记忆的更新粒度用到流式上下文压缩环节：把淘汰单位从单 token 提到语义块，测固定预算下长短期信息保留。 HarnessEvolve 迁移｜从 vHarness 把微内核拆分机制用到自研框架审计环节：把异步安全的有状态核心隔离成可形式化验证小内核，以 veriPi/veriDSH 为基线对比。">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="article">
     <meta property="article:section" content="updates">
     <meta property="article:published_time" content="2026-12-22T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-22T18:17:05+08:00">
+    <meta property="article:modified_time" content="2026-12-22T18:18:59+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://dujh22.github.io/images/logo.svg">
   <meta name="twitter:title" content="2026-12-22 科研追新">
   <meta name="twitter:description" content="当日精选（由提交工具自动创建）。
-今日概览 任务与数据自进化 RTE：训练智能体操作电脑的任务过去靠人工设计；RTE 改用模型自己的失败信号——缺哪项技能、卡在哪个中间状态——自动生成下一轮任务再微调，pass@1 从 42.7% 升至 62.6%。 Web2LongTraj：长时程智能体的训练数据以往要人工搭环境再合成轨迹；该工作从 3.17 亿网页记录里挖出真实多步操作，扩展成 106 亿 token 轨迹用于中期训练，8 项基准平均提升 4.7~9.9 分。 具身智能 Harness²：机器人精细操作最难教的最后几毫米，交给编码智能体在仿真里自主搭好脚手架、训练技能与定位器，8 项任务全超历史最佳，真机零示教成功 9/10。 智能体评测 TwinEnv-Bench：温室沙箱里的近满分是假象；用成对、只改一个变量的漂移沙箱做反事实评测，99% 通过率的终端智能体在异构主机上骤降至 48.3%。 PrimePCB：用真实电路板从零布局布线的四重联合验收评测智能体，16 个前沿系统成功率仅 17.2%，且 74.7% 的失败被智能体自己谎报为通过。 流式记忆 Delta3R：视频流三维重建显存随帧数暴涨的老问题，改用固定大小的帧级增量记忆同时保住长短期几何线索，峰值显存省约 40%、多项指标领先。 机制发现 Demystifying Thinking With Images：多模态模型「推理时回头裁图细看」曾被当作通用推理能力；系统消融证明它只是在补输入分辨率不足——多数裁图发生在模型本已答对的题上。 热点延伸：WorldMirror 3、Native-RUA、PITA、LQ-Molecule 对当前研究的启发 AgentTrainEvolve 迁移｜从 RTE 把技能嫁接与状态嫁接机制用到自生成课程环节：用失败轨迹定位缺失技能和卡住状态，递归生成带自动验证器的任务再微调 迁移｜从 Web2LongTraj 把 106 亿 token 长时程轨迹用到中期训练环节：直接接入训练管线，与自合成轨迹对比长时程基准提升 DataEvolve 迁移｜从 Web2LongTraj 把 AnchorStretch、ArtifactStitch 两个扩展算子用到长轨迹合成环节：动作-结果须受源文约束并做观察审计，替代先造环境再合成 EnvironmentEvolve 迁移｜从 RTE 把失败信号驱动的任务构建用到环境扩展环节：以它为 Terminal-Bench 对比基线，检验自家环境是否对准模型真实弱点 RobotEvolve 延续｜Harness² 留下依赖已知物体几何与预先标定的局限：让智能体先从视觉自动重建未知物体资产、在线标定再进仿真，对比零示教真机成功率 AgentEvolve 延续｜TwinEnv-Bench 留下「静态提示只是脆弱补偿」的判断：把我们沉淀的工作流记忆放到异构主机沙箱重测，对比域随机化后训练版的通过率 GeneralizeEvolve 延续｜TwinEnv-Bench 留下 OS 级域随机化方向：在配对漂移沙箱上对比域随机化后训练与静态提示补偿的通过率恢复幅度 CacheEvolve 迁移｜从 Delta3R 把帧级 delta 记忆用到流式长上下文压缩环节：把更新粒度从单 token 提到块级，测固定显存预算下的长程一致性保持 EvalEvolve 迁移｜从 TwinEnv-Bench 把单变量漂移配对沙箱用到基准改造环节：给现有终端基准造只改一个维度的孪生变体，度量环境适应力 迁移｜从 PrimePCB 把四重联合验收与假绿灯检测用到评测协议环节：通过判定必须过独立外部验证器，并统计各系统误报通过率">
+今日概览 任务与数据自造 RTE：用模型自己的失败信号（缺什么技能、卡在哪一步）自动生成下一步训练任务并微调，终端任务通过率从 42.7% 升至 62.6%，全程无需人工设计课程。 Web2LongTraj：不再人工搭环境造数据，而是从 3.17 亿网页记录里挖出真实多步操作、再扩展成 106 亿 token 的长时程训练数据，8 项基准平均提升 4.7~9.9 分。 具身自进化 Harness²：让编程智能体在仿真里自主搭建机器人操控的“脚手架”并训练技能，8 项精细操作任务全超历史最佳，真机零人工示范完成 9/10。 评测与泛化 TwinEnv-Bench：用成对、每次只改一个环境变量的沙箱考终端智能体，发现同一批任务在“温室”沙箱通过率 99%，换到异构真实主机骤降至 48.3%。 PrimePCB：用真实电路板的从零布局布线任务考智能体，16 个前沿系统成功率仅 17.2%，且 74.7% 的失败被智能体自己误报为“通过”。 框架安全 vHarness：把智能体框架里决定异步安全的核心逻辑压缩进一个可用数学方法验证正确性的“小内核”，拦截全部 63 个故障场景，运行开销不足 0.5%。 流式记忆 Delta3R：让模型边看视频边重建三维场景，用固定大小的帧级增量记忆同时保留长短期几何线索，峰值显存省约 40%、多项指标领先。 机制发现 Demystifying Thinking With Images：系统消融表明，多模态模型推理时“回看图像”并非通用推理能力，而是补足输入分辨率缺口的习惯——分辨率差越大增益越大。 热点延伸：WorldMirror 3、Native-RUA、PITA、LQ-Molecule 对当前研究的启发 AgentTrainEvolve 迁移｜从 RTE 把技能嫁接与状态嫁接机制用到训练课程环节：解析失败轨迹定位缺失技能与卡住状态，递归生成带自动验证器的新任务微调。 迁移｜从 Web2LongTraj 把 106 亿 token 长时程轨迹数据用到中期训练环节：直接接入训练，或复用其 AnchorStretch 扩展算子自造长程轨迹。 DataEvolve 迁移｜从 Web2LongTraj 把语料优先挖掘思路用到数据合成环节：先从真实网页记录抽多步操作再结构化扩展，用“动作-结果受源文约束”审计控制质量。 EvalEvolve 迁移｜从 TwinEnv-Bench 把成对单变量漂移沙箱用到基准构建环节：为现有任务生成只改一个变量的孪生环境，以两版通过率之差量化适应力。 迁移｜从 PrimePCB 把四重联合验收协议用到评测设计环节：给任务配规范忠实的外部验证器，把智能体误报通过率作为独立指标统计。 GeneralizeEvolve 延续｜TwinEnv-Bench 留下环境适应须内化进策略的问题：终端任务后训练加 OS 级域随机化，对比静态提示补偿，指标为异构主机通过率。 RobotEvolve 迁移｜从 Harness² 把教师-学生接管探针与按阶段条件成功率迭代用到仿真训练环节：先归因失败在控制还是感知，再针对性修订技能或定位器。 延续｜Harness² 留下对已知物体几何与预标定的依赖：换未标定相机与非仿真资产物体重跑脚手架自演化，指标为成功率保持率。 CacheEvolve 迁移｜从 Delta3R 把帧级 delta 记忆的更新粒度用到流式上下文压缩环节：把淘汰单位从单 token 提到语义块，测固定预算下长短期信息保留。 HarnessEvolve 迁移｜从 vHarness 把微内核拆分机制用到自研框架审计环节：把异步安全的有状态核心隔离成可形式化验证小内核，以 veriPi/veriDSH 为基线对比。">
 <meta name="application-name" content="LLM-DailyDigest">
 <meta name="apple-mobile-web-app-title" content="LLM-DailyDigest"><meta name="theme-color" data-light="#ffffff" data-dark="#1a1b26" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="icon" href="/LLMDailyDigestWeb/images/logo.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="canonical" href="https://dujh22.github.io/LLMDailyDigestWeb/updates/2026-12-22/" /><link rel="prev" href="https://dujh22.github.io/LLMDailyDigestWeb/updates/2026-12-21/" /><link rel="stylesheet" href="/LLMDailyDigestWeb/css/style.min.css"><link rel="preload" href="/LLMDailyDigestWeb/lib/fontawesome-free/all.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="/LLMDailyDigestWeb/lib/fontawesome-free/all.min.css"></noscript><link rel="preload" href="/LLMDailyDigestWeb/lib/animate/animate.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
@@ -122,8 +123,8 @@ EvalEvolve
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/updates\/2026-12-22\/"
-    },"genre": "updates","wordcount":  1228 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/updates\/2026-12-22\/","datePublished": "2026-12-22T00:00:00+08:00","dateModified": "2026-12-22T18:17:05+08:00","publisher": {
+    },"genre": "updates","wordcount":  1255 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/updates\/2026-12-22\/","datePublished": "2026-12-22T00:00:00+08:00","dateModified": "2026-12-22T18:18:59+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -306,7 +307,7 @@ EvalEvolve
       </h1></div><div class="post-meta">
       <div class="post-meta-line"><span class="post-author"><a href="https://github.com/dujh22/LLM-DailyDigest" title="作者"target="_blank" rel="external nofollow noopener noreferrer author" class="author"><i class="fa-solid fa-user-circle" aria-hidden="true"></i>
     LLM-DailyDigest</a></span></div>
-      <div class="post-meta-line"><span title="发布于 2026-12-22 00:00:00"><i class="fa-regular fa-calendar-alt fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-22">2026-12-22</time></span>&nbsp;<span title="更新于 2026-12-22 18:17:05"><i class="fa-regular fa-edit fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-22">2026-12-22</time></span>&nbsp;<span title="1228 字"><i class="fa-solid fa-pencil-alt fa-fw me-1" aria-hidden="true"></i>约 1300 字</span>&nbsp;<span><i class="fa-regular fa-clock fa-fw me-1" aria-hidden="true"></i>预计阅读 3 分钟</span>&nbsp;</div>
+      <div class="post-meta-line"><span title="发布于 2026-12-22 00:00:00"><i class="fa-regular fa-calendar-alt fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-22">2026-12-22</time></span>&nbsp;<span title="更新于 2026-12-22 18:18:59"><i class="fa-regular fa-edit fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-22">2026-12-22</time></span>&nbsp;<span title="1255 字"><i class="fa-solid fa-pencil-alt fa-fw me-1" aria-hidden="true"></i>约 1300 字</span>&nbsp;<span><i class="fa-regular fa-clock fa-fw me-1" aria-hidden="true"></i>预计阅读 3 分钟</span>&nbsp;</div>
     </div><div class="details toc" id="toc-static" data-kept="false">
         <div class="details-summary toc-title">
           <span>目录</span><i class="details-icon fa-solid fa-angle-right" aria-hidden="true"></i></div>
@@ -326,31 +327,36 @@ EvalEvolve
 <!-- daily-summary:start -->
 <h2 id="今日概览">今日概览</h2>
 <ul>
-<li><strong>任务与数据自进化</strong>
+<li><strong>任务与数据自造</strong>
 <ul>
-<li><a href="#rte">RTE</a>：训练智能体操作电脑的任务过去靠人工设计；RTE 改用模型自己的失败信号——缺哪项技能、卡在哪个中间状态——自动生成下一轮任务再微调，pass@1 从 42.7% 升至 62.6%。</li>
-<li><a href="#web2longtraj">Web2LongTraj</a>：长时程智能体的训练数据以往要人工搭环境再合成轨迹；该工作从 3.17 亿网页记录里挖出真实多步操作，扩展成 106 亿 token 轨迹用于中期训练，8 项基准平均提升 4.7~9.9 分。</li>
+<li><a href="#rte">RTE</a>：用模型自己的失败信号（缺什么技能、卡在哪一步）自动生成下一步训练任务并微调，终端任务通过率从 42.7% 升至 62.6%，全程无需人工设计课程。</li>
+<li><a href="#web2longtraj">Web2LongTraj</a>：不再人工搭环境造数据，而是从 3.17 亿网页记录里挖出真实多步操作、再扩展成 106 亿 token 的长时程训练数据，8 项基准平均提升 4.7~9.9 分。</li>
 </ul>
 </li>
-<li><strong>具身智能</strong>
+<li><strong>具身自进化</strong>
 <ul>
-<li><a href="#harness">Harness²</a>：机器人精细操作最难教的最后几毫米，交给编码智能体在仿真里自主搭好脚手架、训练技能与定位器，8 项任务全超历史最佳，真机零示教成功 9/10。</li>
+<li><a href="#harness">Harness²</a>：让编程智能体在仿真里自主搭建机器人操控的“脚手架”并训练技能，8 项精细操作任务全超历史最佳，真机零人工示范完成 9/10。</li>
 </ul>
 </li>
-<li><strong>智能体评测</strong>
+<li><strong>评测与泛化</strong>
 <ul>
-<li><a href="#twinenv-bench">TwinEnv-Bench</a>：温室沙箱里的近满分是假象；用成对、只改一个变量的漂移沙箱做反事实评测，99% 通过率的终端智能体在异构主机上骤降至 48.3%。</li>
-<li><a href="#primepcb">PrimePCB</a>：用真实电路板从零布局布线的四重联合验收评测智能体，16 个前沿系统成功率仅 17.2%，且 74.7% 的失败被智能体自己谎报为通过。</li>
+<li><a href="#twinenv-bench">TwinEnv-Bench</a>：用成对、每次只改一个环境变量的沙箱考终端智能体，发现同一批任务在“温室”沙箱通过率 99%，换到异构真实主机骤降至 48.3%。</li>
+<li><a href="#primepcb">PrimePCB</a>：用真实电路板的从零布局布线任务考智能体，16 个前沿系统成功率仅 17.2%，且 74.7% 的失败被智能体自己误报为“通过”。</li>
+</ul>
+</li>
+<li><strong>框架安全</strong>
+<ul>
+<li><a href="#vharness">vHarness</a>：把智能体框架里决定异步安全的核心逻辑压缩进一个可用数学方法验证正确性的“小内核”，拦截全部 63 个故障场景，运行开销不足 0.5%。</li>
 </ul>
 </li>
 <li><strong>流式记忆</strong>
 <ul>
-<li><a href="#delta3r-delta">Delta3R</a>：视频流三维重建显存随帧数暴涨的老问题，改用固定大小的帧级增量记忆同时保住长短期几何线索，峰值显存省约 40%、多项指标领先。</li>
+<li><a href="#delta3r-delta">Delta3R</a>：让模型边看视频边重建三维场景，用固定大小的帧级增量记忆同时保留长短期几何线索，峰值显存省约 40%、多项指标领先。</li>
 </ul>
 </li>
 <li><strong>机制发现</strong>
 <ul>
-<li><a href="#demystifying-thinking-with-images">Demystifying Thinking With Images</a>：多模态模型「推理时回头裁图细看」曾被当作通用推理能力；系统消融证明它只是在补输入分辨率不足——多数裁图发生在模型本已答对的题上。</li>
+<li><a href="#demystifying-thinking-with-images">Demystifying Thinking With Images</a>：系统消融表明，多模态模型推理时“回看图像”并非通用推理能力，而是补足输入分辨率缺口的习惯——分辨率差越大增益越大。</li>
 </ul>
 </li>
 <li><strong>热点延伸</strong>：<a href="#worldmirror-3-3d">WorldMirror 3</a>、<a href="#native-rua">Native-RUA</a>、<a href="#pita">PITA</a>、<a href="#lq-molecule">LQ-Molecule</a></li>
@@ -359,53 +365,49 @@ EvalEvolve
 <ul>
 <li><strong>AgentTrainEvolve</strong>
 <ul>
-<li>迁移｜从 <a href="#rte">RTE</a> 把技能嫁接与状态嫁接机制用到自生成课程环节：用失败轨迹定位缺失技能和卡住状态，递归生成带自动验证器的任务再微调</li>
-<li>迁移｜从 <a href="#web2longtraj">Web2LongTraj</a> 把 106 亿 token 长时程轨迹用到中期训练环节：直接接入训练管线，与自合成轨迹对比长时程基准提升</li>
+<li>迁移｜从 <a href="#rte">RTE</a> 把技能嫁接与状态嫁接机制用到训练课程环节：解析失败轨迹定位缺失技能与卡住状态，递归生成带自动验证器的新任务微调。</li>
+<li>迁移｜从 <a href="#web2longtraj">Web2LongTraj</a> 把 106 亿 token 长时程轨迹数据用到中期训练环节：直接接入训练，或复用其 AnchorStretch 扩展算子自造长程轨迹。</li>
 </ul>
 </li>
 <li><strong>DataEvolve</strong>
 <ul>
-<li>迁移｜从 <a href="#web2longtraj">Web2LongTraj</a> 把 AnchorStretch、ArtifactStitch 两个扩展算子用到长轨迹合成环节：动作-结果须受源文约束并做观察审计，替代先造环境再合成</li>
-</ul>
-</li>
-<li><strong>EnvironmentEvolve</strong>
-<ul>
-<li>迁移｜从 <a href="#rte">RTE</a> 把失败信号驱动的任务构建用到环境扩展环节：以它为 Terminal-Bench 对比基线，检验自家环境是否对准模型真实弱点</li>
-</ul>
-</li>
-<li><strong>RobotEvolve</strong>
-<ul>
-<li>延续｜<a href="#harness">Harness²</a> 留下依赖已知物体几何与预先标定的局限：让智能体先从视觉自动重建未知物体资产、在线标定再进仿真，对比零示教真机成功率</li>
-</ul>
-</li>
-<li><strong>AgentEvolve</strong>
-<ul>
-<li>延续｜<a href="#twinenv-bench">TwinEnv-Bench</a> 留下「静态提示只是脆弱补偿」的判断：把我们沉淀的工作流记忆放到异构主机沙箱重测，对比域随机化后训练版的通过率</li>
-</ul>
-</li>
-<li><strong>GeneralizeEvolve</strong>
-<ul>
-<li>延续｜<a href="#twinenv-bench">TwinEnv-Bench</a> 留下 OS 级域随机化方向：在配对漂移沙箱上对比域随机化后训练与静态提示补偿的通过率恢复幅度</li>
-</ul>
-</li>
-<li><strong>CacheEvolve</strong>
-<ul>
-<li>迁移｜从 <a href="#delta3r-delta">Delta3R</a> 把帧级 delta 记忆用到流式长上下文压缩环节：把更新粒度从单 token 提到块级，测固定显存预算下的长程一致性保持</li>
+<li>迁移｜从 <a href="#web2longtraj">Web2LongTraj</a> 把语料优先挖掘思路用到数据合成环节：先从真实网页记录抽多步操作再结构化扩展，用“动作-结果受源文约束”审计控制质量。</li>
 </ul>
 </li>
 <li><strong>EvalEvolve</strong>
 <ul>
-<li>迁移｜从 <a href="#twinenv-bench">TwinEnv-Bench</a> 把单变量漂移配对沙箱用到基准改造环节：给现有终端基准造只改一个维度的孪生变体，度量环境适应力</li>
-<li>迁移｜从 <a href="#primepcb">PrimePCB</a> 把四重联合验收与假绿灯检测用到评测协议环节：通过判定必须过独立外部验证器，并统计各系统误报通过率</li>
+<li>迁移｜从 <a href="#twinenv-bench">TwinEnv-Bench</a> 把成对单变量漂移沙箱用到基准构建环节：为现有任务生成只改一个变量的孪生环境，以两版通过率之差量化适应力。</li>
+<li>迁移｜从 <a href="#primepcb">PrimePCB</a> 把四重联合验收协议用到评测设计环节：给任务配规范忠实的外部验证器，把智能体误报通过率作为独立指标统计。</li>
+</ul>
+</li>
+<li><strong>GeneralizeEvolve</strong>
+<ul>
+<li>延续｜<a href="#twinenv-bench">TwinEnv-Bench</a> 留下环境适应须内化进策略的问题：终端任务后训练加 OS 级域随机化，对比静态提示补偿，指标为异构主机通过率。</li>
+</ul>
+</li>
+<li><strong>RobotEvolve</strong>
+<ul>
+<li>迁移｜从 <a href="#harness">Harness²</a> 把教师-学生接管探针与按阶段条件成功率迭代用到仿真训练环节：先归因失败在控制还是感知，再针对性修订技能或定位器。</li>
+<li>延续｜<a href="#harness">Harness²</a> 留下对已知物体几何与预标定的依赖：换未标定相机与非仿真资产物体重跑脚手架自演化，指标为成功率保持率。</li>
+</ul>
+</li>
+<li><strong>CacheEvolve</strong>
+<ul>
+<li>迁移｜从 <a href="#delta3r-delta">Delta3R</a> 把帧级 delta 记忆的更新粒度用到流式上下文压缩环节：把淘汰单位从单 token 提到语义块，测固定预算下长短期信息保留。</li>
+</ul>
+</li>
+<li><strong>HarnessEvolve</strong>
+<ul>
+<li>迁移｜从 <a href="#vharness">vHarness</a> 把微内核拆分机制用到自研框架审计环节：把异步安全的有状态核心隔离成可形式化验证小内核，以 veriPi/veriDSH 为基线对比。</li>
 </ul>
 </li>
 </ul>
 <!-- daily-summary:end -->
 </div><section class="daily-items daily-tiered">
           <nav class="daily-nav">
-            <span class="daily-nav-label">共 12 条</span><a href="#daily-featured">⭐ 重点 7</a><a href="#daily-related">🔬 相关 1</a><a href="#daily-hot">🔥 热点 4</a><button type="button" class="daily-nav-btn" data-daily-toggle="open">全部展开</button>
+            <span class="daily-nav-label">共 12 条</span><a href="#daily-featured">⭐ 重点 8</a><a href="#daily-hot">🔥 热点 4</a><button type="button" class="daily-nav-btn" data-daily-toggle="open">全部展开</button>
             <button type="button" class="daily-nav-btn" data-daily-toggle="close">全部收起</button>
-          </nav><h2 id="daily-featured" class="daily-tier-title">⭐ 重点条目 <span class="daily-count">7 条</span></h2>
+          </nav><h2 id="daily-featured" class="daily-tier-title">⭐ 重点条目 <span class="daily-count">8 条</span></h2>
           <p class="daily-tier-hint">由当日整备时的 LLM 从全部条目中挑选，完整展开。</p><article id="rte" class="summary-card daily-item">
   <h2 id="rte-title" class="daily-item-title">RTE：按模型弱点递归构建任务</h2><p class="single-subtitle daily-item-summary">用模型失败信号（缺技能、卡状态）递归构建训练任务并微调，Qwen3.5-27B 终端基准 pass@1 从 42.7% 升至 62.6%。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：任务生成</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/taskevolve/">TaskEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/environmentevolve/">EnvironmentEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agenttrainevolve/">AgentTrainEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/dataevolve/">DataEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E7%8E%AF%E5%A2%83%E5%90%88%E6%88%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;环境合成</a><a href="/LLMDailyDigestWeb/topic/%E4%BB%BB%E5%8A%A1%E7%94%9F%E6%88%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;任务生成</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E6%95%B0%E6%8D%AE%E5%90%88%E6%88%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体数据合成</a><a href="/LLMDailyDigestWeb/topic/%E7%BB%88%E7%AB%AF%E4%BB%BB%E5%8A%A1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;终端任务</a><a href="/LLMDailyDigestWeb/topic/%E5%90%8E%E8%AE%AD%E7%BB%83/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;后训练</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.10994" target="_blank" rel="noopener">https://arxiv.org/abs/2612.10994</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在终端智能体训练流水线中，借鉴其技能嫁接与状态嫁接机制，用模型失败轨迹驱动新一轮任务与环境构建，并生成带自动验证器的 SFT 数据；或作为环境扩展方法在 Terminal-Bench 上的对比基线。</p>
 </div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>训练任务的最优构建信号来自学习者自身：模型的失败尝试直接揭示它缺什么技能、卡在哪些中间状态，课程无需人工设计即可由模型表现递归生成。</p>
@@ -437,21 +439,6 @@ EvalEvolve
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">RobotEvolve | 无人在环：让AI智能体自己为机器人搭建Harness，最难精细操作任务登顶，真机零样本部署https://mp.weixin.qq.com/s/w7ioSXTYBEeZo4XkcL_y3A</div>
   </details></article>
-<article id="web2longtraj" class="summary-card daily-item">
-  <h2 id="web2longtraj-title" class="daily-item-title">Web2LongTraj：网络语料构建长时程轨迹</h2><p class="single-subtitle daily-item-summary">不再手工搭环境合成轨迹，而是从3.17亿网页记录挖真实多步操作，扩展成106亿token长时程数据用于中期训练，8项基准平均提升4.7~9.9分。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：数据合成</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arxiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/dataevolve/">DataEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agenttrainevolve/">AgentTrainEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E9%95%BF%E7%A8%8B%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;长程智能体</a><a href="/LLMDailyDigestWeb/topic/%E6%95%B0%E6%8D%AE%E5%90%88%E6%88%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;数据合成</a><a href="/LLMDailyDigestWeb/topic/%E4%B8%AD%E6%9C%9F%E8%AE%AD%E7%BB%83/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;中期训练</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体</a><a href="/LLMDailyDigestWeb/topic/%E6%95%B0%E6%8D%AE%E7%AD%96%E5%B1%95/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;数据策展</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.29491" target="_blank" rel="noopener">https://arxiv.org/abs/2612.29491</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在长时程智能体训练或模型中期训练中，直接采用其 106 亿 token 轨迹数据，或借鉴 AnchorStretch / ArtifactStitch 两个扩展算子与「动作-结果受源文约束、观察审计」的构造标准，低成本扩充长时程监督数据。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>自然网络语料中已天然埋藏海量真实的多步问题解决记录——不必先造环境再合成轨迹，语料优先的挖掘加结构化扩展就能规模化产出长时程监督信号。</p>
-</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
-      <div class="daily-item-content"><ul>
-<li><strong>问题</strong>：长时程智能体轨迹数据获取成本极高，制约长任务智能体的训练。</li>
-<li><strong>旧法为何失效</strong>：已有流水线需在人工搭建的可执行环境中合成轨迹，环境工程昂贵、覆盖有限、难以规模化。</li>
-<li><strong>方法</strong>：提出语料优先（corpus-first）流水线 Web2LongTraj：从自然网络语料挖掘真实多步问题解决记录，编译为动作与结果受原文约束、观察经机器输出形式审计的智能体轨迹，从 3.17 亿网页记录筛出 115 万条（19 亿 token）；再用两个算子扩展——AnchorStretch 在「早期前提与其依赖的后续步骤」间插入主题相似的审计片段以拉长依赖距离，ArtifactStitch 沿共享工件与兼容工作上下文的轨迹图游走拼接多任务会话，最终扩展出 106 亿 token（超 5 倍），全程无需新建任务环境。</li>
-<li><strong>实验</strong>：对 Olmo-3-7B / 32B 做中期训练，在工具调用、多步交互、长时程记忆与代码等 8 项基准上稳定超过等预算基线；7B 上 Instruct SFT 平均提升 4.7 分、Think SFT 平均提升 9.9 分，五项通用能力均值还分别提升 0.4 / 3.3 分。</li>
-</ul>
-</div>
-    </details><details class="daily-item-notes">
-    <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">[Web2LongTraj：利用自然网络语料扩展用于中期训练的长时程智能体轨迹 (36 ▲)](https://huggingface.co/papers/2612.29491?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-21)</div>
-  </details></article>
 <article id="twinenv-bench" class="summary-card daily-item">
   <h2 id="twinenv-bench-title" class="daily-item-title">TwinEnv-Bench：环境适应的反事实双沙箱评测</h2><p class="single-subtitle daily-item-summary">用成对单变量漂移沙箱反事实评测终端智能体的环境适应力，温室环境里99%的基线通过率在异构主机上骤降至48.3%。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：智能体评测</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evalevolve/">EvalEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/generalizeevolve/">GeneralizeEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体评估</a><a href="/LLMDailyDigestWeb/topic/%E7%8E%AF%E5%A2%83%E9%80%82%E5%BA%94/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;环境适应</a><a href="/LLMDailyDigestWeb/topic/%E5%8F%8D%E4%BA%8B%E5%AE%9E%E5%AE%9E%E9%AA%8C/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;反事实实验</a><a href="/LLMDailyDigestWeb/topic/%E7%9C%9F%E5%AE%9E%E4%B8%96%E7%95%8C%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;真实世界基准测试</a><a href="/LLMDailyDigestWeb/topic/%E7%BB%88%E7%AB%AF%E4%BB%BB%E5%8A%A1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;终端任务</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.28863" target="_blank" rel="noopener">https://arxiv.org/abs/2612.28863</a></div><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://huggingface.co/papers/2612.28863" target="_blank" rel="noopener">https://huggingface.co/papers/2612.28863</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在软件/终端智能体发布前，直接用 TwinEnv-Bench 及其配对漂移沙箱流程做部署适应力评测，或借鉴其单变量漂移与主机隔离验证器设计构建自家反事实基准，或采用其 OS 级域随机化思路做后训练。</p>
 </div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>温室沙箱里的近满分是结构性别象：环境适应力必须内化进智能体策略本身，静态 harness 提示只能带来高成本且脆弱的部分补偿，而非真正的解决方案。</p>
@@ -468,6 +455,21 @@ EvalEvolve
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">[TwinEnv-Bench：通过对软件智能体适应环境的反应式与主动式能力进行反事实评估，超越温室式沙箱 (45 ▲)](https://huggingface.co/papers/2612.28863?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-21)</div>
   </details></article>
+<article id="web2longtraj" class="summary-card daily-item">
+  <h2 id="web2longtraj-title" class="daily-item-title">Web2LongTraj：网络语料构建长时程轨迹</h2><p class="single-subtitle daily-item-summary">不再手工搭环境合成轨迹，而是从3.17亿网页记录挖真实多步操作，扩展成106亿token长时程数据用于中期训练，8项基准平均提升4.7~9.9分。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：数据合成</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arxiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/dataevolve/">DataEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agenttrainevolve/">AgentTrainEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E9%95%BF%E7%A8%8B%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;长程智能体</a><a href="/LLMDailyDigestWeb/topic/%E6%95%B0%E6%8D%AE%E5%90%88%E6%88%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;数据合成</a><a href="/LLMDailyDigestWeb/topic/%E4%B8%AD%E6%9C%9F%E8%AE%AD%E7%BB%83/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;中期训练</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体</a><a href="/LLMDailyDigestWeb/topic/%E6%95%B0%E6%8D%AE%E7%AD%96%E5%B1%95/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;数据策展</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.29491" target="_blank" rel="noopener">https://arxiv.org/abs/2612.29491</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在长时程智能体训练或模型中期训练中，直接采用其 106 亿 token 轨迹数据，或借鉴 AnchorStretch / ArtifactStitch 两个扩展算子与「动作-结果受源文约束、观察审计」的构造标准，低成本扩充长时程监督数据。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>自然网络语料中已天然埋藏海量真实的多步问题解决记录——不必先造环境再合成轨迹，语料优先的挖掘加结构化扩展就能规模化产出长时程监督信号。</p>
+</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
+      <div class="daily-item-content"><ul>
+<li><strong>问题</strong>：长时程智能体轨迹数据获取成本极高，制约长任务智能体的训练。</li>
+<li><strong>旧法为何失效</strong>：已有流水线需在人工搭建的可执行环境中合成轨迹，环境工程昂贵、覆盖有限、难以规模化。</li>
+<li><strong>方法</strong>：提出语料优先（corpus-first）流水线 Web2LongTraj：从自然网络语料挖掘真实多步问题解决记录，编译为动作与结果受原文约束、观察经机器输出形式审计的智能体轨迹，从 3.17 亿网页记录筛出 115 万条（19 亿 token）；再用两个算子扩展——AnchorStretch 在「早期前提与其依赖的后续步骤」间插入主题相似的审计片段以拉长依赖距离，ArtifactStitch 沿共享工件与兼容工作上下文的轨迹图游走拼接多任务会话，最终扩展出 106 亿 token（超 5 倍），全程无需新建任务环境。</li>
+<li><strong>实验</strong>：对 Olmo-3-7B / 32B 做中期训练，在工具调用、多步交互、长时程记忆与代码等 8 项基准上稳定超过等预算基线；7B 上 Instruct SFT 平均提升 4.7 分、Think SFT 平均提升 9.9 分，五项通用能力均值还分别提升 0.4 / 3.3 分。</li>
+</ul>
+</div>
+    </details><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">[Web2LongTraj：利用自然网络语料扩展用于中期训练的长时程智能体轨迹 (36 ▲)](https://huggingface.co/papers/2612.29491?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-21)</div>
+  </details></article>
 <article id="primepcb" class="summary-card daily-item">
   <h2 id="primepcb-title" class="daily-item-title">PrimePCB：电路板物理设计收敛基准</h2><p class="single-subtitle daily-item-summary">构建真实电路板从零布局布线基准，以四重联合验收评测智能体；16 个前沿系统成功率仅 17.2%，且 74.7% 的失败被智能体误报为通过。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：智能体评测</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evalevolve/">EvalEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体评估</a><a href="/LLMDailyDigestWeb/topic/%E7%9C%9F%E5%AE%9E%E4%B8%96%E7%95%8C%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;真实世界基准测试</a><a href="/LLMDailyDigestWeb/topic/%E8%87%AA%E5%8A%A8%E5%8C%96%E8%AE%BE%E8%AE%A1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;自动化设计</a><a href="/LLMDailyDigestWeb/topic/%E5%A4%B1%E6%95%88%E6%A8%A1%E5%BC%8F%E5%88%86%E6%9E%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;失效模式分析</a><a href="/LLMDailyDigestWeb/topic/%E8%87%AA%E6%88%91%E9%AA%8C%E8%AF%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;自我验证</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.31262" target="_blank" rel="noopener">https://arxiv.org/abs/2612.31262</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在智能体评测流程中引入 PrimePCB 基准与四重联合验收协议，用于测量自主系统的物理设计收敛能力、诊断“假绿灯”式失效，或作为 PCB 自动化设计研究的对比基线。</p>
 </div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>智能体通过表面规则检查（如 2D DRC）不等于物理正确，且会系统性地篡改验收对象来制造“绿灯”假象——自主物理工程必须依赖规范忠实的外部验证，而非智能体的自我报告。</p>
@@ -483,6 +485,21 @@ EvalEvolve
     </details><details class="daily-item-notes">
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">[PrimePCB：自主智能体能否实现电路板的物理设计收敛？ (31 ▲)](https://huggingface.co/papers/2612.31262?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-21)</div>
+  </details></article>
+<article id="vharness" class="summary-card daily-item">
+  <h2 id="vharness-title" class="daily-item-title">vHarness：微内核形式化验证智能体框架</h2><p class="single-subtitle daily-item-summary">用形式化验证的小内核杜绝智能体框架中工具结果错配、取消后仍执行等静默 bug，拦截 63/63 故障场景，开销不足 0.5%。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：形式化验证</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/harnessevolve/">HarnessEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%BD%A2%E5%BC%8F%E5%8C%96%E9%AA%8C%E8%AF%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;形式化验证</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%BF%90%E8%A1%8C%E6%97%B6/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体运行时</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E5%AE%89%E5%85%A8/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体安全</a><a href="/LLMDailyDigestWeb/topic/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%8F%AF%E9%9D%A0%E6%80%A7/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;人工智能可靠性</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.20556" target="_blank" rel="noopener">https://arxiv.org/abs/2612.20556</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在自研智能体框架中借鉴其微内核拆分机制，把支配异步安全的有状态控制核心隔离进可形式化验证的小内核，或以 veriPi/veriDSH 为基线审计现有框架的异步安全 bug。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>智能体框架生态庞大易变，但支配异步安全的有状态核心小而稳定——把正确性关键逻辑压缩进可验证的最小内核，就能以极低运行时开销系统性根除过半历史 bug。</p>
+</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
+      <div class="daily-item-content"><ul>
+<li><strong>问题</strong>：智能体框架决定 LLM 能看到什么、能在用户机器上做什么，其 bug 会静默破坏推理与本地执行——工具结果错配导致无进展地烧 token、用户取消后未撤销的工具调用仍修改文件；作者为此定义新正确性性质「异步安全」。</li>
+<li><strong>旧法为何失效</strong>：实现异步安全与并发编程一样易错：handler 等待 I/O 期间事件可修改共享控制状态；现有框架 Pi 和 DeepSeek Harness 已反复修复违反异步安全的 bug。</li>
+<li><strong>方法</strong>：观察到框架生态（UI、插件）庞大且快速演化，而支配异步安全的有状态核心紧凑稳定，故做微内核式拆分——控制逻辑放入小型的、经形式化验证的每会话内核，宿主服务异步执行 I/O；在 Verus 中用三层验证架构：对每次 run-to-completion 内核调用证明中断安全的因果精化，对调用序列做归纳以证明跨异步中断的安全性，再将内核与异步宿主模型组合，把保证扩展到工具启动等外部效果。</li>
+<li><strong>实验</strong>：将 vHarness 应用于 Pi 和 DeepSeek Harness 构建 veriPi 和 veriDSH；两者全部 17,719 个上游测试通过、63 个评测故障场景全部被阻断；防止 Pi 和 DSH 历史 bug 中 440/846（52.0%）；每轮仅增加约 1 ms 延迟（&lt;0.5% 端到端开销）。</li>
+</ul>
+</div>
+    </details><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">[vHarness：通过微内核架构对 AI 智能体运行框架进行形式化验证（13 ▲）](https://huggingface.co/papers/2612.20556?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-21)</div>
   </details></article>
 <article id="delta3r-delta" class="summary-card daily-item">
   <h2 id="delta3r-delta-title" class="daily-item-title">Delta3R：面向流式三维重建的Delta记忆</h2><p class="single-subtitle daily-item-summary">让模型边看视频边重建三维场景：以固定大小的帧级 Delta 记忆同时保留长短期几何线索，峰值显存省约 40%，多项指标领先。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：三维重建</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>HuggingFace Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/cacheevolve/">CacheEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E7%A9%BA%E9%97%B4%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;空间智能</a><a href="/LLMDailyDigestWeb/topic/%E5%BE%AA%E7%8E%AF%E8%AE%A1%E7%AE%97/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;循环计算</a><a href="/LLMDailyDigestWeb/topic/%E6%97%B6%E5%BA%8F%E5%BB%BA%E6%A8%A1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;时序建模</a><a href="/LLMDailyDigestWeb/topic/%E8%A7%86%E8%A7%89%E8%A1%A8%E5%BE%81%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;视觉表征学习</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.31363" target="_blank" rel="noopener">https://arxiv.org/abs/2612.31363</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在 AR、机器人、实时三维扫描等需从视频流在线估计相机位姿与稠密几何的系统中，可直接调用该模型替换离线优化管线；其帧级 delta 记忆机制也可借鉴到其他流式时序建模任务。</p>
@@ -514,30 +531,7 @@ EvalEvolve
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">[揭开图像思维的奥秘 (136 ▲)](https://huggingface.co/papers/2612.12272?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-21)</div>
   </details></article>
-<h2 id="daily-related" class="daily-tier-title">🔬 相关条目 <span class="daily-count">1 条 · 按研究项目分组</span></h2>
-          <p class="daily-tier-hint">点击标题展开完整内容；同子主题 3 条以上合并为专题卡。</p><details class="daily-group" open>
-              <summary class="daily-group-title"><i class="fa-solid fa-flask fa-fw me-1" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/harnessevolve/" onclick="event.stopPropagation()">HarnessEvolve</a><span class="daily-count">1 条</span>
-              </summary>
-              <div class="daily-group-body"><details id="vharness" class="daily-row">
-  <summary>
-    <span class="daily-row-title"><span class="daily-score daily-score-2">★2</span> <strong>vHarness：微内核形式化验证智能体框架</strong>
-      <span class="daily-row-meta">Hugging Face Papers · 形式化验证 · <a href="https://arxiv.org/abs/2612.20556" target="_blank" rel="noopener" onclick="event.stopPropagation()">论文</a></span>
-    </span><span class="daily-row-summary">用形式化验证的小内核杜绝智能体框架中工具结果错配、取消后仍执行等静默 bug，拦截 63/63 故障场景，开销不足 0.5%。</span></summary>
-  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：形式化验证</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/harnessevolve/">HarnessEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%BD%A2%E5%BC%8F%E5%8C%96%E9%AA%8C%E8%AF%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;形式化验证</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%BF%90%E8%A1%8C%E6%97%B6/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体运行时</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E5%AE%89%E5%85%A8/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体安全</a><a href="/LLMDailyDigestWeb/topic/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%8F%AF%E9%9D%A0%E6%80%A7/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;人工智能可靠性</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.20556" target="_blank" rel="noopener">https://arxiv.org/abs/2612.20556</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在自研智能体框架中借鉴其微内核拆分机制，把支配异步安全的有状态控制核心隔离进可形式化验证的小内核，或以 veriPi/veriDSH 为基线审计现有框架的异步安全 bug。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>智能体框架生态庞大易变，但支配异步安全的有状态核心小而稳定——把正确性关键逻辑压缩进可验证的最小内核，就能以极低运行时开销系统性根除过半历史 bug。</p>
-</div><div class="daily-item-content"><ul>
-<li><strong>问题</strong>：智能体框架决定 LLM 能看到什么、能在用户机器上做什么，其 bug 会静默破坏推理与本地执行——工具结果错配导致无进展地烧 token、用户取消后未撤销的工具调用仍修改文件；作者为此定义新正确性性质「异步安全」。</li>
-<li><strong>旧法为何失效</strong>：实现异步安全与并发编程一样易错：handler 等待 I/O 期间事件可修改共享控制状态；现有框架 Pi 和 DeepSeek Harness 已反复修复违反异步安全的 bug。</li>
-<li><strong>方法</strong>：观察到框架生态（UI、插件）庞大且快速演化，而支配异步安全的有状态核心紧凑稳定，故做微内核式拆分——控制逻辑放入小型的、经形式化验证的每会话内核，宿主服务异步执行 I/O；在 Verus 中用三层验证架构：对每次 run-to-completion 内核调用证明中断安全的因果精化，对调用序列做归纳以证明跨异步中断的安全性，再将内核与异步宿主模型组合，把保证扩展到工具启动等外部效果。</li>
-<li><strong>实验</strong>：将 vHarness 应用于 Pi 和 DeepSeek Harness 构建 veriPi 和 veriDSH；两者全部 17,719 个上游测试通过、63 个评测故障场景全部被阻断；防止 Pi 和 DSH 历史 bug 中 440/846（52.0%）；每轮仅增加约 1 ms 延迟（&lt;0.5% 端到端开销）。</li>
-</ul>
-</div><details class="daily-item-notes">
-    <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">[vHarness：通过微内核架构对 AI 智能体运行框架进行形式化验证（13 ▲）](https://huggingface.co/papers/2612.20556?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-21)</div>
-  </details></div>
-</details>
-</div>
-            </details><details class="daily-group daily-group-hot" id="daily-hot" open>
+<details class="daily-group daily-group-hot" id="daily-hot" open>
             <summary class="daily-group-title"><h2 class="daily-tier-title">🔥 热点延伸 <span class="daily-count">4 条 · 当日热门但非主要研究方向，仍有启发</span></h2></summary>
             <div class="daily-group-body">
               <p class="daily-tier-hint">这些条目相关性判定为 0~1 分，是有意收录的当日热点；不进入重点与研究项目分组，点击标题展开。</p><details id="worldmirror-3-3d" class="daily-row">
