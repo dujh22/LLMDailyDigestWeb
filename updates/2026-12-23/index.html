@@ -12,108 +12,108 @@
 
 今日概览
 
-自进化与 RSI
+自进化全景
 
-ICLR 2027 自进化趋势：拆解 ICLR 2027 的 296 篇自进化论文：近六成在改 Agent 的外部脚手架（提示/工具/工作流）而非模型权重，且继承、评测器偏差与任务顺序都能制造假收益。
-FlashRSI：把 15 种自我改进算法、33 个基准、8 套 harness 打包成统一平台做首次公平对比：多数算法在分布外任务负迁移，限制 Agent 修改范围常比放开全部改写更有效。
-Mini-Frontier-Lab：用 29 项模拟前沿模型研发全流程的长程任务考 AI 自我改进能力，8 个前沿模型中最好的达标率仅 3.4%，卡在死磕第一条思路不换向（重跑约为换向的 5 倍）。
+ICLR 2027 自进化趋势：拆解 296 篇自进化论文：近六成改提示、工具等外部脚手架而非模型权重，但继承与评测器偏差都能制造假收益，收益查账本身成了独立课题。
+FlashRSI：把 15 种自我改进算法、33 个基准打包成统一框架首次公平对比：多数算法换到分布外任务反而变差，限制改动范围常比放开全改更有效。
+Mini-Frontier-Lab：用 29 项模拟前沿模型研发全流程的长程任务测自我改进能力：8 个前沿模型中最好的达标率仅 3.4%，卡在不会换思路而非执行差。
 
 
-训练侧自进化
+技能自博弈
 
-R²Orch：用自我对弈加逐步撤除技能的双循环训练多智能体编排策略，以「同组任务随机隐藏技能」的配对对照解决技能价值评不准、优势信号坍塌的问题，AIME 2026 达 81.33%。
+R²Orch：用自我对弈加逐步撤除技能当自动课程，解决多技能编排训练里课程靠人工、技能价值测不准的问题，AIME 2026 达 81.33%。
 
 
 评测基准
 
-CyberPlayground：在真实开源项目中按可控的位置与形态合成新漏洞来考安全审计 Agent，避开已知漏洞被背过的污染，最强模型验证召回仅 61.7%。
-Hidden Positives：发现代码检索基准漏标了 92.6% 的有效实现、把好模型冤枉成差模型，用统一 LLM 重标协议修复评测，并放出 1.93 亿对训练数据。
-MiaodaBench：用「浏览器实测可用性＋九维美学量表」双轴奖励智能体评测编码 Agent 交付完整应用的能力，填补空白；发现排名由任务难度决定、难度陡增处差距急剧拉大。
+CyberPlayground：在真实开源项目里合成位置、形态可控的新漏洞，让安全审计评测从「数找到多少」升级为「解释为何漏掉」，最强模型召回仅 61.7%。
+Hidden Positives：发现代码检索基准漏标 92.6% 的有效实现，用统一 LLM 重标协议修复评测失真，并构建 1.93 亿对数据集训练嵌入模型。
+MiaodaBench：用「浏览器实测可用性＋九维美学量表」双轴奖励智能体评测编码智能体交付完整可运行应用的能力，此前无基准覆盖此场景。
 
 
-具身与世界模型
+具身智能
 
-CoSiT：把物理仿真交给物理引擎、视觉逼真交给视频生成模型，让机器人先在仿真中试错再带试验记录上真机执行，动作段减少 62%。
-SwiftWAM：在冻结紧凑视觉特征上从零训练轻量世界-动作模型，不需要十亿参数预训练骨干，单张 RTX 4090 上 15-30Hz 实时闭环操控机械臂且性能反超。
-LLScenes：用编码智能体代替人工把真实环境扫描建模成可编辑、可物理仿真的 3D 场景，以渲染一致性自动验证质量，首批发布 2000 个。
+CoSiT：物理引擎管物理、视频生成管视觉，让机器人先在廉价仿真里试错、再带着试验记录上真机，动作段减少 62%。
+SwiftWAM：在冻结的紧凑视觉特征上从零训练轻量世界-动作模型，单张 RTX 4090 以 15-30Hz 实时闭环操控机械臂，胜过十亿参数预训练模型。
+LLScenes：用编码智能体把真实环境扫描自动建模成可编辑、可物理仿真的 3D 场景，渲染一致性做自动验证，首批 2000 个。
 
 
 深度研究
 
-Ichnia：把研究过程外化为「候选答案＋正反证据＋待解问题」的可核查结构化状态，跨上下文压缩仍保证据一致与来源可追溯，训出 35B 医学深度研究智能体。
+Ichnia：把研究过程外化为「候选答案＋正反证据＋待解问题」的结构化状态、压缩时也不丢，训出专攻医学证据综合的 35B 深度研究智能体。
 
 
-热点延伸：LEAP、Spatial Intelligence
+热点延伸：LEAP、Spatial Intelligence、AsyncRUA、SyncStream
 
 对当前研究的启发
 
-AgentTrainEvolve
-
-迁移｜从 R²Orch 把「同组 rollout 随机隐藏技能」的配对对照用到编排训练：同任务采带/不带技能两条轨迹，以优势差估技能边际价值，替代人工课程设计。
-延续｜R²Orch 留下「初始技能仍需按数据集手工定制」的开放问题：让模型自生成新领域初始技能，对比手工技能在同训练预算下的收敛速度与最终性能。
-
-
 AgentEvolve
 
-迁移｜从 FlashRSI 把「限制编辑范围常比放开全 harness 改写更有效」用到脚手架演化实验：按提示/工具/工作流分级放开 Agent 可改范围做消融。
-迁移｜从 ICLR 2027 自进化趋势 把「真命中」界定与收益审计用到技能库/记忆演化评测：控制继承基线、任务顺序与评测器偏差，剔除假收益后再报提升。
+迁移｜从 R²Orch 把「同任务随机隐藏技能的配对对照」用到技能库价值评估：每个技能带/不带各跑同批任务，以成功率差淘汰无效技能。
+
+
+AgentTrainEvolve
+
+迁移｜从 R²Orch 把「逐步撤除技能当课程＋同组 rollout 随机隐藏技能」用到 GRPO 训练：配对差构造优势信号，任务按可学习性筛选。
+延续｜R²Orch 留下「初始技能需按数据集手工定制」的问题：让模型从交互轨迹自动归纳种子技能，与手工版对比最终性能与零技能部署表现。
+
+
+Awesome-RSI
+
+迁移｜从 ICLR 2027 自进化趋势 把 296 篇论文数据库按 6 轴检索收录进清单：用其「真命中」界定与收益审计结论筛掉假提升条目。
 
 
 EvalEvolve
 
-迁移｜从 CyberPlayground 把「位置/形态/共存可控合成」用到基准构建：把考点做成可控变量注入任务，让评测能解释为何找到或漏掉而非只数对错。
-
-
-RobotEvolve
-
-迁移｜从 CoSiT 把「物理引擎管物理、视频扩散管视觉」的解耦级联用到 real-to-sim：先在仿真试错并保留试验记录，再带记录上真机，对比动作段降幅。
-
-
-EnvironmentEvolve
-
-迁移｜从 LLScenes 把「编码智能体渲染-对比-修订」管线与渲染一致性验证用到环境合成：把扫描或文字描述转成可编辑代码化场景，一致性分数做自动验收。
-
-
-TaskEvolve
-
-迁移｜从 MiaodaBench 把「可用性实测＋美学量表」双轴不合并的奖励智能体用到作品评测：分别评能跑起来与好不好用好看，避免单一综合分掩盖短板。
+迁移｜从 Hidden Positives 把统一 LLM 重标协议用到基准维护：对 top-10 候选重标注，排查负例中语义等价的漏标正例。
+迁移｜从 CyberPlayground 把「位置、形态、共存可控合成」用到抗污染出题：按维度控制变量生成变体，让评测能解释失败原因。
 
 
 ResearchEvolve
 
-延续｜Mini-Frontier-Lab 留下「agent 死磕第一条思路、重跑约为换向 5 倍且无增益」的瓶颈：给研究 agent 加思路切换预算，对比有无机制的达标率与换向频率。
+延续｜Mini-Frontier-Lab 留下「最强模型也困在第一条思路」的探索瓶颈：给研发 agent 加 K 次无效重跑即强制换假设的机制，对比达标率与换思路次数。
 
 
 MemoryEvolve
 
-迁移｜从 Ichnia 把「候选答案＋正反证据＋待解问题」的结构化状态用到跨压缩记忆：压缩时保字段不保原文，以证据一致率与来源可追溯率评压缩质量。
+迁移｜从 Ichnia 把「候选答案＋正反证据＋待解问题」结构化状态用到记忆巩固：压缩按字段保留并与工具输出核对，对比自由摘要的证据漂移率。
+
+
+RobotEvolve
+
+迁移｜从 CoSiT 把「物理引擎管物理＋视频扩散管视觉」的解耦管线用到 sim-to-real 环节：仿真试错后带试验记录上真机，统计动作段降幅。
+
+
+EnvironmentEvolve
+
+迁移｜从 LLScenes 把「编码智能体渲染-对比-修订」管线用到环境合成：把扫描或文字描述转成可编辑代码化场景，渲染一致性当验证信号。
 
 
 
 " /><meta name="keywords" content='LLM, 大模型, AI, 日报, 论文, 开源' />
   <meta itemprop="name" content="2026-12-23 科研追新">
   <meta itemprop="description" content="当日精选（由提交工具自动创建）。
-今日概览 自进化与 RSI ICLR 2027 自进化趋势：拆解 ICLR 2027 的 296 篇自进化论文：近六成在改 Agent 的外部脚手架（提示/工具/工作流）而非模型权重，且继承、评测器偏差与任务顺序都能制造假收益。 FlashRSI：把 15 种自我改进算法、33 个基准、8 套 harness 打包成统一平台做首次公平对比：多数算法在分布外任务负迁移，限制 Agent 修改范围常比放开全部改写更有效。 Mini-Frontier-Lab：用 29 项模拟前沿模型研发全流程的长程任务考 AI 自我改进能力，8 个前沿模型中最好的达标率仅 3.4%，卡在死磕第一条思路不换向（重跑约为换向的 5 倍）。 训练侧自进化 R²Orch：用自我对弈加逐步撤除技能的双循环训练多智能体编排策略，以「同组任务随机隐藏技能」的配对对照解决技能价值评不准、优势信号坍塌的问题，AIME 2026 达 81.33%。 评测基准 CyberPlayground：在真实开源项目中按可控的位置与形态合成新漏洞来考安全审计 Agent，避开已知漏洞被背过的污染，最强模型验证召回仅 61.7%。 Hidden Positives：发现代码检索基准漏标了 92.6% 的有效实现、把好模型冤枉成差模型，用统一 LLM 重标协议修复评测，并放出 1.93 亿对训练数据。 MiaodaBench：用「浏览器实测可用性＋九维美学量表」双轴奖励智能体评测编码 Agent 交付完整应用的能力，填补空白；发现排名由任务难度决定、难度陡增处差距急剧拉大。 具身与世界模型 CoSiT：把物理仿真交给物理引擎、视觉逼真交给视频生成模型，让机器人先在仿真中试错再带试验记录上真机执行，动作段减少 62%。 SwiftWAM：在冻结紧凑视觉特征上从零训练轻量世界-动作模型，不需要十亿参数预训练骨干，单张 RTX 4090 上 15-30Hz 实时闭环操控机械臂且性能反超。 LLScenes：用编码智能体代替人工把真实环境扫描建模成可编辑、可物理仿真的 3D 场景，以渲染一致性自动验证质量，首批发布 2000 个。 深度研究 Ichnia：把研究过程外化为「候选答案＋正反证据＋待解问题」的可核查结构化状态，跨上下文压缩仍保证据一致与来源可追溯，训出 35B 医学深度研究智能体。 热点延伸：LEAP、Spatial Intelligence 对当前研究的启发 AgentTrainEvolve 迁移｜从 R²Orch 把「同组 rollout 随机隐藏技能」的配对对照用到编排训练：同任务采带/不带技能两条轨迹，以优势差估技能边际价值，替代人工课程设计。 延续｜R²Orch 留下「初始技能仍需按数据集手工定制」的开放问题：让模型自生成新领域初始技能，对比手工技能在同训练预算下的收敛速度与最终性能。 AgentEvolve 迁移｜从 FlashRSI 把「限制编辑范围常比放开全 harness 改写更有效」用到脚手架演化实验：按提示/工具/工作流分级放开 Agent 可改范围做消融。 迁移｜从 ICLR 2027 自进化趋势 把「真命中」界定与收益审计用到技能库/记忆演化评测：控制继承基线、任务顺序与评测器偏差，剔除假收益后再报提升。 EvalEvolve 迁移｜从 CyberPlayground 把「位置/形态/共存可控合成」用到基准构建：把考点做成可控变量注入任务，让评测能解释为何找到或漏掉而非只数对错。 RobotEvolve 迁移｜从 CoSiT 把「物理引擎管物理、视频扩散管视觉」的解耦级联用到 real-to-sim：先在仿真试错并保留试验记录，再带记录上真机，对比动作段降幅。 EnvironmentEvolve 迁移｜从 LLScenes 把「编码智能体渲染-对比-修订」管线与渲染一致性验证用到环境合成：把扫描或文字描述转成可编辑代码化场景，一致性分数做自动验收。 TaskEvolve 迁移｜从 MiaodaBench 把「可用性实测＋美学量表」双轴不合并的奖励智能体用到作品评测：分别评能跑起来与好不好用好看，避免单一综合分掩盖短板。 ResearchEvolve 延续｜Mini-Frontier-Lab 留下「agent 死磕第一条思路、重跑约为换向 5 倍且无增益」的瓶颈：给研究 agent 加思路切换预算，对比有无机制的达标率与换向频率。 MemoryEvolve 迁移｜从 Ichnia 把「候选答案＋正反证据＋待解问题」的结构化状态用到跨压缩记忆：压缩时保字段不保原文，以证据一致率与来源可追溯率评压缩质量。">
+今日概览 自进化全景 ICLR 2027 自进化趋势：拆解 296 篇自进化论文：近六成改提示、工具等外部脚手架而非模型权重，但继承与评测器偏差都能制造假收益，收益查账本身成了独立课题。 FlashRSI：把 15 种自我改进算法、33 个基准打包成统一框架首次公平对比：多数算法换到分布外任务反而变差，限制改动范围常比放开全改更有效。 Mini-Frontier-Lab：用 29 项模拟前沿模型研发全流程的长程任务测自我改进能力：8 个前沿模型中最好的达标率仅 3.4%，卡在不会换思路而非执行差。 技能自博弈 R²Orch：用自我对弈加逐步撤除技能当自动课程，解决多技能编排训练里课程靠人工、技能价值测不准的问题，AIME 2026 达 81.33%。 评测基准 CyberPlayground：在真实开源项目里合成位置、形态可控的新漏洞，让安全审计评测从「数找到多少」升级为「解释为何漏掉」，最强模型召回仅 61.7%。 Hidden Positives：发现代码检索基准漏标 92.6% 的有效实现，用统一 LLM 重标协议修复评测失真，并构建 1.93 亿对数据集训练嵌入模型。 MiaodaBench：用「浏览器实测可用性＋九维美学量表」双轴奖励智能体评测编码智能体交付完整可运行应用的能力，此前无基准覆盖此场景。 具身智能 CoSiT：物理引擎管物理、视频生成管视觉，让机器人先在廉价仿真里试错、再带着试验记录上真机，动作段减少 62%。 SwiftWAM：在冻结的紧凑视觉特征上从零训练轻量世界-动作模型，单张 RTX 4090 以 15-30Hz 实时闭环操控机械臂，胜过十亿参数预训练模型。 LLScenes：用编码智能体把真实环境扫描自动建模成可编辑、可物理仿真的 3D 场景，渲染一致性做自动验证，首批 2000 个。 深度研究 Ichnia：把研究过程外化为「候选答案＋正反证据＋待解问题」的结构化状态、压缩时也不丢，训出专攻医学证据综合的 35B 深度研究智能体。 热点延伸：LEAP、Spatial Intelligence、AsyncRUA、SyncStream 对当前研究的启发 AgentEvolve 迁移｜从 R²Orch 把「同任务随机隐藏技能的配对对照」用到技能库价值评估：每个技能带/不带各跑同批任务，以成功率差淘汰无效技能。 AgentTrainEvolve 迁移｜从 R²Orch 把「逐步撤除技能当课程＋同组 rollout 随机隐藏技能」用到 GRPO 训练：配对差构造优势信号，任务按可学习性筛选。 延续｜R²Orch 留下「初始技能需按数据集手工定制」的问题：让模型从交互轨迹自动归纳种子技能，与手工版对比最终性能与零技能部署表现。 Awesome-RSI 迁移｜从 ICLR 2027 自进化趋势 把 296 篇论文数据库按 6 轴检索收录进清单：用其「真命中」界定与收益审计结论筛掉假提升条目。 EvalEvolve 迁移｜从 Hidden Positives 把统一 LLM 重标协议用到基准维护：对 top-10 候选重标注，排查负例中语义等价的漏标正例。 迁移｜从 CyberPlayground 把「位置、形态、共存可控合成」用到抗污染出题：按维度控制变量生成变体，让评测能解释失败原因。 ResearchEvolve 延续｜Mini-Frontier-Lab 留下「最强模型也困在第一条思路」的探索瓶颈：给研发 agent 加 K 次无效重跑即强制换假设的机制，对比达标率与换思路次数。 MemoryEvolve 迁移｜从 Ichnia 把「候选答案＋正反证据＋待解问题」结构化状态用到记忆巩固：压缩按字段保留并与工具输出核对，对比自由摘要的证据漂移率。 RobotEvolve 迁移｜从 CoSiT 把「物理引擎管物理＋视频扩散管视觉」的解耦管线用到 sim-to-real 环节：仿真试错后带试验记录上真机，统计动作段降幅。 EnvironmentEvolve 迁移｜从 LLScenes 把「编码智能体渲染-对比-修订」管线用到环境合成：把扫描或文字描述转成可编辑代码化场景，渲染一致性当验证信号。">
   <meta itemprop="datePublished" content="2026-12-23T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-23T11:37:19+08:00">
-  <meta itemprop="wordCount" content="1568">
+  <meta itemprop="dateModified" content="2026-12-23T11:42:43+08:00">
+  <meta itemprop="wordCount" content="1425">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/updates/2026-12-23/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="2026-12-23 科研追新">
   <meta property="og:description" content="当日精选（由提交工具自动创建）。
-今日概览 自进化与 RSI ICLR 2027 自进化趋势：拆解 ICLR 2027 的 296 篇自进化论文：近六成在改 Agent 的外部脚手架（提示/工具/工作流）而非模型权重，且继承、评测器偏差与任务顺序都能制造假收益。 FlashRSI：把 15 种自我改进算法、33 个基准、8 套 harness 打包成统一平台做首次公平对比：多数算法在分布外任务负迁移，限制 Agent 修改范围常比放开全部改写更有效。 Mini-Frontier-Lab：用 29 项模拟前沿模型研发全流程的长程任务考 AI 自我改进能力，8 个前沿模型中最好的达标率仅 3.4%，卡在死磕第一条思路不换向（重跑约为换向的 5 倍）。 训练侧自进化 R²Orch：用自我对弈加逐步撤除技能的双循环训练多智能体编排策略，以「同组任务随机隐藏技能」的配对对照解决技能价值评不准、优势信号坍塌的问题，AIME 2026 达 81.33%。 评测基准 CyberPlayground：在真实开源项目中按可控的位置与形态合成新漏洞来考安全审计 Agent，避开已知漏洞被背过的污染，最强模型验证召回仅 61.7%。 Hidden Positives：发现代码检索基准漏标了 92.6% 的有效实现、把好模型冤枉成差模型，用统一 LLM 重标协议修复评测，并放出 1.93 亿对训练数据。 MiaodaBench：用「浏览器实测可用性＋九维美学量表」双轴奖励智能体评测编码 Agent 交付完整应用的能力，填补空白；发现排名由任务难度决定、难度陡增处差距急剧拉大。 具身与世界模型 CoSiT：把物理仿真交给物理引擎、视觉逼真交给视频生成模型，让机器人先在仿真中试错再带试验记录上真机执行，动作段减少 62%。 SwiftWAM：在冻结紧凑视觉特征上从零训练轻量世界-动作模型，不需要十亿参数预训练骨干，单张 RTX 4090 上 15-30Hz 实时闭环操控机械臂且性能反超。 LLScenes：用编码智能体代替人工把真实环境扫描建模成可编辑、可物理仿真的 3D 场景，以渲染一致性自动验证质量，首批发布 2000 个。 深度研究 Ichnia：把研究过程外化为「候选答案＋正反证据＋待解问题」的可核查结构化状态，跨上下文压缩仍保证据一致与来源可追溯，训出 35B 医学深度研究智能体。 热点延伸：LEAP、Spatial Intelligence 对当前研究的启发 AgentTrainEvolve 迁移｜从 R²Orch 把「同组 rollout 随机隐藏技能」的配对对照用到编排训练：同任务采带/不带技能两条轨迹，以优势差估技能边际价值，替代人工课程设计。 延续｜R²Orch 留下「初始技能仍需按数据集手工定制」的开放问题：让模型自生成新领域初始技能，对比手工技能在同训练预算下的收敛速度与最终性能。 AgentEvolve 迁移｜从 FlashRSI 把「限制编辑范围常比放开全 harness 改写更有效」用到脚手架演化实验：按提示/工具/工作流分级放开 Agent 可改范围做消融。 迁移｜从 ICLR 2027 自进化趋势 把「真命中」界定与收益审计用到技能库/记忆演化评测：控制继承基线、任务顺序与评测器偏差，剔除假收益后再报提升。 EvalEvolve 迁移｜从 CyberPlayground 把「位置/形态/共存可控合成」用到基准构建：把考点做成可控变量注入任务，让评测能解释为何找到或漏掉而非只数对错。 RobotEvolve 迁移｜从 CoSiT 把「物理引擎管物理、视频扩散管视觉」的解耦级联用到 real-to-sim：先在仿真试错并保留试验记录，再带记录上真机，对比动作段降幅。 EnvironmentEvolve 迁移｜从 LLScenes 把「编码智能体渲染-对比-修订」管线与渲染一致性验证用到环境合成：把扫描或文字描述转成可编辑代码化场景，一致性分数做自动验收。 TaskEvolve 迁移｜从 MiaodaBench 把「可用性实测＋美学量表」双轴不合并的奖励智能体用到作品评测：分别评能跑起来与好不好用好看，避免单一综合分掩盖短板。 ResearchEvolve 延续｜Mini-Frontier-Lab 留下「agent 死磕第一条思路、重跑约为换向 5 倍且无增益」的瓶颈：给研究 agent 加思路切换预算，对比有无机制的达标率与换向频率。 MemoryEvolve 迁移｜从 Ichnia 把「候选答案＋正反证据＋待解问题」的结构化状态用到跨压缩记忆：压缩时保字段不保原文，以证据一致率与来源可追溯率评压缩质量。">
+今日概览 自进化全景 ICLR 2027 自进化趋势：拆解 296 篇自进化论文：近六成改提示、工具等外部脚手架而非模型权重，但继承与评测器偏差都能制造假收益，收益查账本身成了独立课题。 FlashRSI：把 15 种自我改进算法、33 个基准打包成统一框架首次公平对比：多数算法换到分布外任务反而变差，限制改动范围常比放开全改更有效。 Mini-Frontier-Lab：用 29 项模拟前沿模型研发全流程的长程任务测自我改进能力：8 个前沿模型中最好的达标率仅 3.4%，卡在不会换思路而非执行差。 技能自博弈 R²Orch：用自我对弈加逐步撤除技能当自动课程，解决多技能编排训练里课程靠人工、技能价值测不准的问题，AIME 2026 达 81.33%。 评测基准 CyberPlayground：在真实开源项目里合成位置、形态可控的新漏洞，让安全审计评测从「数找到多少」升级为「解释为何漏掉」，最强模型召回仅 61.7%。 Hidden Positives：发现代码检索基准漏标 92.6% 的有效实现，用统一 LLM 重标协议修复评测失真，并构建 1.93 亿对数据集训练嵌入模型。 MiaodaBench：用「浏览器实测可用性＋九维美学量表」双轴奖励智能体评测编码智能体交付完整可运行应用的能力，此前无基准覆盖此场景。 具身智能 CoSiT：物理引擎管物理、视频生成管视觉，让机器人先在廉价仿真里试错、再带着试验记录上真机，动作段减少 62%。 SwiftWAM：在冻结的紧凑视觉特征上从零训练轻量世界-动作模型，单张 RTX 4090 以 15-30Hz 实时闭环操控机械臂，胜过十亿参数预训练模型。 LLScenes：用编码智能体把真实环境扫描自动建模成可编辑、可物理仿真的 3D 场景，渲染一致性做自动验证，首批 2000 个。 深度研究 Ichnia：把研究过程外化为「候选答案＋正反证据＋待解问题」的结构化状态、压缩时也不丢，训出专攻医学证据综合的 35B 深度研究智能体。 热点延伸：LEAP、Spatial Intelligence、AsyncRUA、SyncStream 对当前研究的启发 AgentEvolve 迁移｜从 R²Orch 把「同任务随机隐藏技能的配对对照」用到技能库价值评估：每个技能带/不带各跑同批任务，以成功率差淘汰无效技能。 AgentTrainEvolve 迁移｜从 R²Orch 把「逐步撤除技能当课程＋同组 rollout 随机隐藏技能」用到 GRPO 训练：配对差构造优势信号，任务按可学习性筛选。 延续｜R²Orch 留下「初始技能需按数据集手工定制」的问题：让模型从交互轨迹自动归纳种子技能，与手工版对比最终性能与零技能部署表现。 Awesome-RSI 迁移｜从 ICLR 2027 自进化趋势 把 296 篇论文数据库按 6 轴检索收录进清单：用其「真命中」界定与收益审计结论筛掉假提升条目。 EvalEvolve 迁移｜从 Hidden Positives 把统一 LLM 重标协议用到基准维护：对 top-10 候选重标注，排查负例中语义等价的漏标正例。 迁移｜从 CyberPlayground 把「位置、形态、共存可控合成」用到抗污染出题：按维度控制变量生成变体，让评测能解释失败原因。 ResearchEvolve 延续｜Mini-Frontier-Lab 留下「最强模型也困在第一条思路」的探索瓶颈：给研发 agent 加 K 次无效重跑即强制换假设的机制，对比达标率与换思路次数。 MemoryEvolve 迁移｜从 Ichnia 把「候选答案＋正反证据＋待解问题」结构化状态用到记忆巩固：压缩按字段保留并与工具输出核对，对比自由摘要的证据漂移率。 RobotEvolve 迁移｜从 CoSiT 把「物理引擎管物理＋视频扩散管视觉」的解耦管线用到 sim-to-real 环节：仿真试错后带试验记录上真机，统计动作段降幅。 EnvironmentEvolve 迁移｜从 LLScenes 把「编码智能体渲染-对比-修订」管线用到环境合成：把扫描或文字描述转成可编辑代码化场景，渲染一致性当验证信号。">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="article">
     <meta property="article:section" content="updates">
     <meta property="article:published_time" content="2026-12-23T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-23T11:37:19+08:00">
+    <meta property="article:modified_time" content="2026-12-23T11:42:43+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://dujh22.github.io/images/logo.svg">
   <meta name="twitter:title" content="2026-12-23 科研追新">
   <meta name="twitter:description" content="当日精选（由提交工具自动创建）。
-今日概览 自进化与 RSI ICLR 2027 自进化趋势：拆解 ICLR 2027 的 296 篇自进化论文：近六成在改 Agent 的外部脚手架（提示/工具/工作流）而非模型权重，且继承、评测器偏差与任务顺序都能制造假收益。 FlashRSI：把 15 种自我改进算法、33 个基准、8 套 harness 打包成统一平台做首次公平对比：多数算法在分布外任务负迁移，限制 Agent 修改范围常比放开全部改写更有效。 Mini-Frontier-Lab：用 29 项模拟前沿模型研发全流程的长程任务考 AI 自我改进能力，8 个前沿模型中最好的达标率仅 3.4%，卡在死磕第一条思路不换向（重跑约为换向的 5 倍）。 训练侧自进化 R²Orch：用自我对弈加逐步撤除技能的双循环训练多智能体编排策略，以「同组任务随机隐藏技能」的配对对照解决技能价值评不准、优势信号坍塌的问题，AIME 2026 达 81.33%。 评测基准 CyberPlayground：在真实开源项目中按可控的位置与形态合成新漏洞来考安全审计 Agent，避开已知漏洞被背过的污染，最强模型验证召回仅 61.7%。 Hidden Positives：发现代码检索基准漏标了 92.6% 的有效实现、把好模型冤枉成差模型，用统一 LLM 重标协议修复评测，并放出 1.93 亿对训练数据。 MiaodaBench：用「浏览器实测可用性＋九维美学量表」双轴奖励智能体评测编码 Agent 交付完整应用的能力，填补空白；发现排名由任务难度决定、难度陡增处差距急剧拉大。 具身与世界模型 CoSiT：把物理仿真交给物理引擎、视觉逼真交给视频生成模型，让机器人先在仿真中试错再带试验记录上真机执行，动作段减少 62%。 SwiftWAM：在冻结紧凑视觉特征上从零训练轻量世界-动作模型，不需要十亿参数预训练骨干，单张 RTX 4090 上 15-30Hz 实时闭环操控机械臂且性能反超。 LLScenes：用编码智能体代替人工把真实环境扫描建模成可编辑、可物理仿真的 3D 场景，以渲染一致性自动验证质量，首批发布 2000 个。 深度研究 Ichnia：把研究过程外化为「候选答案＋正反证据＋待解问题」的可核查结构化状态，跨上下文压缩仍保证据一致与来源可追溯，训出 35B 医学深度研究智能体。 热点延伸：LEAP、Spatial Intelligence 对当前研究的启发 AgentTrainEvolve 迁移｜从 R²Orch 把「同组 rollout 随机隐藏技能」的配对对照用到编排训练：同任务采带/不带技能两条轨迹，以优势差估技能边际价值，替代人工课程设计。 延续｜R²Orch 留下「初始技能仍需按数据集手工定制」的开放问题：让模型自生成新领域初始技能，对比手工技能在同训练预算下的收敛速度与最终性能。 AgentEvolve 迁移｜从 FlashRSI 把「限制编辑范围常比放开全 harness 改写更有效」用到脚手架演化实验：按提示/工具/工作流分级放开 Agent 可改范围做消融。 迁移｜从 ICLR 2027 自进化趋势 把「真命中」界定与收益审计用到技能库/记忆演化评测：控制继承基线、任务顺序与评测器偏差，剔除假收益后再报提升。 EvalEvolve 迁移｜从 CyberPlayground 把「位置/形态/共存可控合成」用到基准构建：把考点做成可控变量注入任务，让评测能解释为何找到或漏掉而非只数对错。 RobotEvolve 迁移｜从 CoSiT 把「物理引擎管物理、视频扩散管视觉」的解耦级联用到 real-to-sim：先在仿真试错并保留试验记录，再带记录上真机，对比动作段降幅。 EnvironmentEvolve 迁移｜从 LLScenes 把「编码智能体渲染-对比-修订」管线与渲染一致性验证用到环境合成：把扫描或文字描述转成可编辑代码化场景，一致性分数做自动验收。 TaskEvolve 迁移｜从 MiaodaBench 把「可用性实测＋美学量表」双轴不合并的奖励智能体用到作品评测：分别评能跑起来与好不好用好看，避免单一综合分掩盖短板。 ResearchEvolve 延续｜Mini-Frontier-Lab 留下「agent 死磕第一条思路、重跑约为换向 5 倍且无增益」的瓶颈：给研究 agent 加思路切换预算，对比有无机制的达标率与换向频率。 MemoryEvolve 迁移｜从 Ichnia 把「候选答案＋正反证据＋待解问题」的结构化状态用到跨压缩记忆：压缩时保字段不保原文，以证据一致率与来源可追溯率评压缩质量。">
+今日概览 自进化全景 ICLR 2027 自进化趋势：拆解 296 篇自进化论文：近六成改提示、工具等外部脚手架而非模型权重，但继承与评测器偏差都能制造假收益，收益查账本身成了独立课题。 FlashRSI：把 15 种自我改进算法、33 个基准打包成统一框架首次公平对比：多数算法换到分布外任务反而变差，限制改动范围常比放开全改更有效。 Mini-Frontier-Lab：用 29 项模拟前沿模型研发全流程的长程任务测自我改进能力：8 个前沿模型中最好的达标率仅 3.4%，卡在不会换思路而非执行差。 技能自博弈 R²Orch：用自我对弈加逐步撤除技能当自动课程，解决多技能编排训练里课程靠人工、技能价值测不准的问题，AIME 2026 达 81.33%。 评测基准 CyberPlayground：在真实开源项目里合成位置、形态可控的新漏洞，让安全审计评测从「数找到多少」升级为「解释为何漏掉」，最强模型召回仅 61.7%。 Hidden Positives：发现代码检索基准漏标 92.6% 的有效实现，用统一 LLM 重标协议修复评测失真，并构建 1.93 亿对数据集训练嵌入模型。 MiaodaBench：用「浏览器实测可用性＋九维美学量表」双轴奖励智能体评测编码智能体交付完整可运行应用的能力，此前无基准覆盖此场景。 具身智能 CoSiT：物理引擎管物理、视频生成管视觉，让机器人先在廉价仿真里试错、再带着试验记录上真机，动作段减少 62%。 SwiftWAM：在冻结的紧凑视觉特征上从零训练轻量世界-动作模型，单张 RTX 4090 以 15-30Hz 实时闭环操控机械臂，胜过十亿参数预训练模型。 LLScenes：用编码智能体把真实环境扫描自动建模成可编辑、可物理仿真的 3D 场景，渲染一致性做自动验证，首批 2000 个。 深度研究 Ichnia：把研究过程外化为「候选答案＋正反证据＋待解问题」的结构化状态、压缩时也不丢，训出专攻医学证据综合的 35B 深度研究智能体。 热点延伸：LEAP、Spatial Intelligence、AsyncRUA、SyncStream 对当前研究的启发 AgentEvolve 迁移｜从 R²Orch 把「同任务随机隐藏技能的配对对照」用到技能库价值评估：每个技能带/不带各跑同批任务，以成功率差淘汰无效技能。 AgentTrainEvolve 迁移｜从 R²Orch 把「逐步撤除技能当课程＋同组 rollout 随机隐藏技能」用到 GRPO 训练：配对差构造优势信号，任务按可学习性筛选。 延续｜R²Orch 留下「初始技能需按数据集手工定制」的问题：让模型从交互轨迹自动归纳种子技能，与手工版对比最终性能与零技能部署表现。 Awesome-RSI 迁移｜从 ICLR 2027 自进化趋势 把 296 篇论文数据库按 6 轴检索收录进清单：用其「真命中」界定与收益审计结论筛掉假提升条目。 EvalEvolve 迁移｜从 Hidden Positives 把统一 LLM 重标协议用到基准维护：对 top-10 候选重标注，排查负例中语义等价的漏标正例。 迁移｜从 CyberPlayground 把「位置、形态、共存可控合成」用到抗污染出题：按维度控制变量生成变体，让评测能解释失败原因。 ResearchEvolve 延续｜Mini-Frontier-Lab 留下「最强模型也困在第一条思路」的探索瓶颈：给研发 agent 加 K 次无效重跑即强制换假设的机制，对比达标率与换思路次数。 MemoryEvolve 迁移｜从 Ichnia 把「候选答案＋正反证据＋待解问题」结构化状态用到记忆巩固：压缩按字段保留并与工具输出核对，对比自由摘要的证据漂移率。 RobotEvolve 迁移｜从 CoSiT 把「物理引擎管物理＋视频扩散管视觉」的解耦管线用到 sim-to-real 环节：仿真试错后带试验记录上真机，统计动作段降幅。 EnvironmentEvolve 迁移｜从 LLScenes 把「编码智能体渲染-对比-修订」管线用到环境合成：把扫描或文字描述转成可编辑代码化场景，渲染一致性当验证信号。">
 <meta name="application-name" content="LLM-DailyDigest">
 <meta name="apple-mobile-web-app-title" content="LLM-DailyDigest"><meta name="theme-color" data-light="#ffffff" data-dark="#1a1b26" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="icon" href="/LLMDailyDigestWeb/images/logo.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="canonical" href="https://dujh22.github.io/LLMDailyDigestWeb/updates/2026-12-23/" /><link rel="prev" href="https://dujh22.github.io/LLMDailyDigestWeb/updates/2026-12-22/" /><link rel="stylesheet" href="/LLMDailyDigestWeb/css/style.min.css"><link rel="preload" href="/LLMDailyDigestWeb/lib/fontawesome-free/all.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="/LLMDailyDigestWeb/lib/fontawesome-free/all.min.css"></noscript><link rel="preload" href="/LLMDailyDigestWeb/lib/animate/animate.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
@@ -126,8 +126,8 @@ MemoryEvolve
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/updates\/2026-12-23\/"
-    },"genre": "updates","wordcount":  1568 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/updates\/2026-12-23\/","datePublished": "2026-12-23T00:00:00+08:00","dateModified": "2026-12-23T11:37:19+08:00","publisher": {
+    },"genre": "updates","wordcount":  1425 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/updates\/2026-12-23\/","datePublished": "2026-12-23T00:00:00+08:00","dateModified": "2026-12-23T11:42:43+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -310,7 +310,7 @@ MemoryEvolve
       </h1></div><div class="post-meta">
       <div class="post-meta-line"><span class="post-author"><a href="https://github.com/dujh22/LLM-DailyDigest" title="作者"target="_blank" rel="external nofollow noopener noreferrer author" class="author"><i class="fa-solid fa-user-circle" aria-hidden="true"></i>
     LLM-DailyDigest</a></span></div>
-      <div class="post-meta-line"><span title="发布于 2026-12-23 00:00:00"><i class="fa-regular fa-calendar-alt fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-23">2026-12-23</time></span>&nbsp;<span title="更新于 2026-12-23 11:37:19"><i class="fa-regular fa-edit fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-23">2026-12-23</time></span>&nbsp;<span title="1568 字"><i class="fa-solid fa-pencil-alt fa-fw me-1" aria-hidden="true"></i>约 1600 字</span>&nbsp;<span><i class="fa-regular fa-clock fa-fw me-1" aria-hidden="true"></i>预计阅读 4 分钟</span>&nbsp;</div>
+      <div class="post-meta-line"><span title="发布于 2026-12-23 00:00:00"><i class="fa-regular fa-calendar-alt fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-23">2026-12-23</time></span>&nbsp;<span title="更新于 2026-12-23 11:42:43"><i class="fa-regular fa-edit fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-23">2026-12-23</time></span>&nbsp;<span title="1425 字"><i class="fa-solid fa-pencil-alt fa-fw me-1" aria-hidden="true"></i>约 1500 字</span>&nbsp;<span><i class="fa-regular fa-clock fa-fw me-1" aria-hidden="true"></i>预计阅读 3 分钟</span>&nbsp;</div>
     </div><div class="details toc" id="toc-static" data-kept="false">
         <div class="details-summary toc-title">
           <span>目录</span><i class="details-icon fa-solid fa-angle-right" aria-hidden="true"></i></div>
@@ -330,81 +330,81 @@ MemoryEvolve
 <!-- daily-summary:start -->
 <h2 id="今日概览">今日概览</h2>
 <ul>
-<li><strong>自进化与 RSI</strong>
+<li><strong>自进化全景</strong>
 <ul>
-<li><a href="#iclr-2027-296">ICLR 2027 自进化趋势</a>：拆解 ICLR 2027 的 296 篇自进化论文：近六成在改 Agent 的外部脚手架（提示/工具/工作流）而非模型权重，且继承、评测器偏差与任务顺序都能制造假收益。</li>
-<li><a href="#flashrsi-rsi">FlashRSI</a>：把 15 种自我改进算法、33 个基准、8 套 harness 打包成统一平台做首次公平对比：多数算法在分布外任务负迁移，限制 Agent 修改范围常比放开全部改写更有效。</li>
-<li><a href="#mini-frontier-lab-rsi">Mini-Frontier-Lab</a>：用 29 项模拟前沿模型研发全流程的长程任务考 AI 自我改进能力，8 个前沿模型中最好的达标率仅 3.4%，卡在死磕第一条思路不换向（重跑约为换向的 5 倍）。</li>
+<li><a href="#iclr-2027-296">ICLR 2027 自进化趋势</a>：拆解 296 篇自进化论文：近六成改提示、工具等外部脚手架而非模型权重，但继承与评测器偏差都能制造假收益，收益查账本身成了独立课题。</li>
+<li><a href="#flashrsi-rsi">FlashRSI</a>：把 15 种自我改进算法、33 个基准打包成统一框架首次公平对比：多数算法换到分布外任务反而变差，限制改动范围常比放开全改更有效。</li>
+<li><a href="#mini-frontier-lab-rsi">Mini-Frontier-Lab</a>：用 29 项模拟前沿模型研发全流程的长程任务测自我改进能力：8 个前沿模型中最好的达标率仅 3.4%，卡在不会换思路而非执行差。</li>
 </ul>
 </li>
-<li><strong>训练侧自进化</strong>
+<li><strong>技能自博弈</strong>
 <ul>
-<li><a href="#r-orch">R²Orch</a>：用自我对弈加逐步撤除技能的双循环训练多智能体编排策略，以「同组任务随机隐藏技能」的配对对照解决技能价值评不准、优势信号坍塌的问题，AIME 2026 达 81.33%。</li>
+<li><a href="#r-orch">R²Orch</a>：用自我对弈加逐步撤除技能当自动课程，解决多技能编排训练里课程靠人工、技能价值测不准的问题，AIME 2026 达 81.33%。</li>
 </ul>
 </li>
 <li><strong>评测基准</strong>
 <ul>
-<li><a href="#cyberplayground">CyberPlayground</a>：在真实开源项目中按可控的位置与形态合成新漏洞来考安全审计 Agent，避开已知漏洞被背过的污染，最强模型验证召回仅 61.7%。</li>
-<li><a href="#hidden-positives-llm">Hidden Positives</a>：发现代码检索基准漏标了 92.6% 的有效实现、把好模型冤枉成差模型，用统一 LLM 重标协议修复评测，并放出 1.93 亿对训练数据。</li>
-<li><a href="#miaodabench">MiaodaBench</a>：用「浏览器实测可用性＋九维美学量表」双轴奖励智能体评测编码 Agent 交付完整应用的能力，填补空白；发现排名由任务难度决定、难度陡增处差距急剧拉大。</li>
+<li><a href="#cyberplayground">CyberPlayground</a>：在真实开源项目里合成位置、形态可控的新漏洞，让安全审计评测从「数找到多少」升级为「解释为何漏掉」，最强模型召回仅 61.7%。</li>
+<li><a href="#hidden-positives-llm">Hidden Positives</a>：发现代码检索基准漏标 92.6% 的有效实现，用统一 LLM 重标协议修复评测失真，并构建 1.93 亿对数据集训练嵌入模型。</li>
+<li><a href="#miaodabench">MiaodaBench</a>：用「浏览器实测可用性＋九维美学量表」双轴奖励智能体评测编码智能体交付完整可运行应用的能力，此前无基准覆盖此场景。</li>
 </ul>
 </li>
-<li><strong>具身与世界模型</strong>
+<li><strong>具身智能</strong>
 <ul>
-<li><a href="#cosit">CoSiT</a>：把物理仿真交给物理引擎、视觉逼真交给视频生成模型，让机器人先在仿真中试错再带试验记录上真机执行，动作段减少 62%。</li>
-<li><a href="#swiftwam">SwiftWAM</a>：在冻结紧凑视觉特征上从零训练轻量世界-动作模型，不需要十亿参数预训练骨干，单张 RTX 4090 上 15-30Hz 实时闭环操控机械臂且性能反超。</li>
-<li><a href="#llscenes-3d">LLScenes</a>：用编码智能体代替人工把真实环境扫描建模成可编辑、可物理仿真的 3D 场景，以渲染一致性自动验证质量，首批发布 2000 个。</li>
+<li><a href="#cosit">CoSiT</a>：物理引擎管物理、视频生成管视觉，让机器人先在廉价仿真里试错、再带着试验记录上真机，动作段减少 62%。</li>
+<li><a href="#swiftwam">SwiftWAM</a>：在冻结的紧凑视觉特征上从零训练轻量世界-动作模型，单张 RTX 4090 以 15-30Hz 实时闭环操控机械臂，胜过十亿参数预训练模型。</li>
+<li><a href="#llscenes-3d">LLScenes</a>：用编码智能体把真实环境扫描自动建模成可编辑、可物理仿真的 3D 场景，渲染一致性做自动验证，首批 2000 个。</li>
 </ul>
 </li>
 <li><strong>深度研究</strong>
 <ul>
-<li><a href="#ichnia">Ichnia</a>：把研究过程外化为「候选答案＋正反证据＋待解问题」的可核查结构化状态，跨上下文压缩仍保证据一致与来源可追溯，训出 35B 医学深度研究智能体。</li>
+<li><a href="#ichnia">Ichnia</a>：把研究过程外化为「候选答案＋正反证据＋待解问题」的结构化状态、压缩时也不丢，训出专攻医学证据综合的 35B 深度研究智能体。</li>
 </ul>
 </li>
-<li><strong>热点延伸</strong>：<a href="#leap-lean-4">LEAP</a>、<a href="#spatial-intelligence">Spatial Intelligence</a></li>
+<li><strong>热点延伸</strong>：<a href="#leap-lean-4">LEAP</a>、<a href="#spatial-intelligence">Spatial Intelligence</a>、<a href="#asyncrua">AsyncRUA</a>、<a href="#syncstream">SyncStream</a></li>
 </ul>
 <h2 id="对当前研究的启发">对当前研究的启发</h2>
 <ul>
-<li><strong>AgentTrainEvolve</strong>
-<ul>
-<li>迁移｜从 <a href="#r-orch">R²Orch</a> 把「同组 rollout 随机隐藏技能」的配对对照用到编排训练：同任务采带/不带技能两条轨迹，以优势差估技能边际价值，替代人工课程设计。</li>
-<li>延续｜<a href="#r-orch">R²Orch</a> 留下「初始技能仍需按数据集手工定制」的开放问题：让模型自生成新领域初始技能，对比手工技能在同训练预算下的收敛速度与最终性能。</li>
-</ul>
-</li>
 <li><strong>AgentEvolve</strong>
 <ul>
-<li>迁移｜从 <a href="#flashrsi-rsi">FlashRSI</a> 把「限制编辑范围常比放开全 harness 改写更有效」用到脚手架演化实验：按提示/工具/工作流分级放开 Agent 可改范围做消融。</li>
-<li>迁移｜从 <a href="#iclr-2027-296">ICLR 2027 自进化趋势</a> 把「真命中」界定与收益审计用到技能库/记忆演化评测：控制继承基线、任务顺序与评测器偏差，剔除假收益后再报提升。</li>
+<li>迁移｜从 <a href="#r-orch">R²Orch</a> 把「同任务随机隐藏技能的配对对照」用到技能库价值评估：每个技能带/不带各跑同批任务，以成功率差淘汰无效技能。</li>
+</ul>
+</li>
+<li><strong>AgentTrainEvolve</strong>
+<ul>
+<li>迁移｜从 <a href="#r-orch">R²Orch</a> 把「逐步撤除技能当课程＋同组 rollout 随机隐藏技能」用到 GRPO 训练：配对差构造优势信号，任务按可学习性筛选。</li>
+<li>延续｜<a href="#r-orch">R²Orch</a> 留下「初始技能需按数据集手工定制」的问题：让模型从交互轨迹自动归纳种子技能，与手工版对比最终性能与零技能部署表现。</li>
+</ul>
+</li>
+<li><strong>Awesome-RSI</strong>
+<ul>
+<li>迁移｜从 <a href="#iclr-2027-296">ICLR 2027 自进化趋势</a> 把 296 篇论文数据库按 6 轴检索收录进清单：用其「真命中」界定与收益审计结论筛掉假提升条目。</li>
 </ul>
 </li>
 <li><strong>EvalEvolve</strong>
 <ul>
-<li>迁移｜从 <a href="#cyberplayground">CyberPlayground</a> 把「位置/形态/共存可控合成」用到基准构建：把考点做成可控变量注入任务，让评测能解释为何找到或漏掉而非只数对错。</li>
-</ul>
-</li>
-<li><strong>RobotEvolve</strong>
-<ul>
-<li>迁移｜从 <a href="#cosit">CoSiT</a> 把「物理引擎管物理、视频扩散管视觉」的解耦级联用到 real-to-sim：先在仿真试错并保留试验记录，再带记录上真机，对比动作段降幅。</li>
-</ul>
-</li>
-<li><strong>EnvironmentEvolve</strong>
-<ul>
-<li>迁移｜从 <a href="#llscenes-3d">LLScenes</a> 把「编码智能体渲染-对比-修订」管线与渲染一致性验证用到环境合成：把扫描或文字描述转成可编辑代码化场景，一致性分数做自动验收。</li>
-</ul>
-</li>
-<li><strong>TaskEvolve</strong>
-<ul>
-<li>迁移｜从 <a href="#miaodabench">MiaodaBench</a> 把「可用性实测＋美学量表」双轴不合并的奖励智能体用到作品评测：分别评能跑起来与好不好用好看，避免单一综合分掩盖短板。</li>
+<li>迁移｜从 <a href="#hidden-positives-llm">Hidden Positives</a> 把统一 LLM 重标协议用到基准维护：对 top-10 候选重标注，排查负例中语义等价的漏标正例。</li>
+<li>迁移｜从 <a href="#cyberplayground">CyberPlayground</a> 把「位置、形态、共存可控合成」用到抗污染出题：按维度控制变量生成变体，让评测能解释失败原因。</li>
 </ul>
 </li>
 <li><strong>ResearchEvolve</strong>
 <ul>
-<li>延续｜<a href="#mini-frontier-lab-rsi">Mini-Frontier-Lab</a> 留下「agent 死磕第一条思路、重跑约为换向 5 倍且无增益」的瓶颈：给研究 agent 加思路切换预算，对比有无机制的达标率与换向频率。</li>
+<li>延续｜<a href="#mini-frontier-lab-rsi">Mini-Frontier-Lab</a> 留下「最强模型也困在第一条思路」的探索瓶颈：给研发 agent 加 K 次无效重跑即强制换假设的机制，对比达标率与换思路次数。</li>
 </ul>
 </li>
 <li><strong>MemoryEvolve</strong>
 <ul>
-<li>迁移｜从 <a href="#ichnia">Ichnia</a> 把「候选答案＋正反证据＋待解问题」的结构化状态用到跨压缩记忆：压缩时保字段不保原文，以证据一致率与来源可追溯率评压缩质量。</li>
+<li>迁移｜从 <a href="#ichnia">Ichnia</a> 把「候选答案＋正反证据＋待解问题」结构化状态用到记忆巩固：压缩按字段保留并与工具输出核对，对比自由摘要的证据漂移率。</li>
+</ul>
+</li>
+<li><strong>RobotEvolve</strong>
+<ul>
+<li>迁移｜从 <a href="#cosit">CoSiT</a> 把「物理引擎管物理＋视频扩散管视觉」的解耦管线用到 sim-to-real 环节：仿真试错后带试验记录上真机，统计动作段降幅。</li>
+</ul>
+</li>
+<li><strong>EnvironmentEvolve</strong>
+<ul>
+<li>迁移｜从 <a href="#llscenes-3d">LLScenes</a> 把「编码智能体渲染-对比-修订」管线用到环境合成：把扫描或文字描述转成可编辑代码化场景，渲染一致性当验证信号。</li>
 </ul>
 </li>
 </ul>
@@ -431,6 +431,22 @@ MemoryEvolve
     </details><details class="daily-item-notes">
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">https://mp.weixin.qq.com/s/FmvQzyy2GJj1o-377iN09Q</div>
+  </details></article>
+<article id="r-orch" class="summary-card daily-item">
+  <h2 id="r-orch-title" class="daily-item-title">R²Orch：技能撤除驱动的递归自我对弈</h2><p class="single-subtitle daily-item-summary">用自我对弈加技能逐步撤除的双循环，解决编排学习中课程人工、优势信号坍塌与技能评估不可靠问题；AIME 2026 达 81.33%。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：递归自我改进</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Tau Lab</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agentevolve/">AgentEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agenttrainevolve/">AgentTrainEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evolvelrm/">EvolveLRM</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E9%80%92%E5%BD%92%E8%87%AA%E6%88%91%E6%94%B9%E8%BF%9B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;递归自我改进</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E7%BC%96%E6%8E%92/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体编排</a><a href="/LLMDailyDigestWeb/topic/%E8%87%AA%E5%8D%9A%E5%BC%88/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;自博弈</a><a href="/LLMDailyDigestWeb/topic/%E6%8A%80%E8%83%BD%E6%BC%94%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;技能演化</a><a href="/LLMDailyDigestWeb/topic/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;强化学习</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://mp.weixin.qq.com/s/CRx1GdN7Bf9NhjnuUqc7WQ" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/CRx1GdN7Bf9NhjnuUqc7WQ</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在多智能体编排训练系统中，借鉴其「递归可学习性任务选择」与「同组 rollout 随机隐藏技能做配对对照」机制，为 GRPO 构造稳定训练信号并实现零技能部署，也可作为编排学习的对比基线。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>技能是否有用必须与任务难度解耦评估——只有同任务同策略下带/不带技能的配对对照才能可靠估计技能的边际价值，而逐步撤除脚手架本身即可成为驱动持续学习的课程信号。</p>
+</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
+      <div class="daily-item-content"><ul>
+<li><strong>问题</strong>：智能体编排（Director 逐步搭建多智能体图、冻结 Worker 执行）的训练面临三大挑战：任务课程依赖人工设计、任务全对或全错时组内优势信号坍塌（GRPO 无差异可学）、用单个含噪分数评估技能不可靠。</li>
+<li><strong>旧法为何失效</strong>：人工任务池无法决定下一轮该练什么；自我出题常带着全部技能作答，技能一撤走任务全错、训练信号塌掉；用总体成功率判断技能去留，会把任务难度变化误当成技能失效。</li>
+<li><strong>方法</strong>：内层 Proposer-Director 自我对弈：Proposer 按「递归可学习性」选任务（技能隐藏后 rollout 仍能产生不同结果，落在能力边界）；每任务 5 条 rollout 中 3 条随机隐藏技能、2 条保留，多数更新发生在无技能上下文。外层「技能撤除」以同任务带/不带技能的对照积累技能效应后验分布，剩余收益足够小才撤除；失败被提炼为技能、技能内化为参数、撤除引导寻找新失败，闭环推向零技能部署。</li>
+<li><strong>实验</strong>：12 个基准（6 IID + 6 OOD，覆盖问答/数学/代码/交互）、5 次运行，测试时不提供技能：AIME 2026 达 81.33%（最强基线 PATS 74.00%），WebShop 91.09%（PATS 87.97%），OOD 平均 EM 90.31。消融中完整方法 81.33%，仅 GRPO 自我对弈变体 59.33%，随机出题与固定技能脚手架均 66.67%；训练中共撤除 12 项技能，每项预期剩余正收益不超过 0.019；用 Qwen3.5-9B Worker 训练的 Director 无需再训练即可改善另外 6 种 Worker 骨干，IID 成绩跨度由 25.7 缩至 6.4 个百分点。</li>
+<li><strong>局限与后续</strong>：初始技能仍需按数据集手工定制，自动生成新领域的初始技能是开放问题；评估建立在公开基准与模拟交互环境上，未证明开放环境中的持续自我进化。</li>
+</ul>
+</div>
+    </details><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">https://mp.weixin.qq.com/s/CRx1GdN7Bf9NhjnuUqc7WQ</div>
   </details></article>
 <article id="flashrsi-rsi" class="summary-card daily-item">
   <h2 id="flashrsi-rsi-title" class="daily-item-title">FlashRSI：快照式统一RSI实验平台</h2><p class="single-subtitle daily-item-summary">人大FlashRSI把15种RSI算法、33个基准、8个harness打包成统一框架，Agent自我改进实验首次可公平对比。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：递归自我改进</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>PaperTody（微信公众号）</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/awesome-rsi/">Awesome-RSI</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agentevolve/">AgentEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E9%80%92%E5%BD%92%E8%87%AA%E6%88%91%E6%94%B9%E8%BF%9B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;递归自我改进</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体评估</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%84%9A%E6%89%8B%E6%9E%B6%E6%BC%94%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体脚手架演化</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://mp.weixin.qq.com/s/BDLzlRgMcJN_8guKNqz-Ow" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/BDLzlRgMcJN_8guKNqz-Ow</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在自改进Agent研究中直接调用其开源框架，用统一协议复现15种RSI算法在33个基准上的表现，或作为新RSI方法的标准评测基线。</p>
@@ -463,37 +479,6 @@ MemoryEvolve
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">https://mp.weixin.qq.com/s/ln4KoR3mzK6yKoUUQwJIgg</div>
   </details></article>
-<article id="r-orch" class="summary-card daily-item">
-  <h2 id="r-orch-title" class="daily-item-title">R²Orch：技能撤除驱动的递归自我对弈</h2><p class="single-subtitle daily-item-summary">用自我对弈加技能逐步撤除的双循环，解决编排学习中课程人工、优势信号坍塌与技能评估不可靠问题；AIME 2026 达 81.33%。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：递归自我改进</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Tau Lab</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agentevolve/">AgentEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agenttrainevolve/">AgentTrainEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evolvelrm/">EvolveLRM</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E9%80%92%E5%BD%92%E8%87%AA%E6%88%91%E6%94%B9%E8%BF%9B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;递归自我改进</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E7%BC%96%E6%8E%92/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体编排</a><a href="/LLMDailyDigestWeb/topic/%E8%87%AA%E5%8D%9A%E5%BC%88/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;自博弈</a><a href="/LLMDailyDigestWeb/topic/%E6%8A%80%E8%83%BD%E6%BC%94%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;技能演化</a><a href="/LLMDailyDigestWeb/topic/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;强化学习</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://mp.weixin.qq.com/s/CRx1GdN7Bf9NhjnuUqc7WQ" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/CRx1GdN7Bf9NhjnuUqc7WQ</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在多智能体编排训练系统中，借鉴其「递归可学习性任务选择」与「同组 rollout 随机隐藏技能做配对对照」机制，为 GRPO 构造稳定训练信号并实现零技能部署，也可作为编排学习的对比基线。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>技能是否有用必须与任务难度解耦评估——只有同任务同策略下带/不带技能的配对对照才能可靠估计技能的边际价值，而逐步撤除脚手架本身即可成为驱动持续学习的课程信号。</p>
-</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
-      <div class="daily-item-content"><ul>
-<li><strong>问题</strong>：智能体编排（Director 逐步搭建多智能体图、冻结 Worker 执行）的训练面临三大挑战：任务课程依赖人工设计、任务全对或全错时组内优势信号坍塌（GRPO 无差异可学）、用单个含噪分数评估技能不可靠。</li>
-<li><strong>旧法为何失效</strong>：人工任务池无法决定下一轮该练什么；自我出题常带着全部技能作答，技能一撤走任务全错、训练信号塌掉；用总体成功率判断技能去留，会把任务难度变化误当成技能失效。</li>
-<li><strong>方法</strong>：内层 Proposer-Director 自我对弈：Proposer 按「递归可学习性」选任务（技能隐藏后 rollout 仍能产生不同结果，落在能力边界）；每任务 5 条 rollout 中 3 条随机隐藏技能、2 条保留，多数更新发生在无技能上下文。外层「技能撤除」以同任务带/不带技能的对照积累技能效应后验分布，剩余收益足够小才撤除；失败被提炼为技能、技能内化为参数、撤除引导寻找新失败，闭环推向零技能部署。</li>
-<li><strong>实验</strong>：12 个基准（6 IID + 6 OOD，覆盖问答/数学/代码/交互）、5 次运行，测试时不提供技能：AIME 2026 达 81.33%（最强基线 PATS 74.00%），WebShop 91.09%（PATS 87.97%），OOD 平均 EM 90.31。消融中完整方法 81.33%，仅 GRPO 自我对弈变体 59.33%，随机出题与固定技能脚手架均 66.67%；训练中共撤除 12 项技能，每项预期剩余正收益不超过 0.019；用 Qwen3.5-9B Worker 训练的 Director 无需再训练即可改善另外 6 种 Worker 骨干，IID 成绩跨度由 25.7 缩至 6.4 个百分点。</li>
-<li><strong>局限与后续</strong>：初始技能仍需按数据集手工定制，自动生成新领域的初始技能是开放问题；评估建立在公开基准与模拟交互环境上，未证明开放环境中的持续自我进化。</li>
-</ul>
-</div>
-    </details><details class="daily-item-notes">
-    <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">https://mp.weixin.qq.com/s/CRx1GdN7Bf9NhjnuUqc7WQ</div>
-  </details></article>
-<article id="cyberplayground" class="summary-card daily-item">
-  <h2 id="cyberplayground-title" class="daily-item-title">CyberPlayground：可控漏洞挖掘基准</h2><p class="single-subtitle daily-item-summary">在真实开源项目中合成位置与形态可控的新漏洞来评测智能体审计，避开CVE污染与只看结果的旧评测；最强模型验证召回仅61.7%。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：漏洞挖掘</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>HuggingFace Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evalevolve/">EvalEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%BC%8F%E6%B4%9E%E6%8C%96%E6%8E%98/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;漏洞挖掘</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体评估</a><a href="/LLMDailyDigestWeb/topic/%E7%9C%9F%E5%AE%9E%E4%B8%96%E7%95%8C%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;真实世界基准测试</a><a href="/LLMDailyDigestWeb/topic/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;网络安全</a><a href="/LLMDailyDigestWeb/topic/%E5%AE%89%E5%85%A8%E5%AE%A1%E8%AE%A1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;安全审计</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.18102" target="_blank" rel="noopener">https://arxiv.org/abs/2612.18102</a></div><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://huggingface.co/papers/2612.18102" target="_blank" rel="noopener">https://huggingface.co/papers/2612.18102</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在安全审计智能体的评测与研发中，直接用该基准的178个任务作为可控测试集，按漏洞位置、模式、共存维度定位智能体审计失败的具体瓶颈。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>把漏洞的位置、形态与共存方式变成可控变量，基准才能从「数出找到多少」升级为「解释为何找到或漏掉」，从而剖析智能体审计的结构性瓶颈。</p>
-</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
-      <div class="daily-item-content"><ul>
-<li><strong>问题</strong>：LLM智能体越来越多被用于审计软件仓库，但评测仓库级智能体漏洞发现的基准受数据源制约，且难以解释智能体为何找到或漏掉漏洞。</li>
-<li><strong>旧法为何失效</strong>：基于已知CVE评测有预训练污染风险，移植CVE又受可移植性差、模式固定限制；现有合成语料缺乏真实感；旧基准设计僵化、只做结果评测，只能看出哪个模型找得多。</li>
-<li><strong>方法</strong>：在90个真实开源项目中合成全新漏洞（从局部缺陷到需跨代码库串联线索的项目级缺陷），并系统验证其真实性；漏洞位置、模式及共存交互均可控，据此构建178个审计任务、501个合成漏洞的多维基准，用于分析各因素如何塑造智能体审计行为。</li>
-<li><strong>实验</strong>：评测9个前沿模型显示基准未饱和，最强模型验证召回仅61.7%；多维分析暴露探索扩展、漏洞识别、审计穷尽性三方面的结构性瓶颈，表明现有智能体审计范式仍有大量模型能力未被利用。</li>
-</ul>
-</div>
-    </details><details class="daily-item-notes">
-    <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">[CyberPlayground：用于仓库级智能体漏洞发现的可控基准（166 ▲）](https://huggingface.co/papers/2612.18102?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-22)</div>
-  </details></article>
 <article id="cosit" class="summary-card daily-item">
   <h2 id="cosit-title" class="daily-item-title">CoSiT：仿真试错经验迁移到真机</h2><p class="single-subtitle daily-item-summary">真机试错代价高；CoSiT 用物理仿真加逼真视频渲染让策略先在仿真中试错、再把试验记录迁移到真机，动作段减少 62%。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：世界模型</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/robotevolve/">RobotEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E4%BB%BF%E7%9C%9F%E5%88%B0%E7%8E%B0%E5%AE%9E%E8%BF%81%E7%A7%BB/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;仿真到现实迁移</a><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身智能</a><a href="/LLMDailyDigestWeb/topic/%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;世界模型</a><a href="/LLMDailyDigestWeb/topic/%E7%BB%8F%E9%AA%8C%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;经验学习</a><a href="/LLMDailyDigestWeb/topic/%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;视频生成</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.34071" target="_blank" rel="noopener">https://arxiv.org/abs/2612.34071</a></div><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://huggingface.co/papers/2612.34071" target="_blank" rel="noopener">https://huggingface.co/papers/2612.34071</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在机器人操作部署中，先用 CoSiT 从视觉观测构建仿真、让策略在仿真中试错并保留试验记录，再带着记录上真机执行以减少动作段与执行时间；其物理代理加视频扩散渲染管线也可直接用作 real-to-sim 与世界模型基线。</p>
 </div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>把物理保真交给物理引擎、把视觉逼真交给视频扩散模型，解耦后级联即可低成本获得既符合物理又足够逼真、且能迁移到真机的仿真经验。</p>
@@ -509,34 +494,20 @@ MemoryEvolve
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">[CoSiT：面向真实到仿真再到真实机器人操作的构建、仿真与迁移（37 ▲）](https://huggingface.co/papers/2612.34071?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-22)</div>
   </details></article>
-<article id="hidden-positives-llm" class="summary-card daily-item">
-  <h2 id="hidden-positives-llm-title" class="daily-item-title">Hidden Positives：LLM 重标修复代码检索评测</h2><p class="single-subtitle daily-item-summary">发现代码检索基准漏标高达 92.6% 的有效实现致评测失真，统一 LLM 重标协议修复评测，并构建 1.93 亿对数据集训练嵌入模型。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：评测审计</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evalevolve/">EvalEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型评估</a><a href="/LLMDailyDigestWeb/topic/%E6%95%B0%E6%8D%AE%E7%AD%96%E5%B1%95/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;数据策展</a><a href="/LLMDailyDigestWeb/topic/%E8%AF%84%E4%BC%B0%E9%80%8F%E6%98%8E%E5%BA%A6/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;评估透明度</a><a href="/LLMDailyDigestWeb/topic/%E6%B5%8B%E9%87%8F%E6%95%88%E5%BA%A6/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;测量效度</a><a href="/LLMDailyDigestWeb/topic/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;SWE 软件工程</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.33656" target="_blank" rel="noopener">https://arxiv.org/abs/2612.33656</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在代码检索评测中采用其统一 LLM 评判协议对 top-10 候选重标注以获得跨模型可比结果，或直接使用 MegaCode 数据集与其四个规模的嵌入模型作为训练资源与基线。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>检索基准的负例中藏着大量语义等价的正实现，评测失真可能源于标签不完备而非模型能力不足——用统一语义标准重标比修补异构标注更能恢复评测效度。</p>
-</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
-      <div class="daily-item-content"><p><strong>问题</strong>：代码检索基准会把大量合法的替代实现当作负例，导致跨模型比较不稳定、测得的检索性能被系统性压低。
-<strong>旧法为何失效</strong>：各基准标注协议异构、正例标签不完整，模型的性能排名与测量因此失真。
-<strong>方法</strong>：对六个基准的 11,861 个查询-代码对审计发现，被 GPT-5.4 判为相关的候选中有 58.9%<del>92.6% 缺失于原始正例标签；提出统一协议，由单一 LLM 评判器在固定提示下对每个模型的 top-10 检索候选重标注；训练时用较小的 LLM 监督重排器构建 MegaCode 数据集（1.93 亿个文本-代码正例对，约为既有精选语料的 10 倍），并以对比学习在 0.5B</del>7B 四个规模上训练嵌入模型。
-<strong>实验</strong>：统一 LLM 评判协议下，微调的 0.5B 模型平均 MRR@10 超过此前最高 8B 参数的开源代码检索嵌入，微调的 7B 模型比最强基线高 4.6 点。</p>
-</div>
-    </details><details class="daily-item-notes">
-    <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">[隐藏的正例：代码检索基准为何低估模型质量（76 ▲）](https://huggingface.co/papers/2612.33656?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-22)</div>
-  </details></article>
-<article id="ichnia" class="summary-card daily-item">
-  <h2 id="ichnia-title" class="daily-item-title">Ichnia：状态保持式医学深度研究</h2><p class="single-subtitle daily-item-summary">用跨上下文压缩保持的结构化研究状态（候选答案&#43;正反证据&#43;待解问题）训练35B深度研究智能体，专攻医学证据综合与临床指南更新。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：深度研究智能体</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/researchevolve/">ResearchEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/memoryevolve/">MemoryEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%B7%B1%E5%BA%A6%E7%A0%94%E7%A9%B6/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;深度研究</a><a href="/LLMDailyDigestWeb/topic/%E5%8C%BB%E7%96%97%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;医疗人工智能</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体</a><a href="/LLMDailyDigestWeb/topic/%E7%8A%B6%E6%80%81%E6%8C%81%E4%B9%85%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;状态持久化</a><a href="/LLMDailyDigestWeb/topic/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%8E%8B%E7%BC%A9/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;上下文压缩</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.34550" target="_blank" rel="noopener">https://arxiv.org/abs/2612.34550</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在医学文献综合与临床指南生成/修订系统中，直接以 Ichnia-base/med 为基线或对比模型，或借鉴其「结构化研究状态+与工具输出核对」机制，保住长程多步搜索中的证据一致性与可追溯性。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>把研究过程外化为可核查的结构化状态（而非依赖隐式上下文），是让深度研究智能体在上下文压缩与多步搜索下仍保持证据一致性与来源可追溯的关键。</p>
+<article id="cyberplayground" class="summary-card daily-item">
+  <h2 id="cyberplayground-title" class="daily-item-title">CyberPlayground：可控漏洞挖掘基准</h2><p class="single-subtitle daily-item-summary">在真实开源项目中合成位置与形态可控的新漏洞来评测智能体审计，避开CVE污染与只看结果的旧评测；最强模型验证召回仅61.7%。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：漏洞挖掘</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>HuggingFace Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evalevolve/">EvalEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%BC%8F%E6%B4%9E%E6%8C%96%E6%8E%98/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;漏洞挖掘</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体评估</a><a href="/LLMDailyDigestWeb/topic/%E7%9C%9F%E5%AE%9E%E4%B8%96%E7%95%8C%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;真实世界基准测试</a><a href="/LLMDailyDigestWeb/topic/%E7%BD%91%E7%BB%9C%E5%AE%89%E5%85%A8/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;网络安全</a><a href="/LLMDailyDigestWeb/topic/%E5%AE%89%E5%85%A8%E5%AE%A1%E8%AE%A1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;安全审计</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.18102" target="_blank" rel="noopener">https://arxiv.org/abs/2612.18102</a></div><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://huggingface.co/papers/2612.18102" target="_blank" rel="noopener">https://huggingface.co/papers/2612.18102</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在安全审计智能体的评测与研发中，直接用该基准的178个任务作为可控测试集，按漏洞位置、模式、共存维度定位智能体审计失败的具体瓶颈。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>把漏洞的位置、形态与共存方式变成可控变量，基准才能从「数出找到多少」升级为「解释为何找到或漏掉」，从而剖析智能体审计的结构性瓶颈。</p>
 </div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
       <div class="daily-item-content"><ul>
-<li><strong>问题</strong>：深度研究智能体在医学场景必须评估证据强度与适用性、判断新发现何时应修订科学认知或临床建议，现有通用智能体做不到。</li>
-<li><strong>旧法为何失效</strong>：迭代搜索的智能体经上下文压缩会丢失关键信息，且缺乏对支持/冲突证据的显式追踪。</li>
-<li><strong>方法</strong>：35B-A3B 双智能体（Ichnia-base/Ichnia-med）维护结构化研究状态——候选答案、支持与冲突证据、待解问题；每次状态更新与工具输出核对，保证一致性与来源可追溯；训练结合 SFT 与 RL，按事实准确性、证据支持、搜索质量筛选轨迹；Ichnia-med 额外基于按相关性与时效性策展的医学文献做证据综合专项训练。</li>
-<li><strong>实验</strong>：Ichnia-base 在六个通用基准上领先所有 40B 以下智能体，BrowseComp 88.1%、带工具的 HLE 纯文本子集 63.5%；Ichnia-med 在 MedProbeBench（指南生成）得 52.4/100、GuideEvo-Bench（指南修订）得 20.8/100，均领先紧凑智能体，且在每个基准上超过三个更大开源模型中的两个；轨迹分析显示其会依新线索改写查询、跨任务调整搜索与阅读的配比。</li>
-<li><strong>局限与后续</strong>：将开源 Ichnia-base 并公开部分训练数据，支持医学证据综合与指南更新方向的研究。</li>
+<li><strong>问题</strong>：LLM智能体越来越多被用于审计软件仓库，但评测仓库级智能体漏洞发现的基准受数据源制约，且难以解释智能体为何找到或漏掉漏洞。</li>
+<li><strong>旧法为何失效</strong>：基于已知CVE评测有预训练污染风险，移植CVE又受可移植性差、模式固定限制；现有合成语料缺乏真实感；旧基准设计僵化、只做结果评测，只能看出哪个模型找得多。</li>
+<li><strong>方法</strong>：在90个真实开源项目中合成全新漏洞（从局部缺陷到需跨代码库串联线索的项目级缺陷），并系统验证其真实性；漏洞位置、模式及共存交互均可控，据此构建178个审计任务、501个合成漏洞的多维基准，用于分析各因素如何塑造智能体审计行为。</li>
+<li><strong>实验</strong>：评测9个前沿模型显示基准未饱和，最强模型验证召回仅61.7%；多维分析暴露探索扩展、漏洞识别、审计穷尽性三方面的结构性瓶颈，表明现有智能体审计范式仍有大量模型能力未被利用。</li>
 </ul>
 </div>
     </details><details class="daily-item-notes">
     <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">[Ichnia：从通用深度研究到医学深度研究（45 ▲）](https://huggingface.co/papers/2612.34550?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-22)</div>
+    <div class="daily-item-notes-body">[CyberPlayground：用于仓库级智能体漏洞发现的可控基准（166 ▲）](https://huggingface.co/papers/2612.18102?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-22)</div>
   </details></article>
 <article id="llscenes-3d" class="summary-card daily-item">
   <h2 id="llscenes-3d-title" class="daily-item-title">LLScenes：智能体建模可编辑3D场景</h2><p class="single-subtitle daily-item-summary">用编码智能体代替人工，把真实环境扫描建模成可编辑、可物理仿真的 3D 场景，首批发布 2000 个。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：环境合成</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>HuggingFace</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/environmentevolve/">EnvironmentEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/robotevolve/">RobotEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E7%8E%AF%E5%A2%83%E5%90%88%E6%88%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;环境合成</a><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身智能</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体</a><a href="/LLMDailyDigestWeb/topic/%E4%B8%89%E7%BB%B4%E7%94%9F%E6%88%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;三维生成</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.34577" target="_blank" rel="noopener">https://arxiv.org/abs/2612.34577</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在具身智能与机器人仿真研究中，可直接下载这批 Blender 场景作为可编辑的物理仿真环境，或复用其「编码智能体渲染-对比-修订」管线把自有扫描数据转成可编辑 3D 场景。</p>
@@ -568,6 +539,22 @@ MemoryEvolve
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">[SwiftWAM：从零开始滚动构建多时域潜在世界-动作模型，实现实时操控（33 ▲）](https://huggingface.co/papers/2612.29342?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-22)</div>
   </details></article>
+<article id="ichnia" class="summary-card daily-item">
+  <h2 id="ichnia-title" class="daily-item-title">Ichnia：状态保持式医学深度研究</h2><p class="single-subtitle daily-item-summary">用跨上下文压缩保持的结构化研究状态（候选答案&#43;正反证据&#43;待解问题）训练35B深度研究智能体，专攻医学证据综合与临床指南更新。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：深度研究智能体</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/researchevolve/">ResearchEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/memoryevolve/">MemoryEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%B7%B1%E5%BA%A6%E7%A0%94%E7%A9%B6/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;深度研究</a><a href="/LLMDailyDigestWeb/topic/%E5%8C%BB%E7%96%97%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;医疗人工智能</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体</a><a href="/LLMDailyDigestWeb/topic/%E7%8A%B6%E6%80%81%E6%8C%81%E4%B9%85%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;状态持久化</a><a href="/LLMDailyDigestWeb/topic/%E4%B8%8A%E4%B8%8B%E6%96%87%E5%8E%8B%E7%BC%A9/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;上下文压缩</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.34550" target="_blank" rel="noopener">https://arxiv.org/abs/2612.34550</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在医学文献综合与临床指南生成/修订系统中，直接以 Ichnia-base/med 为基线或对比模型，或借鉴其「结构化研究状态+与工具输出核对」机制，保住长程多步搜索中的证据一致性与可追溯性。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>把研究过程外化为可核查的结构化状态（而非依赖隐式上下文），是让深度研究智能体在上下文压缩与多步搜索下仍保持证据一致性与来源可追溯的关键。</p>
+</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
+      <div class="daily-item-content"><ul>
+<li><strong>问题</strong>：深度研究智能体在医学场景必须评估证据强度与适用性、判断新发现何时应修订科学认知或临床建议，现有通用智能体做不到。</li>
+<li><strong>旧法为何失效</strong>：迭代搜索的智能体经上下文压缩会丢失关键信息，且缺乏对支持/冲突证据的显式追踪。</li>
+<li><strong>方法</strong>：35B-A3B 双智能体（Ichnia-base/Ichnia-med）维护结构化研究状态——候选答案、支持与冲突证据、待解问题；每次状态更新与工具输出核对，保证一致性与来源可追溯；训练结合 SFT 与 RL，按事实准确性、证据支持、搜索质量筛选轨迹；Ichnia-med 额外基于按相关性与时效性策展的医学文献做证据综合专项训练。</li>
+<li><strong>实验</strong>：Ichnia-base 在六个通用基准上领先所有 40B 以下智能体，BrowseComp 88.1%、带工具的 HLE 纯文本子集 63.5%；Ichnia-med 在 MedProbeBench（指南生成）得 52.4/100、GuideEvo-Bench（指南修订）得 20.8/100，均领先紧凑智能体，且在每个基准上超过三个更大开源模型中的两个；轨迹分析显示其会依新线索改写查询、跨任务调整搜索与阅读的配比。</li>
+<li><strong>局限与后续</strong>：将开源 Ichnia-base 并公开部分训练数据，支持医学证据综合与指南更新方向的研究。</li>
+</ul>
+</div>
+    </details><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">[Ichnia：从通用深度研究到医学深度研究（45 ▲）](https://huggingface.co/papers/2612.34550?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-22)</div>
+  </details></article>
 <article id="miaodabench" class="summary-card daily-item">
   <h2 id="miaodabench-title" class="daily-item-title">MiaodaBench：端到端应用构建双轴评测</h2><p class="single-subtitle daily-item-summary">用双轴奖励智能体（浏览器实测可用性＋九维美学量表）评测编码智能体端到端交付完整可运行应用的能力，此前无基准覆盖此场景。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：代码评测</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/taskevolve/">TaskEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型评估</a><a href="/LLMDailyDigestWeb/topic/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E8%BE%85%E5%8A%A9%E7%BC%96%E7%A8%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;人工智能辅助编程</a><a href="/LLMDailyDigestWeb/topic/%E7%9C%9F%E5%AE%9E%E4%B8%96%E7%95%8C%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;真实世界基准测试</a><a href="/LLMDailyDigestWeb/topic/%E4%BA%A4%E4%BA%92%E5%BC%8F%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;交互式评估</a><a href="/LLMDailyDigestWeb/topic/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;SWE 软件工程</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.32326" target="_blank" rel="noopener">https://arxiv.org/abs/2612.32326</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在评测编码智能体的端到端应用构建能力时，直接复用其184个任务、容器化构建环境与双轴奖励智能体作为基准或评测组件；也可借鉴其可用性与美学双轴不合并、难度分级的设计用于自有应用评测。</p>
 </div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>模型排名由任务难度而非应用品类决定，且难度陡增处模型差距急剧拉大——评测须显式分级难度并把可用性与视觉美感拆为独立轴，单一综合分会掩盖真实短板。</p>
@@ -582,6 +569,19 @@ MemoryEvolve
     </details><details class="daily-item-notes">
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">[MiaodaBench：端到端应用构建基准测试（19 ▲）](https://huggingface.co/papers/2612.32326?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-22)</div>
+  </details></article>
+<article id="hidden-positives-llm" class="summary-card daily-item">
+  <h2 id="hidden-positives-llm-title" class="daily-item-title">Hidden Positives：LLM 重标修复代码检索评测</h2><p class="single-subtitle daily-item-summary">发现代码检索基准漏标高达 92.6% 的有效实现致评测失真，统一 LLM 重标协议修复评测，并构建 1.93 亿对数据集训练嵌入模型。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：评测审计</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evalevolve/">EvalEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型评估</a><a href="/LLMDailyDigestWeb/topic/%E6%95%B0%E6%8D%AE%E7%AD%96%E5%B1%95/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;数据策展</a><a href="/LLMDailyDigestWeb/topic/%E8%AF%84%E4%BC%B0%E9%80%8F%E6%98%8E%E5%BA%A6/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;评估透明度</a><a href="/LLMDailyDigestWeb/topic/%E6%B5%8B%E9%87%8F%E6%95%88%E5%BA%A6/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;测量效度</a><a href="/LLMDailyDigestWeb/topic/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;SWE 软件工程</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.33656" target="_blank" rel="noopener">https://arxiv.org/abs/2612.33656</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在代码检索评测中采用其统一 LLM 评判协议对 top-10 候选重标注以获得跨模型可比结果，或直接使用 MegaCode 数据集与其四个规模的嵌入模型作为训练资源与基线。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>检索基准的负例中藏着大量语义等价的正实现，评测失真可能源于标签不完备而非模型能力不足——用统一语义标准重标比修补异构标注更能恢复评测效度。</p>
+</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
+      <div class="daily-item-content"><p><strong>问题</strong>：代码检索基准会把大量合法的替代实现当作负例，导致跨模型比较不稳定、测得的检索性能被系统性压低。
+<strong>旧法为何失效</strong>：各基准标注协议异构、正例标签不完整，模型的性能排名与测量因此失真。
+<strong>方法</strong>：对六个基准的 11,861 个查询-代码对审计发现，被 GPT-5.4 判为相关的候选中有 58.9%<del>92.6% 缺失于原始正例标签；提出统一协议，由单一 LLM 评判器在固定提示下对每个模型的 top-10 检索候选重标注；训练时用较小的 LLM 监督重排器构建 MegaCode 数据集（1.93 亿个文本-代码正例对，约为既有精选语料的 10 倍），并以对比学习在 0.5B</del>7B 四个规模上训练嵌入模型。
+<strong>实验</strong>：统一 LLM 评判协议下，微调的 0.5B 模型平均 MRR@10 超过此前最高 8B 参数的开源代码检索嵌入，微调的 7B 模型比最强基线高 4.6 点。</p>
+</div>
+    </details><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">[隐藏的正例：代码检索基准为何低估模型质量（76 ▲）](https://huggingface.co/papers/2612.33656?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-22)</div>
   </details></article>
 <details class="daily-group daily-group-hot" id="daily-hot" open>
             <summary class="daily-group-title"><h2 class="daily-tier-title">🔥 热点延伸 <span class="daily-count">4 条 · 当日热门但非主要研究方向，仍有启发</span></h2></summary>
