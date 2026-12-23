@@ -8,27 +8,102 @@
     <title>2026-12-23 科研追新 - LLM-DailyDigest · 大模型研究日报</title><meta name="author" content="LLM-DailyDigest">
 <meta name="author-link" content="https://github.com/dujh22/LLM-DailyDigest">
 <meta name="description" content="
-当日精选（由提交工具自动创建）。" /><meta name="keywords" content='LLM, 大模型, AI, 日报, 论文, 开源' />
+当日精选（由提交工具自动创建）。
+
+今日概览
+
+自进化趋势
+
+ICLR 2027 自进化趋势：拆解 ICLR 2027 的 296 篇「让 AI 自我改进」论文：近六成改的是提示、记忆、工具这类模型外的「脚手架」而非模型权重，且不少提升数字来自任务顺序与评测器偏差的注水。
+
+
+递归自我改进
+
+R²Orch：训练多智能体的「编排者」时用自我博弈加逐步没收已有技能当难度阶梯，并以同一任务带/不带技能各跑一遍来算清每个技能的真实贡献，AIME 2026 达 81.33%。
+
+
+评测与审计
+
+Mini-Frontier-Lab：用 29 个模拟「前沿模型研发全流程」的长程任务考 agent 让自己变强的能力，最强模型达标率仅 3.4%——瓶颈不在单步执行而在反复重跑同一条思路、很少换方向。
+CyberPlayground：在真实开源项目里人为种入位置与形态可控的新漏洞来考安全审计智能体，避开已知漏洞被背熟造成的污染，还能解释漏检原因；最强模型验证召回仅 61.7%。
+Hidden Positives：发现代码检索基准把 92.6% 的正确实现误标为负例导致评测失真，用统一的 LLM 重标协议修复，再用 1.93 亿对数据训练出更强的代码检索模型。
+MiaodaBench：用「浏览器实测可用＋九维美学评分」两条独立奖励轴评测编码智能体端到端交付完整应用的能力，填补该场景评测空白；模型差距在难度陡增处急剧拉大。
+
+
+具身与世界模型
+
+CoSiT：让物理引擎管物理、视频生成模型管画面逼真，级联成仿真环境让机器人策略先在仿真里试错、再把试验记录带上真机，真机动作段减少 62%。
+SwiftWAM：不用十亿参数预训练骨干，在冻结的紧凑视觉特征上从零训练轻量的「预测环境＋输出动作」模型，单张 RTX 4090 就能 15-30Hz 实时闭环操控机械臂，性能反超大模型。
+LLScenes：让编码智能体代替人工把真实环境扫描写成可编辑、可物理仿真的 3D 场景代码，用「渲染结果与原始视角一致」当自动验收信号，首批发布 2000 个。
+
+
+热点延伸：LEAP、Spatial Intelligence
+
+对当前研究的启发
+
+AgentEvolve
+
+迁移｜从 R²Orch 把「同任务带/不带技能的配对对照」用到技能库维护：技能入库与淘汰都按边际增益打分，替代人工规则。
+迁移｜从 ICLR 2027 自进化趋势 把「任务顺序与评测器偏差会造出假收益」用到收益验证：每轮进化后打乱任务顺序、换评测器复测，只保留可复现的提升。
+
+
+AgentTrainEvolve
+
+迁移｜从 R²Orch 把「递归可学习性任务选择」用到自生成课程：只保留带技能可解、无技能不可解的任务喂给 GRPO，防优势信号坍塌。
+延续｜R²Orch 承认初始技能仍需按数据集手工定制：研究从失败轨迹自动归纳初始技能，对比手写技能的收敛速度与最终达标率。
+
+
+EvalEvolve
+
+迁移｜从 CyberPlayground 把「种入位置与形态可控的变体」用到抗污染出题：在存量基准上种入变体并按维度报告召回，定位模型结构性短板。
+迁移｜从 Hidden Positives 把「统一 LLM 重标 top-10 候选」用到基准维护：重标自有评测的负例，量化标签不完备导致的排名翻转。
+
+
+RobotEvolve
+
+迁移｜从 CoSiT 把「物理仿真试错＋试验记录随行」用到 sim-to-real 部署：策略先在仿真试错、带记录上真机，对比直接上真机的动作段降幅。
+
+
+EnvironmentEvolve
+
+迁移｜从 LLScenes 把「渲染一致性当自动验收」用到环境合成：扫描数据转可编辑代码场景后，用原视角渲染对比自动筛除不合格场景。
+
+
+TaskEvolve
+
+迁移｜从 MiaodaBench 把「可用性与美学双轴不合并」用到作品评测：试玩智能体分轴打分并按难度分级报告，暴露单一综合分掩盖的短板。
+
+
+ResearchEvolve
+
+延续｜Mini-Frontier-Lab 留下「瓶颈在思路转向而非执行」的判断：在 29 任务上加强制换思路规则对比自由探索，看完成率能否突破 3.4%。
+
+
+
+" /><meta name="keywords" content='LLM, 大模型, AI, 日报, 论文, 开源' />
   <meta itemprop="name" content="2026-12-23 科研追新">
-  <meta itemprop="description" content="当日精选（由提交工具自动创建）。">
+  <meta itemprop="description" content="当日精选（由提交工具自动创建）。
+今日概览 自进化趋势 ICLR 2027 自进化趋势：拆解 ICLR 2027 的 296 篇「让 AI 自我改进」论文：近六成改的是提示、记忆、工具这类模型外的「脚手架」而非模型权重，且不少提升数字来自任务顺序与评测器偏差的注水。 递归自我改进 R²Orch：训练多智能体的「编排者」时用自我博弈加逐步没收已有技能当难度阶梯，并以同一任务带/不带技能各跑一遍来算清每个技能的真实贡献，AIME 2026 达 81.33%。 评测与审计 Mini-Frontier-Lab：用 29 个模拟「前沿模型研发全流程」的长程任务考 agent 让自己变强的能力，最强模型达标率仅 3.4%——瓶颈不在单步执行而在反复重跑同一条思路、很少换方向。 CyberPlayground：在真实开源项目里人为种入位置与形态可控的新漏洞来考安全审计智能体，避开已知漏洞被背熟造成的污染，还能解释漏检原因；最强模型验证召回仅 61.7%。 Hidden Positives：发现代码检索基准把 92.6% 的正确实现误标为负例导致评测失真，用统一的 LLM 重标协议修复，再用 1.93 亿对数据训练出更强的代码检索模型。 MiaodaBench：用「浏览器实测可用＋九维美学评分」两条独立奖励轴评测编码智能体端到端交付完整应用的能力，填补该场景评测空白；模型差距在难度陡增处急剧拉大。 具身与世界模型 CoSiT：让物理引擎管物理、视频生成模型管画面逼真，级联成仿真环境让机器人策略先在仿真里试错、再把试验记录带上真机，真机动作段减少 62%。 SwiftWAM：不用十亿参数预训练骨干，在冻结的紧凑视觉特征上从零训练轻量的「预测环境＋输出动作」模型，单张 RTX 4090 就能 15-30Hz 实时闭环操控机械臂，性能反超大模型。 LLScenes：让编码智能体代替人工把真实环境扫描写成可编辑、可物理仿真的 3D 场景代码，用「渲染结果与原始视角一致」当自动验收信号，首批发布 2000 个。 热点延伸：LEAP、Spatial Intelligence 对当前研究的启发 AgentEvolve 迁移｜从 R²Orch 把「同任务带/不带技能的配对对照」用到技能库维护：技能入库与淘汰都按边际增益打分，替代人工规则。 迁移｜从 ICLR 2027 自进化趋势 把「任务顺序与评测器偏差会造出假收益」用到收益验证：每轮进化后打乱任务顺序、换评测器复测，只保留可复现的提升。 AgentTrainEvolve 迁移｜从 R²Orch 把「递归可学习性任务选择」用到自生成课程：只保留带技能可解、无技能不可解的任务喂给 GRPO，防优势信号坍塌。 延续｜R²Orch 承认初始技能仍需按数据集手工定制：研究从失败轨迹自动归纳初始技能，对比手写技能的收敛速度与最终达标率。 EvalEvolve 迁移｜从 CyberPlayground 把「种入位置与形态可控的变体」用到抗污染出题：在存量基准上种入变体并按维度报告召回，定位模型结构性短板。 迁移｜从 Hidden Positives 把「统一 LLM 重标 top-10 候选」用到基准维护：重标自有评测的负例，量化标签不完备导致的排名翻转。 RobotEvolve 迁移｜从 CoSiT 把「物理仿真试错＋试验记录随行」用到 sim-to-real 部署：策略先在仿真试错、带记录上真机，对比直接上真机的动作段降幅。 EnvironmentEvolve 迁移｜从 LLScenes 把「渲染一致性当自动验收」用到环境合成：扫描数据转可编辑代码场景后，用原视角渲染对比自动筛除不合格场景。 TaskEvolve 迁移｜从 MiaodaBench 把「可用性与美学双轴不合并」用到作品评测：试玩智能体分轴打分并按难度分级报告，暴露单一综合分掩盖的短板。 ResearchEvolve 延续｜Mini-Frontier-Lab 留下「瓶颈在思路转向而非执行」的判断：在 29 任务上加强制换思路规则对比自由探索，看完成率能否突破 3.4%。">
   <meta itemprop="datePublished" content="2026-12-23T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-23T11:05:47+08:00">
-  <meta itemprop="wordCount" content="16">
+  <meta itemprop="dateModified" content="2026-12-23T11:09:36+08:00">
+  <meta itemprop="wordCount" content="1386">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/updates/2026-12-23/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="2026-12-23 科研追新">
-  <meta property="og:description" content="当日精选（由提交工具自动创建）。">
+  <meta property="og:description" content="当日精选（由提交工具自动创建）。
+今日概览 自进化趋势 ICLR 2027 自进化趋势：拆解 ICLR 2027 的 296 篇「让 AI 自我改进」论文：近六成改的是提示、记忆、工具这类模型外的「脚手架」而非模型权重，且不少提升数字来自任务顺序与评测器偏差的注水。 递归自我改进 R²Orch：训练多智能体的「编排者」时用自我博弈加逐步没收已有技能当难度阶梯，并以同一任务带/不带技能各跑一遍来算清每个技能的真实贡献，AIME 2026 达 81.33%。 评测与审计 Mini-Frontier-Lab：用 29 个模拟「前沿模型研发全流程」的长程任务考 agent 让自己变强的能力，最强模型达标率仅 3.4%——瓶颈不在单步执行而在反复重跑同一条思路、很少换方向。 CyberPlayground：在真实开源项目里人为种入位置与形态可控的新漏洞来考安全审计智能体，避开已知漏洞被背熟造成的污染，还能解释漏检原因；最强模型验证召回仅 61.7%。 Hidden Positives：发现代码检索基准把 92.6% 的正确实现误标为负例导致评测失真，用统一的 LLM 重标协议修复，再用 1.93 亿对数据训练出更强的代码检索模型。 MiaodaBench：用「浏览器实测可用＋九维美学评分」两条独立奖励轴评测编码智能体端到端交付完整应用的能力，填补该场景评测空白；模型差距在难度陡增处急剧拉大。 具身与世界模型 CoSiT：让物理引擎管物理、视频生成模型管画面逼真，级联成仿真环境让机器人策略先在仿真里试错、再把试验记录带上真机，真机动作段减少 62%。 SwiftWAM：不用十亿参数预训练骨干，在冻结的紧凑视觉特征上从零训练轻量的「预测环境＋输出动作」模型，单张 RTX 4090 就能 15-30Hz 实时闭环操控机械臂，性能反超大模型。 LLScenes：让编码智能体代替人工把真实环境扫描写成可编辑、可物理仿真的 3D 场景代码，用「渲染结果与原始视角一致」当自动验收信号，首批发布 2000 个。 热点延伸：LEAP、Spatial Intelligence 对当前研究的启发 AgentEvolve 迁移｜从 R²Orch 把「同任务带/不带技能的配对对照」用到技能库维护：技能入库与淘汰都按边际增益打分，替代人工规则。 迁移｜从 ICLR 2027 自进化趋势 把「任务顺序与评测器偏差会造出假收益」用到收益验证：每轮进化后打乱任务顺序、换评测器复测，只保留可复现的提升。 AgentTrainEvolve 迁移｜从 R²Orch 把「递归可学习性任务选择」用到自生成课程：只保留带技能可解、无技能不可解的任务喂给 GRPO，防优势信号坍塌。 延续｜R²Orch 承认初始技能仍需按数据集手工定制：研究从失败轨迹自动归纳初始技能，对比手写技能的收敛速度与最终达标率。 EvalEvolve 迁移｜从 CyberPlayground 把「种入位置与形态可控的变体」用到抗污染出题：在存量基准上种入变体并按维度报告召回，定位模型结构性短板。 迁移｜从 Hidden Positives 把「统一 LLM 重标 top-10 候选」用到基准维护：重标自有评测的负例，量化标签不完备导致的排名翻转。 RobotEvolve 迁移｜从 CoSiT 把「物理仿真试错＋试验记录随行」用到 sim-to-real 部署：策略先在仿真试错、带记录上真机，对比直接上真机的动作段降幅。 EnvironmentEvolve 迁移｜从 LLScenes 把「渲染一致性当自动验收」用到环境合成：扫描数据转可编辑代码场景后，用原视角渲染对比自动筛除不合格场景。 TaskEvolve 迁移｜从 MiaodaBench 把「可用性与美学双轴不合并」用到作品评测：试玩智能体分轴打分并按难度分级报告，暴露单一综合分掩盖的短板。 ResearchEvolve 延续｜Mini-Frontier-Lab 留下「瓶颈在思路转向而非执行」的判断：在 29 任务上加强制换思路规则对比自由探索，看完成率能否突破 3.4%。">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="article">
     <meta property="article:section" content="updates">
     <meta property="article:published_time" content="2026-12-23T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-23T11:05:47+08:00">
+    <meta property="article:modified_time" content="2026-12-23T11:09:36+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://dujh22.github.io/images/logo.svg">
   <meta name="twitter:title" content="2026-12-23 科研追新">
-  <meta name="twitter:description" content="当日精选（由提交工具自动创建）。">
+  <meta name="twitter:description" content="当日精选（由提交工具自动创建）。
+今日概览 自进化趋势 ICLR 2027 自进化趋势：拆解 ICLR 2027 的 296 篇「让 AI 自我改进」论文：近六成改的是提示、记忆、工具这类模型外的「脚手架」而非模型权重，且不少提升数字来自任务顺序与评测器偏差的注水。 递归自我改进 R²Orch：训练多智能体的「编排者」时用自我博弈加逐步没收已有技能当难度阶梯，并以同一任务带/不带技能各跑一遍来算清每个技能的真实贡献，AIME 2026 达 81.33%。 评测与审计 Mini-Frontier-Lab：用 29 个模拟「前沿模型研发全流程」的长程任务考 agent 让自己变强的能力，最强模型达标率仅 3.4%——瓶颈不在单步执行而在反复重跑同一条思路、很少换方向。 CyberPlayground：在真实开源项目里人为种入位置与形态可控的新漏洞来考安全审计智能体，避开已知漏洞被背熟造成的污染，还能解释漏检原因；最强模型验证召回仅 61.7%。 Hidden Positives：发现代码检索基准把 92.6% 的正确实现误标为负例导致评测失真，用统一的 LLM 重标协议修复，再用 1.93 亿对数据训练出更强的代码检索模型。 MiaodaBench：用「浏览器实测可用＋九维美学评分」两条独立奖励轴评测编码智能体端到端交付完整应用的能力，填补该场景评测空白；模型差距在难度陡增处急剧拉大。 具身与世界模型 CoSiT：让物理引擎管物理、视频生成模型管画面逼真，级联成仿真环境让机器人策略先在仿真里试错、再把试验记录带上真机，真机动作段减少 62%。 SwiftWAM：不用十亿参数预训练骨干，在冻结的紧凑视觉特征上从零训练轻量的「预测环境＋输出动作」模型，单张 RTX 4090 就能 15-30Hz 实时闭环操控机械臂，性能反超大模型。 LLScenes：让编码智能体代替人工把真实环境扫描写成可编辑、可物理仿真的 3D 场景代码，用「渲染结果与原始视角一致」当自动验收信号，首批发布 2000 个。 热点延伸：LEAP、Spatial Intelligence 对当前研究的启发 AgentEvolve 迁移｜从 R²Orch 把「同任务带/不带技能的配对对照」用到技能库维护：技能入库与淘汰都按边际增益打分，替代人工规则。 迁移｜从 ICLR 2027 自进化趋势 把「任务顺序与评测器偏差会造出假收益」用到收益验证：每轮进化后打乱任务顺序、换评测器复测，只保留可复现的提升。 AgentTrainEvolve 迁移｜从 R²Orch 把「递归可学习性任务选择」用到自生成课程：只保留带技能可解、无技能不可解的任务喂给 GRPO，防优势信号坍塌。 延续｜R²Orch 承认初始技能仍需按数据集手工定制：研究从失败轨迹自动归纳初始技能，对比手写技能的收敛速度与最终达标率。 EvalEvolve 迁移｜从 CyberPlayground 把「种入位置与形态可控的变体」用到抗污染出题：在存量基准上种入变体并按维度报告召回，定位模型结构性短板。 迁移｜从 Hidden Positives 把「统一 LLM 重标 top-10 候选」用到基准维护：重标自有评测的负例，量化标签不完备导致的排名翻转。 RobotEvolve 迁移｜从 CoSiT 把「物理仿真试错＋试验记录随行」用到 sim-to-real 部署：策略先在仿真试错、带记录上真机，对比直接上真机的动作段降幅。 EnvironmentEvolve 迁移｜从 LLScenes 把「渲染一致性当自动验收」用到环境合成：扫描数据转可编辑代码场景后，用原视角渲染对比自动筛除不合格场景。 TaskEvolve 迁移｜从 MiaodaBench 把「可用性与美学双轴不合并」用到作品评测：试玩智能体分轴打分并按难度分级报告，暴露单一综合分掩盖的短板。 ResearchEvolve 延续｜Mini-Frontier-Lab 留下「瓶颈在思路转向而非执行」的判断：在 29 任务上加强制换思路规则对比自由探索，看完成率能否突破 3.4%。">
 <meta name="application-name" content="LLM-DailyDigest">
 <meta name="apple-mobile-web-app-title" content="LLM-DailyDigest"><meta name="theme-color" data-light="#ffffff" data-dark="#1a1b26" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="icon" href="/LLMDailyDigestWeb/images/logo.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="canonical" href="https://dujh22.github.io/LLMDailyDigestWeb/updates/2026-12-23/" /><link rel="prev" href="https://dujh22.github.io/LLMDailyDigestWeb/updates/2026-12-22/" /><link rel="stylesheet" href="/LLMDailyDigestWeb/css/style.min.css"><link rel="preload" href="/LLMDailyDigestWeb/lib/fontawesome-free/all.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="/LLMDailyDigestWeb/lib/fontawesome-free/all.min.css"></noscript><link rel="preload" href="/LLMDailyDigestWeb/lib/animate/animate.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
@@ -41,8 +116,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/updates\/2026-12-23\/"
-    },"genre": "updates","wordcount":  16 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/updates\/2026-12-23\/","datePublished": "2026-12-23T00:00:00+08:00","dateModified": "2026-12-23T11:05:47+08:00","publisher": {
+    },"genre": "updates","wordcount":  1386 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/updates\/2026-12-23\/","datePublished": "2026-12-23T00:00:00+08:00","dateModified": "2026-12-23T11:09:36+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -214,7 +289,8 @@
   </div><nav aria-label="breadcrumb" class="breadcrumb-container">
     <ol class="breadcrumb"><li class="breadcrumb-item"><a href="/LLMDailyDigestWeb/" title="LLM-DailyDigest · 大模型研究日报">主页</a></li><li class="breadcrumb-item"><a href="/LLMDailyDigestWeb/updates/" title="Updates">Updates</a></li><li class="breadcrumb-item active" aria-current="page">2026-12-23 科研追新</li>
     </ol>
-  </nav><main class="container"><aside class="toc" id="toc-auto"></aside>
+  </nav><main class="container"><aside class="toc" id="toc-auto"><h2 class="toc-title">目录&nbsp;<i class="toc-icon fa-solid fa-angle-down fa-fw" aria-hidden="true"></i></h2>
+      <div class="toc-content" id="toc-content-auto"></div></aside>
 
   <aside class="aside-custom">
     </aside>
@@ -224,31 +300,101 @@
       </h1></div><div class="post-meta">
       <div class="post-meta-line"><span class="post-author"><a href="https://github.com/dujh22/LLM-DailyDigest" title="作者"target="_blank" rel="external nofollow noopener noreferrer author" class="author"><i class="fa-solid fa-user-circle" aria-hidden="true"></i>
     LLM-DailyDigest</a></span></div>
-      <div class="post-meta-line"><span title="发布于 2026-12-23 00:00:00"><i class="fa-regular fa-calendar-alt fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-23">2026-12-23</time></span>&nbsp;<span title="更新于 2026-12-23 11:05:47"><i class="fa-regular fa-edit fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-23">2026-12-23</time></span>&nbsp;<span title="16 字"><i class="fa-solid fa-pencil-alt fa-fw me-1" aria-hidden="true"></i>约 100 字</span>&nbsp;<span><i class="fa-regular fa-clock fa-fw me-1" aria-hidden="true"></i>预计阅读 1 分钟</span>&nbsp;</div>
-    </div><div
+      <div class="post-meta-line"><span title="发布于 2026-12-23 00:00:00"><i class="fa-regular fa-calendar-alt fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-23">2026-12-23</time></span>&nbsp;<span title="更新于 2026-12-23 11:09:36"><i class="fa-regular fa-edit fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-23">2026-12-23</time></span>&nbsp;<span title="1386 字"><i class="fa-solid fa-pencil-alt fa-fw me-1" aria-hidden="true"></i>约 1400 字</span>&nbsp;<span><i class="fa-regular fa-clock fa-fw me-1" aria-hidden="true"></i>预计阅读 3 分钟</span>&nbsp;</div>
+    </div><div class="details toc" id="toc-static" data-kept="false">
+        <div class="details-summary toc-title">
+          <span>目录</span><i class="details-icon fa-solid fa-angle-right" aria-hidden="true"></i></div>
+        <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#今日概览">今日概览</a></li>
+    <li><a href="#对当前研究的启发">对当前研究的启发</a></li>
+  </ul>
+</nav></div>
+      </div><div
       class="content"
       id="content"
       
       
     ><blockquote>
 <p>当日精选（由提交工具自动创建）。</p></blockquote>
-</div><section class="daily-items"><article id="leap-lean-4" class="summary-card daily-item">
-  <h2 id="leap-lean-4-title" class="daily-item-title">LEAP：Lean 4形式化可行动作集</h2><p class="single-subtitle daily-item-summary">把机器人任务写成 Lean 4 可行动作集规范，先机械验证再执行：真机 13/15 胜直接输出动作模型的 5/15。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-1" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 1</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：形式化验证</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>未知</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/robotevolve/">RobotEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%BD%A2%E5%BC%8F%E5%8C%96%E9%AA%8C%E8%AF%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;形式化验证</a><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身智能</a><a href="/LLMDailyDigestWeb/topic/%E6%89%A7%E8%A1%8C%E9%AA%8C%E8%AF%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;执行验证</a><a href="/LLMDailyDigestWeb/topic/%E5%8F%AF%E4%BF%A1%E6%89%A7%E8%A1%8C/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;可信执行</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.36564" target="_blank" rel="noopener">https://arxiv.org/abs/2611.36564</a></div><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://mp.weixin.qq.com/s/lxQVljwr_RwpRU7M1gSTrQ" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/lxQVljwr_RwpRU7M1gSTrQ</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在机器人操作系统中引入执行前验证层：把任务约束写成 Lean 4 动作族，对候选动作或外部轨迹（其他策略、人类遥操作）做机械认证与失败原因定位，也可借鉴其约束与偏好分离的规范设计。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>把「什么动作算合格」显式形式化并与用户偏好分离后，机器人动作可以像数学证明一样获得执行前的机械认证——可行集随感知信念自动收缩，「有理由的拒绝」由此成为可能。</p>
-</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
-      <div class="daily-item-content"><ul>
-<li><strong>问题</strong>：机器人操作任务往往没有唯一正确动作（捏杯沿、握杯柄、侧面托起都行），但现有 VLA 模型、Code-as-Policies 与人类遥操作都只输出单一轨迹，动作是否可行要等机械臂真正动起来才知道。</li>
-<li><strong>旧法为何失效</strong>：动作有效性隐含在训练权重或固定代码流程中，场景、物体或本体一变就可能失效；代码策略缺少量纲检查与区间不确定性表达；偏好与任务约束未分开，两条动作都能完成时说不清哪条更合适。</li>
-<li><strong>方法</strong>：LEAP 把顺序反过来：LLM 智能体依托共享的 Lean 4 物理定律库，把任务目标、物理规律与本体限制写成「动作族」的三类不等式（目标行 G、物理行 P、本体行 E），约束与用户偏好显式分离；求解器按目标函数从可行集选出候选，机械臂移动前用精确区间算术（可选接入 Lean 内核）对所有场景信念与执行容差完成鲁棒认证，失败时返回具体失败约束行进入恢复重规划。</li>
-<li><strong>实验</strong>：AgileX PiPER 真机三项两步任务 13/15（GPT-6 Astra 直接输出为 5/15）；30 条遥操作轨迹事前判别 30/30（GPT-6 Astra 仅 2/30）；LIBERO-PRO 同底座（Claude Opus 5.5）一次重规划后 95.0%，LIBERO-10 从 0% 提至 84.0%；另在 RoboDojo-Sim、RoboCasa365 提供参照，并在天机 Marvin 双臂人形上定性演示。</li>
-<li><strong>局限与后续</strong>：15 次真机测试规模较小；玻璃杯案例为定性说明而非端到端已验证执行；认证只相对所写动作族与前提成立，不保证感知信念涵盖真实状态或底层伺服零误差跟踪；跨仿真基准对比非完全同条件。</li>
+<!-- daily-summary:start -->
+<h2 id="今日概览">今日概览</h2>
+<ul>
+<li><strong>自进化趋势</strong>
+<ul>
+<li><a href="#iclr-2027-296">ICLR 2027 自进化趋势</a>：拆解 ICLR 2027 的 296 篇「让 AI 自我改进」论文：近六成改的是提示、记忆、工具这类模型外的「脚手架」而非模型权重，且不少提升数字来自任务顺序与评测器偏差的注水。</li>
 </ul>
-</div>
-    </details><details class="daily-item-notes">
-    <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">RobotEvolve｜让机器人先验证再执行！MMLab@NTU提出LEAP，用Lean 4表达可行动作集合https://mp.weixin.qq.com/s/lxQVljwr_RwpRU7M1gSTrQ</div>
-  </details></article>
-<article id="iclr-2027-296" class="summary-card daily-item">
+</li>
+<li><strong>递归自我改进</strong>
+<ul>
+<li><a href="#r-orch">R²Orch</a>：训练多智能体的「编排者」时用自我博弈加逐步没收已有技能当难度阶梯，并以同一任务带/不带技能各跑一遍来算清每个技能的真实贡献，AIME 2026 达 81.33%。</li>
+</ul>
+</li>
+<li><strong>评测与审计</strong>
+<ul>
+<li><a href="#mini-frontier-lab-rsi">Mini-Frontier-Lab</a>：用 29 个模拟「前沿模型研发全流程」的长程任务考 agent 让自己变强的能力，最强模型达标率仅 3.4%——瓶颈不在单步执行而在反复重跑同一条思路、很少换方向。</li>
+<li><a href="#cyberplayground">CyberPlayground</a>：在真实开源项目里人为种入位置与形态可控的新漏洞来考安全审计智能体，避开已知漏洞被背熟造成的污染，还能解释漏检原因；最强模型验证召回仅 61.7%。</li>
+<li><a href="#hidden-positives-llm">Hidden Positives</a>：发现代码检索基准把 92.6% 的正确实现误标为负例导致评测失真，用统一的 LLM 重标协议修复，再用 1.93 亿对数据训练出更强的代码检索模型。</li>
+<li><a href="#miaodabench">MiaodaBench</a>：用「浏览器实测可用＋九维美学评分」两条独立奖励轴评测编码智能体端到端交付完整应用的能力，填补该场景评测空白；模型差距在难度陡增处急剧拉大。</li>
+</ul>
+</li>
+<li><strong>具身与世界模型</strong>
+<ul>
+<li><a href="#cosit">CoSiT</a>：让物理引擎管物理、视频生成模型管画面逼真，级联成仿真环境让机器人策略先在仿真里试错、再把试验记录带上真机，真机动作段减少 62%。</li>
+<li><a href="#swiftwam">SwiftWAM</a>：不用十亿参数预训练骨干，在冻结的紧凑视觉特征上从零训练轻量的「预测环境＋输出动作」模型，单张 RTX 4090 就能 15-30Hz 实时闭环操控机械臂，性能反超大模型。</li>
+<li><a href="#llscenes-3d">LLScenes</a>：让编码智能体代替人工把真实环境扫描写成可编辑、可物理仿真的 3D 场景代码，用「渲染结果与原始视角一致」当自动验收信号，首批发布 2000 个。</li>
+</ul>
+</li>
+<li><strong>热点延伸</strong>：<a href="#leap-lean-4">LEAP</a>、<a href="#spatial-intelligence">Spatial Intelligence</a></li>
+</ul>
+<h2 id="对当前研究的启发">对当前研究的启发</h2>
+<ul>
+<li><strong>AgentEvolve</strong>
+<ul>
+<li>迁移｜从 <a href="#r-orch">R²Orch</a> 把「同任务带/不带技能的配对对照」用到技能库维护：技能入库与淘汰都按边际增益打分，替代人工规则。</li>
+<li>迁移｜从 <a href="#iclr-2027-296">ICLR 2027 自进化趋势</a> 把「任务顺序与评测器偏差会造出假收益」用到收益验证：每轮进化后打乱任务顺序、换评测器复测，只保留可复现的提升。</li>
+</ul>
+</li>
+<li><strong>AgentTrainEvolve</strong>
+<ul>
+<li>迁移｜从 <a href="#r-orch">R²Orch</a> 把「递归可学习性任务选择」用到自生成课程：只保留带技能可解、无技能不可解的任务喂给 GRPO，防优势信号坍塌。</li>
+<li>延续｜<a href="#r-orch">R²Orch</a> 承认初始技能仍需按数据集手工定制：研究从失败轨迹自动归纳初始技能，对比手写技能的收敛速度与最终达标率。</li>
+</ul>
+</li>
+<li><strong>EvalEvolve</strong>
+<ul>
+<li>迁移｜从 <a href="#cyberplayground">CyberPlayground</a> 把「种入位置与形态可控的变体」用到抗污染出题：在存量基准上种入变体并按维度报告召回，定位模型结构性短板。</li>
+<li>迁移｜从 <a href="#hidden-positives-llm">Hidden Positives</a> 把「统一 LLM 重标 top-10 候选」用到基准维护：重标自有评测的负例，量化标签不完备导致的排名翻转。</li>
+</ul>
+</li>
+<li><strong>RobotEvolve</strong>
+<ul>
+<li>迁移｜从 <a href="#cosit">CoSiT</a> 把「物理仿真试错＋试验记录随行」用到 sim-to-real 部署：策略先在仿真试错、带记录上真机，对比直接上真机的动作段降幅。</li>
+</ul>
+</li>
+<li><strong>EnvironmentEvolve</strong>
+<ul>
+<li>迁移｜从 <a href="#llscenes-3d">LLScenes</a> 把「渲染一致性当自动验收」用到环境合成：扫描数据转可编辑代码场景后，用原视角渲染对比自动筛除不合格场景。</li>
+</ul>
+</li>
+<li><strong>TaskEvolve</strong>
+<ul>
+<li>迁移｜从 <a href="#miaodabench">MiaodaBench</a> 把「可用性与美学双轴不合并」用到作品评测：试玩智能体分轴打分并按难度分级报告，暴露单一综合分掩盖的短板。</li>
+</ul>
+</li>
+<li><strong>ResearchEvolve</strong>
+<ul>
+<li>延续｜<a href="#mini-frontier-lab-rsi">Mini-Frontier-Lab</a> 留下「瓶颈在思路转向而非执行」的判断：在 29 任务上加强制换思路规则对比自由探索，看完成率能否突破 3.4%。</li>
+</ul>
+</li>
+</ul>
+<!-- daily-summary:end -->
+</div><section class="daily-items daily-tiered">
+          <nav class="daily-nav">
+            <span class="daily-nav-label">共 11 条</span><a href="#daily-featured">⭐ 重点 9</a><a href="#daily-hot">🔥 热点 2</a><button type="button" class="daily-nav-btn" data-daily-toggle="open">全部展开</button>
+            <button type="button" class="daily-nav-btn" data-daily-toggle="close">全部收起</button>
+          </nav><h2 id="daily-featured" class="daily-tier-title">⭐ 重点条目 <span class="daily-count">9 条</span></h2>
+          <p class="daily-tier-hint">由当日整备时的 LLM 从全部条目中挑选，完整展开。</p><article id="iclr-2027-296" class="summary-card daily-item">
   <h2 id="iclr-2027-296-title" class="daily-item-title">ICLR 2027 自进化趋势：296 篇论文六维拆解</h2><p class="single-subtitle daily-item-summary">拆解 ICLR 2027 的 296 篇自进化论文：近六成改外部脚手架而非权重，评测审计与技能进化各 44 篇。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：技术趋势分析</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>微信公众号</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/awesome-rsi/">Awesome-RSI</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agentevolve/">AgentEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/systemevolve/">SystemEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E8%87%AA%E6%BC%94%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;自演化</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%84%9A%E6%89%8B%E6%9E%B6%E6%BC%94%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体脚手架演化</a><a href="/LLMDailyDigestWeb/topic/%E6%8A%80%E8%83%BD%E6%BC%94%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;技能演化</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体记忆</a><a href="/LLMDailyDigestWeb/topic/%E8%AF%84%E4%BC%B0%E9%80%8F%E6%98%8E%E5%BA%A6/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;评估透明度</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://mp.weixin.qq.com/s/FmvQzyy2GJj1o-377iN09Q" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/FmvQzyy2GJj1o-377iN09Q</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在自进化方向的选题与综述中，直接下载其 296 篇论文数据库按 6 轴检索相关工作，并借鉴其「真命中」界定标准与收益审计结论来设计实验对照。</p>
 </div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>自进化的主战场已从改权重转向改外部脚手架，而收益可信性本身成为独立问题——继承、评测器偏差与任务顺序都能制造假收益，查账能力正与造工具能力同等重要。</p>
 </div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
@@ -313,34 +459,6 @@
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">[CyberPlayground：用于仓库级智能体漏洞发现的可控基准（166 ▲）](https://huggingface.co/papers/2612.18102?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-22)</div>
   </details></article>
-<article id="hidden-positives-llm" class="summary-card daily-item">
-  <h2 id="hidden-positives-llm-title" class="daily-item-title">Hidden Positives：LLM 重标修复代码检索评测</h2><p class="single-subtitle daily-item-summary">发现代码检索基准漏标高达 92.6% 的有效实现致评测失真，统一 LLM 重标协议修复评测，并构建 1.93 亿对数据集训练嵌入模型。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：评测审计</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evalevolve/">EvalEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型评估</a><a href="/LLMDailyDigestWeb/topic/%E6%95%B0%E6%8D%AE%E7%AD%96%E5%B1%95/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;数据策展</a><a href="/LLMDailyDigestWeb/topic/%E8%AF%84%E4%BC%B0%E9%80%8F%E6%98%8E%E5%BA%A6/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;评估透明度</a><a href="/LLMDailyDigestWeb/topic/%E6%B5%8B%E9%87%8F%E6%95%88%E5%BA%A6/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;测量效度</a><a href="/LLMDailyDigestWeb/topic/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;SWE 软件工程</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.33656" target="_blank" rel="noopener">https://arxiv.org/abs/2612.33656</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在代码检索评测中采用其统一 LLM 评判协议对 top-10 候选重标注以获得跨模型可比结果，或直接使用 MegaCode 数据集与其四个规模的嵌入模型作为训练资源与基线。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>检索基准的负例中藏着大量语义等价的正实现，评测失真可能源于标签不完备而非模型能力不足——用统一语义标准重标比修补异构标注更能恢复评测效度。</p>
-</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
-      <div class="daily-item-content"><p><strong>问题</strong>：代码检索基准会把大量合法的替代实现当作负例，导致跨模型比较不稳定、测得的检索性能被系统性压低。
-<strong>旧法为何失效</strong>：各基准标注协议异构、正例标签不完整，模型的性能排名与测量因此失真。
-<strong>方法</strong>：对六个基准的 11,861 个查询-代码对审计发现，被 GPT-5.4 判为相关的候选中有 58.9%<del>92.6% 缺失于原始正例标签；提出统一协议，由单一 LLM 评判器在固定提示下对每个模型的 top-10 检索候选重标注；训练时用较小的 LLM 监督重排器构建 MegaCode 数据集（1.93 亿个文本-代码正例对，约为既有精选语料的 10 倍），并以对比学习在 0.5B</del>7B 四个规模上训练嵌入模型。
-<strong>实验</strong>：统一 LLM 评判协议下，微调的 0.5B 模型平均 MRR@10 超过此前最高 8B 参数的开源代码检索嵌入，微调的 7B 模型比最强基线高 4.6 点。</p>
-</div>
-    </details><details class="daily-item-notes">
-    <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">[隐藏的正例：代码检索基准为何低估模型质量（76 ▲）](https://huggingface.co/papers/2612.33656?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-22)</div>
-  </details></article>
-<article id="llscenes-3d" class="summary-card daily-item">
-  <h2 id="llscenes-3d-title" class="daily-item-title">LLScenes：智能体建模可编辑3D场景</h2><p class="single-subtitle daily-item-summary">用编码智能体代替人工，把真实环境扫描建模成可编辑、可物理仿真的 3D 场景，首批发布 2000 个。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：环境合成</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>HuggingFace</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/environmentevolve/">EnvironmentEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/robotevolve/">RobotEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E7%8E%AF%E5%A2%83%E5%90%88%E6%88%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;环境合成</a><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身智能</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体</a><a href="/LLMDailyDigestWeb/topic/%E4%B8%89%E7%BB%B4%E7%94%9F%E6%88%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;三维生成</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.34577" target="_blank" rel="noopener">https://arxiv.org/abs/2612.34577</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在具身智能与机器人仿真研究中，可直接下载这批 Blender 场景作为可编辑的物理仿真环境，或复用其「编码智能体渲染-对比-修订」管线把自有扫描数据转成可编辑 3D 场景。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>把三维场景表示为智能体可编写、可修订的代码，并以原始视角渲染一致性作为自动验证信号，让真实世界的可编辑场景建模可以规模化。</p>
-</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
-      <div class="daily-item-content"><ul>
-<li><strong>问题</strong>：真实环境的三维重建结果难以编辑修改、也无法直接接入物理仿真，而人工建模可编辑场景成本高、难以规模化。</li>
-<li><strong>旧法为何失效</strong>：照片级重建只能复现拍摄视角，几何与材质不可编辑、也无法添加关节等物理属性；手工建模高质量场景费时费力。</li>
-<li><strong>方法</strong>：对每个场景，编码智能体先从多视角估计布局，再编写 Python 代码构建几何、赋予材质、布置光照，随后从原始相机位姿渲染并与源图像对比、据此迭代修订；每个场景经人工审核后以完整 Blender 工程发布（保留相机轨迹），用户可编辑单个物体、添加关节与物理属性并从原视角渲染改动。</li>
-<li><strong>实验</strong>：首批发布 2000 个高保真场景：1000 个室外场景来自 DL3DV、1000 个室内场景来自 ScanNet++，全部经人工逐场景审核。</li>
-</ul>
-</div>
-    </details><details class="daily-item-notes">
-    <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">[LLScenes：一个基于真实世界扫描、由智能体建模的高保真 3D 场景数据集（42 ▲）](https://huggingface.co/papers/2612.34577?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-22)</div>
-  </details></article>
 <article id="cosit" class="summary-card daily-item">
   <h2 id="cosit-title" class="daily-item-title">CoSiT：仿真试错经验迁移到真机</h2><p class="single-subtitle daily-item-summary">真机试错代价高；CoSiT 用物理仿真加逼真视频渲染让策略先在仿真中试错、再把试验记录迁移到真机，动作段减少 62%。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：世界模型</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/robotevolve/">RobotEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E4%BB%BF%E7%9C%9F%E5%88%B0%E7%8E%B0%E5%AE%9E%E8%BF%81%E7%A7%BB/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;仿真到现实迁移</a><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身智能</a><a href="/LLMDailyDigestWeb/topic/%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;世界模型</a><a href="/LLMDailyDigestWeb/topic/%E7%BB%8F%E9%AA%8C%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;经验学习</a><a href="/LLMDailyDigestWeb/topic/%E8%A7%86%E9%A2%91%E7%94%9F%E6%88%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;视频生成</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.34071" target="_blank" rel="noopener">https://arxiv.org/abs/2612.34071</a></div><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://huggingface.co/papers/2612.34071" target="_blank" rel="noopener">https://huggingface.co/papers/2612.34071</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在机器人操作部署中，先用 CoSiT 从视觉观测构建仿真、让策略在仿真中试错并保留试验记录，再带着记录上真机执行以减少动作段与执行时间；其物理代理加视频扩散渲染管线也可直接用作 real-to-sim 与世界模型基线。</p>
 </div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>把物理保真交给物理引擎、把视觉逼真交给视频扩散模型，解耦后级联即可低成本获得既符合物理又足够逼真、且能迁移到真机的仿真经验。</p>
@@ -355,6 +473,19 @@
     </details><details class="daily-item-notes">
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">[CoSiT：面向真实到仿真再到真实机器人操作的构建、仿真与迁移（37 ▲）](https://huggingface.co/papers/2612.34071?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-22)</div>
+  </details></article>
+<article id="hidden-positives-llm" class="summary-card daily-item">
+  <h2 id="hidden-positives-llm-title" class="daily-item-title">Hidden Positives：LLM 重标修复代码检索评测</h2><p class="single-subtitle daily-item-summary">发现代码检索基准漏标高达 92.6% 的有效实现致评测失真，统一 LLM 重标协议修复评测，并构建 1.93 亿对数据集训练嵌入模型。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：评测审计</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evalevolve/">EvalEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型评估</a><a href="/LLMDailyDigestWeb/topic/%E6%95%B0%E6%8D%AE%E7%AD%96%E5%B1%95/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;数据策展</a><a href="/LLMDailyDigestWeb/topic/%E8%AF%84%E4%BC%B0%E9%80%8F%E6%98%8E%E5%BA%A6/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;评估透明度</a><a href="/LLMDailyDigestWeb/topic/%E6%B5%8B%E9%87%8F%E6%95%88%E5%BA%A6/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;测量效度</a><a href="/LLMDailyDigestWeb/topic/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;SWE 软件工程</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.33656" target="_blank" rel="noopener">https://arxiv.org/abs/2612.33656</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在代码检索评测中采用其统一 LLM 评判协议对 top-10 候选重标注以获得跨模型可比结果，或直接使用 MegaCode 数据集与其四个规模的嵌入模型作为训练资源与基线。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>检索基准的负例中藏着大量语义等价的正实现，评测失真可能源于标签不完备而非模型能力不足——用统一语义标准重标比修补异构标注更能恢复评测效度。</p>
+</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
+      <div class="daily-item-content"><p><strong>问题</strong>：代码检索基准会把大量合法的替代实现当作负例，导致跨模型比较不稳定、测得的检索性能被系统性压低。
+<strong>旧法为何失效</strong>：各基准标注协议异构、正例标签不完整，模型的性能排名与测量因此失真。
+<strong>方法</strong>：对六个基准的 11,861 个查询-代码对审计发现，被 GPT-5.4 判为相关的候选中有 58.9%<del>92.6% 缺失于原始正例标签；提出统一协议，由单一 LLM 评判器在固定提示下对每个模型的 top-10 检索候选重标注；训练时用较小的 LLM 监督重排器构建 MegaCode 数据集（1.93 亿个文本-代码正例对，约为既有精选语料的 10 倍），并以对比学习在 0.5B</del>7B 四个规模上训练嵌入模型。
+<strong>实验</strong>：统一 LLM 评判协议下，微调的 0.5B 模型平均 MRR@10 超过此前最高 8B 参数的开源代码检索嵌入，微调的 7B 模型比最强基线高 4.6 点。</p>
+</div>
+    </details><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">[隐藏的正例：代码检索基准为何低估模型质量（76 ▲）](https://huggingface.co/papers/2612.33656?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-22)</div>
   </details></article>
 <article id="swiftwam" class="summary-card daily-item">
   <h2 id="swiftwam-title" class="daily-item-title">SwiftWAM：从零训练的滚动世界-动作模型</h2><p class="single-subtitle daily-item-summary">从零训练轻量潜空间世界-动作模型，替代十亿参数预训练骨干，在单张 RTX 4090 上以 15-30Hz 闭环实时操控机械臂。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：世界模型</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>HuggingFace Papers</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/robotevolve/">RobotEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/%E6%9C%89%E8%B6%A3%E7%A0%94%E7%A9%B6/">有趣研究</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;世界模型</a><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身智能</a><a href="/LLMDailyDigestWeb/topic/%E6%B5%81%E5%8C%B9%E9%85%8D/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;流匹配</a><a href="/LLMDailyDigestWeb/topic/%E7%AB%AF%E4%BE%A7%E9%83%A8%E7%BD%B2/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;端侧部署</a><a href="/LLMDailyDigestWeb/topic/%E5%8A%A8%E4%BD%9C%E8%A1%A8%E5%BE%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;动作表征</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.29342" target="_blank" rel="noopener">https://arxiv.org/abs/2612.29342</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在机械臂操控或具身智能系统中，借鉴其「冻结紧凑视觉特征 + 滚动多时域去噪 + 语言无关 IDM」的从零训练配方搭建高频闭环控制器，或作为 RoboTwin 2.0、LIBERO、MIKASA-Robo-VLA 上的高效基线。</p>
@@ -371,19 +502,20 @@
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">[SwiftWAM：从零开始滚动构建多时域潜在世界-动作模型，实现实时操控（33 ▲）](https://huggingface.co/papers/2612.29342?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-22)</div>
   </details></article>
-<article id="spatial-intelligence" class="summary-card daily-item">
-  <h2 id="spatial-intelligence-title" class="daily-item-title">Spatial Intelligence：跨模态空间智能全景综述手册</h2><p class="single-subtitle daily-item-summary">把散落在视觉、语言、3D/4D、机器人等领域的空间智能研究，整合成一部含定义、跨模态表征、感知-推理-生成管线与应用的系统性手册。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-1" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 1</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：空间智能</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face</span>&nbsp;</p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E7%A9%BA%E9%97%B4%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;空间智能</a><a href="/LLMDailyDigestWeb/topic/%E5%A4%9A%E6%A8%A1%E6%80%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;多模态</a><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身智能</a><a href="/LLMDailyDigestWeb/topic/%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;世界模型</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.31362" target="_blank" rel="noopener">https://arxiv.org/abs/2612.31362</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>作为空间智能方向的入门与选题参考：做3D/4D理解、具身智能或多模态空间推理研究时，可按其五部分类体系定位相关工作、查找基准与梳理研究空白。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>空间智能不应被当作各模态、各领域的孤立能力来研究，而需要在统一框架下打通感知、表征、推理与生成，并以真实世界交互作为落地锚点。</p>
+<article id="llscenes-3d" class="summary-card daily-item">
+  <h2 id="llscenes-3d-title" class="daily-item-title">LLScenes：智能体建模可编辑3D场景</h2><p class="single-subtitle daily-item-summary">用编码智能体代替人工，把真实环境扫描建模成可编辑、可物理仿真的 3D 场景，首批发布 2000 个。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：环境合成</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>HuggingFace</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/environmentevolve/">EnvironmentEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/robotevolve/">RobotEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E7%8E%AF%E5%A2%83%E5%90%88%E6%88%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;环境合成</a><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身智能</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体</a><a href="/LLMDailyDigestWeb/topic/%E4%B8%89%E7%BB%B4%E7%94%9F%E6%88%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;三维生成</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.34577" target="_blank" rel="noopener">https://arxiv.org/abs/2612.34577</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在具身智能与机器人仿真研究中，可直接下载这批 Blender 场景作为可编辑的物理仿真环境，或复用其「编码智能体渲染-对比-修订」管线把自有扫描数据转成可编辑 3D 场景。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>把三维场景表示为智能体可编写、可修订的代码，并以原始视角渲染一致性作为自动验证信号，让真实世界的可编辑场景建模可以规模化。</p>
 </div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
       <div class="daily-item-content"><ul>
-<li><strong>问题</strong>：空间智能（让智能体感知、表征、推理并作用于复杂环境）被视为通向AGI的基石，但相关研究散落在计算机视觉、自然语言处理、3D/4D建模、机器人与认知推理等众多领域，缺乏统一定义与系统性参考。</li>
-<li><strong>方法</strong>：手册分五部分：Part I 论证空间智能为何重要、追溯空间表征演化并给出工作定义；Part II 讲空间感知表征，覆盖单模态（2D、3D、4D、语言、音频等）及其跨模态对齐；Part III 沿感知→推理→生成全管线展开，包括检测分割、符号/几何/LLM驱动推理、场景/视频/世界合成；Part IV 梳理应用，涵盖具身智能体、VR/AR、地理空间系统、生物医学、智能助手及建筑、体育、文化遗产等；Part V 讨论研究空白、基准评测与真实世界部署方向。</li>
-<li><strong>局限与后续</strong>：明确指出当前研究空白与基准评测缺口，并讨论面向真实世界部署所需的条件与未来方向。</li>
+<li><strong>问题</strong>：真实环境的三维重建结果难以编辑修改、也无法直接接入物理仿真，而人工建模可编辑场景成本高、难以规模化。</li>
+<li><strong>旧法为何失效</strong>：照片级重建只能复现拍摄视角，几何与材质不可编辑、也无法添加关节等物理属性；手工建模高质量场景费时费力。</li>
+<li><strong>方法</strong>：对每个场景，编码智能体先从多视角估计布局，再编写 Python 代码构建几何、赋予材质、布置光照，随后从原始相机位姿渲染并与源图像对比、据此迭代修订；每个场景经人工审核后以完整 Blender 工程发布（保留相机轨迹），用户可编辑单个物体、添加关节与物理属性并从原视角渲染改动。</li>
+<li><strong>实验</strong>：首批发布 2000 个高保真场景：1000 个室外场景来自 DL3DV、1000 个室内场景来自 ScanNet++，全部经人工逐场景审核。</li>
 </ul>
 </div>
     </details><details class="daily-item-notes">
     <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">[空间智能：基础、架构、方法、应用与挑战（31 ▲）](https://huggingface.co/papers/2612.31362?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-22)</div>
+    <div class="daily-item-notes-body">[LLScenes：一个基于真实世界扫描、由智能体建模的高保真 3D 场景数据集（42 ▲）](https://huggingface.co/papers/2612.34577?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-22)</div>
   </details></article>
 <article id="miaodabench" class="summary-card daily-item">
   <h2 id="miaodabench-title" class="daily-item-title">MiaodaBench：端到端应用构建双轴评测</h2><p class="single-subtitle daily-item-summary">用双轴奖励智能体（浏览器实测可用性＋九维美学量表）评测编码智能体端到端交付完整可运行应用的能力，此前无基准覆盖此场景。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：代码评测</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/taskevolve/">TaskEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型评估</a><a href="/LLMDailyDigestWeb/topic/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E8%BE%85%E5%8A%A9%E7%BC%96%E7%A8%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;人工智能辅助编程</a><a href="/LLMDailyDigestWeb/topic/%E7%9C%9F%E5%AE%9E%E4%B8%96%E7%95%8C%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;真实世界基准测试</a><a href="/LLMDailyDigestWeb/topic/%E4%BA%A4%E4%BA%92%E5%BC%8F%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;交互式评估</a><a href="/LLMDailyDigestWeb/topic/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;SWE 软件工程</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.32326" target="_blank" rel="noopener">https://arxiv.org/abs/2612.32326</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在评测编码智能体的端到端应用构建能力时，直接复用其184个任务、容器化构建环境与双轴奖励智能体作为基准或评测组件；也可借鉴其可用性与美学双轴不合并、难度分级的设计用于自有应用评测。</p>
@@ -400,7 +532,70 @@
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">[MiaodaBench：端到端应用构建基准测试（19 ▲）](https://huggingface.co/papers/2612.32326?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-22)</div>
   </details></article>
-</section></article></main><footer class="footer">
+<details class="daily-group daily-group-hot" id="daily-hot" open>
+            <summary class="daily-group-title"><h2 class="daily-tier-title">🔥 热点延伸 <span class="daily-count">2 条 · 当日热门但非主要研究方向，仍有启发</span></h2></summary>
+            <div class="daily-group-body">
+              <p class="daily-tier-hint">这些条目相关性判定为 0~1 分，是有意收录的当日热点；不进入重点与研究项目分组，点击标题展开。</p><details id="leap-lean-4" class="daily-row">
+  <summary>
+    <span class="daily-row-title"><span class="daily-score daily-score-1">★1</span> <strong>LEAP：Lean 4形式化可行动作集</strong>
+      <span class="daily-row-meta">未知 · 形式化验证 · <a href="https://arxiv.org/abs/2611.36564" target="_blank" rel="noopener" onclick="event.stopPropagation()">论文</a> · <a href="https://mp.weixin.qq.com/s/lxQVljwr_RwpRU7M1gSTrQ" target="_blank" rel="noopener" onclick="event.stopPropagation()">原文</a></span>
+    </span><span class="daily-row-summary">把机器人任务写成 Lean 4 可行动作集规范，先机械验证再执行：真机 13/15 胜直接输出动作模型的 5/15。</span></summary>
+  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-1" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 1</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：形式化验证</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>未知</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/robotevolve/">RobotEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%BD%A2%E5%BC%8F%E5%8C%96%E9%AA%8C%E8%AF%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;形式化验证</a><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身智能</a><a href="/LLMDailyDigestWeb/topic/%E6%89%A7%E8%A1%8C%E9%AA%8C%E8%AF%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;执行验证</a><a href="/LLMDailyDigestWeb/topic/%E5%8F%AF%E4%BF%A1%E6%89%A7%E8%A1%8C/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;可信执行</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2611.36564" target="_blank" rel="noopener">https://arxiv.org/abs/2611.36564</a></div><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://mp.weixin.qq.com/s/lxQVljwr_RwpRU7M1gSTrQ" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/lxQVljwr_RwpRU7M1gSTrQ</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在机器人操作系统中引入执行前验证层：把任务约束写成 Lean 4 动作族，对候选动作或外部轨迹（其他策略、人类遥操作）做机械认证与失败原因定位，也可借鉴其约束与偏好分离的规范设计。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>把「什么动作算合格」显式形式化并与用户偏好分离后，机器人动作可以像数学证明一样获得执行前的机械认证——可行集随感知信念自动收缩，「有理由的拒绝」由此成为可能。</p>
+</div><div class="daily-item-content"><ul>
+<li><strong>问题</strong>：机器人操作任务往往没有唯一正确动作（捏杯沿、握杯柄、侧面托起都行），但现有 VLA 模型、Code-as-Policies 与人类遥操作都只输出单一轨迹，动作是否可行要等机械臂真正动起来才知道。</li>
+<li><strong>旧法为何失效</strong>：动作有效性隐含在训练权重或固定代码流程中，场景、物体或本体一变就可能失效；代码策略缺少量纲检查与区间不确定性表达；偏好与任务约束未分开，两条动作都能完成时说不清哪条更合适。</li>
+<li><strong>方法</strong>：LEAP 把顺序反过来：LLM 智能体依托共享的 Lean 4 物理定律库，把任务目标、物理规律与本体限制写成「动作族」的三类不等式（目标行 G、物理行 P、本体行 E），约束与用户偏好显式分离；求解器按目标函数从可行集选出候选，机械臂移动前用精确区间算术（可选接入 Lean 内核）对所有场景信念与执行容差完成鲁棒认证，失败时返回具体失败约束行进入恢复重规划。</li>
+<li><strong>实验</strong>：AgileX PiPER 真机三项两步任务 13/15（GPT-6 Astra 直接输出为 5/15）；30 条遥操作轨迹事前判别 30/30（GPT-6 Astra 仅 2/30）；LIBERO-PRO 同底座（Claude Opus 5.5）一次重规划后 95.0%，LIBERO-10 从 0% 提至 84.0%；另在 RoboDojo-Sim、RoboCasa365 提供参照，并在天机 Marvin 双臂人形上定性演示。</li>
+<li><strong>局限与后续</strong>：15 次真机测试规模较小；玻璃杯案例为定性说明而非端到端已验证执行；认证只相对所写动作族与前提成立，不保证感知信念涵盖真实状态或底层伺服零误差跟踪；跨仿真基准对比非完全同条件。</li>
+</ul>
+</div><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">RobotEvolve｜让机器人先验证再执行！MMLab@NTU提出LEAP，用Lean 4表达可行动作集合https://mp.weixin.qq.com/s/lxQVljwr_RwpRU7M1gSTrQ</div>
+  </details></div>
+</details>
+<details id="spatial-intelligence" class="daily-row">
+  <summary>
+    <span class="daily-row-title"><span class="daily-score daily-score-1">★1</span> <strong>Spatial Intelligence：跨模态空间智能全景综述手册</strong>
+      <span class="daily-row-meta">Hugging Face · 空间智能 · <a href="https://arxiv.org/abs/2612.31362" target="_blank" rel="noopener" onclick="event.stopPropagation()">论文</a></span>
+    </span><span class="daily-row-summary">把散落在视觉、语言、3D/4D、机器人等领域的空间智能研究，整合成一部含定义、跨模态表征、感知-推理-生成管线与应用的系统性手册。</span></summary>
+  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-1" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 1</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：空间智能</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face</span>&nbsp;</p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E7%A9%BA%E9%97%B4%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;空间智能</a><a href="/LLMDailyDigestWeb/topic/%E5%A4%9A%E6%A8%A1%E6%80%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;多模态</a><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身智能</a><a href="/LLMDailyDigestWeb/topic/%E4%B8%96%E7%95%8C%E6%A8%A1%E5%9E%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;世界模型</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.31362" target="_blank" rel="noopener">https://arxiv.org/abs/2612.31362</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>作为空间智能方向的入门与选题参考：做3D/4D理解、具身智能或多模态空间推理研究时，可按其五部分类体系定位相关工作、查找基准与梳理研究空白。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>空间智能不应被当作各模态、各领域的孤立能力来研究，而需要在统一框架下打通感知、表征、推理与生成，并以真实世界交互作为落地锚点。</p>
+</div><div class="daily-item-content"><ul>
+<li><strong>问题</strong>：空间智能（让智能体感知、表征、推理并作用于复杂环境）被视为通向AGI的基石，但相关研究散落在计算机视觉、自然语言处理、3D/4D建模、机器人与认知推理等众多领域，缺乏统一定义与系统性参考。</li>
+<li><strong>方法</strong>：手册分五部分：Part I 论证空间智能为何重要、追溯空间表征演化并给出工作定义；Part II 讲空间感知表征，覆盖单模态（2D、3D、4D、语言、音频等）及其跨模态对齐；Part III 沿感知→推理→生成全管线展开，包括检测分割、符号/几何/LLM驱动推理、场景/视频/世界合成；Part IV 梳理应用，涵盖具身智能体、VR/AR、地理空间系统、生物医学、智能助手及建筑、体育、文化遗产等；Part V 讨论研究空白、基准评测与真实世界部署方向。</li>
+<li><strong>局限与后续</strong>：明确指出当前研究空白与基准评测缺口，并讨论面向真实世界部署所需的条件与未来方向。</li>
+</ul>
+</div><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">[空间智能：基础、架构、方法、应用与挑战（31 ▲）](https://huggingface.co/papers/2612.31362?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-22)</div>
+  </details></div>
+</details>
+</div>
+          </details></section>
+        <script>
+        (function(){
+          
+          function reveal(){
+            var h = location.hash.slice(1);
+            if(!h) return;
+            try{ h = decodeURIComponent(h); }catch(e){   }
+            var el = document.getElementById(h);
+            if(!el) return;
+            var p = el;
+            while(p){ if(p.tagName === 'DETAILS') p.open = true; p = p.parentElement; }
+            el.scrollIntoView({block:'start'});
+          }
+          window.addEventListener('hashchange', reveal);
+          if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reveal); else reveal();
+          document.querySelectorAll('[data-daily-toggle]').forEach(function(b){
+            b.addEventListener('click', function(){
+              var open = b.getAttribute('data-daily-toggle') === 'open';
+              document.querySelectorAll('.daily-tiered details').forEach(function(d){ d.open = open; });
+            });
+          });
+        })();
+        </script></article></main><footer class="footer">
     <div class="footer-container"><div class="footer-line visitor order-5">
     <span id="busuanzi_container_site_uv" title="总访客数"><i class="fa-regular fa-user fa-fw" aria-hidden="true"></i>&nbsp;访客 <span id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin fa-fw" aria-hidden="true"></i></span>
     </span>
