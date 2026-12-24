@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html itemscope itemtype="http://schema.org/WebPage" lang="zh-CN">
+  <head>
+    
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=2">
+    <meta name="robots" content="noodp" />
+    <title>MotionEvolve - LLM-DailyDigest · 大模型研究日报</title><meta name="author" content="LLM-DailyDigest">
+<meta name="author-link" content="https://github.com/dujh22/LLM-DailyDigest">
+<meta name="description" content="MotionEvolve
+
+研究方向：动作质量评估的自进化——让单目视频健身 / 康复教练通过真实回流标注，持续修订测量规则、个体阈值与拒判策略，并在后续独立视频上验证更新效果。" /><meta name="keywords" content='LLM, 大模型, AI, 日报, 论文, 开源' />
+  <meta itemprop="name" content="MotionEvolve">
+  <meta itemprop="description" content="MotionEvolve 研究方向：动作质量评估的自进化——让单目视频健身 / 康复教练通过真实回流标注，持续修订测量规则、个体阈值与拒判策略，并在后续独立视频上验证更新效果。">
+  <meta itemprop="datePublished" content="2026-12-24T00:00:00+08:00">
+  <meta itemprop="dateModified" content="2026-12-24T10:49:20+08:00">
+  <meta itemprop="wordCount" content="1908">
+  <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/motionevolve/">
+  <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
+  <meta property="og:title" content="MotionEvolve">
+  <meta property="og:description" content="MotionEvolve 研究方向：动作质量评估的自进化——让单目视频健身 / 康复教练通过真实回流标注，持续修订测量规则、个体阈值与拒判策略，并在后续独立视频上验证更新效果。">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+    <meta property="article:section" content="research">
+    <meta property="article:published_time" content="2026-12-24T00:00:00+08:00">
+    <meta property="article:modified_time" content="2026-12-24T10:49:20+08:00">
+    <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://dujh22.github.io/images/logo.svg">
+  <meta name="twitter:title" content="MotionEvolve">
+  <meta name="twitter:description" content="MotionEvolve 研究方向：动作质量评估的自进化——让单目视频健身 / 康复教练通过真实回流标注，持续修订测量规则、个体阈值与拒判策略，并在后续独立视频上验证更新效果。">
+<meta name="application-name" content="LLM-DailyDigest">
+<meta name="apple-mobile-web-app-title" content="LLM-DailyDigest"><meta name="theme-color" data-light="#ffffff" data-dark="#1a1b26" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="icon" href="/LLMDailyDigestWeb/images/logo.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="canonical" href="https://dujh22.github.io/LLMDailyDigestWeb/research/motionevolve/" /><link rel="prev" href="https://dujh22.github.io/LLMDailyDigestWeb/research/newharness/" /><link rel="stylesheet" href="/LLMDailyDigestWeb/css/style.min.css"><link rel="preload" href="/LLMDailyDigestWeb/lib/fontawesome-free/all.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="/LLMDailyDigestWeb/lib/fontawesome-free/all.min.css"></noscript><link rel="preload" href="/LLMDailyDigestWeb/lib/animate/animate.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="/LLMDailyDigestWeb/lib/animate/animate.min.css"></noscript><script type="application/ld+json">
+  {
+    "@context": "http://schema.org",
+    "@type": "BlogPosting",
+    "headline": "MotionEvolve",
+    "inLanguage": "zh-CN",
+    "mainEntityOfPage": {
+      "@type": "WebPage",
+      "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/motionevolve\/"
+    },"genre": "research","wordcount":  1908 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/motionevolve\/","datePublished": "2026-12-24T00:00:00+08:00","dateModified": "2026-12-24T10:49:20+08:00","publisher": {
+      "@type": "Organization",
+      "name": ""},"author": {
+        "@type": "Person",
+        "name": "LLM-DailyDigest"
+      },"description": ""
+  }
+  </script></head>
+  <body data-header-desktop="sticky" data-header-mobile="auto"><script>(window.localStorage?.getItem('theme') ? localStorage.getItem('theme') === 'dark' : ('auto' === 'auto' ? window.matchMedia('(prefers-color-scheme: dark)').matches : 'auto' === 'dark')) && document.body.setAttribute('data-theme', 'dark');</script><div class="wrapper" data-page-style="normal"><header class="desktop animate__faster" id="header-desktop">
+  <div class="header-wrapper" data-github-corner="right">
+    <div class="header-title">
+      <a href="/LLMDailyDigestWeb/" title="LLM-DailyDigest · 大模型研究日报"><img loading="lazy" src="/LLMDailyDigestWeb/images/logo.svg" data-title="LLM-DailyDigest · 大模型研究日报" data-alt="LLM-DailyDigest · 大模型研究日报" class="logo" style="background: url(/LLMDailyDigestWeb/svg/loading.min.svg) no-repeat center;" onload="this.title=this.dataset.title;this.alt=this.dataset.alt;for(const i of ['style', 'data-title','data-alt','onerror','onload']){this.removeAttribute(i);}this.dataset.lazyloaded='';" onerror="this.title=this.dataset.title;this.alt=this.dataset.alt;for(const i of ['style', 'data-title','data-alt','onerror','onload']){this.removeAttribute(i);}"/><span class="header-title-text">LLM-DailyDigest</span></a><span id="typeit-header-subtitle-desktop" class="typeit header-subtitle"></span></div>
+    <nav>
+      <ul class="menu"><li class="menu-item">
+              <a
+                class="menu-link"
+                href="/LLMDailyDigestWeb/posts/llmdailydigest"
+                
+                
+              ><i class="fa-solid fa-book-open fa-fw fa-sm" aria-hidden="true"></i> 详情</a></li><li class="menu-item">
+              <a
+                class="menu-link"
+                href="/LLMDailyDigestWeb/updates/"
+                
+                
+              ><i class="fa-solid fa-newspaper fa-fw fa-sm" aria-hidden="true"></i> 日报</a></li><li class="menu-item">
+              <a
+                class="menu-link"
+                href="/LLMDailyDigestWeb/trends/"
+                
+                
+              ><i class="fa-solid fa-chart-line fa-fw fa-sm" aria-hidden="true"></i> 趋势</a></li><li class="menu-item">
+              <a
+                class="menu-link"
+                href="/LLMDailyDigestWeb/topic/"
+                
+                
+              ><i class="fa-solid fa-layer-group fa-fw fa-sm" aria-hidden="true"></i> 主题</a></li><li class="menu-item">
+              <a
+                class="menu-link"
+                href="/LLMDailyDigestWeb/tech/"
+                
+                
+              ><i class="fa-solid fa-microchip fa-fw fa-sm" aria-hidden="true"></i> 技术</a></li><li class="menu-item">
+              <a
+                class="menu-link"
+                href="/LLMDailyDigestWeb/research/"
+                
+                
+              ><i class="fa-solid fa-flask fa-fw fa-sm" aria-hidden="true"></i> 研究</a></li><li class="menu-item">
+              <a
+                class="menu-link"
+                href="/LLMDailyDigestWeb/resources/"
+                
+                
+              ><i class="fa-solid fa-box-archive fa-fw fa-sm" aria-hidden="true"></i> 资源</a></li><li class="menu-item">
+              <a
+                class="menu-link"
+                href="/LLMDailyDigestWeb/papers/"
+                
+                
+              ><i class="fa-solid fa-file-lines fa-fw fa-sm" aria-hidden="true"></i> 论文</a></li><li class="menu-item delimiter"></li><li class="menu-item search" id="search-desktop">
+            <input type="text" placeholder="搜索文章 / 主题…" id="search-input-desktop">
+            <a href="javascript:void(0);" class="search-button search-toggle" id="search-toggle-desktop" title="搜索">
+              <i class="fa-solid fa-search fa-fw" aria-hidden="true"></i>
+            </a>
+            <a href="javascript:void(0);" class="search-button search-clear" id="search-clear-desktop" title="清空">
+              <i class="fa-solid fa-times-circle fa-fw" aria-hidden="true"></i>
+            </a>
+            <span class="search-button search-loading" id="search-loading-desktop">
+              <i class="fa-solid fa-spinner fa-fw fa-spin" aria-hidden="true"></i>
+            </span>
+          </li><li class="menu-item theme-switch" title="切换主题">
+          <i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i>
+        </li></ul>
+    </nav>
+  </div>
+</header><header class="mobile animate__faster" id="header-mobile">
+  <div class="header-container">
+    <div class="header-wrapper">
+      <div class="header-title">
+        <a href="/LLMDailyDigestWeb/" title="LLM-DailyDigest · 大模型研究日报"><img loading="lazy" src="/LLMDailyDigestWeb/images/logo.svg" data-title="/LLMDailyDigestWeb/images/logo.svg" data-alt="/LLMDailyDigestWeb/images/logo.svg" class="logo" style="background: url(/LLMDailyDigestWeb/svg/loading.min.svg) no-repeat center;" onload="this.title=this.dataset.title;this.alt=this.dataset.alt;for(const i of ['style', 'data-title','data-alt','onerror','onload']){this.removeAttribute(i);}this.dataset.lazyloaded='';" onerror="this.title=this.dataset.title;this.alt=this.dataset.alt;for(const i of ['style', 'data-title','data-alt','onerror','onload']){this.removeAttribute(i);}"/><span class="header-title-text">LLM-DailyDigest</span></a><span id="typeit-header-subtitle-mobile" class="typeit header-subtitle"></span></div>
+      <div class="menu-toggle" id="menu-toggle-mobile">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+    <nav>
+      <ul class="menu" id="menu-mobile"><li class="search-wrapper">
+            <div class="search mobile" id="search-mobile">
+              <input type="text" placeholder="搜索文章 / 主题…" id="search-input-mobile">
+              <a href="javascript:void(0);" class="search-button search-toggle" id="search-toggle-mobile" title="搜索">
+                <i class="fa-solid fa-search fa-fw" aria-hidden="true"></i>
+              </a>
+              <a href="javascript:void(0);" class="search-button search-clear" id="search-clear-mobile" title="清空">
+                <i class="fa-solid fa-times-circle fa-fw" aria-hidden="true"></i>
+              </a>
+              <span class="search-button search-loading" id="search-loading-mobile">
+                <i class="fa-solid fa-spinner fa-fw fa-spin" aria-hidden="true"></i>
+              </span>
+            </div>
+            <a href="javascript:void(0);" class="search-cancel" id="search-cancel-mobile">
+              取消
+            </a>
+          </li><li
+              class="menu-item"
+            ><a
+                  class="menu-link"
+                  href="/LLMDailyDigestWeb/posts/llmdailydigest"
+                  
+                  
+                ><i class="fa-solid fa-book-open fa-fw fa-sm" aria-hidden="true"></i> 详情</a></li><li
+              class="menu-item"
+            ><a
+                  class="menu-link"
+                  href="/LLMDailyDigestWeb/updates/"
+                  
+                  
+                ><i class="fa-solid fa-newspaper fa-fw fa-sm" aria-hidden="true"></i> 日报</a></li><li
+              class="menu-item"
+            ><a
+                  class="menu-link"
+                  href="/LLMDailyDigestWeb/trends/"
+                  
+                  
+                ><i class="fa-solid fa-chart-line fa-fw fa-sm" aria-hidden="true"></i> 趋势</a></li><li
+              class="menu-item"
+            ><a
+                  class="menu-link"
+                  href="/LLMDailyDigestWeb/topic/"
+                  
+                  
+                ><i class="fa-solid fa-layer-group fa-fw fa-sm" aria-hidden="true"></i> 主题</a></li><li
+              class="menu-item"
+            ><a
+                  class="menu-link"
+                  href="/LLMDailyDigestWeb/tech/"
+                  
+                  
+                ><i class="fa-solid fa-microchip fa-fw fa-sm" aria-hidden="true"></i> 技术</a></li><li
+              class="menu-item"
+            ><a
+                  class="menu-link"
+                  href="/LLMDailyDigestWeb/research/"
+                  
+                  
+                ><i class="fa-solid fa-flask fa-fw fa-sm" aria-hidden="true"></i> 研究</a></li><li
+              class="menu-item"
+            ><a
+                  class="menu-link"
+                  href="/LLMDailyDigestWeb/resources/"
+                  
+                  
+                ><i class="fa-solid fa-box-archive fa-fw fa-sm" aria-hidden="true"></i> 资源</a></li><li
+              class="menu-item"
+            ><a
+                  class="menu-link"
+                  href="/LLMDailyDigestWeb/papers/"
+                  
+                  
+                ><i class="fa-solid fa-file-lines fa-fw fa-sm" aria-hidden="true"></i> 论文</a></li><li class="menu-item menu-system">
+          <span class="menu-system-item theme-switch" title="切换主题"><i class="fa-solid fa-adjust fa-fw" aria-hidden="true"></i></span></li>
+      </ul>
+    </nav>
+  </div>
+</header><div class="search-dropdown desktop">
+    <div id="search-dropdown-desktop"></div>
+  </div>
+  <div class="search-dropdown mobile">
+    <div id="search-dropdown-mobile"></div>
+  </div><nav aria-label="breadcrumb" class="breadcrumb-container">
+    <ol class="breadcrumb"><li class="breadcrumb-item"><a href="/LLMDailyDigestWeb/" title="LLM-DailyDigest · 大模型研究日报">主页</a></li><li class="breadcrumb-item"><a href="/LLMDailyDigestWeb/research/" title="Researches">Researches</a></li><li class="breadcrumb-item active" aria-current="page">MotionEvolve</li>
+    </ol>
+  </nav><main class="container"><aside class="toc" id="toc-auto"><h2 class="toc-title">目录&nbsp;<i class="toc-icon fa-solid fa-angle-down fa-fw" aria-hidden="true"></i></h2>
+      <div class="toc-content" id="toc-content-auto"></div></aside>
+
+  <aside class="aside-custom"></aside>
+
+  <article class="page single">
+    <div class="header">
+      <h1 class="single-title animate__animated animate__flipInX"><span>MotionEvolve</span></h1></div><div class="post-meta">
+      <div class="post-meta-line"><span title="研究提出者"><i class="fa-solid fa-user fa-fw me-1" aria-hidden="true"></i>提出者：杜晋华
+          </span>&nbsp;<span title="最早研究时间"><i class="fa-regular fa-flag fa-fw me-1" aria-hidden="true"></i>最早研究：2026-12-24
+          </span></div>
+    </div><div class="details toc" id="toc-static" data-kept="false">
+        <div class="details-summary toc-title">
+          <span>目录</span><i class="details-icon fa-solid fa-angle-right" aria-hidden="true"></i></div>
+        <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#研究范畴">研究范畴</a></li>
+    <li><a href="#研究挑战">研究挑战</a></li>
+    <li><a href="#自研项目">自研项目</a></li>
+    <li><a href="#自研洞察">自研洞察</a></li>
+    <li><a href="#自研经验">自研经验</a></li>
+    <li><a href="#研究经验">研究经验</a></li>
+    <li><a href="#相关工作">相关工作</a></li>
+  </ul>
+</nav></div>
+      </div><div class="content" id="content"><h1 id="motionevolve">MotionEvolve</h1>
+<blockquote>
+<p>研究方向：<strong>动作质量评估的自进化</strong>——让单目视频健身 / 康复教练通过真实回流标注，持续修订测量规则、个体阈值与拒判策略，并在后续独立视频上验证更新效果。</p></blockquote>
+<h2 id="研究范畴">研究范畴</h2>
+<p>MotionEvolve（原 CVTransformer）研究的是<strong>视频中的动作质量如何被可靠评估并持续改进</strong>，而非生成训练计划。系统从单目视频提取关键点，经动作有效区间过滤（CVPrefilter）、重复计数（RepCount）与规则量化，给出带测量值、规则版本和证据帧的反馈；当视频不足以支持判断或没有适用规则时，分别返回 <code>not_observable</code> 或 <code>not_calibrated</code>。</p>
+<p>本项目以 <strong>MCR（Measure、Calibrate、Refuse）</strong> 为评估骨架：测量回答“动作被量化成了什么”，校准回答“阈值属于谁、能否迁移”，拒判回答“系统是否在不可信输入上保留输出”。自进化闭环则把真实使用中的回流标注接入个人 config 与通用规则：先用通用规则跑评测，再拟合用户补丁，经过留出、前瞻和并入通用的守门后才允许更新。其证据契约要求：系统每增加一个自适应或人工辅助自由度，评估中就要有对应的独立性来源。</p>
+<h2 id="研究挑战">研究挑战</h2>
+<ul>
+<li><strong>测量误差与阈值误差难分离</strong>：关键点、机位、分段和特征定义出错时，继续拟合个人阈值可能只会掩盖问题；厘米级测量一致性不能由相关系数替代。</li>
+<li><strong>个性化增益容易被高估</strong>：在同一批数据上拟合再评分会得到样本内 oracle 上界；真正需要检验的是同一用户后续重复、留一视频、留一用户以及新用户前瞻表现。</li>
+<li><strong>聚合口径改变结论</strong>：按 repetition、视频还是用户等权，会让高录制量用户主导指标；预测不变，仅重新加权就可能显著改变报告的可靠度。</li>
+<li><strong>人工评审可能锚定模型</strong>：评审者看到预测、测量值和证据帧后，确认式标注会系统性抬高一致率；盲法、独立标注和仲裁需要作为单独证据来源。</li>
+<li><strong>拒判不等于过滤错误</strong>：拒绝坏视角与识别可信视角中的错误判定是两种能力，必须同时报告覆盖率与接受集合风险，避免靠极少输出换取低错误率。</li>
+<li><strong>数据与部署边界</strong>：线上回流和爬取视频涉及隐私、版权与选择偏差；回顾性审计不能替代新用户、新机位和跨会话的前瞻验证。</li>
+</ul>
+<h2 id="自研项目">自研项目</h2>
+<ul>
+<li><a href="https://github.com/dujh22/MotionEvolve"target="_blank" rel="external nofollow noopener noreferrer">MotionEvolve / CVTransformer<i class="fa-solid fa-external-link-alt fa-fw fa-xs ms-1 text-secondary" aria-hidden="true"></i></a> — 面向健身 / 康复动作质量评估的单目视频管线，包含 CVPrefilter、RepCount、规则量化、逐用户 config、回流标注、评测中台与 MCR 审计。</li>
+<li><a href="https://github.com/dujh22/MotionEvolve/tree/main/public/code/deployment/cloud/user_config"target="_blank" rel="external nofollow noopener noreferrer">逐用户规则 config 闭环<i class="fa-solid fa-external-link-alt fa-fw fa-xs ms-1 text-secondary" aria-hidden="true"></i></a> — 打通“回流 → 标注 → 通用 / 用户评测 → 调优 → 守门 → 前瞻验证 → 并入通用”的工程链路；首轮 45 个完成标注视频、481 个 rep×维度上，通用与用户 LOVO 准确率均为 0.813，尚未证明个性化增益。</li>
+<li><a href="https://github.com/dujh22/MotionEvolve/tree/main/private/paper/ICLR2027"target="_blank" rel="external nofollow noopener noreferrer">ICLR 2027 投稿工作区：Auditing Video-Based Exercise Feedback: Measure, Calibrate, and Refuse<i class="fa-solid fa-external-link-alt fa-fw fa-xs ms-1 text-secondary" aria-hidden="true"></i></a> — 将测量、校准和拒判拆成可独立审计的主张，并给出用户级聚合、嵌套自适应、盲法标注、Bland–Altman 一致性与覆盖率–风险分析的评估协议。</li>
+</ul>
+<h2 id="自研洞察">自研洞察</h2>
+<!-- human-only:start 自研洞察｜仅限人类手动编辑：AI 与自动化流程不得修改，确需修改必须先询问人类并获得同意 -->
+<p><em>（待人工补充）</em></p>
+<!-- human-only:end 自研洞察 -->
+<h2 id="自研经验">自研经验</h2>
+<!-- human-only:start 自研经验｜仅限人类手动编辑：AI 与自动化流程不得修改，确需修改必须先询问人类并获得同意 -->
+<p><em>（待人工补充）</em></p>
+<!-- human-only:end 自研经验 -->
+<h2 id="研究经验">研究经验</h2>
+<!-- research-experience:start｜随日报整备自动更新：每条经验是面向整个研究社区的洞察或方法论，后附支撑它的具体工作。可人工修订，下次自动更新会在此基础上增量合并 -->
+<p><em>（暂无，随日报自动积累）</em></p>
+<!-- research-experience:end -->
+<h2 id="相关工作">相关工作</h2>
+<p><strong>基准 / 评测</strong></p>
+<ul>
+<li><a href="https://mp.weixin.qq.com/s/o_twzMvTW98vP-W5_FpzSA"target="_blank" rel="external nofollow noopener noreferrer">MoveBench 横评 29 款大模型：AI 教练最难的一关是个性化编课<i class="fa-solid fa-external-link-alt fa-fw fa-xs ms-1 text-secondary" aria-hidden="true"></i></a> — 机器之心对 Keep 与首都体育学院联合推出的运动健康大模型评测基准的报道。首期完整横评覆盖 29 款模型、809 题（其中 499 道开放题）和 14,471 份答卷，从运动专业知识问答、运动数据解读、个性化训练方案生成三项任务，按体验（Experience）、安全（Safety）、专业（Professionalism）评分。个性化方案生成平均 81.6 分，低于专业知识问答的 91.7 分，且 29 款模型均在该任务得分最低；典型失败包括给膝伤用户安排开合跳、误读累计爬升、5 分钟课程塞入过多动作，以及把单课完成率误当全天训练量。这为“个性化编课难”提供了跨模型证据。
+<ul>
+<li><a href="https://arxiv.org/abs/2610.26185"target="_blank" rel="external nofollow noopener noreferrer">论文：MoveBench<i class="fa-solid fa-external-link-alt fa-fw fa-xs ms-1 text-secondary" aria-hidden="true"></i></a> — 论文口径为 15 个 LLM、809 题与 5,012 条 rubric；与报道中的 29 款模型不是同一统计集合。</li>
+<li><a href="https://github.com/Keep-Tech/MoveBench"target="_blank" rel="external nofollow noopener noreferrer">官方仓库<i class="fa-solid fa-external-link-alt fa-fw fa-xs ms-1 text-secondary" aria-hidden="true"></i></a> · <a href="https://mb.keepace.ai/leaderboard/issue-01/"target="_blank" rel="external nofollow noopener noreferrer">榜单<i class="fa-solid fa-external-link-alt fa-fw fa-xs ms-1 text-secondary" aria-hidden="true"></i></a> · <a href="https://huggingface.co/datasets/KeepaceAI/MoveBench"target="_blank" rel="external nofollow noopener noreferrer">数据集<i class="fa-solid fa-external-link-alt fa-fw fa-xs ms-1 text-secondary" aria-hidden="true"></i></a> — 官方公开 Release 1 为 80 题、10 款模型，引用时需与文章完整横评、论文实验分别注明版本。</li>
+</ul>
+</li>
+</ul>
+<p>MoveBench 与 MotionEvolve 互补而非直接可比：前者评 LLM 是否真正理解用户约束并生成安全、专业、可执行的个性化训练方案；后者评系统能否从真实视频中测准动作、校准个体阈值，并在证据不足时拒判。二者共同指出，AI 教练的瓶颈不只是模型规模，而是把用户状态、测量证据与决策规则对齐。</p>
+<p><strong>动作质量评估 / 反馈方法</strong></p>
+<ul>
+<li><a href="https://openaccess.thecvf.com/content/CVPR2022/html/Xu_FineDiving_A_Fine-Grained_Dataset_for_Procedure-Aware_Action_Quality_Assessment_CVPR_2022_paper.html"target="_blank" rel="external nofollow noopener noreferrer">FineDiving: A Fine-Grained Dataset for Procedure-Aware Action Quality Assessment<i class="fa-solid fa-external-link-alt fa-fw fa-xs ms-1 text-secondary" aria-hidden="true"></i></a> — CVPR 2022 的细粒度动作质量评估数据集，强调过程感知与可解释评分；MotionEvolve 借鉴其“输出分数 / 判定之外，还要追查测量与决策依据”的问题意识。</li>
+<li><a href="https://openaccess.thecvf.com/content/CVPR2021/html/Fieraru_AIFit_Automatic_3D_Human-Interpretable_Feedback_Models_for_Fitness_Training_CVPR_2021_paper.html"target="_blank" rel="external nofollow noopener noreferrer">AIFit: Automatic 3D Human-Interpretable Feedback Models for Fitness Training<i class="fa-solid fa-external-link-alt fa-fw fa-xs ms-1 text-secondary" aria-hidden="true"></i></a> — CVPR 2021 的健身训练自动反馈工作，以 3D 人体动作生成可解释反馈；MotionEvolve 将相关思想落到单目手机视频，并进一步拆分测量、阈值与拒判。</li>
+<li><a href="https://doi.org/10.1007/978-3-031-73036-8_9"target="_blank" rel="external nofollow noopener noreferrer">RICA²: Rubric-Informed, Calibrated Assessment of Actions<i class="fa-solid fa-external-link-alt fa-fw fa-xs ms-1 text-secondary" aria-hidden="true"></i></a> — ECCV 2024 用评分 rubric 表示动作评估并估计预测不确定性，代表“规则 / 量规 + 校准”的动作评估路线。</li>
+</ul>
+</div><script>
+    (function(){
+      var h = document.getElementById('研究经验');
+      var items = [];
+      for(var el = h && h.nextElementSibling; el && el.tagName !== 'H2'; el = el.nextElementSibling){
+        if(el.tagName === 'OL') items = items.concat(Array.prototype.slice.call(el.children));
+      }
+      items.forEach(function(li){
+        var ul = li.querySelector(':scope > ul');
+        if(!ul) return;
+        var d = document.createElement('details');
+        d.className = 'exp-item';
+        var s = document.createElement('summary');
+        while(li.firstChild && li.firstChild !== ul) s.appendChild(li.firstChild);
+        var n = document.createElement('span');
+        n.className = 'exp-count';
+        n.textContent = ul.children.length + ' 项工作';
+        s.appendChild(n);
+        d.appendChild(s);
+        d.appendChild(ul);
+        li.appendChild(d);
+      });
+    })();
+    </script></article></main><footer class="footer">
+    <div class="footer-container"><div class="footer-line visitor order-5">
+    <span id="busuanzi_container_site_uv" title="总访客数"><i class="fa-regular fa-user fa-fw" aria-hidden="true"></i>&nbsp;访客 <span id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin fa-fw" aria-hidden="true"></i></span>
+    </span>
+    <span id="busuanzi_container_site_pv" class="footer-divider" title="总访问量"><i class="fa-regular fa-eye fa-fw" aria-hidden="true"></i>&nbsp;访问 <span id="busuanzi_value_site_pv"><i class="fa-solid fa-spinner fa-spin fa-fw" aria-hidden="true"></i></span>
+    </span>
+  </div>
+  <script defer src="https://events.vercount.one/js"></script><div class="footer-line github-star order-4" title="喜欢的话，去 GitHub 点个 Star 吧"><a class="github-button" href="https://github.com/dujh22/LLM-DailyDigest"
+  data-icon="octicon-star" data-show-count="true"
+  data-color-scheme="no-preference: light; light: light; dark: dark;"
+  aria-label="Star dujh22/LLM-DailyDigest on GitHub">Star</a>
+</div><script async defer src="https://buttons.github.io/buttons.js"></script><div class="footer-line copyright" itemscope itemtype="http://schema.org/CreativeWork"><i class="fa-regular fa-copyright fa-fw" aria-hidden="true"></i>
+            <span itemprop="copyrightYear">2025 - 2026</span><span class="author" itemprop="copyrightHolder">
+              <a href="https://github.com/dujh22/LLM-DailyDigest"target="_blank" rel="external nofollow noopener noreferrer">LLM-DailyDigest</a></span></div><div class="footer-line statistics"></div></div>
+  </footer></div><div class="widgets"><div class="fixed-buttons animate__faster d-none"><div class="fixed-button back-to-top" role="button" aria-label="回到顶部"><i class="fa-solid fa-arrow-up fa-fw" aria-hidden="true"></i><span class="variant-numeric">0%</span>
+        </div></div><a href="https://github.com/dujh22/LLM-DailyDigest" title="在 GitHub 上查看"target="_blank" rel="external nofollow" class="github-corner right d-none-mobile"><svg viewBox="0 0 250 250" aria-hidden="true"><path d="M0,0 L115,115 L130,115 L142,142 L250,250 L250,0 Z"></path><path d="M128.3,109.0 C113.8,99.7 119.0,89.6 119.0,89.6 C122.0,82.7 120.5,78.6 120.5,78.6 C119.2,72.0 123.4,76.3 123.4,76.3 C127.3,80.9 125.5,87.3 125.5,87.3 C122.9,97.6 130.6,101.9 134.4,103.2" fill="currentColor" style="transform-origin: 130px 106px;" class="octo-arm"></path><path d="M115.0,115.0 C114.9,115.1 118.7,116.5 119.8,115.4 L133.7,101.6 C136.9,99.2 139.9,98.4 142.2,98.6 C133.8,88.0 127.5,74.4 143.8,58.0 C148.5,53.4 154.0,51.2 159.7,51.0 C160.3,49.4 163.2,43.6 171.4,40.1 C171.4,40.1 176.1,42.5 178.8,56.2 C183.1,58.6 187.2,61.8 190.9,65.4 C194.5,69.0 197.7,73.2 200.1,77.6 C213.8,80.2 216.3,84.9 216.3,84.9 C212.7,93.1 206.9,96.0 205.4,96.6 C205.1,102.4 203.0,107.8 198.3,112.5 C181.9,128.9 168.3,122.5 157.7,114.1 C157.9,116.9 156.7,120.9 152.7,124.9 L141.0,136.5 C139.8,137.7 141.6,141.9 141.8,141.8 Z" fill="currentColor" class="octo-body"></path></svg></a><div id="mask"></div><div class="reading-progress-bar" style="left: 0;top: 0;"></div><noscript>
+    <div class="noscript-warning">FixIt 主题在启用 JavaScript 的情况下效果最佳。</div>
+  </noscript>
+</div><link rel="stylesheet" href="/LLMDailyDigestWeb/lib/lightgallery/css/lightgallery-bundle.min.css"><link rel="preload" href="/LLMDailyDigestWeb/lib/katex/katex.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="/LLMDailyDigestWeb/lib/katex/katex.min.css"></noscript><link rel="stylesheet" href="/LLMDailyDigestWeb/lib/cookieconsent/cookieconsent.min.css"><link rel="stylesheet" href="/LLMDailyDigestWeb/lib/pace/themes/purple/pace-theme-minimal.css"><script src="/LLMDailyDigestWeb/lib/autocomplete/autocomplete.min.js" defer></script><script src="/LLMDailyDigestWeb/lib/fuse/fuse.min.js" defer></script><script src="/LLMDailyDigestWeb/lib/lightgallery/lightgallery.min.js" defer></script><script src="/LLMDailyDigestWeb/lib/lightgallery/plugins/thumbnail/lg-thumbnail.min.js" defer></script><script src="/LLMDailyDigestWeb/lib/lightgallery/plugins/zoom/lg-zoom.min.js" defer></script><script src="/LLMDailyDigestWeb/lib/sharer/sharer.min.js" async defer></script><script src="/LLMDailyDigestWeb/lib/typeit/index.umd.js" defer></script><script src="/LLMDailyDigestWeb/lib/katex/katex.min.js" defer></script><script src="/LLMDailyDigestWeb/lib/katex/auto-render.min.js" defer></script><script src="/LLMDailyDigestWeb/lib/katex/copy-tex.min.js" defer></script><script src="/LLMDailyDigestWeb/lib/katex/mhchem.min.js" defer></script><script src="/LLMDailyDigestWeb/lib/cookieconsent/cookieconsent.min.js" defer></script><script src="/LLMDailyDigestWeb/lib/pace/pace.min.js" async defer></script><script>window.config={"code":{"copyTitle":"复制到剪贴板","maxShownLines":12},"comment":{"enable":false},"cookieconsent":{"content":{"dismiss":"同意","link":"了解更多","message":"本网站使用 Cookies 来改善您的浏览体验。"},"enable":true,"palette":{"button":{"background":"#f0f0f0"},"popup":{"background":"#1aa3ff"}},"theme":"edgeless"},"data":{"typeit-header-subtitle-desktop":"大模型研究日报","typeit-header-subtitle-mobile":"大模型研究日报"},"lightgallery":true,"math":{"delimiters":[{"display":true,"left":"$$","right":"$$"},{"display":true,"left":"\\[","right":"\\]"},{"display":true,"left":"\\begin{equation}","right":"\\end{equation}"},{"display":true,"left":"\\begin{equation*}","right":"\\end{equation*}"},{"display":true,"left":"\\begin{align}","right":"\\end{align}"},{"display":true,"left":"\\begin{align*}","right":"\\end{align*}"},{"display":true,"left":"\\begin{alignat}","right":"\\end{alignat}"},{"display":true,"left":"\\begin{alignat*}","right":"\\end{alignat*}"},{"display":true,"left":"\\begin{gather}","right":"\\end{gather}"},{"display":true,"left":"\\begin{CD}","right":"\\end{CD}"},{"display":false,"left":"$","right":"$"},{"display":false,"left":"\\(","right":"\\)"}],"strict":false},"search":{"distance":100,"findAllMatches":true,"fuseIndexURL":"/LLMDailyDigestWeb/index.json","highlightTag":"em","ignoreFieldNorm":true,"ignoreLocation":true,"isCaseSensitive":false,"location":0,"maxResultLength":10,"minMatchCharLength":2,"noResultsFound":"没有找到结果","snippetLength":40,"threshold":0.3,"type":"fuse","useExtendedSearch":false},"typeit":{"cursorChar":"|","cursorSpeed":1000,"data":{"typeit-header-subtitle-desktop":["typeit-header-subtitle-desktop"],"typeit-header-subtitle-mobile":["typeit-header-subtitle-mobile"]},"duration":-1,"loop":false,"speed":100}};</script><script src="/LLMDailyDigestWeb/js/theme.min.js" defer></script></body>
+</html>
