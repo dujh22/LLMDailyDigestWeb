@@ -16,8 +16,8 @@
   <meta itemprop="description" content="Awesome-RSI 研究方向：**递归自我改进（Recursive Self-Improvement, RSI）**方向的精选资源与论文清单。
 研究范畴 递归自我改进（RSI）指一个系统能够持续改进自身，且其&#34;改进机制&#34;本身也被纳入改进对象，从而形成自指式的提升闭环。本方向涵盖：自我改进 Agent、自我重写 / 自我修复、LLM-as-a-Judge 自迭代、开放式 RSI 任务，以及面向 RSI 的治理与安全框架。社区关注的核心问题包括：自我改进能否持续近似单调地提升、是否存在上限或退化、自我奖励 / 自评判信号是否存在系统性偏差、如何度量&#34;改进&#34;本身以避免被优化目标作弊，以及 RSI 与对齐、可控性的协同。">
   <meta itemprop="datePublished" content="2026-08-07T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-24T10:30:41+08:00">
-  <meta itemprop="wordCount" content="9524">
+  <meta itemprop="dateModified" content="2026-12-24T11:13:52+08:00">
+  <meta itemprop="wordCount" content="9641">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/awesome-rsi/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="Awesome-RSI">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-08-07T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-24T10:30:41+08:00">
+    <meta property="article:modified_time" content="2026-12-24T11:13:52+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/awesome-rsi\/"
-    },"genre": "research","wordcount":  9524 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/awesome-rsi\/","datePublished": "2026-08-07T00:00:00+08:00","dateModified": "2026-12-24T10:30:41+08:00","publisher": {
+    },"genre": "research","wordcount":  9641 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/awesome-rsi\/","datePublished": "2026-08-07T00:00:00+08:00","dateModified": "2026-12-24T11:13:52+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -277,8 +277,9 @@
 <h2 id="研究经验">研究经验</h2>
 <!-- research-experience:start｜随日报整备自动更新：每条经验是面向整个研究社区的洞察或方法论，后附支撑它的具体工作。可人工修订，下次自动更新会在此基础上增量合并 -->
 <ol>
-<li><strong>可验证闭环优先</strong>：优先选择能自动生成并独立验证反馈的任务；干净监督不足时，可将改动生成与后续任务验收在时间上解耦，避免把同源噪声当作提升。
+<li><strong>可验证闭环优先</strong>：优先选择能自动生成并独立验证反馈的任务；纯自算奖励无法纠正系统性错误，须留外部锚点；监督稀缺时，标签宜用于识别正确候选而非逐题监督，或将生成与验收时间解耦。
 <ul>
+<li><a href="../../updates/2026-12-24/#dtr">DTR：单标签识别而非监督</a> · 2026-12-24</li>
 <li><a href="../../updates/2026-12-22/#autorsi">AutoRSI：端到端驾驶的递归自我改进</a> · 2026-12-22</li>
 <li><a href="../../updates/2026-12-17/#roversi">RoVeRSI：滚动验证式递归自改进</a> · 2026-12-17</li>
 <li><a href="../../updates/2026-12-15/#rsi-audit">RSI-Audit：可执行反例式环境审计</a> · 2026-12-15</li>
@@ -305,6 +306,7 @@
 </li>
 <li><strong>评判器必须隔离</strong>：凡自评参与纠错、选模或训练，应分离提案权与验收权，确证须用留出数据——复用选型分数会因胜者诅咒高估收益，交叉拟合可消确认偏差；并审计量规误差与训练信号操控。
 <ul>
+<li><a href="../../updates/2026-12-24/#dtr">DTR：单标签识别而非监督</a> · 2026-12-24</li>
 <li><a href="../../updates/2026-12-23/#iclr-2027-296">ICLR 2027 自进化趋势：296 篇论文六维拆解</a> · 2026-12-23</li>
 <li><a href="../../updates/2026-12-22/#item-76">双检接受：自我改进中的胜者诅咒校正</a> · 2026-12-22</li>
 <li><a href="../../updates/2026-12-22/#item-45">决策模型作评判：误导线索下的偏见审计</a> · 2026-12-22</li>
@@ -434,6 +436,7 @@
 </li>
 <li><strong>多维轨迹评估</strong>：应同预算分解任务能力、脚手架收益与改进器能力；冻结经验后用隔离的新任务检验迁移并报告逐轮增益、退化、安全与成本；自报提升系统性缩水，须以外部专家评分加多运行显著性为准。
 <ul>
+<li><a href="../../updates/2026-12-24/#measure-first">Measure First：噪声底支配自主研究循环决策</a> · 2026-12-24</li>
 <li><a href="../../updates/2026-12-23/#iclr-2027-296">ICLR 2027 自进化趋势：296 篇论文六维拆解</a> · 2026-12-23</li>
 <li><a href="../../updates/2026-12-23/#flashrsi-rsi">FlashRSI：快照式统一RSI实验平台</a> · 2026-12-23</li>
 <li><a href="../../updates/2026-12-22/#surge-rsi">Surge-RSI：保留任务实测智能体后训练增益</a> · 2026-12-22</li>
@@ -653,8 +656,9 @@
 <li><a href="../../updates/2026-11-12/#badevolve">BadEvolve：通过失败感知任务优化投毒自进化智能体</a> · 2026-11-12</li>
 </ul>
 </li>
-<li><strong>评测分辨率优先</strong>：候选扩容前先确认评测能从运行噪声中稳定区分小幅真实改进；优先采用低噪声的细粒度行为检查，并将提议与选择分开评测。
+<li><strong>评测分辨率优先</strong>：候选扩容前先在循环所用硬件原样重跑评测≥10次自估噪声底；单次运行即接受变更属常见失效，增益仅以循环停止后的运行计；优先低噪声细粒度检查，并将提议与选择分开评测。
 <ul>
+<li><a href="../../updates/2026-12-24/#measure-first">Measure First：噪声底支配自主研究循环决策</a> · 2026-12-24</li>
 <li><a href="../../updates/2026-12-18/#item-2">分辨率假说：评估分辨率诊断进化</a> · 2026-12-18</li>
 <li><a href="../../updates/2026-12-15/#rubric-as-a-variable">Rubric-as-a-Variable：受控改写审计评判可靠性</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-05/#biscuit">BISCUIT：双层解答量规协同演化</a> · 2026-12-05</li>
@@ -668,7 +672,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-17/borsi 2026-12-17/falselead 2026-12-17/kernelrank 2026-12-17/navrsi 2026-12-17/reckless-self-improvement-ai 2026-12-17/roborsibench 2026-12-17/roversi 2026-12-17/rsi-index 2026-12-18/item-2 2026-12-19/anthropic-14-rsi 2026-12-19/elsa 2026-12-19/recurva 2026-12-21/item-3 2026-12-22/anthropic-ai-14 2026-12-22/autorsi 2026-12-22/cls-rsi 2026-12-22/eim1 2026-12-22/item-45 2026-12-22/item-76 2026-12-22/med-e1 2026-12-22/musea 2026-12-22/r-3 2026-12-22/ripple 2026-12-22/rsd 2026-12-22/rsi-kernel 2026-12-22/surge-rsi 2026-12-22/thinker-rsi 2026-12-23/anthropic-ai 2026-12-23/flashrsi-rsi 2026-12-23/iclr-2027-296 2026-12-23/mini-frontier-lab-rsi 2026-12-24/simon -->
+<!-- experience-seen: 2026-12-17/borsi 2026-12-17/falselead 2026-12-17/kernelrank 2026-12-17/navrsi 2026-12-17/reckless-self-improvement-ai 2026-12-17/roborsibench 2026-12-17/roversi 2026-12-17/rsi-index 2026-12-18/item-2 2026-12-19/anthropic-14-rsi 2026-12-19/elsa 2026-12-19/recurva 2026-12-21/item-3 2026-12-22/anthropic-ai-14 2026-12-22/autorsi 2026-12-22/cls-rsi 2026-12-22/eim1 2026-12-22/item-45 2026-12-22/item-76 2026-12-22/med-e1 2026-12-22/musea 2026-12-22/r-3 2026-12-22/ripple 2026-12-22/rsd 2026-12-22/rsi-kernel 2026-12-22/surge-rsi 2026-12-22/thinker-rsi 2026-12-23/anthropic-ai 2026-12-23/flashrsi-rsi 2026-12-23/iclr-2027-296 2026-12-23/mini-frontier-lab-rsi 2026-12-24/dtr 2026-12-24/measure-first 2026-12-24/simon -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
