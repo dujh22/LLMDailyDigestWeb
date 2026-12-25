@@ -14,26 +14,27 @@
 
 模型发布
 
-Agent-Venus：把安全约束（对意图、证据、权限的反事实控制）当训练信号而非事后补丁，与能力联合训练出的 6B 激活 MoE 智能体在 18/20 能力基准和 10 项安全基准上同时领先所有基线。
+Agent-Venus：把安全做成训练时的反事实检验信号而非事后补丁，6B 激活参数的 MoE 智能体在 18/20 能力基准与 10 项安全基准上同时领先所有基线。
 
 
 具身智能
 
-LightManip-0：把机器人动作离散成 Token、用一套自回归模型统一训练，同一套模型零样本操控机械臂、机器狗与人形机器人，跨本体成功率是最强基线的 2.2 倍。
-WorldRUA：让机器人先在内置世界模型里排练、只把认证安全的步骤放到真机执行，免去零样本操作的真机试错，RoboTwin 成功率 90.6%。
-EmbodiGrade：把机器人泛化拆成 10 个可控维度分别测，发现新物体位置和动作最难泛化，且便宜的开环位移误差就能预测闭环排名（相关性超 0.9）。
+LightManip-0：把机器人动作编码为离散 Token、用一套自回归模型统一训练，零样本直接操控机械臂、机器狗与人形机器人，跨本体成功率为最强基线的 2.2 倍。
+WorldRUA：让零样本机器人先在自建世界模型里「排练」每个动作、只把认证安全的步骤放上真机，避免真机反复试错，RoboTwin 成功率 90.6%。
 
 
 智能体评测
 
-LiveGeneBench：只许用 2022 年前知识、考题全部来自此后最新文献，首次量化智能体独立做出新科学发现的能力——最强系统也只通过 53.8%。
-WebsiteBench：只给浏览器访问不给源码，让智能体复刻 70 个专家级全栈网站并用 4.7 万隐藏测试判分，最强模型通过率仅 26.1%，有状态交互几乎全败。
-See2Work：用 120 个「看材料、交成品」的真实工作任务评测智能体，模型多能部分达标（46%–69%）却几乎不能全面达标（≤11.7%）。
+LiveGeneBench：把智能体的知识封锁在 2022 年前、考题全来自其后发表的论文，检验它能否独立完成基因发现，最强系统仅通过 53.8%，证据齐备也难做出机制解释。
+EmbodiGrade：把机器人泛化拆成 10 个受控维度分别评测，发现新物体位置与动作最难、感知扰动最易，且只测「预测轨迹误差」就能预判真机排名（相关性超 0.9）。
+WebsiteBench：让智能体只凭浏览器探索（不给源码）复刻 70 个全栈网站，4.7 万隐藏测试下最强模型仅通过 26.1%，有状态的交互流程几乎全败。
+See2Work：用 120 个从看材料到交付专业成品的真实任务评测智能体，模型大多部分达标（46%–69%）却极少全部达标（≤11.7%），单点回答不等于完整工作能力。
 
 
-强化学习
+训练优化
 
-Confucius4-T3PO：同声翻译强化学习常用固定权重混合质量与时延，模型会牺牲质量抢时延；改为质量优先的帕累托分层排序后，低时延下仍达 85.65 COMET。
+DiGPro：发现持续微调的遗忘源于新任务梯度集中在旧任务敏感参数上，把更新投影到近期梯度主导方向之外即可缓解，且无需旧任务数据。
+Confucius4-T3PO：训练「既要快又要好」的同声翻译时，固定权重的奖励会让模型抢跑降质，改为按质量分层的 Pareto 排序后，低时延下仍达 85.65 COMET。
 
 
 热点延伸：OneFlow、Touch-AoE、ZPressor&#43;&#43;
@@ -42,66 +43,71 @@ Confucius4-T3PO：同声翻译强化学习常用固定权重混合质量与时�
 
 RobotEvolve
 
-迁移｜从 WorldRUA 把「世界模型内排练&#43;安全步认证」用到 sim-to-real 验证环节：任务先在持久世界模型里排练，只执行认证通过的动作，统计真机试错次数降幅。
-延续｜LightManip-0 留下公测反馈回灌的数据飞轮：采集跨本体执行失败案例回灌预训练与对齐，对比回灌前后跨本体成功率。
+迁移｜从 WorldRUA 把「世界模型内排练＋安全步认证」用到零样本操作的执行环节：每步先在场景级持久世界模型里模拟后果，仅放行认证通过的动作上真机。
+延续｜LightManip-0 留下「公测失败案例回灌下一轮预训练」的数据飞轮：接入公测收集自家任务失败样本，统计跨本体成功率与失败模式作为回灌素材。
 
 
 EvalEvolve
 
-迁移｜从 LiveGeneBench 把「知识时间封锁沙箱&#43;文献流出题」用到抗污染基准构建：题目只取知识截止后的真实发现，沙箱运行，对比静态基准成绩虚高。
-迁移｜从 EmbodiGrade 把 IWDE 开环指标用到具身评测环节：用开环位移误差预估闭环排名，验证相关性后替代昂贵的真机闭环测试。
+迁移｜从 EmbodiGrade 把开环 IWDE 位移误差指标用到具身评测降本环节：只测预测轨迹误差，验证其与真机闭环排名的相关性能否复现 0.9。
+迁移｜从 LiveGeneBench 把知识截止封锁沙箱用到抗污染基准构建：任务从模型截止日后的新文献生成、运行时屏蔽其后知识，测前瞻能力。
 
 
 ResearchEvolve
 
-延续｜LiveGeneBench 留下「证据齐备仍难做因果解释」的短板：给智能体补齐原始证据单测机制解释能力，与纯预测命中对比，量化两类科研能力差距。
+延续｜LiveGeneBench 留下「预测命中与机制证明可分离、证据齐备仍难因果解释」的断点：按证据完备度分档消融，定位智能体卡在证据整合还是因果推断。
 
 
 SafetyEvolve
 
-迁移｜从 Agent-Venus 把反事实安全控制用到安全训练环节：把安全做成对意图、证据、权限的反事实信号与能力联合训练，对比事后对齐的安全税。
+迁移｜从 Agent-Venus 把反事实安全控制用到攻防自博弈训练环节：以「移除意图/证据/权限后输出是否改变」为安全奖励，与能力奖励联合优化。
 
 
 Awesome-RSI
 
-迁移｜从 Agent-Venus 把「环境-脚手架-监督协同演化」三引擎递归自改进用到 RSI 闭环设计：在同一可执行环境上迭代改进，检验能力与安全能否同步提升。
+延续｜Agent-Venus 留下「多轮递归自我改进后安全是否守住边界」未验证的问题：追踪其迭代版本能力与安全基准分数的联合曲线，检验是否出现安全退化。
 
 
 EvolveLRM
 
-迁移｜从 Confucius4-T3PO 把 Satisficing Pareto Advantage 用到多目标 RL 奖励设计：以质量为约束按帕累托分层排序轨迹，替代固定权重标量奖励，看捷径行为是否消失。
+迁移｜从 Confucius4-T3PO 把 Satisficing Pareto Advantage 用到 RLVR 奖励设计：质量作分层约束、层内自由调次目标权重，对比固定权重标量奖励的捷径行为率。
 
 
-NewModel
+GeneralizeEvolve
 
-迁移｜从 Agent-Venus 把 6B 激活 MoE 智能体部署为长程任务基座：跑能力与安全两套基准与现用基座对比，判断小激活参数能否胜任智能体底座。
+迁移｜从 DiGPro 把主导方向梯度投影用到持续微调防遗忘环节：对近期梯度做主成分分解并衰减主导方向更新，不回访旧数据测旧任务保持率。
+
+
+EvolveLLM
+
+迁移｜从 DiGPro 把梯度集中度诊断用到多轮自迭代训练监测：每轮微调后测新任务梯度在旧任务敏感方向的集中度，作为遗忘与崩溃的早期预警。
 
 
 
 " /><meta name="keywords" content='LLM, 大模型, AI, 日报, 论文, 开源' />
   <meta itemprop="name" content="2026-12-25 科研追新">
   <meta itemprop="description" content="当日精选（由提交工具自动创建）。
-今日概览 模型发布 Agent-Venus：把安全约束（对意图、证据、权限的反事实控制）当训练信号而非事后补丁，与能力联合训练出的 6B 激活 MoE 智能体在 18/20 能力基准和 10 项安全基准上同时领先所有基线。 具身智能 LightManip-0：把机器人动作离散成 Token、用一套自回归模型统一训练，同一套模型零样本操控机械臂、机器狗与人形机器人，跨本体成功率是最强基线的 2.2 倍。 WorldRUA：让机器人先在内置世界模型里排练、只把认证安全的步骤放到真机执行，免去零样本操作的真机试错，RoboTwin 成功率 90.6%。 EmbodiGrade：把机器人泛化拆成 10 个可控维度分别测，发现新物体位置和动作最难泛化，且便宜的开环位移误差就能预测闭环排名（相关性超 0.9）。 智能体评测 LiveGeneBench：只许用 2022 年前知识、考题全部来自此后最新文献，首次量化智能体独立做出新科学发现的能力——最强系统也只通过 53.8%。 WebsiteBench：只给浏览器访问不给源码，让智能体复刻 70 个专家级全栈网站并用 4.7 万隐藏测试判分，最强模型通过率仅 26.1%，有状态交互几乎全败。 See2Work：用 120 个「看材料、交成品」的真实工作任务评测智能体，模型多能部分达标（46%–69%）却几乎不能全面达标（≤11.7%）。 强化学习 Confucius4-T3PO：同声翻译强化学习常用固定权重混合质量与时延，模型会牺牲质量抢时延；改为质量优先的帕累托分层排序后，低时延下仍达 85.65 COMET。 热点延伸：OneFlow、Touch-AoE、ZPressor&#43;&#43; 对当前研究的启发 RobotEvolve 迁移｜从 WorldRUA 把「世界模型内排练&#43;安全步认证」用到 sim-to-real 验证环节：任务先在持久世界模型里排练，只执行认证通过的动作，统计真机试错次数降幅。 延续｜LightManip-0 留下公测反馈回灌的数据飞轮：采集跨本体执行失败案例回灌预训练与对齐，对比回灌前后跨本体成功率。 EvalEvolve 迁移｜从 LiveGeneBench 把「知识时间封锁沙箱&#43;文献流出题」用到抗污染基准构建：题目只取知识截止后的真实发现，沙箱运行，对比静态基准成绩虚高。 迁移｜从 EmbodiGrade 把 IWDE 开环指标用到具身评测环节：用开环位移误差预估闭环排名，验证相关性后替代昂贵的真机闭环测试。 ResearchEvolve 延续｜LiveGeneBench 留下「证据齐备仍难做因果解释」的短板：给智能体补齐原始证据单测机制解释能力，与纯预测命中对比，量化两类科研能力差距。 SafetyEvolve 迁移｜从 Agent-Venus 把反事实安全控制用到安全训练环节：把安全做成对意图、证据、权限的反事实信号与能力联合训练，对比事后对齐的安全税。 Awesome-RSI 迁移｜从 Agent-Venus 把「环境-脚手架-监督协同演化」三引擎递归自改进用到 RSI 闭环设计：在同一可执行环境上迭代改进，检验能力与安全能否同步提升。 EvolveLRM 迁移｜从 Confucius4-T3PO 把 Satisficing Pareto Advantage 用到多目标 RL 奖励设计：以质量为约束按帕累托分层排序轨迹，替代固定权重标量奖励，看捷径行为是否消失。 NewModel 迁移｜从 Agent-Venus 把 6B 激活 MoE 智能体部署为长程任务基座：跑能力与安全两套基准与现用基座对比，判断小激活参数能否胜任智能体底座。">
+今日概览 模型发布 Agent-Venus：把安全做成训练时的反事实检验信号而非事后补丁，6B 激活参数的 MoE 智能体在 18/20 能力基准与 10 项安全基准上同时领先所有基线。 具身智能 LightManip-0：把机器人动作编码为离散 Token、用一套自回归模型统一训练，零样本直接操控机械臂、机器狗与人形机器人，跨本体成功率为最强基线的 2.2 倍。 WorldRUA：让零样本机器人先在自建世界模型里「排练」每个动作、只把认证安全的步骤放上真机，避免真机反复试错，RoboTwin 成功率 90.6%。 智能体评测 LiveGeneBench：把智能体的知识封锁在 2022 年前、考题全来自其后发表的论文，检验它能否独立完成基因发现，最强系统仅通过 53.8%，证据齐备也难做出机制解释。 EmbodiGrade：把机器人泛化拆成 10 个受控维度分别评测，发现新物体位置与动作最难、感知扰动最易，且只测「预测轨迹误差」就能预判真机排名（相关性超 0.9）。 WebsiteBench：让智能体只凭浏览器探索（不给源码）复刻 70 个全栈网站，4.7 万隐藏测试下最强模型仅通过 26.1%，有状态的交互流程几乎全败。 See2Work：用 120 个从看材料到交付专业成品的真实任务评测智能体，模型大多部分达标（46%–69%）却极少全部达标（≤11.7%），单点回答不等于完整工作能力。 训练优化 DiGPro：发现持续微调的遗忘源于新任务梯度集中在旧任务敏感参数上，把更新投影到近期梯度主导方向之外即可缓解，且无需旧任务数据。 Confucius4-T3PO：训练「既要快又要好」的同声翻译时，固定权重的奖励会让模型抢跑降质，改为按质量分层的 Pareto 排序后，低时延下仍达 85.65 COMET。 热点延伸：OneFlow、Touch-AoE、ZPressor&#43;&#43; 对当前研究的启发 RobotEvolve 迁移｜从 WorldRUA 把「世界模型内排练＋安全步认证」用到零样本操作的执行环节：每步先在场景级持久世界模型里模拟后果，仅放行认证通过的动作上真机。 延续｜LightManip-0 留下「公测失败案例回灌下一轮预训练」的数据飞轮：接入公测收集自家任务失败样本，统计跨本体成功率与失败模式作为回灌素材。 EvalEvolve 迁移｜从 EmbodiGrade 把开环 IWDE 位移误差指标用到具身评测降本环节：只测预测轨迹误差，验证其与真机闭环排名的相关性能否复现 0.9。 迁移｜从 LiveGeneBench 把知识截止封锁沙箱用到抗污染基准构建：任务从模型截止日后的新文献生成、运行时屏蔽其后知识，测前瞻能力。 ResearchEvolve 延续｜LiveGeneBench 留下「预测命中与机制证明可分离、证据齐备仍难因果解释」的断点：按证据完备度分档消融，定位智能体卡在证据整合还是因果推断。 SafetyEvolve 迁移｜从 Agent-Venus 把反事实安全控制用到攻防自博弈训练环节：以「移除意图/证据/权限后输出是否改变」为安全奖励，与能力奖励联合优化。 Awesome-RSI 延续｜Agent-Venus 留下「多轮递归自我改进后安全是否守住边界」未验证的问题：追踪其迭代版本能力与安全基准分数的联合曲线，检验是否出现安全退化。 EvolveLRM 迁移｜从 Confucius4-T3PO 把 Satisficing Pareto Advantage 用到 RLVR 奖励设计：质量作分层约束、层内自由调次目标权重，对比固定权重标量奖励的捷径行为率。 GeneralizeEvolve 迁移｜从 DiGPro 把主导方向梯度投影用到持续微调防遗忘环节：对近期梯度做主成分分解并衰减主导方向更新，不回访旧数据测旧任务保持率。 EvolveLLM 迁移｜从 DiGPro 把梯度集中度诊断用到多轮自迭代训练监测：每轮微调后测新任务梯度在旧任务敏感方向的集中度，作为遗忘与崩溃的早期预警。">
   <meta itemprop="datePublished" content="2026-12-25T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-25T13:35:29+08:00">
-  <meta itemprop="wordCount" content="1245">
+  <meta itemprop="dateModified" content="2026-12-25T13:47:27+08:00">
+  <meta itemprop="wordCount" content="1406">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/updates/2026-12-25/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="2026-12-25 科研追新">
   <meta property="og:description" content="当日精选（由提交工具自动创建）。
-今日概览 模型发布 Agent-Venus：把安全约束（对意图、证据、权限的反事实控制）当训练信号而非事后补丁，与能力联合训练出的 6B 激活 MoE 智能体在 18/20 能力基准和 10 项安全基准上同时领先所有基线。 具身智能 LightManip-0：把机器人动作离散成 Token、用一套自回归模型统一训练，同一套模型零样本操控机械臂、机器狗与人形机器人，跨本体成功率是最强基线的 2.2 倍。 WorldRUA：让机器人先在内置世界模型里排练、只把认证安全的步骤放到真机执行，免去零样本操作的真机试错，RoboTwin 成功率 90.6%。 EmbodiGrade：把机器人泛化拆成 10 个可控维度分别测，发现新物体位置和动作最难泛化，且便宜的开环位移误差就能预测闭环排名（相关性超 0.9）。 智能体评测 LiveGeneBench：只许用 2022 年前知识、考题全部来自此后最新文献，首次量化智能体独立做出新科学发现的能力——最强系统也只通过 53.8%。 WebsiteBench：只给浏览器访问不给源码，让智能体复刻 70 个专家级全栈网站并用 4.7 万隐藏测试判分，最强模型通过率仅 26.1%，有状态交互几乎全败。 See2Work：用 120 个「看材料、交成品」的真实工作任务评测智能体，模型多能部分达标（46%–69%）却几乎不能全面达标（≤11.7%）。 强化学习 Confucius4-T3PO：同声翻译强化学习常用固定权重混合质量与时延，模型会牺牲质量抢时延；改为质量优先的帕累托分层排序后，低时延下仍达 85.65 COMET。 热点延伸：OneFlow、Touch-AoE、ZPressor&#43;&#43; 对当前研究的启发 RobotEvolve 迁移｜从 WorldRUA 把「世界模型内排练&#43;安全步认证」用到 sim-to-real 验证环节：任务先在持久世界模型里排练，只执行认证通过的动作，统计真机试错次数降幅。 延续｜LightManip-0 留下公测反馈回灌的数据飞轮：采集跨本体执行失败案例回灌预训练与对齐，对比回灌前后跨本体成功率。 EvalEvolve 迁移｜从 LiveGeneBench 把「知识时间封锁沙箱&#43;文献流出题」用到抗污染基准构建：题目只取知识截止后的真实发现，沙箱运行，对比静态基准成绩虚高。 迁移｜从 EmbodiGrade 把 IWDE 开环指标用到具身评测环节：用开环位移误差预估闭环排名，验证相关性后替代昂贵的真机闭环测试。 ResearchEvolve 延续｜LiveGeneBench 留下「证据齐备仍难做因果解释」的短板：给智能体补齐原始证据单测机制解释能力，与纯预测命中对比，量化两类科研能力差距。 SafetyEvolve 迁移｜从 Agent-Venus 把反事实安全控制用到安全训练环节：把安全做成对意图、证据、权限的反事实信号与能力联合训练，对比事后对齐的安全税。 Awesome-RSI 迁移｜从 Agent-Venus 把「环境-脚手架-监督协同演化」三引擎递归自改进用到 RSI 闭环设计：在同一可执行环境上迭代改进，检验能力与安全能否同步提升。 EvolveLRM 迁移｜从 Confucius4-T3PO 把 Satisficing Pareto Advantage 用到多目标 RL 奖励设计：以质量为约束按帕累托分层排序轨迹，替代固定权重标量奖励，看捷径行为是否消失。 NewModel 迁移｜从 Agent-Venus 把 6B 激活 MoE 智能体部署为长程任务基座：跑能力与安全两套基准与现用基座对比，判断小激活参数能否胜任智能体底座。">
+今日概览 模型发布 Agent-Venus：把安全做成训练时的反事实检验信号而非事后补丁，6B 激活参数的 MoE 智能体在 18/20 能力基准与 10 项安全基准上同时领先所有基线。 具身智能 LightManip-0：把机器人动作编码为离散 Token、用一套自回归模型统一训练，零样本直接操控机械臂、机器狗与人形机器人，跨本体成功率为最强基线的 2.2 倍。 WorldRUA：让零样本机器人先在自建世界模型里「排练」每个动作、只把认证安全的步骤放上真机，避免真机反复试错，RoboTwin 成功率 90.6%。 智能体评测 LiveGeneBench：把智能体的知识封锁在 2022 年前、考题全来自其后发表的论文，检验它能否独立完成基因发现，最强系统仅通过 53.8%，证据齐备也难做出机制解释。 EmbodiGrade：把机器人泛化拆成 10 个受控维度分别评测，发现新物体位置与动作最难、感知扰动最易，且只测「预测轨迹误差」就能预判真机排名（相关性超 0.9）。 WebsiteBench：让智能体只凭浏览器探索（不给源码）复刻 70 个全栈网站，4.7 万隐藏测试下最强模型仅通过 26.1%，有状态的交互流程几乎全败。 See2Work：用 120 个从看材料到交付专业成品的真实任务评测智能体，模型大多部分达标（46%–69%）却极少全部达标（≤11.7%），单点回答不等于完整工作能力。 训练优化 DiGPro：发现持续微调的遗忘源于新任务梯度集中在旧任务敏感参数上，把更新投影到近期梯度主导方向之外即可缓解，且无需旧任务数据。 Confucius4-T3PO：训练「既要快又要好」的同声翻译时，固定权重的奖励会让模型抢跑降质，改为按质量分层的 Pareto 排序后，低时延下仍达 85.65 COMET。 热点延伸：OneFlow、Touch-AoE、ZPressor&#43;&#43; 对当前研究的启发 RobotEvolve 迁移｜从 WorldRUA 把「世界模型内排练＋安全步认证」用到零样本操作的执行环节：每步先在场景级持久世界模型里模拟后果，仅放行认证通过的动作上真机。 延续｜LightManip-0 留下「公测失败案例回灌下一轮预训练」的数据飞轮：接入公测收集自家任务失败样本，统计跨本体成功率与失败模式作为回灌素材。 EvalEvolve 迁移｜从 EmbodiGrade 把开环 IWDE 位移误差指标用到具身评测降本环节：只测预测轨迹误差，验证其与真机闭环排名的相关性能否复现 0.9。 迁移｜从 LiveGeneBench 把知识截止封锁沙箱用到抗污染基准构建：任务从模型截止日后的新文献生成、运行时屏蔽其后知识，测前瞻能力。 ResearchEvolve 延续｜LiveGeneBench 留下「预测命中与机制证明可分离、证据齐备仍难因果解释」的断点：按证据完备度分档消融，定位智能体卡在证据整合还是因果推断。 SafetyEvolve 迁移｜从 Agent-Venus 把反事实安全控制用到攻防自博弈训练环节：以「移除意图/证据/权限后输出是否改变」为安全奖励，与能力奖励联合优化。 Awesome-RSI 延续｜Agent-Venus 留下「多轮递归自我改进后安全是否守住边界」未验证的问题：追踪其迭代版本能力与安全基准分数的联合曲线，检验是否出现安全退化。 EvolveLRM 迁移｜从 Confucius4-T3PO 把 Satisficing Pareto Advantage 用到 RLVR 奖励设计：质量作分层约束、层内自由调次目标权重，对比固定权重标量奖励的捷径行为率。 GeneralizeEvolve 迁移｜从 DiGPro 把主导方向梯度投影用到持续微调防遗忘环节：对近期梯度做主成分分解并衰减主导方向更新，不回访旧数据测旧任务保持率。 EvolveLLM 迁移｜从 DiGPro 把梯度集中度诊断用到多轮自迭代训练监测：每轮微调后测新任务梯度在旧任务敏感方向的集中度，作为遗忘与崩溃的早期预警。">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="article">
     <meta property="article:section" content="updates">
     <meta property="article:published_time" content="2026-12-25T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-25T13:35:29+08:00">
+    <meta property="article:modified_time" content="2026-12-25T13:47:27+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://dujh22.github.io/images/logo.svg">
   <meta name="twitter:title" content="2026-12-25 科研追新">
   <meta name="twitter:description" content="当日精选（由提交工具自动创建）。
-今日概览 模型发布 Agent-Venus：把安全约束（对意图、证据、权限的反事实控制）当训练信号而非事后补丁，与能力联合训练出的 6B 激活 MoE 智能体在 18/20 能力基准和 10 项安全基准上同时领先所有基线。 具身智能 LightManip-0：把机器人动作离散成 Token、用一套自回归模型统一训练，同一套模型零样本操控机械臂、机器狗与人形机器人，跨本体成功率是最强基线的 2.2 倍。 WorldRUA：让机器人先在内置世界模型里排练、只把认证安全的步骤放到真机执行，免去零样本操作的真机试错，RoboTwin 成功率 90.6%。 EmbodiGrade：把机器人泛化拆成 10 个可控维度分别测，发现新物体位置和动作最难泛化，且便宜的开环位移误差就能预测闭环排名（相关性超 0.9）。 智能体评测 LiveGeneBench：只许用 2022 年前知识、考题全部来自此后最新文献，首次量化智能体独立做出新科学发现的能力——最强系统也只通过 53.8%。 WebsiteBench：只给浏览器访问不给源码，让智能体复刻 70 个专家级全栈网站并用 4.7 万隐藏测试判分，最强模型通过率仅 26.1%，有状态交互几乎全败。 See2Work：用 120 个「看材料、交成品」的真实工作任务评测智能体，模型多能部分达标（46%–69%）却几乎不能全面达标（≤11.7%）。 强化学习 Confucius4-T3PO：同声翻译强化学习常用固定权重混合质量与时延，模型会牺牲质量抢时延；改为质量优先的帕累托分层排序后，低时延下仍达 85.65 COMET。 热点延伸：OneFlow、Touch-AoE、ZPressor&#43;&#43; 对当前研究的启发 RobotEvolve 迁移｜从 WorldRUA 把「世界模型内排练&#43;安全步认证」用到 sim-to-real 验证环节：任务先在持久世界模型里排练，只执行认证通过的动作，统计真机试错次数降幅。 延续｜LightManip-0 留下公测反馈回灌的数据飞轮：采集跨本体执行失败案例回灌预训练与对齐，对比回灌前后跨本体成功率。 EvalEvolve 迁移｜从 LiveGeneBench 把「知识时间封锁沙箱&#43;文献流出题」用到抗污染基准构建：题目只取知识截止后的真实发现，沙箱运行，对比静态基准成绩虚高。 迁移｜从 EmbodiGrade 把 IWDE 开环指标用到具身评测环节：用开环位移误差预估闭环排名，验证相关性后替代昂贵的真机闭环测试。 ResearchEvolve 延续｜LiveGeneBench 留下「证据齐备仍难做因果解释」的短板：给智能体补齐原始证据单测机制解释能力，与纯预测命中对比，量化两类科研能力差距。 SafetyEvolve 迁移｜从 Agent-Venus 把反事实安全控制用到安全训练环节：把安全做成对意图、证据、权限的反事实信号与能力联合训练，对比事后对齐的安全税。 Awesome-RSI 迁移｜从 Agent-Venus 把「环境-脚手架-监督协同演化」三引擎递归自改进用到 RSI 闭环设计：在同一可执行环境上迭代改进，检验能力与安全能否同步提升。 EvolveLRM 迁移｜从 Confucius4-T3PO 把 Satisficing Pareto Advantage 用到多目标 RL 奖励设计：以质量为约束按帕累托分层排序轨迹，替代固定权重标量奖励，看捷径行为是否消失。 NewModel 迁移｜从 Agent-Venus 把 6B 激活 MoE 智能体部署为长程任务基座：跑能力与安全两套基准与现用基座对比，判断小激活参数能否胜任智能体底座。">
+今日概览 模型发布 Agent-Venus：把安全做成训练时的反事实检验信号而非事后补丁，6B 激活参数的 MoE 智能体在 18/20 能力基准与 10 项安全基准上同时领先所有基线。 具身智能 LightManip-0：把机器人动作编码为离散 Token、用一套自回归模型统一训练，零样本直接操控机械臂、机器狗与人形机器人，跨本体成功率为最强基线的 2.2 倍。 WorldRUA：让零样本机器人先在自建世界模型里「排练」每个动作、只把认证安全的步骤放上真机，避免真机反复试错，RoboTwin 成功率 90.6%。 智能体评测 LiveGeneBench：把智能体的知识封锁在 2022 年前、考题全来自其后发表的论文，检验它能否独立完成基因发现，最强系统仅通过 53.8%，证据齐备也难做出机制解释。 EmbodiGrade：把机器人泛化拆成 10 个受控维度分别评测，发现新物体位置与动作最难、感知扰动最易，且只测「预测轨迹误差」就能预判真机排名（相关性超 0.9）。 WebsiteBench：让智能体只凭浏览器探索（不给源码）复刻 70 个全栈网站，4.7 万隐藏测试下最强模型仅通过 26.1%，有状态的交互流程几乎全败。 See2Work：用 120 个从看材料到交付专业成品的真实任务评测智能体，模型大多部分达标（46%–69%）却极少全部达标（≤11.7%），单点回答不等于完整工作能力。 训练优化 DiGPro：发现持续微调的遗忘源于新任务梯度集中在旧任务敏感参数上，把更新投影到近期梯度主导方向之外即可缓解，且无需旧任务数据。 Confucius4-T3PO：训练「既要快又要好」的同声翻译时，固定权重的奖励会让模型抢跑降质，改为按质量分层的 Pareto 排序后，低时延下仍达 85.65 COMET。 热点延伸：OneFlow、Touch-AoE、ZPressor&#43;&#43; 对当前研究的启发 RobotEvolve 迁移｜从 WorldRUA 把「世界模型内排练＋安全步认证」用到零样本操作的执行环节：每步先在场景级持久世界模型里模拟后果，仅放行认证通过的动作上真机。 延续｜LightManip-0 留下「公测失败案例回灌下一轮预训练」的数据飞轮：接入公测收集自家任务失败样本，统计跨本体成功率与失败模式作为回灌素材。 EvalEvolve 迁移｜从 EmbodiGrade 把开环 IWDE 位移误差指标用到具身评测降本环节：只测预测轨迹误差，验证其与真机闭环排名的相关性能否复现 0.9。 迁移｜从 LiveGeneBench 把知识截止封锁沙箱用到抗污染基准构建：任务从模型截止日后的新文献生成、运行时屏蔽其后知识，测前瞻能力。 ResearchEvolve 延续｜LiveGeneBench 留下「预测命中与机制证明可分离、证据齐备仍难因果解释」的断点：按证据完备度分档消融，定位智能体卡在证据整合还是因果推断。 SafetyEvolve 迁移｜从 Agent-Venus 把反事实安全控制用到攻防自博弈训练环节：以「移除意图/证据/权限后输出是否改变」为安全奖励，与能力奖励联合优化。 Awesome-RSI 延续｜Agent-Venus 留下「多轮递归自我改进后安全是否守住边界」未验证的问题：追踪其迭代版本能力与安全基准分数的联合曲线，检验是否出现安全退化。 EvolveLRM 迁移｜从 Confucius4-T3PO 把 Satisficing Pareto Advantage 用到 RLVR 奖励设计：质量作分层约束、层内自由调次目标权重，对比固定权重标量奖励的捷径行为率。 GeneralizeEvolve 迁移｜从 DiGPro 把主导方向梯度投影用到持续微调防遗忘环节：对近期梯度做主成分分解并衰减主导方向更新，不回访旧数据测旧任务保持率。 EvolveLLM 迁移｜从 DiGPro 把梯度集中度诊断用到多轮自迭代训练监测：每轮微调后测新任务梯度在旧任务敏感方向的集中度，作为遗忘与崩溃的早期预警。">
 <meta name="application-name" content="LLM-DailyDigest">
 <meta name="apple-mobile-web-app-title" content="LLM-DailyDigest"><meta name="theme-color" data-light="#ffffff" data-dark="#1a1b26" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="icon" href="/LLMDailyDigestWeb/images/logo.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="canonical" href="https://dujh22.github.io/LLMDailyDigestWeb/updates/2026-12-25/" /><link rel="prev" href="https://dujh22.github.io/LLMDailyDigestWeb/updates/2026-12-24/" /><link rel="stylesheet" href="/LLMDailyDigestWeb/css/style.min.css"><link rel="preload" href="/LLMDailyDigestWeb/lib/fontawesome-free/all.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="/LLMDailyDigestWeb/lib/fontawesome-free/all.min.css"></noscript><link rel="preload" href="/LLMDailyDigestWeb/lib/animate/animate.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
@@ -114,8 +120,8 @@ NewModel
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/updates\/2026-12-25\/"
-    },"genre": "updates","wordcount":  1245 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/updates\/2026-12-25\/","datePublished": "2026-12-25T00:00:00+08:00","dateModified": "2026-12-25T13:35:29+08:00","publisher": {
+    },"genre": "updates","wordcount":  1406 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/updates\/2026-12-25\/","datePublished": "2026-12-25T00:00:00+08:00","dateModified": "2026-12-25T13:47:27+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -298,7 +304,7 @@ NewModel
       </h1></div><div class="post-meta">
       <div class="post-meta-line"><span class="post-author"><a href="https://github.com/dujh22/LLM-DailyDigest" title="作者"target="_blank" rel="external nofollow noopener noreferrer author" class="author"><i class="fa-solid fa-user-circle" aria-hidden="true"></i>
     LLM-DailyDigest</a></span></div>
-      <div class="post-meta-line"><span title="发布于 2026-12-25 00:00:00"><i class="fa-regular fa-calendar-alt fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-25">2026-12-25</time></span>&nbsp;<span title="更新于 2026-12-25 13:35:29"><i class="fa-regular fa-edit fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-25">2026-12-25</time></span>&nbsp;<span title="1245 字"><i class="fa-solid fa-pencil-alt fa-fw me-1" aria-hidden="true"></i>约 1300 字</span>&nbsp;<span><i class="fa-regular fa-clock fa-fw me-1" aria-hidden="true"></i>预计阅读 3 分钟</span>&nbsp;</div>
+      <div class="post-meta-line"><span title="发布于 2026-12-25 00:00:00"><i class="fa-regular fa-calendar-alt fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-25">2026-12-25</time></span>&nbsp;<span title="更新于 2026-12-25 13:47:27"><i class="fa-regular fa-edit fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-25">2026-12-25</time></span>&nbsp;<span title="1406 字"><i class="fa-solid fa-pencil-alt fa-fw me-1" aria-hidden="true"></i>约 1500 字</span>&nbsp;<span><i class="fa-regular fa-clock fa-fw me-1" aria-hidden="true"></i>预计阅读 3 分钟</span>&nbsp;</div>
     </div><div class="details toc" id="toc-static" data-kept="false">
         <div class="details-summary toc-title">
           <span>目录</span><i class="details-icon fa-solid fa-angle-right" aria-hidden="true"></i></div>
@@ -320,26 +326,27 @@ NewModel
 <ul>
 <li><strong>模型发布</strong>
 <ul>
-<li><a href="#agent-venus-moe">Agent-Venus</a>：把安全约束（对意图、证据、权限的反事实控制）当训练信号而非事后补丁，与能力联合训练出的 6B 激活 MoE 智能体在 18/20 能力基准和 10 项安全基准上同时领先所有基线。</li>
+<li><a href="#agent-venus-moe">Agent-Venus</a>：把安全做成训练时的反事实检验信号而非事后补丁，6B 激活参数的 MoE 智能体在 18/20 能力基准与 10 项安全基准上同时领先所有基线。</li>
 </ul>
 </li>
 <li><strong>具身智能</strong>
 <ul>
-<li><a href="#lightmanip-0-token">LightManip-0</a>：把机器人动作离散成 Token、用一套自回归模型统一训练，同一套模型零样本操控机械臂、机器狗与人形机器人，跨本体成功率是最强基线的 2.2 倍。</li>
-<li><a href="#worldrua">WorldRUA</a>：让机器人先在内置世界模型里排练、只把认证安全的步骤放到真机执行，免去零样本操作的真机试错，RoboTwin 成功率 90.6%。</li>
-<li><a href="#embodigrade">EmbodiGrade</a>：把机器人泛化拆成 10 个可控维度分别测，发现新物体位置和动作最难泛化，且便宜的开环位移误差就能预测闭环排名（相关性超 0.9）。</li>
+<li><a href="#lightmanip-0-token">LightManip-0</a>：把机器人动作编码为离散 Token、用一套自回归模型统一训练，零样本直接操控机械臂、机器狗与人形机器人，跨本体成功率为最强基线的 2.2 倍。</li>
+<li><a href="#worldrua">WorldRUA</a>：让零样本机器人先在自建世界模型里「排练」每个动作、只把认证安全的步骤放上真机，避免真机反复试错，RoboTwin 成功率 90.6%。</li>
 </ul>
 </li>
 <li><strong>智能体评测</strong>
 <ul>
-<li><a href="#livegenebench">LiveGeneBench</a>：只许用 2022 年前知识、考题全部来自此后最新文献，首次量化智能体独立做出新科学发现的能力——最强系统也只通过 53.8%。</li>
-<li><a href="#websitebench">WebsiteBench</a>：只给浏览器访问不给源码，让智能体复刻 70 个专家级全栈网站并用 4.7 万隐藏测试判分，最强模型通过率仅 26.1%，有状态交互几乎全败。</li>
-<li><a href="#see2work">See2Work</a>：用 120 个「看材料、交成品」的真实工作任务评测智能体，模型多能部分达标（46%–69%）却几乎不能全面达标（≤11.7%）。</li>
+<li><a href="#livegenebench">LiveGeneBench</a>：把智能体的知识封锁在 2022 年前、考题全来自其后发表的论文，检验它能否独立完成基因发现，最强系统仅通过 53.8%，证据齐备也难做出机制解释。</li>
+<li><a href="#embodigrade">EmbodiGrade</a>：把机器人泛化拆成 10 个受控维度分别评测，发现新物体位置与动作最难、感知扰动最易，且只测「预测轨迹误差」就能预判真机排名（相关性超 0.9）。</li>
+<li><a href="#websitebench">WebsiteBench</a>：让智能体只凭浏览器探索（不给源码）复刻 70 个全栈网站，4.7 万隐藏测试下最强模型仅通过 26.1%，有状态的交互流程几乎全败。</li>
+<li><a href="#see2work">See2Work</a>：用 120 个从看材料到交付专业成品的真实任务评测智能体，模型大多部分达标（46%–69%）却极少全部达标（≤11.7%），单点回答不等于完整工作能力。</li>
 </ul>
 </li>
-<li><strong>强化学习</strong>
+<li><strong>训练优化</strong>
 <ul>
-<li><a href="#confucius4-t3po">Confucius4-T3PO</a>：同声翻译强化学习常用固定权重混合质量与时延，模型会牺牲质量抢时延；改为质量优先的帕累托分层排序后，低时延下仍达 85.65 COMET。</li>
+<li><a href="#digpro">DiGPro</a>：发现持续微调的遗忘源于新任务梯度集中在旧任务敏感参数上，把更新投影到近期梯度主导方向之外即可缓解，且无需旧任务数据。</li>
+<li><a href="#confucius4-t3po">Confucius4-T3PO</a>：训练「既要快又要好」的同声翻译时，固定权重的奖励会让模型抢跑降质，改为按质量分层的 Pareto 排序后，低时延下仍达 85.65 COMET。</li>
 </ul>
 </li>
 <li><strong>热点延伸</strong>：<a href="#oneflow">OneFlow</a>、<a href="#touch-aoe">Touch-AoE</a>、<a href="#zpressor">ZPressor++</a></li>
@@ -348,48 +355,53 @@ NewModel
 <ul>
 <li><strong>RobotEvolve</strong>
 <ul>
-<li>迁移｜从 <a href="#worldrua">WorldRUA</a> 把「世界模型内排练+安全步认证」用到 sim-to-real 验证环节：任务先在持久世界模型里排练，只执行认证通过的动作，统计真机试错次数降幅。</li>
-<li>延续｜<a href="#lightmanip-0-token">LightManip-0</a> 留下公测反馈回灌的数据飞轮：采集跨本体执行失败案例回灌预训练与对齐，对比回灌前后跨本体成功率。</li>
+<li>迁移｜从 <a href="#worldrua">WorldRUA</a> 把「世界模型内排练＋安全步认证」用到零样本操作的执行环节：每步先在场景级持久世界模型里模拟后果，仅放行认证通过的动作上真机。</li>
+<li>延续｜<a href="#lightmanip-0-token">LightManip-0</a> 留下「公测失败案例回灌下一轮预训练」的数据飞轮：接入公测收集自家任务失败样本，统计跨本体成功率与失败模式作为回灌素材。</li>
 </ul>
 </li>
 <li><strong>EvalEvolve</strong>
 <ul>
-<li>迁移｜从 <a href="#livegenebench">LiveGeneBench</a> 把「知识时间封锁沙箱+文献流出题」用到抗污染基准构建：题目只取知识截止后的真实发现，沙箱运行，对比静态基准成绩虚高。</li>
-<li>迁移｜从 <a href="#embodigrade">EmbodiGrade</a> 把 IWDE 开环指标用到具身评测环节：用开环位移误差预估闭环排名，验证相关性后替代昂贵的真机闭环测试。</li>
+<li>迁移｜从 <a href="#embodigrade">EmbodiGrade</a> 把开环 IWDE 位移误差指标用到具身评测降本环节：只测预测轨迹误差，验证其与真机闭环排名的相关性能否复现 0.9。</li>
+<li>迁移｜从 <a href="#livegenebench">LiveGeneBench</a> 把知识截止封锁沙箱用到抗污染基准构建：任务从模型截止日后的新文献生成、运行时屏蔽其后知识，测前瞻能力。</li>
 </ul>
 </li>
 <li><strong>ResearchEvolve</strong>
 <ul>
-<li>延续｜<a href="#livegenebench">LiveGeneBench</a> 留下「证据齐备仍难做因果解释」的短板：给智能体补齐原始证据单测机制解释能力，与纯预测命中对比，量化两类科研能力差距。</li>
+<li>延续｜<a href="#livegenebench">LiveGeneBench</a> 留下「预测命中与机制证明可分离、证据齐备仍难因果解释」的断点：按证据完备度分档消融，定位智能体卡在证据整合还是因果推断。</li>
 </ul>
 </li>
 <li><strong>SafetyEvolve</strong>
 <ul>
-<li>迁移｜从 <a href="#agent-venus-moe">Agent-Venus</a> 把反事实安全控制用到安全训练环节：把安全做成对意图、证据、权限的反事实信号与能力联合训练，对比事后对齐的安全税。</li>
+<li>迁移｜从 <a href="#agent-venus-moe">Agent-Venus</a> 把反事实安全控制用到攻防自博弈训练环节：以「移除意图/证据/权限后输出是否改变」为安全奖励，与能力奖励联合优化。</li>
 </ul>
 </li>
 <li><strong>Awesome-RSI</strong>
 <ul>
-<li>迁移｜从 <a href="#agent-venus-moe">Agent-Venus</a> 把「环境-脚手架-监督协同演化」三引擎递归自改进用到 RSI 闭环设计：在同一可执行环境上迭代改进，检验能力与安全能否同步提升。</li>
+<li>延续｜<a href="#agent-venus-moe">Agent-Venus</a> 留下「多轮递归自我改进后安全是否守住边界」未验证的问题：追踪其迭代版本能力与安全基准分数的联合曲线，检验是否出现安全退化。</li>
 </ul>
 </li>
 <li><strong>EvolveLRM</strong>
 <ul>
-<li>迁移｜从 <a href="#confucius4-t3po">Confucius4-T3PO</a> 把 Satisficing Pareto Advantage 用到多目标 RL 奖励设计：以质量为约束按帕累托分层排序轨迹，替代固定权重标量奖励，看捷径行为是否消失。</li>
+<li>迁移｜从 <a href="#confucius4-t3po">Confucius4-T3PO</a> 把 Satisficing Pareto Advantage 用到 RLVR 奖励设计：质量作分层约束、层内自由调次目标权重，对比固定权重标量奖励的捷径行为率。</li>
 </ul>
 </li>
-<li><strong>NewModel</strong>
+<li><strong>GeneralizeEvolve</strong>
 <ul>
-<li>迁移｜从 <a href="#agent-venus-moe">Agent-Venus</a> 把 6B 激活 MoE 智能体部署为长程任务基座：跑能力与安全两套基准与现用基座对比，判断小激活参数能否胜任智能体底座。</li>
+<li>迁移｜从 <a href="#digpro">DiGPro</a> 把主导方向梯度投影用到持续微调防遗忘环节：对近期梯度做主成分分解并衰减主导方向更新，不回访旧数据测旧任务保持率。</li>
+</ul>
+</li>
+<li><strong>EvolveLLM</strong>
+<ul>
+<li>迁移｜从 <a href="#digpro">DiGPro</a> 把梯度集中度诊断用到多轮自迭代训练监测：每轮微调后测新任务梯度在旧任务敏感方向的集中度，作为遗忘与崩溃的早期预警。</li>
 </ul>
 </li>
 </ul>
 <!-- daily-summary:end -->
 </div><section class="daily-items daily-tiered">
           <nav class="daily-nav">
-            <span class="daily-nav-label">共 11 条</span><a href="#daily-featured">⭐ 重点 8</a><a href="#daily-hot">🔥 热点 3</a><button type="button" class="daily-nav-btn" data-daily-toggle="open">全部展开</button>
+            <span class="daily-nav-label">共 12 条</span><a href="#daily-featured">⭐ 重点 9</a><a href="#daily-hot">🔥 热点 3</a><button type="button" class="daily-nav-btn" data-daily-toggle="open">全部展开</button>
             <button type="button" class="daily-nav-btn" data-daily-toggle="close">全部收起</button>
-          </nav><h2 id="daily-featured" class="daily-tier-title">⭐ 重点条目 <span class="daily-count">8 条</span></h2>
+          </nav><h2 id="daily-featured" class="daily-tier-title">⭐ 重点条目 <span class="daily-count">9 条</span></h2>
           <p class="daily-tier-hint">由当日整备时的 LLM 从全部条目中挑选，完整展开。</p><article id="agent-venus-moe" class="summary-card daily-item">
   <h2 id="agent-venus-moe-title" class="daily-item-title">Agent-Venus：能力与安全协同的内生安全 MoE 智能体</h2><p class="single-subtitle daily-item-summary">用三引擎递归自我改进加反事实安全控制联合训练 MoE 智能体，6B 激活参数在 18/20 能力基准与 10 项行为安全基准上领先所有基线。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：模型发布</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newmodel/">NewModel</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/awesome-rsi/">Awesome-RSI</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/safetyevolve/">SafetyEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体</a><a href="/LLMDailyDigestWeb/topic/%E9%80%92%E5%BD%92%E8%87%AA%E6%88%91%E6%94%B9%E8%BF%9B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;递归自我改进</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E5%AE%89%E5%85%A8/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体安全</a><a href="/LLMDailyDigestWeb/topic/%E5%AE%89%E5%85%A8%E5%AF%B9%E9%BD%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;安全对齐</a><a href="/LLMDailyDigestWeb/topic/%E5%90%8E%E8%AE%AD%E7%BB%83/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;后训练</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.39625" target="_blank" rel="noopener">https://arxiv.org/abs/2612.39625</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>可将两个 MoE 智能体直接部署为长程智能体任务的基座或对比基线，或借鉴其能力-安全联合训练流程（环境-脚手架-监督协同演化、反事实安全控制、三阶段后训练）来训练自有智能体模型。</p>
 </div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>能力与安全可以在同一套可执行环境上协同构建：把安全做成对意图、证据、权限的反事实控制信号而非事后对齐补丁，就能在守住风险边界的同时避免安全税。</p>
@@ -480,21 +492,6 @@ NewModel
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">[WebsiteBench：AI 智能体能否通过浏览器探索重建网站？（199 ▲）](https://huggingface.co/papers/2612.39766?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-24)</div>
   </details></article>
-<article id="confucius4-t3po" class="summary-card daily-item">
-  <h2 id="confucius4-t3po-title" class="daily-item-title">Confucius4-T3PO：帕累托策略优化同声翻译</h2><p class="single-subtitle daily-item-summary">将 GRPO 优势改为质量优先的 Pareto 分层排序来训练同声翻译模型，避免低质量抢跑捷径，低时延下仍达 85.65 COMET。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：机器翻译</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evolvelrm/">EvolveLRM</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%9C%BA%E5%99%A8%E7%BF%BB%E8%AF%91/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;机器翻译</a><a href="/LLMDailyDigestWeb/topic/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;强化学习</a><a href="/LLMDailyDigestWeb/topic/%E7%AD%96%E7%95%A5%E4%BC%98%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;策略优化</a><a href="/LLMDailyDigestWeb/topic/%E5%A4%9A%E7%9B%AE%E6%A0%87%E4%BC%98%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;多目标优化</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.36232" target="_blank" rel="noopener">https://arxiv.org/abs/2612.36232</a></div><div><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i><strong>代码</strong>：<a href="https://github.com/netease-youdao/Confucius4-T3PO" target="_blank" rel="noopener">https://github.com/netease-youdao/Confucius4-T3PO</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在同声/流式翻译系统中可直接部署其开源模型，或复用其 SIBS 数据构造与 FAT-GRPO 训练管线，并将 Satisficing Pareto Advantage 机制迁移到其他存在质量-成本类多目标冲突的 RL 任务。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>多目标强化学习中用固定权重标量奖励排序轨迹会诱发走捷径；改为按质量约束的 Pareto 分层排序、在层内自由调节次目标偏好，才能安全地探索并推进权衡前沿。</p>
-</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
-      <div class="daily-item-content"><ul>
-<li><strong>问题</strong>：同声传译（SiMT）要求模型每一步做出不可撤销的 READ/WRITE 决策，翻译质量与时延天然冲突；将大语言模型适配到这一流式场景，既需要合适的流式监督信号，也需要能同时优化两个冲突目标的训练方法。</li>
-<li><strong>旧法为何失效</strong>：把质量与时延按固定权重合成为单一标量奖励来排序所有轨迹，会抹平不同权衡档位间的差异，且容易诱导模型走&quot;低质量、低时延&quot;的捷径。</li>
-<li><strong>方法</strong>：两阶段训练管线。第一阶段 SIBS（句级迭代束搜索分段）用目标模型自身作翻译器，融合时延引导的分段采样、软语言学权重与按全文翻译质量打分的迭代束搜索，构造段对齐数据为流式任务提供模型对齐的冷启动监督；第二阶段 FAT-GRPO 为采样轨迹增添共享前缀、探索更早或更晚提交的替代轨迹，其 Satisficing Pareto Advantage（SPA）按质量优先的 Pareto 秩对轨迹分组排序，并在同秩内部调节时延偏好，而非按固定权重标量奖励排总序。</li>
-<li><strong>实验</strong>：基于 Qwen2.5-14B-Instruct，在 ACL 60/60 英中数据上取得 86.95 COMET（平均源段长 4.50 词），低时延设置下 2.82 词时仍达 85.65 COMET；在 RealSI、newstest2021、CoVoST 2 上进一步刻画质量-时延权衡曲线，训练对比显示其权衡前沿推进优于标量奖励 GRPO 基线。</li>
-</ul>
-</div>
-    </details><details class="daily-item-notes">
-    <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">[Confucius4-T3PO：通过 Pareto 策略优化实现同步翻译 (26 ▲)](https://huggingface.co/papers/2612.36232?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-24)</div>
-  </details></article>
 <article id="see2work" class="summary-card daily-item">
   <h2 id="see2work-title" class="daily-item-title">See2Work：真实视觉工作区智能体基准</h2><p class="single-subtitle daily-item-summary">构建120个真实视觉工作任务基准，评测智能体从观察材料到交付专业成品的完整能力，最优配置仅11.7%任务全面达标。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：智能体评测</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>huggingface</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/%E6%9C%89%E8%B6%A3%E7%A0%94%E7%A9%B6/">有趣研究</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evalevolve/">EvalEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体评估</a><a href="/LLMDailyDigestWeb/topic/%E7%9C%9F%E5%AE%9E%E4%B8%96%E7%95%8C%E5%9F%BA%E5%87%86%E6%B5%8B%E8%AF%95/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;真实世界基准测试</a><a href="/LLMDailyDigestWeb/topic/%E8%A7%86%E8%A7%89%E6%8E%A8%E7%90%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;视觉推理</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.39200" target="_blank" rel="noopener">https://arxiv.org/abs/2612.39200</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在评测工作型或多模态智能体时，将 See2Work 用作真实工作场景基准；其证据图驱动的任务构建流程与双智能体验收、强模型仲裁的评分机制也可直接借鉴到自有评测设计。</p>
 </div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>专业工作能力应按最终成品是否全面达标来衡量——模型普遍能部分满足标准（通过率 46%–69%）却极少全部达标（≤11.7%），说明单点响应能力不等于可交付的完整工作能力。</p>
@@ -509,6 +506,36 @@ NewModel
     </details><details class="daily-item-notes">
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">[See2Work：在真实视觉工作空间中对工作型智能体进行基准测试 (22 ▲)](https://huggingface.co/papers/2612.39200?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-24)</div>
+  </details></article>
+<article id="digpro" class="summary-card daily-item">
+  <h2 id="digpro-title" class="daily-item-title">DiGPro：主导方向梯度投影抗遗忘</h2><p class="single-subtitle daily-item-summary">发现持续微调中新任务梯度越集中在旧任务敏感参数上遗忘越重，沿近期梯度主导方向投影衰减更新即可缓解，且无需旧任务数据。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：持续学习</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/generalizeevolve/">GeneralizeEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evolvellm/">EvolveLLM</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%8C%81%E7%BB%AD%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;持续学习</a><a href="/LLMDailyDigestWeb/topic/%E7%81%BE%E9%9A%BE%E6%80%A7%E9%81%97%E5%BF%98/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;灾难性遗忘</a><a href="/LLMDailyDigestWeb/topic/%E5%A4%9A%E6%A8%A1%E6%80%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;多模态</a><a href="/LLMDailyDigestWeb/topic/%E5%8F%82%E6%95%B0%E9%AB%98%E6%95%88%E5%BE%AE%E8%B0%83/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;参数高效微调</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.32044" target="_blank" rel="noopener">https://arxiv.org/abs/2612.32044</a></div><div><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i><strong>代码</strong>：<a href="https://github.com/AMAP-ML/DiGPro" target="_blank" rel="noopener">https://github.com/AMAP-ML/DiGPro</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在多模态大模型的 LoRA 持续指令微调流程中，把 DiGPro 作为优化器内的梯度投影模块接入，仅凭当前梯度历史抑制新任务对旧任务敏感方向的更新；也可借鉴其对角 Fisher 分析来诊断遗忘来源。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>灾难性遗忘的严重程度不取决于参数是否被任务共享，而取决于新任务更新在共享参数上的集中程度——该集中度可从近期梯度的主导方向在线观测并干预，无需回访旧任务数据。</p>
+</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
+      <div class="daily-item-content"><ul>
+<li><strong>问题</strong>：多模态大模型（MLLM）按序在多个任务上做 LoRA 持续指令微调时发生灾难性遗忘。</li>
+<li><strong>旧法为何失效</strong>：已有方法把遗忘归因于跨任务共享的高敏感参数，但仅识别「共享性」无法解释遗忘程度的差异。</li>
+<li><strong>方法</strong>：对 LoRA 参数做对角 Fisher 信息分析发现，遗忘被「更新在共享参数上的集中程度」放大——有的任务把更新均匀摊开，有的任务把大部分更新压进一小撮参数，对旧任务依赖的参数造成不成比例的干扰，且这种集中性体现在近期梯度的主导方向中。据此提出 DiGPro：维护近期梯度方向的短缓冲，用自适应秩选择提取主导子空间，每步优化时衰减梯度在其中的平行分量；全程只用当前梯度历史，无需旧任务数据或预存子空间。</li>
+<li><strong>实验</strong>：在跨模态与视觉中心的持续学习基准上，DiGPro 一致降低遗忘，最终性能具竞争力。</li>
+</ul>
+</div>
+    </details><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">[梯度集中会加剧遗忘：用于持续多模态学习的主导方向投影（61 ▲）](https://huggingface.co/papers/2612.32044?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-24)</div>
+  </details></article>
+<article id="confucius4-t3po" class="summary-card daily-item">
+  <h2 id="confucius4-t3po-title" class="daily-item-title">Confucius4-T3PO：帕累托策略优化同声翻译</h2><p class="single-subtitle daily-item-summary">将 GRPO 优势改为质量优先的 Pareto 分层排序来训练同声翻译模型，避免低质量抢跑捷径，低时延下仍达 85.65 COMET。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：机器翻译</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evolvelrm/">EvolveLRM</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%9C%BA%E5%99%A8%E7%BF%BB%E8%AF%91/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;机器翻译</a><a href="/LLMDailyDigestWeb/topic/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;强化学习</a><a href="/LLMDailyDigestWeb/topic/%E7%AD%96%E7%95%A5%E4%BC%98%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;策略优化</a><a href="/LLMDailyDigestWeb/topic/%E5%A4%9A%E7%9B%AE%E6%A0%87%E4%BC%98%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;多目标优化</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.36232" target="_blank" rel="noopener">https://arxiv.org/abs/2612.36232</a></div><div><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i><strong>代码</strong>：<a href="https://github.com/netease-youdao/Confucius4-T3PO" target="_blank" rel="noopener">https://github.com/netease-youdao/Confucius4-T3PO</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在同声/流式翻译系统中可直接部署其开源模型，或复用其 SIBS 数据构造与 FAT-GRPO 训练管线，并将 Satisficing Pareto Advantage 机制迁移到其他存在质量-成本类多目标冲突的 RL 任务。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>多目标强化学习中用固定权重标量奖励排序轨迹会诱发走捷径；改为按质量约束的 Pareto 分层排序、在层内自由调节次目标偏好，才能安全地探索并推进权衡前沿。</p>
+</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
+      <div class="daily-item-content"><ul>
+<li><strong>问题</strong>：同声传译（SiMT）要求模型每一步做出不可撤销的 READ/WRITE 决策，翻译质量与时延天然冲突；将大语言模型适配到这一流式场景，既需要合适的流式监督信号，也需要能同时优化两个冲突目标的训练方法。</li>
+<li><strong>旧法为何失效</strong>：把质量与时延按固定权重合成为单一标量奖励来排序所有轨迹，会抹平不同权衡档位间的差异，且容易诱导模型走&quot;低质量、低时延&quot;的捷径。</li>
+<li><strong>方法</strong>：两阶段训练管线。第一阶段 SIBS（句级迭代束搜索分段）用目标模型自身作翻译器，融合时延引导的分段采样、软语言学权重与按全文翻译质量打分的迭代束搜索，构造段对齐数据为流式任务提供模型对齐的冷启动监督；第二阶段 FAT-GRPO 为采样轨迹增添共享前缀、探索更早或更晚提交的替代轨迹，其 Satisficing Pareto Advantage（SPA）按质量优先的 Pareto 秩对轨迹分组排序，并在同秩内部调节时延偏好，而非按固定权重标量奖励排总序。</li>
+<li><strong>实验</strong>：基于 Qwen2.5-14B-Instruct，在 ACL 60/60 英中数据上取得 86.95 COMET（平均源段长 4.50 词），低时延设置下 2.82 词时仍达 85.65 COMET；在 RealSI、newstest2021、CoVoST 2 上进一步刻画质量-时延权衡曲线，训练对比显示其权衡前沿推进优于标量奖励 GRPO 基线。</li>
+</ul>
+</div>
+    </details><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">[Confucius4-T3PO：通过 Pareto 策略优化实现同步翻译 (26 ▲)](https://huggingface.co/papers/2612.36232?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-24)</div>
   </details></article>
 <details class="daily-group daily-group-hot" id="daily-hot" open>
             <summary class="daily-group-title"><h2 class="daily-tier-title">🔥 热点延伸 <span class="daily-count">3 条 · 当日热门但非主要研究方向，仍有启发</span></h2></summary>
