@@ -16,8 +16,8 @@ Agent 推理时自进化（inference-time / deployment-time agent self-evolution
   <meta itemprop="description" content="AgentEvolve 研究方向：Agent 推理时自进化——不改参数，Agent 在部署后通过反思、技能库、工作流记忆与上下文演化持续变强。
 研究范畴 Agent 推理时自进化（inference-time / deployment-time agent self-evolution）研究 Agent 在参数冻结的前提下如何随经验持续改进：把失败反思写回记忆（Reflexion）、把成功轨迹沉淀为可复用技能与工作流（Voyager 技能库、SkillWeaver、Agent Workflow Memory）、按需自造工具与 MCP 能力（Alita）、把经验以&#34;演化中的上下文 / 作弊表&#34;形式积累（Dynamic Cheatsheet、Agentic Context Engineering），乃至以免训练方式实现 GRPO 式的经验学习（Training-Free GRPO）。本方向涵盖：Agent 认知架构（CoALA）、经验记忆与检索、技能发现 / 验证 / 精炼闭环、自动工具构造、上下文与提示的在线演化、多 Agent 间的经验共享，以及推理时自进化与训练时自进化的互补与衔接。社区关注的核心问题包括：经验积累是否会带来&#34;上下文坍缩&#34;与噩梦式膨胀、自我反思信号的可靠性、技能库的泛化与过时淘汰机制、以及如何在不更新参数的情况下保证改进可持续并最终反哺训练。">
   <meta itemprop="datePublished" content="2026-10-18T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-25T14:25:29+08:00">
-  <meta itemprop="wordCount" content="14152">
+  <meta itemprop="dateModified" content="2026-12-25T14:42:21+08:00">
+  <meta itemprop="wordCount" content="14238">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/agentevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="AgentEvolve">
@@ -27,7 +27,7 @@ Agent 推理时自进化（inference-time / deployment-time agent self-evolution
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-18T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-25T14:25:29+08:00">
+    <meta property="article:modified_time" content="2026-12-25T14:42:21+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@ Agent 推理时自进化（inference-time / deployment-time agent self-evolution
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/agentevolve\/"
-    },"genre": "research","wordcount":  14152 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/agentevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-25T14:25:29+08:00","publisher": {
+    },"genre": "research","wordcount":  14238 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/agentevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-25T14:42:21+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -470,9 +470,10 @@ Agent 推理时自进化（inference-time / deployment-time agent self-evolution
 <li><a href="../../updates/2026-10-29/#tam-gui">TAM：以任务推进状态与监督增强 GUI 智能体能力</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>按状态路由资源</strong>：按任务、进度、环境信念、收益、伤害及接管边界路由记忆、模型与规划，允许拒用高相关高风险记忆；复用瓶颈在适用性与证据判断而非相似检索，宜由带概率输出的判断模型裁定，经验库方能随积累持续增值；经验施加方式与强度须随执行状态自适应，变化稀疏时仅沿失败方向恢复不确定性。
+<li><strong>按状态路由资源</strong>：按任务、进度、环境信念、收益、伤害及接管边界路由记忆、模型与规划，允许拒用高相关高风险记忆；复用瓶颈在适用性与证据判断而非相似检索，宜由带概率输出的判断模型裁定，经验库方能随积累持续增值；记忆价值取决于选哪些也取决于呈现顺序，去冗余的选择与排序可由任务结果驱动的强化学习联合优化；经验施加方式与强度须随执行状态自适应，变化稀疏时仅沿失败方向恢复不确定性。
 <ul>
 <li><a href="../../updates/2026-12-25/#ema">EMA：先判断后复用的经验管理</a> · 2026-12-25</li>
+<li><a href="../../updates/2026-12-25/#adamem">AdaMem：强化学习驱动的记忆选择与排序</a> · 2026-12-25</li>
 <li><a href="../../updates/2026-12-24/#experience-guided-behavior-adaptation">Experience-Guided Behavior Adaptation：不确定性感知经验复用</a> · 2026-12-24</li>
 <li><a href="../../updates/2026-12-22/#item-56">记忆改写致可见规则违反与防护</a> · 2026-12-22</li>
 <li><a href="../../updates/2026-12-22/#aeb">AEB：自适应经验绑定</a> · 2026-12-22</li>
@@ -531,6 +532,7 @@ Agent 推理时自进化（inference-time / deployment-time agent self-evolution
 </li>
 <li><strong>经验系统联合演化</strong>：内容趋于饱和时，应联合搜索存储媒介、表示、写入、组织、检索、遗忘与变换；写入须解耦修订方向与写入强度，二者耦合会使跨会话保留与覆写相互干扰，且写入器宜专用化：小模型经奖励训练可按质量/成本档位部署，优于提示通用大模型。按知识缺口筛选经验并以收敛证据停止验证，压缩须优化含缓存复用与失效代价的全周期成本。
 <ul>
+<li><a href="../../updates/2026-12-25/#tbs">TBS：双层优化学习可复用技能</a> · 2026-12-25</li>
 <li><a href="../../updates/2026-12-24/#memorax-w1-rl">MemoraX W1：两阶段RL专用记忆写入器</a> · 2026-12-24</li>
 <li><a href="../../updates/2026-12-22/#solm-llm">SOLM：零LLM调用的自组织格状记忆</a> · 2026-12-22</li>
 <li><a href="../../updates/2026-12-22/#repeatmem">RepeatMem：作用域感知的智能体记忆检索</a> · 2026-12-22</li>
@@ -871,7 +873,7 @@ Agent 推理时自进化（inference-time / deployment-time agent self-evolution
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-18/acumen 2026-12-18/evimem 2026-12-18/evoinf 2026-12-18/item-2 2026-12-18/item-36 2026-12-18/mojo 2026-12-18/penro-loop 2026-12-18/prism-ds 2026-12-18/verge-mem 2026-12-19/alphapok 2026-12-19/evograph 2026-12-19/memdirector 2026-12-19/skillzip-pro-max 2026-12-19/subtlelens 2026-12-19/tenet 2026-12-19/texagent-skills 2026-12-19/triloupe 2026-12-19/vam 2026-12-22/aals-1t 2026-12-22/aeb 2026-12-22/cls-rsi 2026-12-22/eca 2026-12-22/egm 2026-12-22/harness 2026-12-22/item-56 2026-12-22/latch 2026-12-22/med-e1 2026-12-22/memdelta-delta 2026-12-22/reinforcement-learning-for-ai-agents-wit 2026-12-22/repeatmem 2026-12-22/ripple 2026-12-22/scale 2026-12-22/solm-llm 2026-12-23/flashrsi-rsi 2026-12-23/iclr-2027-296 2026-12-23/r-orch 2026-12-24/dcb 2026-12-24/experience-guided-behavior-adaptation 2026-12-24/item-37 2026-12-24/memorax-w1-rl 2026-12-24/simon 2026-12-24/skill-coe 2026-12-24/smash 2026-12-24/spire 2026-12-24/vivid 2026-12-25/comate 2026-12-25/ema 2026-12-25/mem-gepa 2026-12-25/memap 2026-12-25/rmmmchm-rag -->
+<!-- experience-seen: 2026-12-18/acumen 2026-12-18/evimem 2026-12-18/evoinf 2026-12-18/item-2 2026-12-18/item-36 2026-12-18/mojo 2026-12-18/penro-loop 2026-12-18/prism-ds 2026-12-18/verge-mem 2026-12-19/alphapok 2026-12-19/evograph 2026-12-19/memdirector 2026-12-19/skillzip-pro-max 2026-12-19/subtlelens 2026-12-19/tenet 2026-12-19/texagent-skills 2026-12-19/triloupe 2026-12-19/vam 2026-12-22/aals-1t 2026-12-22/aeb 2026-12-22/cls-rsi 2026-12-22/eca 2026-12-22/egm 2026-12-22/harness 2026-12-22/item-56 2026-12-22/latch 2026-12-22/med-e1 2026-12-22/memdelta-delta 2026-12-22/reinforcement-learning-for-ai-agents-wit 2026-12-22/repeatmem 2026-12-22/ripple 2026-12-22/scale 2026-12-22/solm-llm 2026-12-23/flashrsi-rsi 2026-12-23/iclr-2027-296 2026-12-23/r-orch 2026-12-24/dcb 2026-12-24/experience-guided-behavior-adaptation 2026-12-24/item-37 2026-12-24/memorax-w1-rl 2026-12-24/simon 2026-12-24/skill-coe 2026-12-24/smash 2026-12-24/spire 2026-12-24/vivid 2026-12-25/adamem 2026-12-25/comate 2026-12-25/ema 2026-12-25/mem-gepa 2026-12-25/memap 2026-12-25/rmmmchm-rag 2026-12-25/tbs -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
