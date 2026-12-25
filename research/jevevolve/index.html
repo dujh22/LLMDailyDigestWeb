@@ -16,8 +16,8 @@
   <meta itemprop="description" content="JevEvolve 研究方向：快决策模型自进化——以 Jev 为代表的低延迟结构化判断 / 决策模型，及其在智能体中&#34;快决策—慢思考&#34;分工的持续进化。
 研究范畴 快决策模型（Jev-style fast decision models）不生成开放式文本，而是对有限候选（动作、选项、路由目标）直接返回评分或概率，把单次决策压到百毫秒乃至几十毫秒级、成本压到普通推理调用的百分之一以下。本方向关注这类模型自身及其使用方式的自进化：如何从智能体交互日志中持续校准判断质量、如何自动学习&#34;哪些决策交给快模型、哪些升级到慢思考推理模型&#34;的路由边界、如何在动作选择 / 工具路由 / 上下文压缩 / 风险检查 / 结果评判等高频环节嵌入并迭代。社区关注的核心问题包括：跳过自回归 Decode、直接利用 Prefill 隐状态打分的推理脚手架设计，快决策与实时环境闭环（观察—决策—执行）的时延预算分配，以及&#34;不生成候选外内容&#34;与&#34;判断正确&#34;之间的评估鸿沟。">
   <meta itemprop="datePublished" content="2026-09-24T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-24T11:38:50+08:00">
-  <meta itemprop="wordCount" content="7728">
+  <meta itemprop="dateModified" content="2026-12-25T14:25:29+08:00">
+  <meta itemprop="wordCount" content="7764">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/jevevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="JevEvolve">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-09-24T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-24T11:38:50+08:00">
+    <meta property="article:modified_time" content="2026-12-25T14:25:29+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/jevevolve\/"
-    },"genre": "research","wordcount":  7728 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/jevevolve\/","datePublished": "2026-09-24T00:00:00+08:00","dateModified": "2026-12-24T11:38:50+08:00","publisher": {
+    },"genre": "research","wordcount":  7764 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/jevevolve\/","datePublished": "2026-09-24T00:00:00+08:00","dateModified": "2026-12-25T14:25:29+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -339,6 +339,7 @@
 </li>
 <li><strong>轻量读出与蒸馏</strong>：冻结或复用骨干时训练轻量读出、接口或蒸馏软分布；标签稀缺时仅重校准分数可胜过微调。数值读出须约束推理一致性；跨格式、生成者及模态接入须验证证据可读性与空间对应。
 <ul>
+<li><a href="../../updates/2026-12-25/#sdd">SDD：自推理蒸馏为单遍决策</a> · 2026-12-25</li>
 <li><a href="../../updates/2026-12-24/#translate-and-refit">Translate and Refit：冻结模型重校准选项分数</a> · 2026-12-24</li>
 <li><a href="../../updates/2026-12-24/#safejev">SafeJev：问题条件化激活监测</a> · 2026-12-24</li>
 <li><a href="../../updates/2026-12-17/#lingdt-decision-extract">LingDT-Decision-Extract：统一多粒度决策学习</a> · 2026-12-17</li>
@@ -577,6 +578,7 @@
 </li>
 <li><strong>观测与计算自适应</strong>：实时环境中应按状态变化与续推净收益分配计算：复用增量状态、浅层淘汰易例；无验证器时可用答案分布稳定性早停，难例再重复读取或深算，并核算校准与尾延迟。
 <ul>
+<li><a href="../../updates/2026-12-25/#itr">ITR：先质询后读取的选择性观察访问</a> · 2026-12-25</li>
 <li><a href="../../updates/2026-12-17/#skipstop">SkipStop：无验证器自蒸馏早停</a> · 2026-12-17</li>
 <li><a href="../../updates/2026-12-11/#jevpts">JevPTS：预填充时计算扩展</a> · 2026-12-11</li>
 <li><a href="../../updates/2026-12-09/#glancedrive">GlanceDrive：增量视觉与单遍决策</a> · 2026-12-09</li>
@@ -598,7 +600,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-17/glancer 2026-12-17/item-72 2026-12-17/item-99 2026-12-17/jina-decision-v1 2026-12-17/lingdt-decision-extract 2026-12-17/nemotron-3-5-decision 2026-12-17/skipstop 2026-12-17/why-llm-routing-is-hard 2026-12-18/cobir 2026-12-19/j2list 2026-12-22/item-45 2026-12-22/order-blind 2026-12-23/jev 2026-12-24/af-jev 2026-12-24/miniskydive 2026-12-24/safejev 2026-12-24/sensenova-decision-4b 2026-12-24/translate-and-refit 2026-12-24/workx -->
+<!-- experience-seen: 2026-12-18/cobir 2026-12-19/j2list 2026-12-22/item-45 2026-12-22/order-blind 2026-12-23/jev 2026-12-24/af-jev 2026-12-24/miniskydive 2026-12-24/safejev 2026-12-24/sensenova-decision-4b 2026-12-24/translate-and-refit 2026-12-24/workx 2026-12-25/itr 2026-12-25/sdd -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
