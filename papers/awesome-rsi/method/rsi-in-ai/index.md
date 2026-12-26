@@ -1,7 +1,7 @@
 # Recursive Self-Improvement in AI: From Bounded Self-Refinement to Autonomous Research Loops
 
 
-> **一句话速读**：*（待补充）*
+> **一句话速读**：*RSI综述，从进化对象和闭环程度进行分类*
 
 ## 论文信息
 
