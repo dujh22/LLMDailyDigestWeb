@@ -162,6 +162,7 @@
    - [VeriCUA：以智能体探索验证计算机操作智能体](../../updates/2026-10-30/#vericua) · 2026-10-30
    - [EnvOS：动态环境下计算机使用智能体的审计与证据评估](../../updates/2026-10-30/#envos) · 2026-10-30
 4. **过程结果双验**：工具与具身任务不能只验最终输出；须独立验证中间状态、流程、权限与证据义务。代码在累积状态上验非回归；不可逆动作先预演后果，并以执行证据门控；并发须验语义交换性。
+   - [Robo-Pi：程序层实时纠错的机器人脚手架](../../updates/2026-12-26/#robo-pi) · 2026-12-26
    - [O-Machine：异步多任务智能体脚手架](../../updates/2026-12-22/#o-machine) · 2026-12-22
    - [LexBench-Web-Fetch：实时网页内容验收评测](../../updates/2026-12-19/#lexbench-web-fetch) · 2026-12-19
    - [CuVerFlo：形式验证内核生成框架](../../updates/2026-12-19/#cuverflo) · 2026-12-19
@@ -196,7 +197,8 @@
    - [Co-Design Bench：智能体多模态协作编码评测](../../updates/2026-10-31/#co-design-bench) · 2026-10-31
    - [VeriCUA：以智能体探索验证计算机操作智能体](../../updates/2026-10-30/#vericua) · 2026-10-30
    - [TauIndianBankBench：银行工具智能体的流程感知评测](../../updates/2026-10-30/#tauindianbankbench) · 2026-10-30
-5. **自演化质量门**：自动改写锁定分项目标，把成本计入分数、搜性能-成本帕累托，安全门控。分开验证任务与机制增益，用密封留出、故障分叉和独立外评检验泛化与非回归；昂贵有噪反馈亦可用。
+5. **自演化质量门**：自动改写锁定分项目标，成本计入分数、搜性能-成本帕累托，安全门控。分开验证任务与机制增益，密封留出、故障分叉和独立外评验泛化非回归；泛化结论不跨模型-领域外推。
+   - [RSIBench：智能体自改进脚手架评测](../../updates/2026-12-26/#rsibench) · 2026-12-26
    - [智谱Loop+RSI：循环换深度，自演化算成本](../../updates/2026-12-24/#loop-rsi) · 2026-12-24
    - [RAS：闭环实验递归改进科研脚手架](../../updates/2026-12-22/#ras) · 2026-12-22
    - [Recurva：嵌套循环显式递归改进](../../updates/2026-12-19/#recurva) · 2026-12-19
@@ -253,6 +255,7 @@
    - [HarnessEvolve：基于参考轨迹的可靠智能体自我进化](../../updates/2026-11-02/#harnessevolve) · 2026-11-02
    - [Harness 自进化研究进展与趋势盘点](../../updates/2026-10-30/#harness) · 2026-10-30
 6. **全栈模块演化**：冻结模型，外置演化提示、工具、记忆、控制流与上下文；算力买深度不买知识，权重是记忆硬上限，知识或跨层瓶颈以RL联动训练环境与评测。各模块独立归因、校准与回滚。
+   - [RSI-Galaxy：智能体脚手架的演进与内化](../../updates/2026-12-26/#rsi-galaxy) · 2026-12-26
    - [智谱Loop+RSI：循环换深度，自演化算成本](../../updates/2026-12-24/#loop-rsi) · 2026-12-24
    - [Reinforcement Learning for AI Agents with Frozen LLMs：不动权重的外围组件强化学习](../../updates/2026-12-22/#reinforcement-learning-for-ai-agents-wit) · 2026-12-22
    - [Code2Anything：世界模型与脚手架协同演化](../../updates/2026-12-22/#code2anything) · 2026-12-22
@@ -456,7 +459,8 @@
     - [终止滞后：编程智能体早已解题却迟迟不停](../../updates/2026-11-13/#item-32) · 2026-11-13
     - [OpenRouter 实测 MCP、CLI 与 Skills 的上下文 Token 成本](../../updates/2026-11-12/#openrouter-mcp-cli-skills-token) · 2026-11-12
     - [RECEIPT：测量并修复智能体工具调用的返回假设](../../updates/2026-11-03/#receipt) · 2026-11-03
-13. **长程运行时架构**：长程运行时应分离协调、路由、执行与验收，持久化状态并可恢复；等待与唤醒交给事件系统，让模型只在高信息节点执行短事务。外验设停滞检测与退出条件，扩员前验解耦。
+13. **长程运行时架构**：长程运行时分离协调、路由、执行与验收，状态持久可恢复；等待唤醒与等不及回复的纠错交程序层，模型只在高信息节点做短事务。外验设停滞检测与退出条件，扩员前验解耦。
+    - [Robo-Pi：程序层实时纠错的机器人脚手架](../../updates/2026-12-26/#robo-pi) · 2026-12-26
     - [Self-Induced Livelock：上下文压缩活锁诊断](../../updates/2026-12-19/#self-induced-livelock) · 2026-12-19
     - [Mojo：事件驱动的智能体研发底座](../../updates/2026-12-18/#mojo) · 2026-12-18
     - [Ageval：可组合持久化评测](../../updates/2026-12-18/#ageval) · 2026-12-18
@@ -512,7 +516,7 @@
     - [智能体恢复审计：公开报告证据评估](../../updates/2026-11-24/#item-60) · 2026-11-24
     - [AgentFaultBench：状态验证式故障恢复评测](../../updates/2026-11-17/#agentfaultbench) · 2026-11-17
     - [ReTrace：以目标导向动作重放评测计算机操作智能体恢复能力](../../updates/2026-11-04/#retrace) · 2026-11-04
-<!-- experience-seen: 2026-12-18/acumen 2026-12-18/ageval 2026-12-18/athena 2026-12-18/boxbox 2026-12-18/mojo 2026-12-18/rtlstrategist 2026-12-19/agent-365 2026-12-19/alphapok 2026-12-19/autocv-bench 2026-12-19/cuverflo 2026-12-19/keel 2026-12-19/lexbench-web-fetch 2026-12-19/recurva 2026-12-19/self-induced-livelock 2026-12-19/subtlelens 2026-12-22/code2anything 2026-12-22/ft-eval 2026-12-22/item-68 2026-12-22/o-machine 2026-12-22/ras 2026-12-22/reinforcement-learning-for-ai-agents-wit 2026-12-22/rhe 2026-12-22/vharness 2026-12-24/item-40 2026-12-24/loop-rsi 2026-12-25/diffscope 2026-12-25/freehand 2026-12-25/item-45 2026-12-25/model-and-harness 2026-12-25/onecritic-rl -->
+<!-- experience-seen: 2026-12-19/agent-365 2026-12-19/alphapok 2026-12-19/autocv-bench 2026-12-19/cuverflo 2026-12-19/keel 2026-12-19/lexbench-web-fetch 2026-12-19/recurva 2026-12-19/self-induced-livelock 2026-12-19/subtlelens 2026-12-22/code2anything 2026-12-22/ft-eval 2026-12-22/item-68 2026-12-22/o-machine 2026-12-22/ras 2026-12-22/reinforcement-learning-for-ai-agents-wit 2026-12-22/rhe 2026-12-22/vharness 2026-12-24/item-40 2026-12-24/loop-rsi 2026-12-25/diffscope 2026-12-25/freehand 2026-12-25/item-45 2026-12-25/model-and-harness 2026-12-25/onecritic-rl 2026-12-26/robo-pi 2026-12-26/rsi-galaxy 2026-12-26/rsibench -->
 <!-- research-experience:end -->
 
 ## 相关工作

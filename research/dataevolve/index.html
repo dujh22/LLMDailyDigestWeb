@@ -16,8 +16,8 @@
   <meta itemprop="description" content="DataEvolve 研究方向：数据自进化——以数据为中心的自进化训练数据 / 合成与迭代。
 研究范畴 数据自进化（data-centric self-evolution）以&#34;数据&#34;为核心驱动，让模型自主生成、筛选、配比并迭代训练数据，从而在尽量少依赖人工标注的情况下持续提升。本方向涵盖：合成数据生成、指令进化（Evol-Instruct 类）、自奖励 / 自评判偏好数据、数据飞轮（data flywheel）、以数据为中心的 Agent 自进化。社区关注的核心问题包括：合成数据的质量 / 多样性 / 覆盖度如何度量与保证、自迭代是否会引发模型崩溃（model collapse）或分布坍缩、数据污染与配比对下游能力的边际影响，以及如何量化&#34;数据价值&#34;并据此做主动筛选。">
   <meta itemprop="datePublished" content="2026-08-07T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-25T14:25:29+08:00">
-  <meta itemprop="wordCount" content="5876">
+  <meta itemprop="dateModified" content="2026-12-26T16:15:41+08:00">
+  <meta itemprop="wordCount" content="5902">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/dataevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="DataEvolve">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-08-07T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-25T14:25:29+08:00">
+    <meta property="article:modified_time" content="2026-12-26T16:15:41+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/dataevolve\/"
-    },"genre": "research","wordcount":  5876 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/dataevolve\/","datePublished": "2026-08-07T00:00:00+08:00","dateModified": "2026-12-25T14:25:29+08:00","publisher": {
+    },"genre": "research","wordcount":  5902 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/dataevolve\/","datePublished": "2026-08-07T00:00:00+08:00","dateModified": "2026-12-26T16:15:41+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -435,8 +435,9 @@
 <li><a href="../../updates/2026-10-30/#memsteer">MemSteer：从用户历史生成监督信号以优化智能体记忆</a> · 2026-10-30</li>
 </ul>
 </li>
-<li><strong>自动策展与编排</strong>：数据策展不宜停在静态删除或全量重训；应分离数据的通用价值与任务匹配价值，将人工标准编码为管线验收，再按目标任务生成式改写、闭环重编排并校准代理。
+<li><strong>自动策展与编排</strong>：过滤会把难度砍成轻尾，难样本须在生成时修复保住；策展不宜停在删除或全量重训，应解耦通用与任务匹配价值、人工标准入管线验收，按目标任务改写、闭环重编排并校准代理。
 <ul>
+<li><a href="../../updates/2026-12-26/#brit">BRIT：轨迹先行、精炼代替过滤</a> · 2026-12-26</li>
 <li><a href="../../updates/2026-12-17/#innovatorvl-v2">InnovatorVL-v2：全流程多模态数据策展</a> · 2026-12-17</li>
 <li><a href="../../updates/2026-12-16/#openocrv2">OpenOCRv2：异构共识数据引擎</a> · 2026-12-16</li>
 <li><a href="../../updates/2026-12-15/#n3-266b-base">N3-266B-Base：全语料管线级监督</a> · 2026-12-15</li>
@@ -509,7 +510,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-18/apriel-agent 2026-12-19/davinci-searcher 2026-12-19/evosynth 2026-12-19/filter-learn-anchor 2026-12-19/iap 2026-12-19/skipband 2026-12-22/dovas 2026-12-22/evera 2026-12-22/item-67 2026-12-22/rte 2026-12-22/web2longtraj 2026-12-22/witnessplay 2026-12-25/tracecraft -->
+<!-- experience-seen: 2026-12-19/davinci-searcher 2026-12-19/evosynth 2026-12-19/filter-learn-anchor 2026-12-19/iap 2026-12-19/skipband 2026-12-22/dovas 2026-12-22/evera 2026-12-22/item-67 2026-12-22/rte 2026-12-22/web2longtraj 2026-12-22/witnessplay 2026-12-25/tracecraft 2026-12-26/brit -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
@@ -785,7 +786,9 @@
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>提示优化 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-10-08/#goldsmith" class="archive-item-link">Goldsmith：金标准损失引导的标注定义优化</a>
                 <span class="archive-item-date" title='2026-10-08'>10-08</span>&nbsp;<a href="https://arxiv.org/abs/2610.09489" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>数据合成 <sup>57</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>数据合成 <sup>58</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-26/#brit" class="archive-item-link">BRIT：轨迹先行、精炼代替过滤</a>
+                <span class="archive-item-date" title='2026-12-26'>12-26</span>&nbsp;<a href="https://arxiv.org/abs/2612.32892" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-25/#tracecraft" class="archive-item-link">TraceCraft：可执行环境轨迹合成与验证</a>
                 <span class="archive-item-date" title='2026-12-25'>12-25</span>&nbsp;<a href="https://arxiv.org/abs/2612.40269" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-22/#web2longtraj" class="archive-item-link">Web2LongTraj：网络语料构建长时程轨迹</a>
@@ -1290,7 +1293,9 @@
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>轨迹筛选 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-08-28/#swe-prime" class="archive-item-link">SWE-Prime：更少轨迹实现更强软件修复性能</a>
                 <span class="archive-item-date" title='2026-08-28'>08-28</span>&nbsp;<a href="https://arxiv.org/abs/2608.27449" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>递归自我改进 <sup>23</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>递归自我改进 <sup>24</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-22/#rsd" class="archive-item-link">RSD：多机制耦合致递归自退化</a>
+                <span class="archive-item-date" title='2026-12-22'>12-22</span>&nbsp;<a href="https://arxiv.org/abs/2612.31822" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-15/#aware" class="archive-item-link">AWARE：递归学习隐式检查点集成</a>
                 <span class="archive-item-date" title='2026-12-15'>12-15</span>&nbsp;<a href="https://arxiv.org/abs/2612.22799" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-11/#rsi" class="archive-item-link">RSI元分析：递归增益不加速</a>

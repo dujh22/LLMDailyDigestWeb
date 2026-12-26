@@ -16,8 +16,8 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
   <meta itemprop="description" content="AgentTrainEvolve 研究方向：Agent 训练侧自进化——通过多轮 Agentic RL、自博弈与自生成课程，让 Agent 的参数在与环境交互中持续进化。
 研究范畴 Agent 训练侧自进化（training-time agent self-evolution）关注如何把 Agent 在环境中的交互经验稳定地转化为参数更新：从早期的轨迹蒸馏 / 指令微调（AgentTuning），走向多轮、长程、带工具调用的 Agentic 强化学习，再到由 Agent 自己提出任务、构造课程、合成经验并自我博弈的零数据训练范式（Absolute Zero、SPIRAL、WebRL 的自进化在线课程）。本方向涵盖：面向 Agent 的 RL 训练框架与基础设施（verl、SkyRL、rLLM、Agent Lightning）、多轮交互下的信用分配与回合级奖励、自博弈与对抗式课程生成、经验合成与模拟环境放大（DreamGym 类）、训练-评测环境生态（AgentGym），以及 Agent RL 中的自进化动力学诊断（RAGEN 揭示的&#34;回声陷阱&#34;等失败模式）。社区关注的核心问题包括：长程稀疏奖励下训练是否稳定、自生成任务的难度与多样性如何自适应、训练出的能力能否跨环境迁移、以及 Agent RL 的算力与环境吞吐瓶颈如何突破。">
   <meta itemprop="datePublished" content="2026-10-18T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-25T14:42:21+08:00">
-  <meta itemprop="wordCount" content="10324">
+  <meta itemprop="dateModified" content="2026-12-26T16:15:41+08:00">
+  <meta itemprop="wordCount" content="10531">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/agenttrainevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="AgentTrainEvolve">
@@ -27,7 +27,7 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-18T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-25T14:42:21+08:00">
+    <meta property="article:modified_time" content="2026-12-26T16:15:41+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/agenttrainevolve\/"
-    },"genre": "research","wordcount":  10324 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/agenttrainevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-25T14:42:21+08:00","publisher": {
+    },"genre": "research","wordcount":  10531 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/agenttrainevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-26T16:15:41+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -320,8 +320,10 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
 <li><a href="../../updates/2026-10-29/#the-trinity">The Trinity：能力驱动的多模态智能体递归自我改进</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>环境结构扩展</strong>：数据扩展应优先增加可测量的行为、工具、任务与环境覆盖，并保持真实状态依赖；小模型宜用结构化工具封装保留代码扩展性，避免自由编程导致取证不稳。
+<li><strong>环境结构扩展</strong>：数据扩展优先增加可测量行为、工具、任务与环境覆盖，保持真实状态依赖；难样本须在生成阶段保住，轨迹先行、精炼代过滤；小模型宜结构化工具封装，避免自由编程取证不稳。
 <ul>
+<li><a href="../../updates/2026-12-26/#posttrainbench-pro">PostTrainBench-Pro：受控算力下的智能体后训练评测</a> · 2026-12-26</li>
+<li><a href="../../updates/2026-12-26/#brit">BRIT：轨迹先行、精炼代替过滤</a> · 2026-12-26</li>
 <li><a href="../../updates/2026-12-22/#prime">PRIME：可编程物理世界多轮强化学习</a> · 2026-12-22</li>
 <li><a href="../../updates/2026-12-11/#phycoder">Phycoder：代码化物理世界推演</a> · 2026-12-11</li>
 <li><a href="../../updates/2026-12-09/#officerl">OfficeRL：可验证任务合成训练</a> · 2026-12-09</li>
@@ -350,6 +352,7 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
 </li>
 <li><strong>信息增益课程</strong>：优先采样能力边界、低覆盖或仍可能改变结果的任务，并为弱能力保留机会配额；从关键状态分支，用中间进度定位瓶颈，监测价值排序与表征多样性退化；无验证器时按进度排序自造奖励。
 <ul>
+<li><a href="../../updates/2026-12-26/#item-23">A⁴：按步方差分解自适应分配采样预算</a> · 2026-12-26</li>
 <li><a href="../../updates/2026-12-25/#cdup">CDUP：无环境轨迹学习的瓶颈上采样</a> · 2026-12-25</li>
 <li><a href="../../updates/2026-12-22/#rte">RTE：按模型弱点递归构建任务</a> · 2026-12-22</li>
 <li><a href="../../updates/2026-12-22/#ripple">RIPPLE：无监督三角色递归自改进</a> · 2026-12-22</li>
@@ -466,6 +469,8 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
 </li>
 <li><strong>训练要素共演</strong>：任务、观测、奖励、脚手架与状态管理应随策略能力共演；技能取舍须以同任务同策略带/不带配对对照评估，与任务难度解耦，逐步撤除可作课程信号。辅助预测与动作目标因果对齐并分开归一化。
 <ul>
+<li><a href="../../updates/2026-12-26/#rsi-galaxy">RSI-Galaxy：智能体脚手架的演进与内化</a> · 2026-12-26</li>
+<li><a href="../../updates/2026-12-26/#gear">GEAR：环境对齐评分规则协同演化</a> · 2026-12-26</li>
 <li><a href="../../updates/2026-12-23/#r-orch">R²Orch：技能撤除驱动的递归自我对弈</a> · 2026-12-23</li>
 <li><a href="../../updates/2026-12-22/#intellect-4">Intellect-4：模型-脚手架联合后训练</a> · 2026-12-22</li>
 <li><a href="../../updates/2026-12-19/#item-65">动作观测解耦与目标对齐</a> · 2026-12-19</li>
@@ -609,8 +614,9 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
 <li><a href="../../updates/2026-10-29/#workfactory">WorkFactory：将职业意图转化为可执行任务以规模化训练智能体</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>递归更新审计</strong>：每轮更新前后用隔离且独立演化的黑盒考试、匹配对照和轨迹审计检查遗忘、操控、基准饱和与验证盲区；组件敏感度与保护价值分估，不可信节点按公共规则选样并审计缺组。
+<li><strong>递归更新审计</strong>：每轮用隔离独立演化的黑盒考试、对照与轨迹审计查遗忘、操控、饱和与盲区；防污染须由训练基建事前拦截，事后审计已晚；敏感度与保护价值分估，不可信节点按规则选样审计。
 <ul>
+<li><a href="../../updates/2026-12-26/#posttrainbench-pro">PostTrainBench-Pro：受控算力下的智能体后训练评测</a> · 2026-12-26</li>
 <li><a href="../../updates/2026-12-17/#sage-evolve">Sage Evolve：黑盒动态观测自进化</a> · 2026-12-17</li>
 <li><a href="../../updates/2026-12-16/#who-selects">Who Selects?：轨迹筛选隐蔽操控</a> · 2026-12-16</li>
 <li><a href="../../updates/2026-12-16/#compass">COMPASS：组件级诊断与定向保护</a> · 2026-12-16</li>
@@ -654,8 +660,9 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
 <li><a href="../../updates/2026-10-30/#item-72">下一轮部署前：诊断策略更新引发的技能效用变化</a> · 2026-10-30</li>
 </ul>
 </li>
-<li><strong>相对信号恢复</strong>：RLVR因轨迹同质或组内同奖停滞时，可用整轨参数扰动、前缀筛选或策略自修正制造差异，或以轨迹中未用证据整体重写任务、锚定能力前沿；全组失败死区改用在策略自蒸馏。
+<li><strong>相对信号恢复</strong>：组内同质或同奖停滞时，用参数扰动、前缀筛选或自修正制造差异，或以未用证据重写任务锚定能力前沿；全组同错分支致优势归零，可叠加有界分支信用；死区改用在策略自蒸馏。
 <ul>
+<li><a href="../../updates/2026-12-26/#finbace">FinBACE：分支感知信用分配</a> · 2026-12-26</li>
 <li><a href="../../updates/2026-12-25/#learning-at-the-frontier">Learning at the Frontier：基于未用证据的整任务重写</a> · 2026-12-25</li>
 <li><a href="../../updates/2026-12-22/#af-opd">AF-OPD：在策略自蒸馏破解弃权死区</a> · 2026-12-22</li>
 <li><a href="../../updates/2026-12-17/#stir">STIR：状态引导式轨迹修复</a> · 2026-12-17</li>
@@ -672,6 +679,7 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
 </li>
 <li><strong>部署经验飞轮</strong>：真实执行经验按后续增益策展，验证修复后分阶段再训练成飞轮；动力学漂移用无奖励交互适应。存参数或外置脚手架逐批实测择优；内化经安全门控，时机看修正可实现性与跨查询一致性。
 <ul>
+<li><a href="../../updates/2026-12-26/#rsi-galaxy">RSI-Galaxy：智能体脚手架的演进与内化</a> · 2026-12-26</li>
 <li><a href="../../updates/2026-12-22/#scale">SCALE：技能-策略协同演化</a> · 2026-12-22</li>
 <li><a href="../../updates/2026-12-22/#latch">Latch：选择性演化时机预测</a> · 2026-12-22</li>
 <li><a href="../../updates/2026-12-22/#eca">ECA：智能体经验按媒介择优分配</a> · 2026-12-22</li>
@@ -698,7 +706,7 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-18/apriel-agent 2026-12-18/cirrus-search 2026-12-18/matched-outcome-paradox 2026-12-18/saki-rl 2026-12-19/codeverifier 2026-12-19/davinci-searcher 2026-12-19/evosynth 2026-12-19/folia 2026-12-19/gsvpo 2026-12-19/isoexec 2026-12-19/item-65 2026-12-19/lyncia-o1 2026-12-19/reelbranch 2026-12-19/rlvr 2026-12-22/af-opd 2026-12-22/eca 2026-12-22/intellect-4 2026-12-22/latch 2026-12-22/messi 2026-12-22/prime 2026-12-22/ripple 2026-12-22/rte 2026-12-22/scale 2026-12-22/web2longtraj 2026-12-22/worldopd 2026-12-23/r-orch 2026-12-24/aurorua 2026-12-24/egas 2026-12-24/focalrl 2026-12-24/learning-to-surpass 2026-12-24/vivid 2026-12-25/ace 2026-12-25/cdup 2026-12-25/learning-at-the-frontier 2026-12-25/s1bylsense-s1 2026-12-25/tracecraft -->
+<!-- experience-seen: 2026-12-19/codeverifier 2026-12-19/davinci-searcher 2026-12-19/evosynth 2026-12-19/folia 2026-12-19/gsvpo 2026-12-19/isoexec 2026-12-19/item-65 2026-12-19/lyncia-o1 2026-12-19/reelbranch 2026-12-19/rlvr 2026-12-22/af-opd 2026-12-22/eca 2026-12-22/intellect-4 2026-12-22/latch 2026-12-22/messi 2026-12-22/prime 2026-12-22/ripple 2026-12-22/rte 2026-12-22/scale 2026-12-22/web2longtraj 2026-12-22/worldopd 2026-12-23/r-orch 2026-12-24/aurorua 2026-12-24/egas 2026-12-24/focalrl 2026-12-24/learning-to-surpass 2026-12-24/vivid 2026-12-25/ace 2026-12-25/cdup 2026-12-25/learning-at-the-frontier 2026-12-25/s1bylsense-s1 2026-12-25/tracecraft 2026-12-26/brit 2026-12-26/finbace 2026-12-26/gear 2026-12-26/item-23 2026-12-26/posttrainbench-pro 2026-12-26/rsi-galaxy -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
@@ -791,7 +799,9 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
                 <span class="archive-item-date" title='2026-12-15'>12-15</span>&nbsp;<a href="https://arxiv.org/abs/2612.21970" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-08/#rte" class="archive-item-link">RTE：学习者引导的递归任务构造</a>
                 <span class="archive-item-date" title='2026-12-08'>12-08</span>&nbsp;<a href="https://arxiv.org/abs/2612.10994" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>信用分配 <sup>58</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>信用分配 <sup>59</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-26/#finbace" class="archive-item-link">FinBACE：分支感知信用分配</a>
+                <span class="archive-item-date" title='2026-12-26'>12-26</span>&nbsp;<a href="https://arxiv.org/abs/2612.32824" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-24/#focalrl" class="archive-item-link">FocalRL：局部修复式长程信用分配</a>
                 <span class="archive-item-date" title='2026-12-24'>12-24</span>&nbsp;<a href="https://arxiv.org/abs/2612.37570" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a>&nbsp;<a href="https://github.com/microsoft/FocalRL" target="_blank" rel="noopener" title="代码"><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-23/#creditbench" class="archive-item-link">CreditBench：反事实回放构造信用分配真值</a>
@@ -927,7 +937,9 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
                 <span class="archive-item-date" title='2026-12-19'>12-19</span>&nbsp;<a href="https://arxiv.org/abs/2612.27068" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a>&nbsp;<a href="https://github.com/Lingxi-mental-health/Lyncia-o1" target="_blank" rel="noopener" title="代码"><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-10-18/#x-ragent-x" class="archive-item-link">X-Ragent：工具增强强化学习驱动的胸部 X 光证据推理</a>
                 <span class="archive-item-date" title='2026-10-18'>10-18</span>&nbsp;<a href="https://arxiv.org/abs/2610.16811" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>协同演化 <sup>11</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>协同演化 <sup>12</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-26/#gear" class="archive-item-link">GEAR：环境对齐评分规则协同演化</a>
+                <span class="archive-item-date" title='2026-12-26'>12-26</span>&nbsp;<a href="https://arxiv.org/abs/2612.32310" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-15/#cogrow" class="archive-item-link">CoGrow：规划与控制协同演化</a>
                 <span class="archive-item-date" title='2026-12-15'>12-15</span>&nbsp;<a href="https://arxiv.org/abs/2612.18192" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a>&nbsp;<a href="https://github.com/PKU-VaLuE-Lab/CoGrow" target="_blank" rel="noopener" title="代码"><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-08/#cotap" class="archive-item-link">CoTaP：工具策略协同演化</a>
@@ -1199,7 +1211,9 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
                 <span class="archive-item-date" title='2026-11-16'>11-16</span>&nbsp;<a href="https://arxiv.org/abs/2611.17814" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-12/#continual-arc" class="archive-item-link">Continual-ARC：衡量智能体终身技能习得</a>
                 <span class="archive-item-date" title='2026-11-12'>11-12</span>&nbsp;<a href="https://arxiv.org/abs/2611.14505" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>数据合成 <sup>15</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>数据合成 <sup>16</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-26/#brit" class="archive-item-link">BRIT：轨迹先行、精炼代替过滤</a>
+                <span class="archive-item-date" title='2026-12-26'>12-26</span>&nbsp;<a href="https://arxiv.org/abs/2612.32892" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-25/#tracecraft" class="archive-item-link">TraceCraft：可执行环境轨迹合成与验证</a>
                 <span class="archive-item-date" title='2026-12-25'>12-25</span>&nbsp;<a href="https://arxiv.org/abs/2612.40269" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-22/#web2longtraj" class="archive-item-link">Web2LongTraj：网络语料构建长时程轨迹</a>
@@ -1370,7 +1384,9 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
                 <span class="archive-item-date" title='2026-10-18'>10-18</span>&nbsp;<a href="https://arxiv.org/abs/2610.22344" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-10-18/#decicad-cad" class="archive-item-link">DeciCAD：基于领域脚手架学习 CAD 智能体动作策略</a>
                 <span class="archive-item-date" title='2026-10-18'>10-18</span>&nbsp;<a href="https://arxiv.org/abs/2610.21755" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>智能体评测 <sup>4</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>智能体评测 <sup>5</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-26/#posttrainbench-pro" class="archive-item-link">PostTrainBench-Pro：受控算力下的智能体后训练评测</a>
+                <span class="archive-item-date" title='2026-12-26'>12-26</span>&nbsp;<a href="https://arxiv.org/abs/2612.33171" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a>&nbsp;<a href="https://github.com/jiaruixuan/PostTrainBench-Pro" target="_blank" rel="noopener" title="代码"><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-09/#deepwork" class="archive-item-link">DeepWork：四级浏览器评测与可分叉训练</a>
                 <span class="archive-item-date" title='2026-12-09'>12-09</span>&nbsp;<a href="https://arxiv.org/abs/2612.08483" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-05/#enterprisesim" class="archive-item-link">EnterpriseSim：并发事务可靠性评测</a>
@@ -1576,7 +1592,9 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
                 <span class="archive-item-date" title='2026-10-22'>10-22</span>&nbsp;<a href="https://arxiv.org/abs/2610.29458" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a>&nbsp;<a href="https://github.com/RUCAIBox/Harness-Scaling" target="_blank" rel="noopener" title="代码"><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-10-21/#self-hpo" class="archive-item-link">Self-HPO：框架与策略协同优化的自进化编码智能体</a>
                 <span class="archive-item-date" title='2026-10-21'>10-21</span>&nbsp;<a href="https://arxiv.org/abs/2610.22791" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>脚手架演化 <sup>4</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>脚手架演化 <sup>5</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-26/#rsi-galaxy" class="archive-item-link">RSI-Galaxy：智能体脚手架的演进与内化</a>
+                <span class="archive-item-date" title='2026-12-26'>12-26</span>&nbsp;<a href="https://arxiv.org/abs/2612.41368" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-23/#leah" class="archive-item-link">LEAH：动作与脚手架修订联合训练</a>
                 <span class="archive-item-date" title='2026-12-23'>12-23</span>&nbsp;<a href="https://arxiv.org/abs/2612.36154" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-11/#evohint" class="archive-item-link">EvoHint：可学习提示协同演化</a>
@@ -1731,7 +1749,9 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
                 <span class="archive-item-date" title='2026-10-18'>10-18</span></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-10-18/#terminal-rsi" class="archive-item-link">Terminal-RSI：通过轨迹重写与策略精炼递归改进终端智能体</a>
                 <span class="archive-item-date" title='2026-10-18'>10-18</span>&nbsp;<a href="https://arxiv.org/abs/2610.22192" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>采样控制 <sup>4</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>采样控制 <sup>5</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-26/#item-23" class="archive-item-link">A⁴：按步方差分解自适应分配采样预算</a>
+                <span class="archive-item-date" title='2026-12-26'>12-26</span>&nbsp;<a href="https://arxiv.org/abs/2612.40763" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a>&nbsp;<a href="https://anonymous.4open.science/r/A4-1674" target="_blank" rel="noopener" title="代码"><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-18/#saki-rl" class="archive-item-link">SAKI-RL：提议验证解耦采样</a>
                 <span class="archive-item-date" title='2026-12-18'>12-18</span>&nbsp;<a href="https://arxiv.org/abs/2612.28051" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-26/#feast" class="archive-item-link">FEAST：公平高效自适应采样</a>

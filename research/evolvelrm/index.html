@@ -16,8 +16,8 @@
   <meta itemprop="description" content="EvolveLRM 研究方向：大推理模型（LRM）的自我进化——通过 RL / 自我博弈等让推理模型持续提升。
 研究范畴 大推理模型（Large Reasoning Model, LRM）的自我进化，聚焦于通过强化学习 / 自我博弈 / 过程奖励 / 树搜索等范式，让&#34;System 2&#34;式长链推理模型在推理质量上持续提升。本方向涵盖：RL 后训练、自我博弈、过程 / 结果奖励、搜索增强训练、长思维链与推理时计算。社区关注的核心问题包括：RL 训练带来的能力提升能否泛化到分布外任务、奖励稀疏 / 奖励作弊与&#34;伪推理&#34;如何识别与缓解、探索—利用的平衡与思维链忠实度（faithfulness），以及训练效率与推理时算力的权衡。">
   <meta itemprop="datePublished" content="2026-08-07T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-25T14:25:29+08:00">
-  <meta itemprop="wordCount" content="7141">
+  <meta itemprop="dateModified" content="2026-12-26T16:15:41+08:00">
+  <meta itemprop="wordCount" content="7246">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/evolvelrm/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="EvolveLRM">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-08-07T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-25T14:25:29+08:00">
+    <meta property="article:modified_time" content="2026-12-26T16:15:41+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/evolvelrm\/"
-    },"genre": "research","wordcount":  7141 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/evolvelrm\/","datePublished": "2026-08-07T00:00:00+08:00","dateModified": "2026-12-25T14:25:29+08:00","publisher": {
+    },"genre": "research","wordcount":  7246 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/evolvelrm\/","datePublished": "2026-08-07T00:00:00+08:00","dateModified": "2026-12-26T16:15:41+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -297,8 +297,9 @@
 <li><a href="../../updates/2026-10-29/#guided-rlvr">Guided-RLVR：以引导式探索提升可验证奖励强化学习</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>约束异常熵漂移</strong>：RLVR只追pass@1会过锐化压低覆盖，也会因异常熵增长崩溃；控熵须分账状态内更新与访问变化；软KL正则可被假多样性满足，防坍缩须锚定参考分布稀有模式，或按奖励水平对基策略做信息投影、取最保守解。
+<li><strong>约束异常熵漂移</strong>：RLVR或师生KL蒸馏只追pass@1都会过锐化压低覆盖，收益偏聚简单题、代价在难题覆盖，也会因异常熵增长崩溃；控熵须分账状态内更新与访问变化；软KL正则可被假多样性满足，防坍缩须锚定参考分布稀有模式，或按奖励水平对基策略做信息投影、取最保守解。
 <ul>
+<li><a href="../../updates/2026-12-26/#pass-k">在策略蒸馏：泛化界与Pass@k权衡</a> · 2026-12-26</li>
 <li><a href="../../updates/2026-12-24/#bpo">βBPO：信息投影保持解法多样性</a> · 2026-12-24</li>
 <li><a href="../../updates/2026-12-22/#groupot">GroupOT：锚定人类参考的奖励重分配</a> · 2026-12-22</li>
 <li><a href="../../updates/2026-12-16/#sumeru-4b">Sumeru-4B：熵保留式多教师蒸馏</a> · 2026-12-16</li>
@@ -417,8 +418,9 @@
 <li><a href="../../updates/2026-11-06/#rlvr-2">RLVR 推理策略并非都能泛化：可控方程求解案例</a> · 2026-11-06</li>
 </ul>
 </li>
-<li><strong>后训练防漂移放大</strong>：RL、递归蒸馏或轨迹复用会遗忘、固错、失稳或过度自动化思考；序贯遗忘常源于跨任务熵梯度对齐，把策略梯度对熵梯度正交投影即可阻断；其余漂移须任务感知自回放防护。
+<li><strong>后训练防漂移放大</strong>：RL、递归蒸馏或轨迹复用会遗忘、固错、失稳或过度自动化思考；序贯遗忘常源于跨任务熵梯度对齐，把策略梯度对熵梯度正交投影即可阻断；自蒸馏崩塌亦可源于师生思维模式语义鸿沟，按学生模式选忠实轨迹即修复、对齐后SFT足矣；其余漂移须任务感知自回放。
 <ul>
+<li><a href="../../updates/2026-12-26/#jupiter">Jupiter：思维模式评审式自蒸馏</a> · 2026-12-26</li>
 <li><a href="../../updates/2026-12-22/#l-ipg">L-IPG：熵正交投影防跨任务坍缩</a> · 2026-12-22</li>
 <li><a href="../../updates/2026-12-15/#tasr">TASR：任务感知自回放</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-12/#opsd">OPSD：自动化诱发思维坍缩</a> · 2026-12-12</li>
@@ -582,7 +584,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-18/forge 2026-12-18/matched-outcome-paradox 2026-12-18/saki-rl 2026-12-18/vdra 2026-12-19/curse-of-corpus 2026-12-19/inference-scaling 2026-12-19/isoexec 2026-12-19/rlvr 2026-12-19/safer 2026-12-19/skipband 2026-12-22/groupot 2026-12-22/item-75 2026-12-22/l-ipg 2026-12-22/skill 2026-12-22/witnessplay 2026-12-23/r-orch 2026-12-24/bpo 2026-12-25/ace 2026-12-25/confucius4-t3po -->
+<!-- experience-seen: 2026-12-19/curse-of-corpus 2026-12-19/inference-scaling 2026-12-19/isoexec 2026-12-19/rlvr 2026-12-19/safer 2026-12-19/skipband 2026-12-22/groupot 2026-12-22/item-75 2026-12-22/l-ipg 2026-12-22/skill 2026-12-22/witnessplay 2026-12-23/r-orch 2026-12-24/bpo 2026-12-25/ace 2026-12-25/confucius4-t3po 2026-12-26/jupiter 2026-12-26/pass-k -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
@@ -751,7 +753,9 @@
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>图推理 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-08-28/#grain" class="archive-item-link">GRAIN：以结构不变奖励提升真实世界图推理鲁棒性</a>
                 <span class="archive-item-date" title='2026-08-28'>08-28</span>&nbsp;<a href="https://arxiv.org/abs/2608.27142" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>在策略蒸馏 <sup>38</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>在策略蒸馏 <sup>39</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-26/#pass-k" class="archive-item-link">在策略蒸馏：泛化界与Pass@k权衡</a>
+                <span class="archive-item-date" title='2026-12-26'>12-26</span>&nbsp;<a href="https://arxiv.org/abs/2612.33415" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-19/#safer" class="archive-item-link">SAFER：饱和感知监督分配</a>
                 <span class="archive-item-date" title='2026-12-19'>12-19</span>&nbsp;<a href="https://arxiv.org/abs/2612.23791" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-16/#sumeru-4b" class="archive-item-link">Sumeru-4B：熵保留式多教师蒸馏</a>
@@ -1487,7 +1491,9 @@
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>自我验证 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-08-21/#llm-as-a-verifier-deepseek-v4-flash" class="archive-item-link">LLM-as-a-Verifier：自验证让 DeepSeek V4 Flash 低成本反超闭源模型</a>
                 <span class="archive-item-date" title='2026-08-21'>08-21</span>&nbsp;<a href="https://arxiv.org/abs/2607.05391" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a>&nbsp;<a href="https://github.com/llm-as-a-verifier/llm-as-a-verifier" target="_blank" rel="noopener" title="代码"><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>自蒸馏 <sup>10</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>自蒸馏 <sup>11</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-26/#jupiter" class="archive-item-link">Jupiter：思维模式评审式自蒸馏</a>
+                <span class="archive-item-date" title='2026-12-26'>12-26</span>&nbsp;<a href="https://arxiv.org/abs/2612.35406" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-25/#elgo" class="archive-item-link">ELGO：循环外推自教师强化学习</a>
                 <span class="archive-item-date" title='2026-11-25'>11-25</span>&nbsp;<a href="https://arxiv.org/abs/2611.31939" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-17/#stone" class="archive-item-link">STONE：踏脚石式无标签自蒸馏</a>

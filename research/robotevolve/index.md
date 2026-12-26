@@ -143,7 +143,8 @@
    - [PyRUA-DataFarm：LLM 远程操作者驱动的真实场景机器人数据采集](../../updates/2026-11-06/#pyrua-datafarm-llm) · 2026-11-06
    - [优必选发布Thinker-Sim具身智能仿真平台](../../updates/2026-11-03/#thinker-sim) · 2026-11-03
    - [Gym-Anything：用编程智能体规模化构建机器人仿真](../../updates/2026-10-30/#gym-anything) · 2026-10-30
-5. **主动孪生校准**：sim-to-real应利用真实交互，优先校准会改变策略决策的动力学，而非全面复刻物理；物理保真交引擎、视觉逼真交生成渲染，级联承载可迁移的试错经验；再协同更新仿真与策略，复杂接触可用少量成功轨迹自举。
+5. **主动孪生校准**：sim-to-real应利用真实交互，优先校准会改变策略决策的动力学，而非全面复刻物理；物理保真交引擎、视觉逼真交生成渲染、动作可控交显式3D引导，级联承载可迁移的试错经验；再协同更新仿真与策略，复杂接触可用少量成功轨迹自举，少量真机演示亦可经生成式仿真扩增为训练数据。
+   - [MoRA-World：视频生成融合3D引导](../../updates/2026-12-26/#mora-world-3d) · 2026-12-26
    - [CoSiT：仿真试错经验迁移到真机](../../updates/2026-12-23/#cosit) · 2026-12-23
    - [AOE：动力学驱动的虚实协同演化](../../updates/2026-12-18/#aoe) · 2026-12-18
    - [Act2See：关节结构记忆驱动操控](../../updates/2026-12-17/#act2see) · 2026-12-17
@@ -274,7 +275,8 @@
     - [EmbodiGrade：十维度受控具身泛化评测](../../updates/2026-12-25/#embodigrade) · 2026-12-25
     - [VLA 有多少能力来自 kNN 检索？](../../updates/2026-11-12/#vla-knn) · 2026-11-12
     - [感觉运动对齐：具身策略成功的低成本代理指标](../../updates/2026-10-30/#item-18) · 2026-10-30
-14. **异步按需路由**：高层决策、运动生成与接触执行应分层异步解耦，接触层单独训练评测；按能力边界路由。完成与故障监控须轻量常驻，高不确定步骤可并发调用慢速复核而不阻塞前台，运行时以显式不变量容错。
+14. **异步按需路由**：高层决策、运动生成与接触执行应分层异步解耦，接触层单独训练评测；按能力边界路由，脚手架只做模型无法用自身代码替代的事，等不及模型回复的实时纠错与难撤销动作的预检归程序层。完成与故障监控须轻量常驻，高不确定步骤可并发调用慢速复核而不阻塞前台，运行时以显式不变量容错。
+    - [Robo-Pi：程序层实时纠错的机器人脚手架](../../updates/2026-12-26/#robo-pi) · 2026-12-26
     - [AstraBrain-Agent：双速率容错实时机器人架构](../../updates/2026-12-24/#astrabrain-agent) · 2026-12-24
     - [WBC-Agent：开放式探索驱动人形自进化](../../updates/2026-12-22/#wbc-agent) · 2026-12-22
     - [PEAR-Go：原子任务式高效机器人学习](../../updates/2026-12-19/#pear-go) · 2026-12-19
@@ -317,7 +319,7 @@
     - [OVOGO：离线价值引导生成优化](../../updates/2026-11-25/#ovogo) · 2026-11-25
     - [JKO-GRPO：Wasserstein近端更新](../../updates/2026-11-25/#jko-grpo-wasserstein) · 2026-11-25
     - [强化学习扩展通用机器人策略的多任务改进能力](../../updates/2026-11-06/#item-25) · 2026-11-06
-<!-- experience-seen: 2026-12-18/aoe 2026-12-18/athena 2026-12-18/cosmos-latent-policy 2026-12-18/embodied-safeworld 2026-12-18/item-13 2026-12-18/srs 2026-12-18/ttt-e2e 2026-12-19/cook-e 2026-12-19/iap 2026-12-19/pear-go 2026-12-19/persim-labs 2026-12-19/resoccer 2026-12-19/roboforcing 2026-12-22/aals-1t 2026-12-22/harness 2026-12-22/prime 2026-12-22/thinker-rsi 2026-12-22/vibearena 2026-12-22/vlm 2026-12-22/wbc-agent 2026-12-23/cosit 2026-12-23/leap-lean-4 2026-12-23/llscenes-3d 2026-12-23/swiftwam 2026-12-24/astrabrain-agent 2026-12-24/aurorua 2026-12-24/simon 2026-12-25/embodigrade 2026-12-25/lightmanip-0-token 2026-12-25/worldrua -->
+<!-- experience-seen: 2026-12-19/cook-e 2026-12-19/iap 2026-12-19/pear-go 2026-12-19/persim-labs 2026-12-19/resoccer 2026-12-19/roboforcing 2026-12-22/aals-1t 2026-12-22/harness 2026-12-22/prime 2026-12-22/thinker-rsi 2026-12-22/vibearena 2026-12-22/vlm 2026-12-22/wbc-agent 2026-12-23/cosit 2026-12-23/leap-lean-4 2026-12-23/llscenes-3d 2026-12-23/swiftwam 2026-12-24/astrabrain-agent 2026-12-24/aurorua 2026-12-24/simon 2026-12-25/embodigrade 2026-12-25/lightmanip-0-token 2026-12-25/worldrua 2026-12-26/mora-world-3d 2026-12-26/robo-pi -->
 <!-- research-experience:end -->
 
 ## 相关工作

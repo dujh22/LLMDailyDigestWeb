@@ -13,8 +13,8 @@
   <meta itemprop="name" content="ReasoningEvolve">
   <meta itemprop="description" content="ReasoningEvolve 研究方向：推理中的自进化——“推理&#34;取双重含义：既指推理服务（inference）过程，让模型利用服务中的前向计算与真实交互持续自适应；也指思维推理（reasoning）过程，让模型在思考、求解、反思中不断改进自己的推理能力与推理策略。两者共同指向&#34;边推理、边进化”。">
   <meta itemprop="datePublished" content="2026-11-21T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-25T14:25:29+08:00">
-  <meta itemprop="wordCount" content="8944">
+  <meta itemprop="dateModified" content="2026-12-26T16:15:41+08:00">
+  <meta itemprop="wordCount" content="8993">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/reasoningevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="ReasoningEvolve">
@@ -23,7 +23,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-11-21T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-25T14:25:29+08:00">
+    <meta property="article:modified_time" content="2026-12-26T16:15:41+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -42,8 +42,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/reasoningevolve\/"
-    },"genre": "research","wordcount":  8944 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/reasoningevolve\/","datePublished": "2026-11-21T00:00:00+08:00","dateModified": "2026-12-25T14:25:29+08:00","publisher": {
+    },"genre": "research","wordcount":  8993 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/reasoningevolve\/","datePublished": "2026-11-21T00:00:00+08:00","dateModified": "2026-12-26T16:15:41+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -523,8 +523,10 @@
 <li><a href="../../updates/2026-11-24/#item-67">二维推理：语义图量化推理忠实与效率</a> · 2026-11-24</li>
 </ul>
 </li>
-<li><strong>外部能力内化</strong>：外部轨迹、工具观察与异步教师标注可作脚手架；蒸馏应围绕学生轨迹给最小局部纠偏，并按教师强项及能否改变策略结果分配监督，保护已验证决策与探索熵。
+<li><strong>外部能力内化</strong>：外部轨迹与教师标注可作脚手架；蒸馏崩塌源于师生思维模式语义鸿沟，对齐后离策略SFT即强默认。教师偏好收益集中于易题、压低难题Pass@k，须护难题覆盖与探索熵。
 <ul>
+<li><a href="../../updates/2026-12-26/#pass-k">在策略蒸馏：泛化界与Pass@k权衡</a> · 2026-12-26</li>
+<li><a href="../../updates/2026-12-26/#jupiter">Jupiter：思维模式评审式自蒸馏</a> · 2026-12-26</li>
 <li><a href="../../updates/2026-12-19/#safer">SAFER：饱和感知监督分配</a> · 2026-12-19</li>
 <li><a href="../../updates/2026-12-16/#sumeru-4b">Sumeru-4B：熵保留式多教师蒸馏</a> · 2026-12-16</li>
 <li><a href="../../updates/2026-12-16/#mincpsd">MinCPSD：最小对比式在策略自蒸馏</a> · 2026-12-16</li>
@@ -591,7 +593,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-18/cobir 2026-12-18/forge 2026-12-18/item-16 2026-12-18/matched-outcome-paradox 2026-12-18/vdra 2026-12-19/2026-ai 2026-12-19/closed-book-thinking-kv 2026-12-19/experience-updater 2026-12-19/inference-scaling 2026-12-19/rlvr 2026-12-19/safer 2026-12-19/scenecompiler 2026-12-22/atg 2026-12-22/openai-896-bsd 2026-12-22/witnessplay 2026-12-24/dtr 2026-12-25/ace -->
+<!-- experience-seen: 2026-12-19/2026-ai 2026-12-19/closed-book-thinking-kv 2026-12-19/experience-updater 2026-12-19/inference-scaling 2026-12-19/rlvr 2026-12-19/safer 2026-12-19/scenecompiler 2026-12-22/atg 2026-12-22/openai-896-bsd 2026-12-22/witnessplay 2026-12-24/dtr 2026-12-25/ace 2026-12-26/jupiter 2026-12-26/pass-k -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
@@ -735,7 +737,9 @@
                 <span class="archive-item-date" title='2026-12-05'>12-05</span>&nbsp;<a href="https://arxiv.org/abs/2612.05963" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-11-28/#verilogic" class="archive-item-link">VeriLogic：可验证逻辑轨迹强化学习</a>
                 <span class="archive-item-date" title='2026-11-28'>11-28</span>&nbsp;<a href="https://arxiv.org/abs/2611.29147" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>在策略蒸馏 <sup>15</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>在策略蒸馏 <sup>16</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-26/#pass-k" class="archive-item-link">在策略蒸馏：泛化界与Pass@k权衡</a>
+                <span class="archive-item-date" title='2026-12-26'>12-26</span>&nbsp;<a href="https://arxiv.org/abs/2612.33415" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-19/#safer" class="archive-item-link">SAFER：饱和感知监督分配</a>
                 <span class="archive-item-date" title='2026-12-19'>12-19</span>&nbsp;<a href="https://arxiv.org/abs/2612.23791" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-16/#sumeru-4b" class="archive-item-link">Sumeru-4B：熵保留式多教师蒸馏</a>
@@ -1146,7 +1150,9 @@
             <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>自我改进 <sup>1</sup></h3><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-24/#dtr" class="archive-item-link">DTR：单标签识别而非监督</a>
                 <span class="archive-item-date" title='2026-12-24'>12-24</span>&nbsp;<a href="https://arxiv.org/abs/2612.37014" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article></div><div style="margin:1rem 0;">
-            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>自蒸馏 <sup>3</sup></h3><article class="archive-item">
+            <h3 class="group-title"><i class="fa-solid fa-layer-group fa-fw" aria-hidden="true"></i>自蒸馏 <sup>4</sup></h3><article class="archive-item">
+                <a href="/LLMDailyDigestWeb/updates/2026-12-26/#jupiter" class="archive-item-link">Jupiter：思维模式评审式自蒸馏</a>
+                <span class="archive-item-date" title='2026-12-26'>12-26</span>&nbsp;<a href="https://arxiv.org/abs/2612.35406" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-15/#variable-loop-transformer" class="archive-item-link">Variable-Loop Transformer：深层自教浅层</a>
                 <span class="archive-item-date" title='2026-12-15'>12-15</span>&nbsp;<a href="https://arxiv.org/abs/2612.19950" target="_blank" rel="noopener" title="论文"><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i></a></article><article class="archive-item">
                 <a href="/LLMDailyDigestWeb/updates/2026-12-08/#echo-distillation" class="archive-item-link">Echo Distillation：重复提示自蒸馏</a>
