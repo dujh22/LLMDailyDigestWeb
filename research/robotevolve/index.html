@@ -16,8 +16,8 @@
   <meta itemprop="description" content="RobotEvolve 研究方向：具身智能自进化——机器人 / 具身 Agent 在仿真与真实环境中通过自主数据采集、自动奖励设计与 sim-to-real 迭代持续提升。
 研究范畴 具身智能自进化（embodied self-evolution）关注机器人与具身 Agent 如何在与物理（或高保真仿真）世界的交互中自主改进：由模型自己提出任务、生成场景与资产、设计奖励函数、采集与筛选轨迹，再回灌到视觉-语言-动作（VLA）基础模型的训练中，形成&#34;任务生成 → 仿真执行 → 数据回灌 → 模型更新 → sim-to-real 验证&#34;的闭环。本方向涵盖：VLA / 通用机器人基础模型、跨本体（cross-embodiment）数据与迁移、LLM 驱动的奖励与课程自动设计（Eureka 类）、生成式仿真与自动场景合成（RoboGen 类）、世界模型驱动的想象训练，以及具身 Agent 的技能库积累与长程规划。社区关注的核心问题包括：真实交互数据昂贵且不可无限扩展时如何让自进化闭环&#34;跑得起&#34;、仿真进化出的能力能否稳定迁移到真实机器人、自动奖励与自评是否会被策略作弊，以及如何度量具身能力的真实泛化而非在固定基准上过拟合。">
   <meta itemprop="datePublished" content="2026-10-18T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-28T16:13:58+08:00">
-  <meta itemprop="wordCount" content="8615">
+  <meta itemprop="dateModified" content="2026-12-29T13:51:42+08:00">
+  <meta itemprop="wordCount" content="8705">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/robotevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="RobotEvolve">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-18T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-28T16:13:58+08:00">
+    <meta property="article:modified_time" content="2026-12-29T13:51:42+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/robotevolve\/"
-    },"genre": "research","wordcount":  8615 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/robotevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-28T16:13:58+08:00","publisher": {
+    },"genre": "research","wordcount":  8705 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/robotevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-29T13:51:42+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -276,6 +276,7 @@
 <ol>
 <li><strong>双路径自进化</strong>：部署后可冻结权重，用记忆、评论器或外接模块生成分布外候选并门控，可行域可形式化为规范、执行前机械认证并允许有理由拒绝；缺失能力再训练策略或世界模型。内化须经预演与实测双重验证且不退化，危险约束不可破坏。
 <ul>
+<li><a href="../../updates/2026-12-29/#obs2act">Obs2Act：从执行反馈协同演进工具与经验</a> · 2026-12-29</li>
 <li><a href="../../updates/2026-12-25/#worldrua">WorldRUA：排练认证式零样本机器人操作</a> · 2026-12-25</li>
 <li><a href="../../updates/2026-12-24/#simon">SIMON：智能体自改进运动合成</a> · 2026-12-24</li>
 <li><a href="../../updates/2026-12-23/#leap-lean-4">LEAP：Lean 4形式化可行动作集</a> · 2026-12-23</li>
@@ -454,8 +455,9 @@
 <li><a href="../../updates/2026-10-30/#cel">清华联合无问芯穹、智元提出机器人群体经验学习范式 CEL</a> · 2026-10-30</li>
 </ul>
 </li>
-<li><strong>结构化经验复用</strong>：经验须核验事实并联合演化内容与依赖；长程记忆用紧凑状态维持连续性，仅在可验证语义变化时写入证据，并以后见效用筛选。技能可存为程序、语义动作块或经筛选的历代轨迹；全身运动亦可整体程序化，凭物理执行失配诊断免权重递归自改进。
+<li><strong>结构化经验复用</strong>：经验须核验事实并联合演化内容与依赖；长程记忆用紧凑状态维持连续性，仅在可验证语义变化时写入证据，并以后见效用筛选。技能可存为程序、语义动作块或经筛选的历代轨迹，长程经验宜拆为文字策略与可执行感知工具闭环互馈，免参数更新积累技能并抑制上下文膨胀；全身运动亦可整体程序化，凭物理执行失配诊断免权重递归自改进。
 <ul>
+<li><a href="../../updates/2026-12-29/#obs2act">Obs2Act：从执行反馈协同演进工具与经验</a> · 2026-12-29</li>
 <li><a href="../../updates/2026-12-24/#simon">SIMON：智能体自改进运动合成</a> · 2026-12-24</li>
 <li><a href="../../updates/2026-12-22/#wbc-agent">WBC-Agent：开放式探索驱动人形自进化</a> · 2026-12-22</li>
 <li><a href="../../updates/2026-12-19/#resoccer">ReSoccer：人机递归改进足球技能</a> · 2026-12-19</li>
@@ -604,7 +606,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-22/aals-1t 2026-12-22/harness 2026-12-22/prime 2026-12-22/thinker-rsi 2026-12-22/vibearena 2026-12-22/vlm 2026-12-22/wbc-agent 2026-12-23/cosit 2026-12-23/leap-lean-4 2026-12-23/llscenes-3d 2026-12-23/swiftwam 2026-12-24/astrabrain-agent 2026-12-24/aurorua 2026-12-24/simon 2026-12-25/embodigrade 2026-12-25/lightmanip-0-token 2026-12-25/worldrua 2026-12-26/mora-world-3d 2026-12-26/robo-pi 2026-12-27/sai-rsi-agent 2026-12-28/sai-rsi-agent -->
+<!-- experience-seen: 2026-12-22/aals-1t 2026-12-22/harness 2026-12-22/prime 2026-12-22/thinker-rsi 2026-12-22/vibearena 2026-12-22/vlm 2026-12-22/wbc-agent 2026-12-23/cosit 2026-12-23/leap-lean-4 2026-12-23/llscenes-3d 2026-12-23/swiftwam 2026-12-24/astrabrain-agent 2026-12-24/aurorua 2026-12-24/simon 2026-12-25/embodigrade 2026-12-25/lightmanip-0-token 2026-12-25/worldrua 2026-12-26/mora-world-3d 2026-12-26/robo-pi 2026-12-27/sai-rsi-agent 2026-12-28/sai-rsi-agent 2026-12-29/obs2act -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
