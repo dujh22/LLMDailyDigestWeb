@@ -14,49 +14,45 @@
 
 递归自改进
 
-可靠RSI综述：64页综述用「改进什么×谁来反馈」双轴给 Agent 自我改进方法定位并画出七阶段路线图，立下机制可改、收益跨代可继承、须实验验证三条硬门槛——跑分上升不等于真的代代变强。
-Do Better Answers Make Better Learners?：在答案对错完全可判的合成世界里做对照实验：巩固自己已验证的结论能大幅泛化到新表述，但喂更好的答案并不会学得更快，瓶颈在巩固机制而非答案质量。
-
-
-提示与脚手架
-
-StePO：把「改哪句、改多深、何时压缩」的决策从模型自评换成实测结果反馈，超长系统提示压短 37% 不掉点，评估昂贵的场景也能持续改进不膨胀。
-Spatial-RSI：空间任务没有标准答案可判自我改写的对错，就让每次脚手架改动先过几何仿真器验证再保留，冻结模型在 9 个基准平均涨 16.4 分。
+可靠RSI综述：64页综述用「改进对象×反馈来源」双轴为自我改进 Agent 绘制七阶段路线图，并给出机制可改、跨代可继承、收益可验证三条硬门槛——更强的智能体不必然有更强的改进器。
+Do Better Answers Make Better Learners?：在前提全部可验证的合成世界里检验「模型学自己的答案」：巩固已验证结论能大幅泛化到新表述，但答案更好并不学得更快——瓶颈在巩固机制而非答案质量。
+Spatial-RSI：让固定模型的空间任务脚手架自我改写，每次改动先作为假设交几何仿真器验证、通过才保留，9 个基准平均提升 16.4 分。
 
 
 评测审计
 
-Edit还是Rerun：用四组对照实验拆穿反思式提示优化器的「从失败中学习」：仅重跑未改的程序就能复现至少 45% 的修复增益，触发修复大部分是重跑噪声。
-Lookup Is Not All You Need：审计 197 次高风险工具调用决策，发现 98 次在证据不全时仍执行——只看动作的评测会掩盖决策前的信息缺口。
+Edit还是Rerun：用四组对照实验拆解反思式提示优化器的修复增益：仅原样重跑不改代码就能复现至少 45%，其「从失败中学习」大半是随机波动与选择效应。
+Lookup Is Not All You Need：审计 197 次高风险工具调用决策，发现 98 次证据不全仍照常执行——只看动作的评测会掩盖决策前的证据缺口，应改审实际取得的证据。
 
 
-KV缓存压缩
+智能体记忆
 
-PinForge-QuasiQuant：发现 KV 缓存量化的主要误差来自键通道的静态直流偏置而非分布形状，先减均值再旋转即可把误差降数百倍，2-bit 下省 7.4 倍显存仍保检索精度。
-HAPC：不看问题就压缩缓存常留错内容；用五个通用探针问题的注意力暴露模型答题时会看哪里，20% 内存预算下问答准确率 80.4%→89.2%。
-
-
-长期记忆
-
-Engram：给智能体共享记忆加复用前验证与逐笔成本记账，33 次真实运行净省仅 2.2%，说明记忆复用大多入不敷出，只有具体、可验证、高价值的经验才值得存。
-Length&#43;Temporal LRE：发现学习到的记忆淘汰评分里藏着「越长越留」的伪相关，先中和长度偏置再叠加时序与语义信号，固定预算下完整证据保留率 55→87。
+Engram：给智能体加带验证与逐笔记账的共享记忆层，33 次真实运行仅净省 2.2% 信用、多数单次为净亏——复用须具体、可验证、高价值才偿得起检索审查成本。
+Pesto：用门控潜空间记忆跨轮保留推理证据并以记忆引导注意力，解决长程智能体最终答案不反映此前推理结论的问题——结论丢失发生在潜空间而非可见文本。
+Length&#43;Temporal LRE：发现学习式记忆淘汰评分暗藏「越长越该留」的伪相关，先中和长度偏置、再叠加时序与语义信号，固定预算下完整证据集保留率 55→87。
 
 
-科研环境
+KV 缓存压缩
 
-SciEnv-Paper：从 6 万余篇顶刊论文自动造出 3391 个可执行、可验证的科研环境，把「复现论文」本身变成可量化的奖励锚点，补上科研智能体缺真实环境的短板。
-
-
-智能体训练
-
-SUPACODER：先用变异测试确认评估器可靠，再让真实硬件的编译执行结果当奖励，把弱模型给壁仞 GPU 写内核的正确率从 5% 练到 46.25%。
-RICA：多轮智能体强化学习里整条轨迹只有一个奖励、功劳算不清；用过往成败统计事后校准教师信号，把奖励细化到逐轮逐词元，ALFWorld 比 GRPO 高 11.5 分。
-过程级评分规则奖励：发现 RL 后训练的回复膨胀源于奖励粒度而非规则内容，只把规则奖励从整体结果细化到步骤级，回复长度降 38%~56% 而准确率不变。
+PinForge-QuasiQuant：发现 KV 缓存量化误差的主源是键通道的直流偏置而非分布形状：先减每通道均值再旋转，误差可降数百倍，2-bit 压缩省 7.4 倍显存且保住检索精度。
+HAPC：针对「压缩时还不知道用户会问什么」的缓存压缩，用五个通用探针问题的注意力直接测模型答题时会看哪里，20% 内存下准确率 80.4%→89.2%。
 
 
-具身经验
+算力基础设施
 
-Obs2Act：机器人长程操作经验难复用，把它拆成文字策略与可执行感知工具两个库并让二者协同演进，不更新参数即可跨次复用，成功率提升 40 个百分点。
+NumericBridge：用智能体自动定位并修复大模型在 GPU 与 NPU 软件栈间的数值差异，社区已验证 279 个修复、3 个 PR 合入上游，把每次诊断沉淀为可复用案例资产。
+Kanon：用递归自改进的优化器自动生成并调优 NPU 内核，验证过的调度策略蒸馏成跨算子跨芯片的共享知识库，端到端推理最高提速 4.26 倍。
+
+
+具身自进化
+
+Obs2Act：把机器人执行经验拆成文字策略与可执行感知工具两个库并协同演化，不更新参数即可跨任务复用并压缩日志上下文，长程操作成功率提升 40 个百分点。
+可验证经验缩放物理智能：把前沿模型的探索全部前置到并行仿真中做闭环自我改进，免人工演示地产出零云端推理、零样本直接上真机的机器人策略，LIBERO 达 100%。
+
+
+环境合成
+
+SciEnv-Paper：从 6 万余篇顶刊论文自动合成 3391 个可执行、可验证的科研环境，把「复现论文」变成可量化的奖励锚点，解决科研智能体缺大规模真实环境的问题。
 
 
 热点延伸：Uspace、Talk2Switch、SteerGen、Skydive Duo
@@ -65,71 +61,75 @@ Obs2Act：机器人长程操作经验难复用，把它拆成文字策略与可�
 
 CacheEvolve
 
-迁移｜从 PinForge-QuasiQuant 把量化前逐通道减均值再旋转的预处理用到旋转量化流程：对比去偏前后的量化误差与长文档检索精度。
-迁移｜从 HAPC 把五个探针问题的注意力信号用作保留信号：给查询无关压缩加即插即用校准层，固定内存预算对比多问题问答准确率。
+迁移｜从 PinForge-QuasiQuant 把「先减每通道均值再旋转量化」用到 KV 压缩管线：把 transformers.Cache 替换为 PinForgeKVCache，测 2-bit 下长上下文检索精度与显存节省。
 
 
 MemoryEvolve
 
-迁移｜从 Engram 把复用前判重与逐笔成本入账用到记忆层：每次复用记录检索审查开销与节省额，统计净收益为正的复用占比及其特征。
-延续｜Length&#43;Temporal LRE 留下「仅测证据保留、未测下游答案」：在驱逐实验中补测问答准确率，检验完整证据保留率能否预测答对率。
+迁移｜从 Engram 把「复用前判重＋逐笔成本入账」用到记忆系统评测：对每次记忆检索与审查逐笔记信用成本，报告净收益而非总节省，定位复用转正的条件。
+延续｜Length&#43;Temporal LRE 留下「下游答案准确率未测量」：在 SubtleMemory 上补测各驱逐策略的证据保留率与最终答题正确率的对应关系。
+
+
+AgentEvolve
+
+迁移｜从 Obs2Act 把「文字经验＋可执行工具」双库协同演进用到技能沉淀环节：把感知类经验写成可执行程序、与文字策略互馈验证，替代纯文本记忆。
 
 
 Awesome-RSI
 
-延续｜可靠RSI综述 留下「评价器自身进化时内部分数可能只是口径变化甚至钻空子」：给自进化评测加独立参照任务与版本对照，核对内外分数是否同步上升。
+迁移｜从 可靠RSI综述 把三步硬标准用到改进器设计：每轮改动须过机制可改、跨代可继承、收益可验证三关，对比实验控制初始系统、任务暴露与后续预算。
 
 
-AgentTrainEvolve
+EvolveLLM
 
-迁移｜从 RICA 把按过往成败统计校准教师信号可信度的机制用到多轮 RL 信用分配：与 GRPO 回合级归因对比稀疏奖励任务的样本效率与成功率。
+延续｜Do Better Answers Make Better Learners? 留下「更优答案未带来更快学习」：固定巩固机制、分档变换自答质量，以新表述泛化率对比学习速度。
 
 
 InfraEvolve
 
-迁移｜从 SUPACODER 把「评估器先过变异测试、真实硬件执行结果当奖励」的配方用到算子与内核生成：先测评估器判错率再上 SFT&#43;GRPO。
-
-
-EvolveLRM
-
-迁移｜从 过程级评分规则奖励 把回复分段匹配步骤规则的奖励粒度用到 RL 后训练：对照结果级奖励统计回复长度与准确率，验证膨胀是否源于粒度。
-
-
-PromptEvolve
-
-迁移｜从 Edit还是Rerun 把四对照分解协议用到优化器评测：对每次修复先重跑原提示多次估计噪声与选择效应，再判读编辑净增益是否显著。
+迁移｜从 NumericBridge 把案例库沉淀机制用到跨栈数值差异排查：每次智能体诊断结论入库为可复用案例，以累计验证修复数衡量排查加速。
 
 
 Groom
 
-迁移｜从 Lookup Is Not All You Need 把决策前证据集完备度协议用到过程级评测：标注高风险决策前实际取得的证据，报告证据缺口率。
+迁移｜从 Lookup Is Not All You Need 把证据集完备度协议用到 token 利用评测：对高风险决策统计决策前证据完整率，与动作正确率并列报告。
+
+
+PromptEvolve
+
+延续｜Edit还是Rerun 留下「触发修复不等于学习」：用其四对照协议重审 GEPA 类反思式优化器，报告重跑噪声在修复增益中的占比。
+
+
+ResearchEvolve
+
+迁移｜从 SciEnv-Paper 把 3391 个双容器环境用作科研智能体的环境源：接入训练评测管线，并借「复现论文即奖励锚点」构造其他领域任务。
 
 
 
 " /><meta name="keywords" content='LLM, 大模型, AI, 日报, 论文, 开源' />
   <meta itemprop="name" content="2026-12-29 科研追新">
   <meta itemprop="description" content="当日精选（由提交工具自动创建）。
-今日概览 递归自改进 可靠RSI综述：64页综述用「改进什么×谁来反馈」双轴给 Agent 自我改进方法定位并画出七阶段路线图，立下机制可改、收益跨代可继承、须实验验证三条硬门槛——跑分上升不等于真的代代变强。 Do Better Answers Make Better Learners?：在答案对错完全可判的合成世界里做对照实验：巩固自己已验证的结论能大幅泛化到新表述，但喂更好的答案并不会学得更快，瓶颈在巩固机制而非答案质量。 提示与脚手架 StePO：把「改哪句、改多深、何时压缩」的决策从模型自评换成实测结果反馈，超长系统提示压短 37% 不掉点，评估昂贵的场景也能持续改进不膨胀。 Spatial-RSI：空间任务没有标准答案可判自我改写的对错，就让每次脚手架改动先过几何仿真器验证再保留，冻结模型在 9 个基准平均涨 16.4 分。 评测审计 Edit还是Rerun：用四组对照实验拆穿反思式提示优化器的「从失败中学习」：仅重跑未改的程序就能复现至少 45% 的修复增益，触发修复大部分是重跑噪声。 Lookup Is Not All You Need：审计 197 次高风险工具调用决策，发现 98 次在证据不全时仍执行——只看动作的评测会掩盖决策前的信息缺口。 KV缓存压缩 PinForge-QuasiQuant：发现 KV 缓存量化的主要误差来自键通道的静态直流偏置而非分布形状，先减均值再旋转即可把误差降数百倍，2-bit 下省 7.4 倍显存仍保检索精度。 HAPC：不看问题就压缩缓存常留错内容；用五个通用探针问题的注意力暴露模型答题时会看哪里，20% 内存预算下问答准确率 80.4%→89.2%。 长期记忆 Engram：给智能体共享记忆加复用前验证与逐笔成本记账，33 次真实运行净省仅 2.2%，说明记忆复用大多入不敷出，只有具体、可验证、高价值的经验才值得存。 Length&#43;Temporal LRE：发现学习到的记忆淘汰评分里藏着「越长越留」的伪相关，先中和长度偏置再叠加时序与语义信号，固定预算下完整证据保留率 55→87。 科研环境 SciEnv-Paper：从 6 万余篇顶刊论文自动造出 3391 个可执行、可验证的科研环境，把「复现论文」本身变成可量化的奖励锚点，补上科研智能体缺真实环境的短板。 智能体训练 SUPACODER：先用变异测试确认评估器可靠，再让真实硬件的编译执行结果当奖励，把弱模型给壁仞 GPU 写内核的正确率从 5% 练到 46.25%。 RICA：多轮智能体强化学习里整条轨迹只有一个奖励、功劳算不清；用过往成败统计事后校准教师信号，把奖励细化到逐轮逐词元，ALFWorld 比 GRPO 高 11.5 分。 过程级评分规则奖励：发现 RL 后训练的回复膨胀源于奖励粒度而非规则内容，只把规则奖励从整体结果细化到步骤级，回复长度降 38%~56% 而准确率不变。 具身经验 Obs2Act：机器人长程操作经验难复用，把它拆成文字策略与可执行感知工具两个库并让二者协同演进，不更新参数即可跨次复用，成功率提升 40 个百分点。 热点延伸：Uspace、Talk2Switch、SteerGen、Skydive Duo 对当前研究的启发 CacheEvolve 迁移｜从 PinForge-QuasiQuant 把量化前逐通道减均值再旋转的预处理用到旋转量化流程：对比去偏前后的量化误差与长文档检索精度。 迁移｜从 HAPC 把五个探针问题的注意力信号用作保留信号：给查询无关压缩加即插即用校准层，固定内存预算对比多问题问答准确率。 MemoryEvolve 迁移｜从 Engram 把复用前判重与逐笔成本入账用到记忆层：每次复用记录检索审查开销与节省额，统计净收益为正的复用占比及其特征。 延续｜Length&#43;Temporal LRE 留下「仅测证据保留、未测下游答案」：在驱逐实验中补测问答准确率，检验完整证据保留率能否预测答对率。 Awesome-RSI 延续｜可靠RSI综述 留下「评价器自身进化时内部分数可能只是口径变化甚至钻空子」：给自进化评测加独立参照任务与版本对照，核对内外分数是否同步上升。 AgentTrainEvolve 迁移｜从 RICA 把按过往成败统计校准教师信号可信度的机制用到多轮 RL 信用分配：与 GRPO 回合级归因对比稀疏奖励任务的样本效率与成功率。 InfraEvolve 迁移｜从 SUPACODER 把「评估器先过变异测试、真实硬件执行结果当奖励」的配方用到算子与内核生成：先测评估器判错率再上 SFT&#43;GRPO。 EvolveLRM 迁移｜从 过程级评分规则奖励 把回复分段匹配步骤规则的奖励粒度用到 RL 后训练：对照结果级奖励统计回复长度与准确率，验证膨胀是否源于粒度。 PromptEvolve 迁移｜从 Edit还是Rerun 把四对照分解协议用到优化器评测：对每次修复先重跑原提示多次估计噪声与选择效应，再判读编辑净增益是否显著。 Groom 迁移｜从 Lookup Is Not All You Need 把决策前证据集完备度协议用到过程级评测：标注高风险决策前实际取得的证据，报告证据缺口率。">
+今日概览 递归自改进 可靠RSI综述：64页综述用「改进对象×反馈来源」双轴为自我改进 Agent 绘制七阶段路线图，并给出机制可改、跨代可继承、收益可验证三条硬门槛——更强的智能体不必然有更强的改进器。 Do Better Answers Make Better Learners?：在前提全部可验证的合成世界里检验「模型学自己的答案」：巩固已验证结论能大幅泛化到新表述，但答案更好并不学得更快——瓶颈在巩固机制而非答案质量。 Spatial-RSI：让固定模型的空间任务脚手架自我改写，每次改动先作为假设交几何仿真器验证、通过才保留，9 个基准平均提升 16.4 分。 评测审计 Edit还是Rerun：用四组对照实验拆解反思式提示优化器的修复增益：仅原样重跑不改代码就能复现至少 45%，其「从失败中学习」大半是随机波动与选择效应。 Lookup Is Not All You Need：审计 197 次高风险工具调用决策，发现 98 次证据不全仍照常执行——只看动作的评测会掩盖决策前的证据缺口，应改审实际取得的证据。 智能体记忆 Engram：给智能体加带验证与逐笔记账的共享记忆层，33 次真实运行仅净省 2.2% 信用、多数单次为净亏——复用须具体、可验证、高价值才偿得起检索审查成本。 Pesto：用门控潜空间记忆跨轮保留推理证据并以记忆引导注意力，解决长程智能体最终答案不反映此前推理结论的问题——结论丢失发生在潜空间而非可见文本。 Length&#43;Temporal LRE：发现学习式记忆淘汰评分暗藏「越长越该留」的伪相关，先中和长度偏置、再叠加时序与语义信号，固定预算下完整证据集保留率 55→87。 KV 缓存压缩 PinForge-QuasiQuant：发现 KV 缓存量化误差的主源是键通道的直流偏置而非分布形状：先减每通道均值再旋转，误差可降数百倍，2-bit 压缩省 7.4 倍显存且保住检索精度。 HAPC：针对「压缩时还不知道用户会问什么」的缓存压缩，用五个通用探针问题的注意力直接测模型答题时会看哪里，20% 内存下准确率 80.4%→89.2%。 算力基础设施 NumericBridge：用智能体自动定位并修复大模型在 GPU 与 NPU 软件栈间的数值差异，社区已验证 279 个修复、3 个 PR 合入上游，把每次诊断沉淀为可复用案例资产。 Kanon：用递归自改进的优化器自动生成并调优 NPU 内核，验证过的调度策略蒸馏成跨算子跨芯片的共享知识库，端到端推理最高提速 4.26 倍。 具身自进化 Obs2Act：把机器人执行经验拆成文字策略与可执行感知工具两个库并协同演化，不更新参数即可跨任务复用并压缩日志上下文，长程操作成功率提升 40 个百分点。 可验证经验缩放物理智能：把前沿模型的探索全部前置到并行仿真中做闭环自我改进，免人工演示地产出零云端推理、零样本直接上真机的机器人策略，LIBERO 达 100%。 环境合成 SciEnv-Paper：从 6 万余篇顶刊论文自动合成 3391 个可执行、可验证的科研环境，把「复现论文」变成可量化的奖励锚点，解决科研智能体缺大规模真实环境的问题。 热点延伸：Uspace、Talk2Switch、SteerGen、Skydive Duo 对当前研究的启发 CacheEvolve 迁移｜从 PinForge-QuasiQuant 把「先减每通道均值再旋转量化」用到 KV 压缩管线：把 transformers.Cache 替换为 PinForgeKVCache，测 2-bit 下长上下文检索精度与显存节省。 MemoryEvolve 迁移｜从 Engram 把「复用前判重＋逐笔成本入账」用到记忆系统评测：对每次记忆检索与审查逐笔记信用成本，报告净收益而非总节省，定位复用转正的条件。 延续｜Length&#43;Temporal LRE 留下「下游答案准确率未测量」：在 SubtleMemory 上补测各驱逐策略的证据保留率与最终答题正确率的对应关系。 AgentEvolve 迁移｜从 Obs2Act 把「文字经验＋可执行工具」双库协同演进用到技能沉淀环节：把感知类经验写成可执行程序、与文字策略互馈验证，替代纯文本记忆。 Awesome-RSI 迁移｜从 可靠RSI综述 把三步硬标准用到改进器设计：每轮改动须过机制可改、跨代可继承、收益可验证三关，对比实验控制初始系统、任务暴露与后续预算。 EvolveLLM 延续｜Do Better Answers Make Better Learners? 留下「更优答案未带来更快学习」：固定巩固机制、分档变换自答质量，以新表述泛化率对比学习速度。 InfraEvolve 迁移｜从 NumericBridge 把案例库沉淀机制用到跨栈数值差异排查：每次智能体诊断结论入库为可复用案例，以累计验证修复数衡量排查加速。 Groom 迁移｜从 Lookup Is Not All You Need 把证据集完备度协议用到 token 利用评测：对高风险决策统计决策前证据完整率，与动作正确率并列报告。 PromptEvolve 延续｜Edit还是Rerun 留下「触发修复不等于学习」：用其四对照协议重审 GEPA 类反思式优化器，报告重跑噪声在修复增益中的占比。 ResearchEvolve 迁移｜从 SciEnv-Paper 把 3391 个双容器环境用作科研智能体的环境源：接入训练评测管线，并借「复现论文即奖励锚点」构造其他领域任务。">
   <meta itemprop="datePublished" content="2026-12-29T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-29T14:28:13+08:00">
-  <meta itemprop="wordCount" content="1825">
+  <meta itemprop="dateModified" content="2026-12-29T14:32:53+08:00">
+  <meta itemprop="wordCount" content="1862">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/updates/2026-12-29/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="2026-12-29 科研追新">
   <meta property="og:description" content="当日精选（由提交工具自动创建）。
-今日概览 递归自改进 可靠RSI综述：64页综述用「改进什么×谁来反馈」双轴给 Agent 自我改进方法定位并画出七阶段路线图，立下机制可改、收益跨代可继承、须实验验证三条硬门槛——跑分上升不等于真的代代变强。 Do Better Answers Make Better Learners?：在答案对错完全可判的合成世界里做对照实验：巩固自己已验证的结论能大幅泛化到新表述，但喂更好的答案并不会学得更快，瓶颈在巩固机制而非答案质量。 提示与脚手架 StePO：把「改哪句、改多深、何时压缩」的决策从模型自评换成实测结果反馈，超长系统提示压短 37% 不掉点，评估昂贵的场景也能持续改进不膨胀。 Spatial-RSI：空间任务没有标准答案可判自我改写的对错，就让每次脚手架改动先过几何仿真器验证再保留，冻结模型在 9 个基准平均涨 16.4 分。 评测审计 Edit还是Rerun：用四组对照实验拆穿反思式提示优化器的「从失败中学习」：仅重跑未改的程序就能复现至少 45% 的修复增益，触发修复大部分是重跑噪声。 Lookup Is Not All You Need：审计 197 次高风险工具调用决策，发现 98 次在证据不全时仍执行——只看动作的评测会掩盖决策前的信息缺口。 KV缓存压缩 PinForge-QuasiQuant：发现 KV 缓存量化的主要误差来自键通道的静态直流偏置而非分布形状，先减均值再旋转即可把误差降数百倍，2-bit 下省 7.4 倍显存仍保检索精度。 HAPC：不看问题就压缩缓存常留错内容；用五个通用探针问题的注意力暴露模型答题时会看哪里，20% 内存预算下问答准确率 80.4%→89.2%。 长期记忆 Engram：给智能体共享记忆加复用前验证与逐笔成本记账，33 次真实运行净省仅 2.2%，说明记忆复用大多入不敷出，只有具体、可验证、高价值的经验才值得存。 Length&#43;Temporal LRE：发现学习到的记忆淘汰评分里藏着「越长越留」的伪相关，先中和长度偏置再叠加时序与语义信号，固定预算下完整证据保留率 55→87。 科研环境 SciEnv-Paper：从 6 万余篇顶刊论文自动造出 3391 个可执行、可验证的科研环境，把「复现论文」本身变成可量化的奖励锚点，补上科研智能体缺真实环境的短板。 智能体训练 SUPACODER：先用变异测试确认评估器可靠，再让真实硬件的编译执行结果当奖励，把弱模型给壁仞 GPU 写内核的正确率从 5% 练到 46.25%。 RICA：多轮智能体强化学习里整条轨迹只有一个奖励、功劳算不清；用过往成败统计事后校准教师信号，把奖励细化到逐轮逐词元，ALFWorld 比 GRPO 高 11.5 分。 过程级评分规则奖励：发现 RL 后训练的回复膨胀源于奖励粒度而非规则内容，只把规则奖励从整体结果细化到步骤级，回复长度降 38%~56% 而准确率不变。 具身经验 Obs2Act：机器人长程操作经验难复用，把它拆成文字策略与可执行感知工具两个库并让二者协同演进，不更新参数即可跨次复用，成功率提升 40 个百分点。 热点延伸：Uspace、Talk2Switch、SteerGen、Skydive Duo 对当前研究的启发 CacheEvolve 迁移｜从 PinForge-QuasiQuant 把量化前逐通道减均值再旋转的预处理用到旋转量化流程：对比去偏前后的量化误差与长文档检索精度。 迁移｜从 HAPC 把五个探针问题的注意力信号用作保留信号：给查询无关压缩加即插即用校准层，固定内存预算对比多问题问答准确率。 MemoryEvolve 迁移｜从 Engram 把复用前判重与逐笔成本入账用到记忆层：每次复用记录检索审查开销与节省额，统计净收益为正的复用占比及其特征。 延续｜Length&#43;Temporal LRE 留下「仅测证据保留、未测下游答案」：在驱逐实验中补测问答准确率，检验完整证据保留率能否预测答对率。 Awesome-RSI 延续｜可靠RSI综述 留下「评价器自身进化时内部分数可能只是口径变化甚至钻空子」：给自进化评测加独立参照任务与版本对照，核对内外分数是否同步上升。 AgentTrainEvolve 迁移｜从 RICA 把按过往成败统计校准教师信号可信度的机制用到多轮 RL 信用分配：与 GRPO 回合级归因对比稀疏奖励任务的样本效率与成功率。 InfraEvolve 迁移｜从 SUPACODER 把「评估器先过变异测试、真实硬件执行结果当奖励」的配方用到算子与内核生成：先测评估器判错率再上 SFT&#43;GRPO。 EvolveLRM 迁移｜从 过程级评分规则奖励 把回复分段匹配步骤规则的奖励粒度用到 RL 后训练：对照结果级奖励统计回复长度与准确率，验证膨胀是否源于粒度。 PromptEvolve 迁移｜从 Edit还是Rerun 把四对照分解协议用到优化器评测：对每次修复先重跑原提示多次估计噪声与选择效应，再判读编辑净增益是否显著。 Groom 迁移｜从 Lookup Is Not All You Need 把决策前证据集完备度协议用到过程级评测：标注高风险决策前实际取得的证据，报告证据缺口率。">
+今日概览 递归自改进 可靠RSI综述：64页综述用「改进对象×反馈来源」双轴为自我改进 Agent 绘制七阶段路线图，并给出机制可改、跨代可继承、收益可验证三条硬门槛——更强的智能体不必然有更强的改进器。 Do Better Answers Make Better Learners?：在前提全部可验证的合成世界里检验「模型学自己的答案」：巩固已验证结论能大幅泛化到新表述，但答案更好并不学得更快——瓶颈在巩固机制而非答案质量。 Spatial-RSI：让固定模型的空间任务脚手架自我改写，每次改动先作为假设交几何仿真器验证、通过才保留，9 个基准平均提升 16.4 分。 评测审计 Edit还是Rerun：用四组对照实验拆解反思式提示优化器的修复增益：仅原样重跑不改代码就能复现至少 45%，其「从失败中学习」大半是随机波动与选择效应。 Lookup Is Not All You Need：审计 197 次高风险工具调用决策，发现 98 次证据不全仍照常执行——只看动作的评测会掩盖决策前的证据缺口，应改审实际取得的证据。 智能体记忆 Engram：给智能体加带验证与逐笔记账的共享记忆层，33 次真实运行仅净省 2.2% 信用、多数单次为净亏——复用须具体、可验证、高价值才偿得起检索审查成本。 Pesto：用门控潜空间记忆跨轮保留推理证据并以记忆引导注意力，解决长程智能体最终答案不反映此前推理结论的问题——结论丢失发生在潜空间而非可见文本。 Length&#43;Temporal LRE：发现学习式记忆淘汰评分暗藏「越长越该留」的伪相关，先中和长度偏置、再叠加时序与语义信号，固定预算下完整证据集保留率 55→87。 KV 缓存压缩 PinForge-QuasiQuant：发现 KV 缓存量化误差的主源是键通道的直流偏置而非分布形状：先减每通道均值再旋转，误差可降数百倍，2-bit 压缩省 7.4 倍显存且保住检索精度。 HAPC：针对「压缩时还不知道用户会问什么」的缓存压缩，用五个通用探针问题的注意力直接测模型答题时会看哪里，20% 内存下准确率 80.4%→89.2%。 算力基础设施 NumericBridge：用智能体自动定位并修复大模型在 GPU 与 NPU 软件栈间的数值差异，社区已验证 279 个修复、3 个 PR 合入上游，把每次诊断沉淀为可复用案例资产。 Kanon：用递归自改进的优化器自动生成并调优 NPU 内核，验证过的调度策略蒸馏成跨算子跨芯片的共享知识库，端到端推理最高提速 4.26 倍。 具身自进化 Obs2Act：把机器人执行经验拆成文字策略与可执行感知工具两个库并协同演化，不更新参数即可跨任务复用并压缩日志上下文，长程操作成功率提升 40 个百分点。 可验证经验缩放物理智能：把前沿模型的探索全部前置到并行仿真中做闭环自我改进，免人工演示地产出零云端推理、零样本直接上真机的机器人策略，LIBERO 达 100%。 环境合成 SciEnv-Paper：从 6 万余篇顶刊论文自动合成 3391 个可执行、可验证的科研环境，把「复现论文」变成可量化的奖励锚点，解决科研智能体缺大规模真实环境的问题。 热点延伸：Uspace、Talk2Switch、SteerGen、Skydive Duo 对当前研究的启发 CacheEvolve 迁移｜从 PinForge-QuasiQuant 把「先减每通道均值再旋转量化」用到 KV 压缩管线：把 transformers.Cache 替换为 PinForgeKVCache，测 2-bit 下长上下文检索精度与显存节省。 MemoryEvolve 迁移｜从 Engram 把「复用前判重＋逐笔成本入账」用到记忆系统评测：对每次记忆检索与审查逐笔记信用成本，报告净收益而非总节省，定位复用转正的条件。 延续｜Length&#43;Temporal LRE 留下「下游答案准确率未测量」：在 SubtleMemory 上补测各驱逐策略的证据保留率与最终答题正确率的对应关系。 AgentEvolve 迁移｜从 Obs2Act 把「文字经验＋可执行工具」双库协同演进用到技能沉淀环节：把感知类经验写成可执行程序、与文字策略互馈验证，替代纯文本记忆。 Awesome-RSI 迁移｜从 可靠RSI综述 把三步硬标准用到改进器设计：每轮改动须过机制可改、跨代可继承、收益可验证三关，对比实验控制初始系统、任务暴露与后续预算。 EvolveLLM 延续｜Do Better Answers Make Better Learners? 留下「更优答案未带来更快学习」：固定巩固机制、分档变换自答质量，以新表述泛化率对比学习速度。 InfraEvolve 迁移｜从 NumericBridge 把案例库沉淀机制用到跨栈数值差异排查：每次智能体诊断结论入库为可复用案例，以累计验证修复数衡量排查加速。 Groom 迁移｜从 Lookup Is Not All You Need 把证据集完备度协议用到 token 利用评测：对高风险决策统计决策前证据完整率，与动作正确率并列报告。 PromptEvolve 延续｜Edit还是Rerun 留下「触发修复不等于学习」：用其四对照协议重审 GEPA 类反思式优化器，报告重跑噪声在修复增益中的占比。 ResearchEvolve 迁移｜从 SciEnv-Paper 把 3391 个双容器环境用作科研智能体的环境源：接入训练评测管线，并借「复现论文即奖励锚点」构造其他领域任务。">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="article">
     <meta property="article:section" content="updates">
     <meta property="article:published_time" content="2026-12-29T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-29T14:28:13+08:00">
+    <meta property="article:modified_time" content="2026-12-29T14:32:53+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://dujh22.github.io/images/logo.svg">
   <meta name="twitter:title" content="2026-12-29 科研追新">
   <meta name="twitter:description" content="当日精选（由提交工具自动创建）。
-今日概览 递归自改进 可靠RSI综述：64页综述用「改进什么×谁来反馈」双轴给 Agent 自我改进方法定位并画出七阶段路线图，立下机制可改、收益跨代可继承、须实验验证三条硬门槛——跑分上升不等于真的代代变强。 Do Better Answers Make Better Learners?：在答案对错完全可判的合成世界里做对照实验：巩固自己已验证的结论能大幅泛化到新表述，但喂更好的答案并不会学得更快，瓶颈在巩固机制而非答案质量。 提示与脚手架 StePO：把「改哪句、改多深、何时压缩」的决策从模型自评换成实测结果反馈，超长系统提示压短 37% 不掉点，评估昂贵的场景也能持续改进不膨胀。 Spatial-RSI：空间任务没有标准答案可判自我改写的对错，就让每次脚手架改动先过几何仿真器验证再保留，冻结模型在 9 个基准平均涨 16.4 分。 评测审计 Edit还是Rerun：用四组对照实验拆穿反思式提示优化器的「从失败中学习」：仅重跑未改的程序就能复现至少 45% 的修复增益，触发修复大部分是重跑噪声。 Lookup Is Not All You Need：审计 197 次高风险工具调用决策，发现 98 次在证据不全时仍执行——只看动作的评测会掩盖决策前的信息缺口。 KV缓存压缩 PinForge-QuasiQuant：发现 KV 缓存量化的主要误差来自键通道的静态直流偏置而非分布形状，先减均值再旋转即可把误差降数百倍，2-bit 下省 7.4 倍显存仍保检索精度。 HAPC：不看问题就压缩缓存常留错内容；用五个通用探针问题的注意力暴露模型答题时会看哪里，20% 内存预算下问答准确率 80.4%→89.2%。 长期记忆 Engram：给智能体共享记忆加复用前验证与逐笔成本记账，33 次真实运行净省仅 2.2%，说明记忆复用大多入不敷出，只有具体、可验证、高价值的经验才值得存。 Length&#43;Temporal LRE：发现学习到的记忆淘汰评分里藏着「越长越留」的伪相关，先中和长度偏置再叠加时序与语义信号，固定预算下完整证据保留率 55→87。 科研环境 SciEnv-Paper：从 6 万余篇顶刊论文自动造出 3391 个可执行、可验证的科研环境，把「复现论文」本身变成可量化的奖励锚点，补上科研智能体缺真实环境的短板。 智能体训练 SUPACODER：先用变异测试确认评估器可靠，再让真实硬件的编译执行结果当奖励，把弱模型给壁仞 GPU 写内核的正确率从 5% 练到 46.25%。 RICA：多轮智能体强化学习里整条轨迹只有一个奖励、功劳算不清；用过往成败统计事后校准教师信号，把奖励细化到逐轮逐词元，ALFWorld 比 GRPO 高 11.5 分。 过程级评分规则奖励：发现 RL 后训练的回复膨胀源于奖励粒度而非规则内容，只把规则奖励从整体结果细化到步骤级，回复长度降 38%~56% 而准确率不变。 具身经验 Obs2Act：机器人长程操作经验难复用，把它拆成文字策略与可执行感知工具两个库并让二者协同演进，不更新参数即可跨次复用，成功率提升 40 个百分点。 热点延伸：Uspace、Talk2Switch、SteerGen、Skydive Duo 对当前研究的启发 CacheEvolve 迁移｜从 PinForge-QuasiQuant 把量化前逐通道减均值再旋转的预处理用到旋转量化流程：对比去偏前后的量化误差与长文档检索精度。 迁移｜从 HAPC 把五个探针问题的注意力信号用作保留信号：给查询无关压缩加即插即用校准层，固定内存预算对比多问题问答准确率。 MemoryEvolve 迁移｜从 Engram 把复用前判重与逐笔成本入账用到记忆层：每次复用记录检索审查开销与节省额，统计净收益为正的复用占比及其特征。 延续｜Length&#43;Temporal LRE 留下「仅测证据保留、未测下游答案」：在驱逐实验中补测问答准确率，检验完整证据保留率能否预测答对率。 Awesome-RSI 延续｜可靠RSI综述 留下「评价器自身进化时内部分数可能只是口径变化甚至钻空子」：给自进化评测加独立参照任务与版本对照，核对内外分数是否同步上升。 AgentTrainEvolve 迁移｜从 RICA 把按过往成败统计校准教师信号可信度的机制用到多轮 RL 信用分配：与 GRPO 回合级归因对比稀疏奖励任务的样本效率与成功率。 InfraEvolve 迁移｜从 SUPACODER 把「评估器先过变异测试、真实硬件执行结果当奖励」的配方用到算子与内核生成：先测评估器判错率再上 SFT&#43;GRPO。 EvolveLRM 迁移｜从 过程级评分规则奖励 把回复分段匹配步骤规则的奖励粒度用到 RL 后训练：对照结果级奖励统计回复长度与准确率，验证膨胀是否源于粒度。 PromptEvolve 迁移｜从 Edit还是Rerun 把四对照分解协议用到优化器评测：对每次修复先重跑原提示多次估计噪声与选择效应，再判读编辑净增益是否显著。 Groom 迁移｜从 Lookup Is Not All You Need 把决策前证据集完备度协议用到过程级评测：标注高风险决策前实际取得的证据，报告证据缺口率。">
+今日概览 递归自改进 可靠RSI综述：64页综述用「改进对象×反馈来源」双轴为自我改进 Agent 绘制七阶段路线图，并给出机制可改、跨代可继承、收益可验证三条硬门槛——更强的智能体不必然有更强的改进器。 Do Better Answers Make Better Learners?：在前提全部可验证的合成世界里检验「模型学自己的答案」：巩固已验证结论能大幅泛化到新表述，但答案更好并不学得更快——瓶颈在巩固机制而非答案质量。 Spatial-RSI：让固定模型的空间任务脚手架自我改写，每次改动先作为假设交几何仿真器验证、通过才保留，9 个基准平均提升 16.4 分。 评测审计 Edit还是Rerun：用四组对照实验拆解反思式提示优化器的修复增益：仅原样重跑不改代码就能复现至少 45%，其「从失败中学习」大半是随机波动与选择效应。 Lookup Is Not All You Need：审计 197 次高风险工具调用决策，发现 98 次证据不全仍照常执行——只看动作的评测会掩盖决策前的证据缺口，应改审实际取得的证据。 智能体记忆 Engram：给智能体加带验证与逐笔记账的共享记忆层，33 次真实运行仅净省 2.2% 信用、多数单次为净亏——复用须具体、可验证、高价值才偿得起检索审查成本。 Pesto：用门控潜空间记忆跨轮保留推理证据并以记忆引导注意力，解决长程智能体最终答案不反映此前推理结论的问题——结论丢失发生在潜空间而非可见文本。 Length&#43;Temporal LRE：发现学习式记忆淘汰评分暗藏「越长越该留」的伪相关，先中和长度偏置、再叠加时序与语义信号，固定预算下完整证据集保留率 55→87。 KV 缓存压缩 PinForge-QuasiQuant：发现 KV 缓存量化误差的主源是键通道的直流偏置而非分布形状：先减每通道均值再旋转，误差可降数百倍，2-bit 压缩省 7.4 倍显存且保住检索精度。 HAPC：针对「压缩时还不知道用户会问什么」的缓存压缩，用五个通用探针问题的注意力直接测模型答题时会看哪里，20% 内存下准确率 80.4%→89.2%。 算力基础设施 NumericBridge：用智能体自动定位并修复大模型在 GPU 与 NPU 软件栈间的数值差异，社区已验证 279 个修复、3 个 PR 合入上游，把每次诊断沉淀为可复用案例资产。 Kanon：用递归自改进的优化器自动生成并调优 NPU 内核，验证过的调度策略蒸馏成跨算子跨芯片的共享知识库，端到端推理最高提速 4.26 倍。 具身自进化 Obs2Act：把机器人执行经验拆成文字策略与可执行感知工具两个库并协同演化，不更新参数即可跨任务复用并压缩日志上下文，长程操作成功率提升 40 个百分点。 可验证经验缩放物理智能：把前沿模型的探索全部前置到并行仿真中做闭环自我改进，免人工演示地产出零云端推理、零样本直接上真机的机器人策略，LIBERO 达 100%。 环境合成 SciEnv-Paper：从 6 万余篇顶刊论文自动合成 3391 个可执行、可验证的科研环境，把「复现论文」变成可量化的奖励锚点，解决科研智能体缺大规模真实环境的问题。 热点延伸：Uspace、Talk2Switch、SteerGen、Skydive Duo 对当前研究的启发 CacheEvolve 迁移｜从 PinForge-QuasiQuant 把「先减每通道均值再旋转量化」用到 KV 压缩管线：把 transformers.Cache 替换为 PinForgeKVCache，测 2-bit 下长上下文检索精度与显存节省。 MemoryEvolve 迁移｜从 Engram 把「复用前判重＋逐笔成本入账」用到记忆系统评测：对每次记忆检索与审查逐笔记信用成本，报告净收益而非总节省，定位复用转正的条件。 延续｜Length&#43;Temporal LRE 留下「下游答案准确率未测量」：在 SubtleMemory 上补测各驱逐策略的证据保留率与最终答题正确率的对应关系。 AgentEvolve 迁移｜从 Obs2Act 把「文字经验＋可执行工具」双库协同演进用到技能沉淀环节：把感知类经验写成可执行程序、与文字策略互馈验证，替代纯文本记忆。 Awesome-RSI 迁移｜从 可靠RSI综述 把三步硬标准用到改进器设计：每轮改动须过机制可改、跨代可继承、收益可验证三关，对比实验控制初始系统、任务暴露与后续预算。 EvolveLLM 延续｜Do Better Answers Make Better Learners? 留下「更优答案未带来更快学习」：固定巩固机制、分档变换自答质量，以新表述泛化率对比学习速度。 InfraEvolve 迁移｜从 NumericBridge 把案例库沉淀机制用到跨栈数值差异排查：每次智能体诊断结论入库为可复用案例，以累计验证修复数衡量排查加速。 Groom 迁移｜从 Lookup Is Not All You Need 把证据集完备度协议用到 token 利用评测：对高风险决策统计决策前证据完整率，与动作正确率并列报告。 PromptEvolve 延续｜Edit还是Rerun 留下「触发修复不等于学习」：用其四对照协议重审 GEPA 类反思式优化器，报告重跑噪声在修复增益中的占比。 ResearchEvolve 迁移｜从 SciEnv-Paper 把 3391 个双容器环境用作科研智能体的环境源：接入训练评测管线，并借「复现论文即奖励锚点」构造其他领域任务。">
 <meta name="application-name" content="LLM-DailyDigest">
 <meta name="apple-mobile-web-app-title" content="LLM-DailyDigest"><meta name="theme-color" data-light="#ffffff" data-dark="#1a1b26" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="icon" href="/LLMDailyDigestWeb/images/logo.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="canonical" href="https://dujh22.github.io/LLMDailyDigestWeb/updates/2026-12-29/" /><link rel="prev" href="https://dujh22.github.io/LLMDailyDigestWeb/updates/2026-12-28/" /><link rel="stylesheet" href="/LLMDailyDigestWeb/css/style.min.css"><link rel="preload" href="/LLMDailyDigestWeb/lib/fontawesome-free/all.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="/LLMDailyDigestWeb/lib/fontawesome-free/all.min.css"></noscript><link rel="preload" href="/LLMDailyDigestWeb/lib/animate/animate.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
@@ -142,8 +142,8 @@ Groom
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/updates\/2026-12-29\/"
-    },"genre": "updates","wordcount":  1825 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/updates\/2026-12-29\/","datePublished": "2026-12-29T00:00:00+08:00","dateModified": "2026-12-29T14:28:13+08:00","publisher": {
+    },"genre": "updates","wordcount":  1862 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/updates\/2026-12-29\/","datePublished": "2026-12-29T00:00:00+08:00","dateModified": "2026-12-29T14:32:53+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -326,8 +326,8 @@ Groom
       </h1></div><div class="post-meta">
       <div class="post-meta-line"><span class="post-author"><a href="https://github.com/dujh22/LLM-DailyDigest" title="作者"target="_blank" rel="external nofollow noopener noreferrer author" class="author"><i class="fa-solid fa-user-circle" aria-hidden="true"></i>
     LLM-DailyDigest</a></span></div>
-      <div class="post-meta-line"><span title="发布于 2026-12-29 00:00:00"><i class="fa-regular fa-calendar-alt fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-29">2026-12-29</time></span>&nbsp;<span title="更新于 2026-12-29 14:28:13"><i class="fa-regular fa-edit fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-29">2026-12-29</time></span>&nbsp;<span class="daily-collect-window" title="本期推荐的采集时段：2026-12-28 16:02 ~ 2026-12-29 13:38（下一期默认从截止时间接续采集）"><i class="fa-solid fa-hourglass-half fa-fw me-1" aria-hidden="true"></i>采集 12-28 16:02 ~ 12-29 13:38
-          </span>&nbsp;<span title="1825 字"><i class="fa-solid fa-pencil-alt fa-fw me-1" aria-hidden="true"></i>约 1900 字</span>&nbsp;<span><i class="fa-regular fa-clock fa-fw me-1" aria-hidden="true"></i>预计阅读 4 分钟</span>&nbsp;</div>
+      <div class="post-meta-line"><span title="发布于 2026-12-29 00:00:00"><i class="fa-regular fa-calendar-alt fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-29">2026-12-29</time></span>&nbsp;<span title="更新于 2026-12-29 14:32:53"><i class="fa-regular fa-edit fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-29">2026-12-29</time></span>&nbsp;<span class="daily-collect-window" title="本期推荐的采集时段：2026-12-28 16:02 ~ 2026-12-29 13:38（下一期默认从截止时间接续采集）"><i class="fa-solid fa-hourglass-half fa-fw me-1" aria-hidden="true"></i>采集 12-28 16:02 ~ 12-29 13:38
+          </span>&nbsp;<span title="1862 字"><i class="fa-solid fa-pencil-alt fa-fw me-1" aria-hidden="true"></i>约 1900 字</span>&nbsp;<span><i class="fa-regular fa-clock fa-fw me-1" aria-hidden="true"></i>预计阅读 4 分钟</span>&nbsp;</div>
     </div><div class="details toc" id="toc-static" data-kept="false">
         <div class="details-summary toc-title">
           <span>目录</span><i class="details-icon fa-solid fa-angle-right" aria-hidden="true"></i></div>
@@ -349,49 +349,45 @@ Groom
 <ul>
 <li><strong>递归自改进</strong>
 <ul>
-<li><a href="#rsi">可靠RSI综述</a>：64页综述用「改进什么×谁来反馈」双轴给 Agent 自我改进方法定位并画出七阶段路线图，立下机制可改、收益跨代可继承、须实验验证三条硬门槛——跑分上升不等于真的代代变强。</li>
-<li><a href="#do-better-answers-make-better-learners">Do Better Answers Make Better Learners?</a>：在答案对错完全可判的合成世界里做对照实验：巩固自己已验证的结论能大幅泛化到新表述，但喂更好的答案并不会学得更快，瓶颈在巩固机制而非答案质量。</li>
-</ul>
-</li>
-<li><strong>提示与脚手架</strong>
-<ul>
-<li><a href="#stepo">StePO</a>：把「改哪句、改多深、何时压缩」的决策从模型自评换成实测结果反馈，超长系统提示压短 37% 不掉点，评估昂贵的场景也能持续改进不膨胀。</li>
-<li><a href="#spatial-rsi">Spatial-RSI</a>：空间任务没有标准答案可判自我改写的对错，就让每次脚手架改动先过几何仿真器验证再保留，冻结模型在 9 个基准平均涨 16.4 分。</li>
+<li><a href="#rsi">可靠RSI综述</a>：64页综述用「改进对象×反馈来源」双轴为自我改进 Agent 绘制七阶段路线图，并给出机制可改、跨代可继承、收益可验证三条硬门槛——更强的智能体不必然有更强的改进器。</li>
+<li><a href="#do-better-answers-make-better-learners">Do Better Answers Make Better Learners?</a>：在前提全部可验证的合成世界里检验「模型学自己的答案」：巩固已验证结论能大幅泛化到新表述，但答案更好并不学得更快——瓶颈在巩固机制而非答案质量。</li>
+<li><a href="#spatial-rsi">Spatial-RSI</a>：让固定模型的空间任务脚手架自我改写，每次改动先作为假设交几何仿真器验证、通过才保留，9 个基准平均提升 16.4 分。</li>
 </ul>
 </li>
 <li><strong>评测审计</strong>
 <ul>
-<li><a href="#edit-rerun">Edit还是Rerun</a>：用四组对照实验拆穿反思式提示优化器的「从失败中学习」：仅重跑未改的程序就能复现至少 45% 的修复增益，触发修复大部分是重跑噪声。</li>
-<li><a href="#lookup-is-not-all-you-need">Lookup Is Not All You Need</a>：审计 197 次高风险工具调用决策，发现 98 次在证据不全时仍执行——只看动作的评测会掩盖决策前的信息缺口。</li>
+<li><a href="#edit-rerun">Edit还是Rerun</a>：用四组对照实验拆解反思式提示优化器的修复增益：仅原样重跑不改代码就能复现至少 45%，其「从失败中学习」大半是随机波动与选择效应。</li>
+<li><a href="#lookup-is-not-all-you-need">Lookup Is Not All You Need</a>：审计 197 次高风险工具调用决策，发现 98 次证据不全仍照常执行——只看动作的评测会掩盖决策前的证据缺口，应改审实际取得的证据。</li>
 </ul>
 </li>
-<li><strong>KV缓存压缩</strong>
+<li><strong>智能体记忆</strong>
 <ul>
-<li><a href="#pinforge-quasiquant-kv">PinForge-QuasiQuant</a>：发现 KV 缓存量化的主要误差来自键通道的静态直流偏置而非分布形状，先减均值再旋转即可把误差降数百倍，2-bit 下省 7.4 倍显存仍保检索精度。</li>
-<li><a href="#hapc-kv">HAPC</a>：不看问题就压缩缓存常留错内容；用五个通用探针问题的注意力暴露模型答题时会看哪里，20% 内存预算下问答准确率 80.4%→89.2%。</li>
+<li><a href="#engram">Engram</a>：给智能体加带验证与逐笔记账的共享记忆层，33 次真实运行仅净省 2.2% 信用、多数单次为净亏——复用须具体、可验证、高价值才偿得起检索审查成本。</li>
+<li><a href="#pesto">Pesto</a>：用门控潜空间记忆跨轮保留推理证据并以记忆引导注意力，解决长程智能体最终答案不反映此前推理结论的问题——结论丢失发生在潜空间而非可见文本。</li>
+<li><a href="#length-temporal-lre">Length+Temporal LRE</a>：发现学习式记忆淘汰评分暗藏「越长越该留」的伪相关，先中和长度偏置、再叠加时序与语义信号，固定预算下完整证据集保留率 55→87。</li>
 </ul>
 </li>
-<li><strong>长期记忆</strong>
+<li><strong>KV 缓存压缩</strong>
 <ul>
-<li><a href="#engram">Engram</a>：给智能体共享记忆加复用前验证与逐笔成本记账，33 次真实运行净省仅 2.2%，说明记忆复用大多入不敷出，只有具体、可验证、高价值的经验才值得存。</li>
-<li><a href="#length-temporal-lre">Length+Temporal LRE</a>：发现学习到的记忆淘汰评分里藏着「越长越留」的伪相关，先中和长度偏置再叠加时序与语义信号，固定预算下完整证据保留率 55→87。</li>
+<li><a href="#pinforge-quasiquant-kv">PinForge-QuasiQuant</a>：发现 KV 缓存量化误差的主源是键通道的直流偏置而非分布形状：先减每通道均值再旋转，误差可降数百倍，2-bit 压缩省 7.4 倍显存且保住检索精度。</li>
+<li><a href="#hapc-kv">HAPC</a>：针对「压缩时还不知道用户会问什么」的缓存压缩，用五个通用探针问题的注意力直接测模型答题时会看哪里，20% 内存下准确率 80.4%→89.2%。</li>
 </ul>
 </li>
-<li><strong>科研环境</strong>
+<li><strong>算力基础设施</strong>
 <ul>
-<li><a href="#scienv-paper">SciEnv-Paper</a>：从 6 万余篇顶刊论文自动造出 3391 个可执行、可验证的科研环境，把「复现论文」本身变成可量化的奖励锚点，补上科研智能体缺真实环境的短板。</li>
+<li><a href="#numericbridge">NumericBridge</a>：用智能体自动定位并修复大模型在 GPU 与 NPU 软件栈间的数值差异，社区已验证 279 个修复、3 个 PR 合入上游，把每次诊断沉淀为可复用案例资产。</li>
+<li><a href="#kanon-npu">Kanon</a>：用递归自改进的优化器自动生成并调优 NPU 内核，验证过的调度策略蒸馏成跨算子跨芯片的共享知识库，端到端推理最高提速 4.26 倍。</li>
 </ul>
 </li>
-<li><strong>智能体训练</strong>
+<li><strong>具身自进化</strong>
 <ul>
-<li><a href="#supacoder-gpu">SUPACODER</a>：先用变异测试确认评估器可靠，再让真实硬件的编译执行结果当奖励，把弱模型给壁仞 GPU 写内核的正确率从 5% 练到 46.25%。</li>
-<li><a href="#rica">RICA</a>：多轮智能体强化学习里整条轨迹只有一个奖励、功劳算不清；用过往成败统计事后校准教师信号，把奖励细化到逐轮逐词元，ALFWorld 比 GRPO 高 11.5 分。</li>
-<li><a href="#item-32">过程级评分规则奖励</a>：发现 RL 后训练的回复膨胀源于奖励粒度而非规则内容，只把规则奖励从整体结果细化到步骤级，回复长度降 38%~56% 而准确率不变。</li>
+<li><a href="#obs2act">Obs2Act</a>：把机器人执行经验拆成文字策略与可执行感知工具两个库并协同演化，不更新参数即可跨任务复用并压缩日志上下文，长程操作成功率提升 40 个百分点。</li>
+<li><a href="#item-30">可验证经验缩放物理智能</a>：把前沿模型的探索全部前置到并行仿真中做闭环自我改进，免人工演示地产出零云端推理、零样本直接上真机的机器人策略，LIBERO 达 100%。</li>
 </ul>
 </li>
-<li><strong>具身经验</strong>
+<li><strong>环境合成</strong>
 <ul>
-<li><a href="#obs2act">Obs2Act</a>：机器人长程操作经验难复用，把它拆成文字策略与可执行感知工具两个库并让二者协同演进，不更新参数即可跨次复用，成功率提升 40 个百分点。</li>
+<li><a href="#scienv-paper">SciEnv-Paper</a>：从 6 万余篇顶刊论文自动合成 3391 个可执行、可验证的科研环境，把「复现论文」变成可量化的奖励锚点，解决科研智能体缺大规模真实环境的问题。</li>
 </ul>
 </li>
 <li><strong>热点延伸</strong>：<a href="#uspace">Uspace</a>、<a href="#talk2switch">Talk2Switch</a>、<a href="#steergen">SteerGen</a>、<a href="#skydive-duo">Skydive Duo</a></li>
@@ -400,44 +396,48 @@ Groom
 <ul>
 <li><strong>CacheEvolve</strong>
 <ul>
-<li>迁移｜从 <a href="#pinforge-quasiquant-kv">PinForge-QuasiQuant</a> 把量化前逐通道减均值再旋转的预处理用到旋转量化流程：对比去偏前后的量化误差与长文档检索精度。</li>
-<li>迁移｜从 <a href="#hapc-kv">HAPC</a> 把五个探针问题的注意力信号用作保留信号：给查询无关压缩加即插即用校准层，固定内存预算对比多问题问答准确率。</li>
+<li>迁移｜从 <a href="#pinforge-quasiquant-kv">PinForge-QuasiQuant</a> 把「先减每通道均值再旋转量化」用到 KV 压缩管线：把 transformers.Cache 替换为 PinForgeKVCache，测 2-bit 下长上下文检索精度与显存节省。</li>
 </ul>
 </li>
 <li><strong>MemoryEvolve</strong>
 <ul>
-<li>迁移｜从 <a href="#engram">Engram</a> 把复用前判重与逐笔成本入账用到记忆层：每次复用记录检索审查开销与节省额，统计净收益为正的复用占比及其特征。</li>
-<li>延续｜<a href="#length-temporal-lre">Length+Temporal LRE</a> 留下「仅测证据保留、未测下游答案」：在驱逐实验中补测问答准确率，检验完整证据保留率能否预测答对率。</li>
+<li>迁移｜从 <a href="#engram">Engram</a> 把「复用前判重＋逐笔成本入账」用到记忆系统评测：对每次记忆检索与审查逐笔记信用成本，报告净收益而非总节省，定位复用转正的条件。</li>
+<li>延续｜<a href="#length-temporal-lre">Length+Temporal LRE</a> 留下「下游答案准确率未测量」：在 SubtleMemory 上补测各驱逐策略的证据保留率与最终答题正确率的对应关系。</li>
+</ul>
+</li>
+<li><strong>AgentEvolve</strong>
+<ul>
+<li>迁移｜从 <a href="#obs2act">Obs2Act</a> 把「文字经验＋可执行工具」双库协同演进用到技能沉淀环节：把感知类经验写成可执行程序、与文字策略互馈验证，替代纯文本记忆。</li>
 </ul>
 </li>
 <li><strong>Awesome-RSI</strong>
 <ul>
-<li>延续｜<a href="#rsi">可靠RSI综述</a> 留下「评价器自身进化时内部分数可能只是口径变化甚至钻空子」：给自进化评测加独立参照任务与版本对照，核对内外分数是否同步上升。</li>
+<li>迁移｜从 <a href="#rsi">可靠RSI综述</a> 把三步硬标准用到改进器设计：每轮改动须过机制可改、跨代可继承、收益可验证三关，对比实验控制初始系统、任务暴露与后续预算。</li>
 </ul>
 </li>
-<li><strong>AgentTrainEvolve</strong>
+<li><strong>EvolveLLM</strong>
 <ul>
-<li>迁移｜从 <a href="#rica">RICA</a> 把按过往成败统计校准教师信号可信度的机制用到多轮 RL 信用分配：与 GRPO 回合级归因对比稀疏奖励任务的样本效率与成功率。</li>
+<li>延续｜<a href="#do-better-answers-make-better-learners">Do Better Answers Make Better Learners?</a> 留下「更优答案未带来更快学习」：固定巩固机制、分档变换自答质量，以新表述泛化率对比学习速度。</li>
 </ul>
 </li>
 <li><strong>InfraEvolve</strong>
 <ul>
-<li>迁移｜从 <a href="#supacoder-gpu">SUPACODER</a> 把「评估器先过变异测试、真实硬件执行结果当奖励」的配方用到算子与内核生成：先测评估器判错率再上 SFT+GRPO。</li>
-</ul>
-</li>
-<li><strong>EvolveLRM</strong>
-<ul>
-<li>迁移｜从 <a href="#item-32">过程级评分规则奖励</a> 把回复分段匹配步骤规则的奖励粒度用到 RL 后训练：对照结果级奖励统计回复长度与准确率，验证膨胀是否源于粒度。</li>
-</ul>
-</li>
-<li><strong>PromptEvolve</strong>
-<ul>
-<li>迁移｜从 <a href="#edit-rerun">Edit还是Rerun</a> 把四对照分解协议用到优化器评测：对每次修复先重跑原提示多次估计噪声与选择效应，再判读编辑净增益是否显著。</li>
+<li>迁移｜从 <a href="#numericbridge">NumericBridge</a> 把案例库沉淀机制用到跨栈数值差异排查：每次智能体诊断结论入库为可复用案例，以累计验证修复数衡量排查加速。</li>
 </ul>
 </li>
 <li><strong>Groom</strong>
 <ul>
-<li>迁移｜从 <a href="#lookup-is-not-all-you-need">Lookup Is Not All You Need</a> 把决策前证据集完备度协议用到过程级评测：标注高风险决策前实际取得的证据，报告证据缺口率。</li>
+<li>迁移｜从 <a href="#lookup-is-not-all-you-need">Lookup Is Not All You Need</a> 把证据集完备度协议用到 token 利用评测：对高风险决策统计决策前证据完整率，与动作正确率并列报告。</li>
+</ul>
+</li>
+<li><strong>PromptEvolve</strong>
+<ul>
+<li>延续｜<a href="#edit-rerun">Edit还是Rerun</a> 留下「触发修复不等于学习」：用其四对照协议重审 GEPA 类反思式优化器，报告重跑噪声在修复增益中的占比。</li>
+</ul>
+</li>
+<li><strong>ResearchEvolve</strong>
+<ul>
+<li>迁移｜从 <a href="#scienv-paper">SciEnv-Paper</a> 把 3391 个双容器环境用作科研智能体的环境源：接入训练评测管线，并借「复现论文即奖励锚点」构造其他领域任务。</li>
 </ul>
 </li>
 </ul>
@@ -501,6 +501,41 @@ Groom
 链接：https://arxiv.org/abs/2612.42874
 摘要：Reflective prompt optimizers use feedback on failed examples to edit a program. An edit can raise the score on a previously failed example, a trigger repair. GEPA retains an edit only if the total score rises across the minibatch. Examples from accepted edits leave open how much of a repair comes from run-to-run variation, selection, or the feedback itself. We decompose a repair into rerun noise, acceptance selection, non-targeted improvement, and targeted repair, using four controls: rerunning the unedited program, scoring every proposed edit, testing edits written without feedback, and comparing edits that did and did not see a failure. Across four GEPA tasks, the smallest estimated share of edits&#39; gain on shown failures reproduced by a rerun was 45%. On two tasks the rerun gain exceeded</div>
   </details></article>
+<article id="spatial-rsi" class="summary-card daily-item">
+  <h2 id="spatial-rsi-title" class="daily-item-title">Spatial-RSI：几何反馈驱动的脚手架自演化</h2><p class="single-subtitle daily-item-summary">让固定模型的空间脚手架自演化，用几何仿真器把每次改动当假设验证后再保留，9 个基准平均提升 16.4 分。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：脚手架演化</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/harnessevolve/">HarnessEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/systemevolve/">SystemEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agentevolve/">AgentEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/awesome-rsi/">Awesome-RSI</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%84%9A%E6%89%8B%E6%9E%B6%E6%BC%94%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体脚手架演化</a><a href="/LLMDailyDigestWeb/topic/%E7%A9%BA%E9%97%B4%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;空间智能</a><a href="/LLMDailyDigestWeb/topic/%E9%80%92%E5%BD%92%E8%87%AA%E6%88%91%E6%94%B9%E8%BF%9B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;递归自我改进</a><a href="/LLMDailyDigestWeb/topic/%E8%87%AA%E6%BC%94%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;自演化</a><a href="/LLMDailyDigestWeb/topic/%E7%8E%AF%E5%A2%83%E5%90%88%E6%88%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;环境合成</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.42406" target="_blank" rel="noopener">https://arxiv.org/abs/2612.42406</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在空间或视觉智能体系统中借鉴其「改动即假设、几何仿真验证后保留」的脚手架自演化机制，或直接用 SimSpace 生成带几何标准答案的空间测试题用于评测与训练。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>在缺乏真值评判自我改写的领域，用领域内可计算的验证器（如几何仿真）为每次自我修改提供测试，能把递归自我改进从漂移风险转变为可验证的结构化经验积累。</p>
+</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
+      <div class="daily-item-content"><ul>
+<li><strong>问题</strong>：现有空间智能体用人工预组合的工作流串联感知工具（目标定位、深度恢复、运动估计等）答题；哪道题需要哪些工具难以判断，只能由设计者手工固定；运行中无任何步骤校验，跨题经验也从未验证。</li>
+<li><strong>旧法为何失效</strong>：固定工作流无法随问题自适应，且直接递归自我改进在空间推理中缺乏真值，无法区分「改进」与「漂移」。</li>
+<li><strong>方法</strong>：Spatial-RSI 在底层模型保持不变的前提下演化脚手架自身，基于三机制：抽象——把每个查询映射为可测试的空间问题；猜想——把工作流的每次改动当作假设，测试确认后才保留；递归——经验以已验证结构的形式累积，供后续修订构建。配套 SimSpace 仿真器，自动构建呈现空间问题的简单场景并从几何计算标准答案，为每次改动提供测试。</li>
+<li><strong>实验</strong>：在 4 个领域的 9 个空间推理基准上，Gemma-4-31B 骨干平均提升 16.4 分，超过最强空间智能体 5.1 分，并跨不同规模骨干泛化；进一步分析表明几何反馈为脚手架自我改进提供了坚实基础。</li>
+</ul>
+</div>
+    </details><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">标题：Spatial-RSI: Recursive Harness Evolution for Agentic Spatial Reasoning
+来源：arXiv
+链接：https://arxiv.org/abs/2612.42406
+摘要：Humans reason about space by abstracting a scene into a mental model, forming conjectures within it, and building on what has worked before. Existing spatial agents, by contrast, answer each question with a pre-composed workflow over a set of perception tools. These tools cover many capabilities, from grounding objects to recovering depth and motion. Which of them a given question needs is hard to tell, so a designer fixes the choice by hand. Once the workflow runs, nothing checks whether a step was right, and the experience it carries across remains unchecked. Recursive self-improvement could address these gaps. In spatial reasoning, however, an agent that rewrites itself has no ground truth to tell improvement from drift. We present Spatial-RSI, a spatial harness that evolves itself whil</div>
+  </details></article>
+<article id="engram" class="summary-card daily-item">
+  <h2 id="engram-title" class="daily-item-title">Engram：验证式共享记忆与成本核算复用</h2><p class="single-subtitle daily-item-summary">给智能体加带验证与逐笔成本核算的共享记忆层，解决复用不可信问题：33次真实运行净省1.27万信用（2.2%）。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：长期记忆</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/memoryevolve/">MemoryEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agentevolve/">AgentEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体记忆</a><a href="/LLMDailyDigestWeb/topic/%E7%BB%8F%E9%AA%8C%E5%A4%8D%E7%94%A8/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;经验复用</a><a href="/LLMDailyDigestWeb/topic/%E6%88%90%E6%9C%AC%E4%BC%98%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;成本优化</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体</a><a href="/LLMDailyDigestWeb/topic/%E8%BF%87%E7%A8%8B%E9%AA%8C%E8%AF%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;过程验证</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.41935" target="_blank" rel="noopener">https://arxiv.org/abs/2612.41935</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在多智能体或工程智能体系统中部署可审计的经验复用层：直接采用其记忆-验证架构管理发现与计划复用，或借鉴其「复用前判重＋自身成本逐笔入账」机制来核算任何记忆系统的净收益。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>共享智能体记忆的价值不在于存了多少，而在于复用是否具体、可验证且高价值到足以偿付检索与审查成本；成本核算应内建于记忆层逐笔记录，而非事后粗估。</p>
+</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
+      <div class="daily-item-content"><p><strong>问题</strong>：工具型智能体的发现、计划与教训难以可信复用，导致重复劳动与错误发现反复被采纳，而复用本身带来的检索、重读与审查成本从未被计量。
+<strong>旧法为何失效</strong>：已有记忆机制既不验证候选发现是否已存在，也不记录记忆系统自身的检索、重读与上下文携带开销，使复用价值无法审计、错误复用难以拦截。
+<strong>方法</strong>：Engram 是架在智能体之上的共享记忆、发现匹配与验证层，存有界主题记忆、经验证的查询教训、按原因索引的计划与发现、提交/测试覆盖与来源信息；对候选发现返回 existing / new / needs review 三态判定，当前证据、原生重复搜索与人工审查仍是权威；每次复用与被阻止的决策连同自身成本一起入账。
+<strong>实验</strong>：在 SQL Server 工程智能体的真实部署上评估，冻结库含 21,150 条活跃记忆项与 467 个计划模板；金标准回放正确完成 3 项历史调查并拦截全部 7 个误导性草稿动作；在 73 个历史重复与 377 个独立发现上，验证过的学习匹配器标记 41 个重复（正确条目在列、零误合并），138 项送审；计划回放为 212/365（58.1%）个符合原因的缺陷找到兼容模板；33 次成本完整的真实运行避免 18,916.4 信用、自身成本 6,223.8 信用，净省 12,692.6 信用（约反事实成本的 2.2%），但仅 9 次运行单独净正收益；受控首次双智能体运行净省 11.5%。
+<strong>局限与后续</strong>：整体净收益率薄、多数单次运行为净负；作者结论是共享记忆只有在复用足够具体、可验证且高价值、足以偿付检索与审查成本时才有帮助。</p>
+</div>
+    </details><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">标题：Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents
+来源：arXiv
+链接：https://arxiv.org/abs/2612.41935
+摘要：Engram is a shared memory, finding-matching, and verification layer for tool-using AI agents. It stores bounded topic memories, verified query lessons, cause-indexed plans and findings, commit and test coverage, and provenance. For a candidate finding, Engram returns existing, new, or needs review, while current evidence, native duplicate search, and human review remain authoritative. Every reuse and prevented decision is recorded together with Engram&#39;s own retrieval, reread, and context-carry cost. We evaluate a deployment used by SQL Server engineering agents. The frozen store contains 21,150 active memory items and 467 plan templates. A golden replay answered three historical investigations correctly while blocking all seven misleading draft actions. On 73 historical duplicates and 377 </div>
+  </details></article>
 <article id="pinforge-quasiquant-kv" class="summary-card daily-item">
   <h2 id="pinforge-quasiquant-kv-title" class="daily-item-title">PinForge-QuasiQuant：直流去偏KV缓存量化压缩</h2><p class="single-subtitle daily-item-summary">发现KV缓存键通道存在极端直流偏置，先减均值再旋转量化可将误差降数百倍，2-bit压缩省7.4倍显存且保住检索精度。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：缓存优化</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/cacheevolve/">CacheEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E7%BC%93%E5%AD%98%E4%BC%98%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;缓存优化</a><a href="/LLMDailyDigestWeb/topic/%E9%95%BF%E4%B8%8A%E4%B8%8B%E6%96%87/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;长上下文</a><a href="/LLMDailyDigestWeb/topic/%E6%8E%A8%E7%90%86%E5%8A%A0%E9%80%9F/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;推理加速</a><a href="/LLMDailyDigestWeb/topic/%E7%B3%BB%E7%BB%9F%E4%BC%98%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;系统优化</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.42842" target="_blank" rel="noopener">https://arxiv.org/abs/2612.42842</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在长上下文LLM推理服务中，把transformers.Cache直接替换为drop-in的PinForgeKVCache，以2/4-bit压缩KV缓存来扩上下文、省显存提速；其先减每通道均值再旋转的预处理机制也可移植到其他旋转量化流程作为改进基线。</p>
 </div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>KV量化的主要误差来源不是分布形状而是键通道的静态直流偏置——仅用2字节/头/通道的均值减除，就能让后续正交旋转的期望MSE下降(1-f_DC)^-1量级（Layer 0达450–2000倍），说明去均值是旋转量化前被普遍忽视的必要预处理。</p>
@@ -518,6 +553,57 @@ Groom
 来源：arXiv
 链接：https://arxiv.org/abs/2612.42842
 摘要：Key-value (KV) caches dominate memory capacity and bandwidth during long-context LLM decoding. On real WikiText-2 prose, we identify an extreme static channel bias in Layer 0 keys of both Qwen/Qwen2.5-1.5B (99.95% DC mean energy vs 53.04% median) and Qwen/Qwen2.5-7B-Instruct (99.78% in NF4 and native BF16 vs 47.63% median), and prove that subtracting the per-channel mean mu_K before orthogonal rotation reduces expected rotated key MSE by (1-f_DC)^-1 (450x-2,000x at Layer 0). We present PinForge-QuasiQuant, a strictly byte-packed, zero-training KV-cache codec pairing prompt-local FP16 mu_K subtraction (2 B/head/ch, half of KIVI&#39;s 4 B metadata), two-round staggered FWHT, Panter-Dite Gaussian Lloyd-Max quantization, and per-token FP16 MMSE scaling, accelerated by PyTorch MPS/CUDA, single-laun</div>
+  </details></article>
+<article id="pesto" class="summary-card daily-item">
+  <h2 id="pesto-title" class="daily-item-title">Pesto：持久化推理状态记忆</h2><p class="single-subtitle daily-item-summary">用门控潜空间记忆跨轮保留推理证据并以记忆引导注意力注入计算，解决长程智能体最终答案不反映推理结论的问题。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：长期记忆</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/memoryevolve/">MemoryEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agentevolve/">AgentEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体记忆</a><a href="/LLMDailyDigestWeb/topic/%E9%95%BF%E7%A8%8B%E4%BB%BB%E5%8A%A1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;长程任务</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型训练</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.42852" target="_blank" rel="noopener">https://arxiv.org/abs/2612.42852</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在多轮工具调用、深度研究等长程智能体系统中，借鉴其门控记忆更新与记忆引导注意力机制构建潜空间记忆模块，或将其作为长程推理基准上的对比基线。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>推理结论的丢失发生在潜空间而非可见文本：仅显式保留推理历史不足以保证答案忠实，必须显式维护并训练模型遵循持续演化的内部推理状态。</p>
+</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
+      <div class="daily-item-content"><ul>
+<li><strong>问题</strong>：长程 LLM 智能体跨多轮交互推理时，关键推理信息滞留在内部表征中未被后续计算利用，最终答案也难以体现推理中已确立的结论。</li>
+<li><strong>旧法为何失效</strong>：现有方法主要保留推理历史文本或扩展上下文窗口，不维护随推理持续演化的内部状态，隐式推理证据在轮次间丢失。</li>
+<li><strong>方法</strong>：Pesto 用门控记忆更新在潜空间整合各轮推理证据，并通过记忆引导注意力注入 Transformer 计算；训练分两步：先在遮蔽推理历史的条件下将未来预测与内部表征对齐全上下文参考，再训练答案生成在完整与部分遮蔽上下文下遵循记忆承载的结论。</li>
+<li><strong>实验</strong>：在多个长程推理基准上，任务性能与答案忠实度均持续优于竞争基线（原文未给出具体数字）。</li>
+</ul>
+</div>
+    </details><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">标题：When Thought Takes Hold: Persistent Reasoning Memory for Long-Horizon LLM Agents
+来源：arXiv
+链接：https://arxiv.org/abs/2612.42852
+摘要：Long-horizon LLM agents reason across multiple interaction rounds while incorporating new observations and intermediate results. However, crucial reasoning information may remain implicit in internal representations and be underutilized in subsequent computation, while final answers may fail to reflect conclusions established during reasoning. Existing approaches often preserve reasoning histories or extend context, but pay limited attention to maintaining evolving internal states throughout reasoning and answer generation. In this paper, we propose \textbf{P}ersistent R\textbf{e}asoning-\textbf{S}tate In\textbf{t}egrati\textbf{o}n (\textsc{Pesto}), a latent memory framework for long-horizon LLM agents that consolidates latent reasoning evidence across interaction rounds and carries it for</div>
+  </details></article>
+<article id="numericbridge" class="summary-card daily-item">
+  <h2 id="numericbridge-title" class="daily-item-title">NumericBridge：智能体修复跨栈数值差异</h2><p class="single-subtitle daily-item-summary">用智能体自动定位并修复大模型在 GPU 与 NPU 软件栈间的数值差异，社区已验证 279 个修复、3 个上游 PR 被合并。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：根因分析</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arxiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/infraevolve/">InfraEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/codeevolve/">CodeEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%A0%B9%E5%9B%A0%E5%88%86%E6%9E%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;根因分析</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体</a><a href="/LLMDailyDigestWeb/topic/%E6%95%85%E9%9A%9C%E8%AF%8A%E6%96%AD%E4%B8%8E%E6%81%A2%E5%A4%8D/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;故障诊断与恢复</a><a href="/LLMDailyDigestWeb/topic/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;SWE 软件工程</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.41334" target="_blank" rel="noopener">https://arxiv.org/abs/2612.41334</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在跨 GPU/NPU 部署或微调大模型的工程中，直接调用其开源框架与社区案例库，让智能体自动定位并修复数值差异，也可将案例库作为数值一致性测试与上游修复的复用资产。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>数值差异治理的关键不在更强的人工比对，而在把每次诊断沉淀为可复用的案例资产，让智能体驱动的排查随社区积累持续变快。</p>
+</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
+      <div class="daily-item-content"><ul>
+<li><strong>问题</strong>：大模型在 GPU 与 NPU 软件栈之间迁移后，预测结果与参数更新会发生变化；跨软件版本复现、诊断、修复这些差异非常耗时，缺乏 NPU 经验的用户甚至不知道该改哪里。</li>
+<li><strong>旧法为何失效</strong>：人工排查依赖逐版本比对与专家经验，诊断知识分散、难以在后续问题中复用。</li>
+<li><strong>方法</strong>：开源框架统一覆盖推理、监督微调与强化学习三类场景；给定一条自然语言请求，智能体自主适配双侧环境、运行实验、定位原因、实现并验证修复、起草上游 PR。配套开放社区，开发者用新的测量、测试与修复扩充共享案例库，供智能体在后续排查中复用。</li>
+<li><strong>实验</strong>：截至 2026 年 12 月，社区累计记录 1,109 个案例、677 个 issue、279 个经验证的修复；并向 21 个上游项目提交 45 个 PR/MR，其中 3 个已合并。</li>
+</ul>
+</div>
+    </details><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">[NumericBridge：大规模缓解现有 GPU 和 NPU 软件栈中的数值差异（15 ▲）](https://huggingface.co/papers/2612.41334?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-28)</div>
+  </details></article>
+<article id="kanon-npu" class="summary-card daily-item">
+  <h2 id="kanon-npu-title" class="daily-item-title">Kanon：递归自改进NPU内核优化</h2><p class="single-subtitle daily-item-summary">用递归自改进的优化器自动生成并调优 NPU 内核，解决官方内核库跟不上 LLM 架构演进的问题，端到端推理最高提速 4.26 倍。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：递归自我改进</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/infraevolve/">InfraEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/awesome-rsi/">Awesome-RSI</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E9%80%92%E5%BD%92%E8%87%AA%E6%88%91%E6%94%B9%E8%BF%9B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;递归自我改进</a><a href="/LLMDailyDigestWeb/topic/%E7%AE%97%E5%AD%90%E4%BC%98%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;算子优化</a><a href="/LLMDailyDigestWeb/topic/%E6%8E%A8%E7%90%86%E5%8A%A0%E9%80%9F/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;推理加速</a><a href="/LLMDailyDigestWeb/topic/%E5%BC%82%E6%9E%84%E8%AE%A1%E7%AE%97/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;异构计算</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.41831" target="_blank" rel="noopener">https://arxiv.org/abs/2612.41831</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在昇腾 NPU 的 LLM 推理部署中直接集成 KanonBench 中 136 个已验证的 Ascend C 内核或调用 Kanon 优化器，也可借鉴其带硬件护栏的策略蒸馏机制用于其他加速器内核调优，并以 KanonBench 作为内核评测基准。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>内核优化知识可以像模型能力一样被递归积累：把验证过的调度策略加硬件护栏蒸馏为跨算子、跨芯片共享的知识库，优化器因此越用越强，而孤立黑盒试错的调优无法跨代迁移。</p>
+</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
+      <div class="daily-item-content"><ul>
+<li><strong>问题</strong>：昇腾 NPU 官方内核库跟不上快速演进的 LLM 架构；8 个开源 LLM/VLM 在两代昇腾上 51%~61% 的设备计算时间落在线性投影与标准注意力之外（不规则 MoE gather、批量小矩阵三角求解、短因果卷积）。</li>
+<li><strong>旧法为何失效</strong>：张量编译器与 tile DSL 擅长规则稠密代数，但在动态索引、顺序求解器和快速演进的 NPU 后端上落后；LLM 智能体对孤立形状做黑盒延迟试错，数小时单芯片调优且无法跨 NPU 代际迁移。</li>
+<li><strong>方法</strong>：Kanon 将交错计算与 DMA 剖析、AI Core 流水线计数器同宿主机筛选的树搜索结合，合成并调优原生 Ascend C 调度；再把验证过的策略连同硬件护栏蒸馏进跨算子、生成器与芯片共享的知识库，形成递归自改进。</li>
+<li><strong>实验</strong>：发布 KanonBench（48 算子、694 用例，源自两代昇腾 175 亿次生产启动）；在 136 个任务上全部超过官方 CANN，于 910B2C/910C/950PR 上取得 2.35x/2.39x/1.56x 负载加权调和加速；集成 PyTorch 后端到端推理提速 1.31~4.26x（14 种配置几何均值 2.22x），首 token 延迟最高降 22.1x，MoE 每 token 解码时间最高降 4.13x。</li>
+</ul>
+</div>
+    </details><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">标题：Kanon: Infrastructure-Level Recursive Self-Improvement for LLM Accelerator Kernels
+来源：arXiv
+链接：https://arxiv.org/abs/2612.41831
+摘要：Vendor kernel libraries for emerging AI accelerators struggle to keep pace with evolving LLM architectures. Across eight open-weight LLMs and VLMs on two Ascend NPU generations, 51% to 61% of device compute time falls outside linear projections and standard attention, led by irregular MoE gathers, batched small-matrix triangular solves, and short causal convolutions. Tensor compilers and tile DSLs excel on regular dense algebra but lag on dynamic indexing, sequential solvers, and evolving NPU backends, while LLM agents tune isolated shapes against black-box latency through hours of single-chip trial and error that fail to transfer across NPU generations. We present Kanon, a recursive self-improving kernel optimizer for Ascend NPUs. Kanon combines interleaved compute-and-DMA profiling and A</div>
   </details></article>
 <article id="hapc-kv" class="summary-card daily-item">
   <h2 id="hapc-kv-title" class="daily-item-title">HAPC：探针注意力校准KV缓存压缩</h2><p class="single-subtitle daily-item-summary">用五个通用探针问题的注意力信号校正查询无关的KV缓存压缩，解决不知问题导致保留内容失准的问题，KVzip在20%内存下准确率80.4%→89.2%。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：缓存优化</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/cacheevolve/">CacheEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E7%BC%93%E5%AD%98%E4%BC%98%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;缓存优化</a><a href="/LLMDailyDigestWeb/topic/%E9%95%BF%E4%B8%8A%E4%B8%8B%E6%96%87/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;长上下文</a><a href="/LLMDailyDigestWeb/topic/%E6%8E%A8%E7%90%86%E5%8A%A0%E9%80%9F/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;推理加速</a><a href="/LLMDailyDigestWeb/topic/%E6%88%90%E6%9C%AC%E4%BC%98%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;成本优化</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.42997" target="_blank" rel="noopener">https://arxiv.org/abs/2612.42997</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在多问题长文档问答系统（报告问答、代码库问答、对话历史）中，将 HAPC 作为 KVzip 等查询无关压缩方法的即插即用校正层，在不增加内存预算下提升压缩缓存的问答准确性。</p>
@@ -537,41 +623,38 @@ Groom
 链接：https://arxiv.org/abs/2612.42997
 摘要：Large language models increasingly answer many questions about the same long document, such as a report, a codebase or a chat history. To do so, they keep an internal memory of the document, the key-value (KV) cache, which grows with the document and can take gigabytes of GPU memory. Compressing this cache once and reusing it for every question saves memory, but it forces a hard choice: what to keep, before any question is known. Current methods make this choice with stand-in objectives, such as how well the model can reconstruct the document, rather than how well it can answer questions about it. We show that this choice is often miscalibrated: KVzip, the strongest such method in our tests, concentrates its memory on a few attention heads that copy text and leaves many others almost empty</div>
   </details></article>
-<article id="engram" class="summary-card daily-item">
-  <h2 id="engram-title" class="daily-item-title">Engram：验证式共享记忆与成本核算复用</h2><p class="single-subtitle daily-item-summary">给智能体加带验证与逐笔成本核算的共享记忆层，解决复用不可信问题：33次真实运行净省1.27万信用（2.2%）。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：长期记忆</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/memoryevolve/">MemoryEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agentevolve/">AgentEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体记忆</a><a href="/LLMDailyDigestWeb/topic/%E7%BB%8F%E9%AA%8C%E5%A4%8D%E7%94%A8/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;经验复用</a><a href="/LLMDailyDigestWeb/topic/%E6%88%90%E6%9C%AC%E4%BC%98%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;成本优化</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体</a><a href="/LLMDailyDigestWeb/topic/%E8%BF%87%E7%A8%8B%E9%AA%8C%E8%AF%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;过程验证</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.41935" target="_blank" rel="noopener">https://arxiv.org/abs/2612.41935</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在多智能体或工程智能体系统中部署可审计的经验复用层：直接采用其记忆-验证架构管理发现与计划复用，或借鉴其「复用前判重＋自身成本逐笔入账」机制来核算任何记忆系统的净收益。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>共享智能体记忆的价值不在于存了多少，而在于复用是否具体、可验证且高价值到足以偿付检索与审查成本；成本核算应内建于记忆层逐笔记录，而非事后粗估。</p>
-</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
-      <div class="daily-item-content"><p><strong>问题</strong>：工具型智能体的发现、计划与教训难以可信复用，导致重复劳动与错误发现反复被采纳，而复用本身带来的检索、重读与审查成本从未被计量。
-<strong>旧法为何失效</strong>：已有记忆机制既不验证候选发现是否已存在，也不记录记忆系统自身的检索、重读与上下文携带开销，使复用价值无法审计、错误复用难以拦截。
-<strong>方法</strong>：Engram 是架在智能体之上的共享记忆、发现匹配与验证层，存有界主题记忆、经验证的查询教训、按原因索引的计划与发现、提交/测试覆盖与来源信息；对候选发现返回 existing / new / needs review 三态判定，当前证据、原生重复搜索与人工审查仍是权威；每次复用与被阻止的决策连同自身成本一起入账。
-<strong>实验</strong>：在 SQL Server 工程智能体的真实部署上评估，冻结库含 21,150 条活跃记忆项与 467 个计划模板；金标准回放正确完成 3 项历史调查并拦截全部 7 个误导性草稿动作；在 73 个历史重复与 377 个独立发现上，验证过的学习匹配器标记 41 个重复（正确条目在列、零误合并），138 项送审；计划回放为 212/365（58.1%）个符合原因的缺陷找到兼容模板；33 次成本完整的真实运行避免 18,916.4 信用、自身成本 6,223.8 信用，净省 12,692.6 信用（约反事实成本的 2.2%），但仅 9 次运行单独净正收益；受控首次双智能体运行净省 11.5%。
-<strong>局限与后续</strong>：整体净收益率薄、多数单次运行为净负；作者结论是共享记忆只有在复用足够具体、可验证且高价值、足以偿付检索与审查成本时才有帮助。</p>
-</div>
-    </details><details class="daily-item-notes">
-    <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">标题：Engram: Verified Shared Memory and Cost-Accounted Reuse for AI Agents
-来源：arXiv
-链接：https://arxiv.org/abs/2612.41935
-摘要：Engram is a shared memory, finding-matching, and verification layer for tool-using AI agents. It stores bounded topic memories, verified query lessons, cause-indexed plans and findings, commit and test coverage, and provenance. For a candidate finding, Engram returns existing, new, or needs review, while current evidence, native duplicate search, and human review remain authoritative. Every reuse and prevented decision is recorded together with Engram&#39;s own retrieval, reread, and context-carry cost. We evaluate a deployment used by SQL Server engineering agents. The frozen store contains 21,150 active memory items and 467 plan templates. A golden replay answered three historical investigations correctly while blocking all seven misleading draft actions. On 73 historical duplicates and 377 </div>
-  </details></article>
-<article id="length-temporal-lre" class="summary-card daily-item">
-  <h2 id="length-temporal-lre-title" class="daily-item-title">Length&#43;Temporal LRE：长度中和与时序语义驱逐</h2><p class="single-subtitle daily-item-summary">用长度中和、时序交换与语义决策分数改进记录驱逐，解决长程智能体固定存储预算下保留哪些记录；完整证据集 55→87。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：长期记忆</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/memoryevolve/">MemoryEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/jevevolve/">JevEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/cacheevolve/">CacheEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体记忆</a><a href="/LLMDailyDigestWeb/topic/%E9%95%BF%E7%A8%8B%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;长程智能体</a><a href="/LLMDailyDigestWeb/topic/%E9%95%BF%E7%A8%8B%E4%BB%BB%E5%8A%A1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;长程任务</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.42192" target="_blank" rel="noopener">https://arxiv.org/abs/2612.42192</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在长程智能体或记忆管理系统的驱逐策略中，直接移植其长度中和与时序记录交换机制，或以 SubtleMemory/LoCoMo 上的完整证据保留率作为记忆驱逐方法的评测基线。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>学习到的驱逐评分中隐藏的长度伪相关是记忆保留的关键失败源——先中和此类偏置、再叠加时序与语义信号，往往比直接信任学习评分更可靠。</p>
+<article id="obs2act" class="summary-card daily-item">
+  <h2 id="obs2act-title" class="daily-item-title">Obs2Act：从执行反馈协同演进工具与经验</h2><p class="single-subtitle daily-item-summary">把执行经验拆成文字策略与可执行感知工具并协同演进，解决长程机器人操作经验难复用与上下文膨胀问题，成功率提升40个百分点。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：协同演化</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>huggingface</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/robotevolve/">RobotEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agentevolve/">AgentEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身智能</a><a href="/LLMDailyDigestWeb/topic/%E5%8D%8F%E5%90%8C%E6%BC%94%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;协同演化</a><a href="/LLMDailyDigestWeb/topic/%E7%BB%8F%E9%AA%8C%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;经验学习</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体记忆</a><a href="/LLMDailyDigestWeb/topic/%E6%89%A7%E8%A1%8C%E5%8F%8D%E9%A6%88/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;执行反馈</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.40783" target="_blank" rel="noopener">https://arxiv.org/abs/2612.40783</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在长程机器人操作智能体中引入其 Blackboard 状态交接与文本经验/可执行工具双库协同演进机制，跨 episode 复用经验并压缩多模态日志上下文，或作为经验复用方法的对比基线。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>经验复用不必只有「存成文本」一条路：把策略沉淀为符号记忆、把感知能力沉淀为可验证执行的程序并让二者闭环互馈，无需参数更新即可积累并泛化操作技能。</p>
 </div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
       <div class="daily-item-content"><ul>
-<li><strong>问题</strong>：长程智能体在固定存储预算内、且未来查询未知时，必须决定保留哪些记录；驱逐不当会导致后续无法取回完整证据。</li>
-<li><strong>旧法为何失效</strong>：学习式驱逐模型 LRE 拟合出的对数长度项引入系统性长度偏置，且缺乏时序预算重分配与语义信号修正机制。</li>
-<li><strong>方法</strong>：中和 LRE 的拟合对数长度项；通过时序记录交换在记录间重新分配 token 预算；用部分会话视图得到的语义决策分数（broad Jev 融合，权重 α）调整局部排名。</li>
-<li><strong>实验</strong>：SubtleMemory、20% WordPiece 容量下，Length+Temporal LRE 保留 87/1,522 个完整证据集，对比适配版原始 LRE 的 55（+58.18%）；broad Jev（α=0.75）保留 85（+54.55%）；预设定 α=0.50 时，有界混合检索返回完整集 32→57（+78.13%）、短证据保留 31→88/599 会话（+183.87%，均相对长度中和 LRE）；LoCoMo 开发历史上仅长度中和就将历史宏完整保留率从 34.05% 提至 39.14%（+5.09 个百分点）。</li>
-<li><strong>局限与后续</strong>：Shortest-First 与 Observable Length Control 在 SubtleMemory 上保留更多完整集；Jev-Gemini 匹配比较无定论；排名随数据集变化；仅刻画证据保留与检索可达性，下游答案准确率未测量。</li>
+<li><strong>问题</strong>：具身操作中跨 episode 复用执行经验很有价值，但已有方法把轨迹总结成纯文本且感知/控制原语固定，无法跨视觉、触觉、力反馈计算 3D 几何与接触判据；长程操作中多轮视觉日志还会膨胀上下文，并使失败难以区分是上游规划错误还是局部感知缺陷。</li>
+<li><strong>旧法为何失效</strong>：纯文本记忆不可计算，沉淀不了感知原语；原始多图历史既占用大量上下文，又让失败归因变得模糊。</li>
+<li><strong>方法</strong>：Obs2Act 按功能把执行经验拆分为任务策略文本记忆与经过验证、可自检的可执行感知工具；执行时共享 Blackboard 记录每个子任务的目标、关键观察、决策、动作与验证结果，只转发紧凑状态线索而非多图历史；每轮结束后回顾式审查把规划短板蒸馏为文本经验，并指导 tool maker 合并或修复感知工具。</li>
+<li><strong>实验</strong>：三个真实机器人任务上，三轮协同演进使总体成功率提升 40 个百分点，单次成功试次摊销 token 较文本记忆基线降低 44.3%；冻结演进库后在相机与物体偏移下保持鲁棒，零样本迁移到未见视觉-触觉任务，并在接触丰富的插孔任务上使 Qwen3.8 Flash Next 成功率提升 60 个百分点；结构化 Blackboard 交接使上下文输入 token 降低超 80%，且不损失失败归因与遮挡状态判断精度。</li>
 </ul>
 </div>
     </details><details class="daily-item-notes">
     <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">标题：Enhancing Learned Relevance Eviction with Temporal Optimization and Semantic Decision Models
+    <div class="daily-item-notes-body">[Obs2Act：从结构化执行反馈中共同演进可复用工具与任务经验 (11 ▲)](https://huggingface.co/papers/2612.40783?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-28)</div>
+  </details></article>
+<article id="item-30" class="summary-card daily-item">
+  <h2 id="item-30-title" class="daily-item-title">可验证经验缩放物理智能</h2><p class="single-subtitle daily-item-summary">把前沿模型探索前置到并行仿真，闭环自改进免演示地产出零云端推理、零样本上真机的端侧策略（LIBERO 100%）。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：递归自我改进</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/physicalevolve/">PhysicalEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/robotevolve/">RobotEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身智能</a><a href="/LLMDailyDigestWeb/topic/%E9%80%92%E5%BD%92%E8%87%AA%E6%88%91%E6%94%B9%E8%BF%9B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;递归自我改进</a><a href="/LLMDailyDigestWeb/topic/%E4%BB%BF%E7%9C%9F%E5%88%B0%E7%8E%B0%E5%AE%9E%E8%BF%81%E7%A7%BB/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;仿真到现实迁移</a><a href="/LLMDailyDigestWeb/topic/%E7%AB%AF%E4%BE%A7%E9%83%A8%E7%BD%B2/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;端侧部署</a><a href="/LLMDailyDigestWeb/topic/%E7%8E%AF%E5%A2%83%E5%90%88%E6%88%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;环境合成</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.41881" target="_blank" rel="noopener">https://arxiv.org/abs/2612.41881</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在机器人或自动驾驶控制器开发中，可将其 RSI 引擎作为免演示的策略生成器：借鉴其物理校准仿真重建与噪声注入封锁特权捷径的机制做 sim-to-real 训练，并把其 LIBERO、RoboTwin 2.0 等成绩作为基线对比。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>可泛化的不是某个单一通用策略，而是自改进循环本身——只要环境可验证，同一套 RSI 引擎就能在任意物理领域免演示地发现高性能控制器。</p>
+</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
+      <div class="daily-item-content"><ul>
+<li><strong>问题</strong>：物理智能落地面临两难：端到端策略每换任务就要重新收集海量演示数据；让前沿大模型在线参与控制回路又带来高延迟和持续 API 账单，客户难以承受。</li>
+<li><strong>旧法为何失效</strong>：示教数据成本随任务数线性增长无法规模化；云端模型实时推理的延迟与开销使部署不经济。</li>
+<li><strong>方法</strong>：把前沿模型的探索前置到并行仿真，离线规模化可验证经验，将开放式模型推理转化为端侧轻量策略；核心是闭环递归自我改进（RSI）管线：从真实采集重建物理校准的仿真场景；智能体只用硬件可用传感器、在注入噪声下进化策略，封死仿真器特权捷径；收敛策略零改动零样本部署到真机；真机轨迹回流形成经验闭环持续自改进。</li>
+<li><strong>实验</strong>：机器人操作上达到 LIBERO 100.0%（LIBERO-Plus 87.7%、LIBERO-PRO 1.0 87.6%、Pro 2.0 79.3%）、NVIDIA RoboLab-120 80.08%、RoboDojo 86.6%、RoboTwin 2.0 94.80%；同一引擎直接扩展到自动驾驶，NAVSIM v1 得 95.84 PDMS、v2 得 56.98 Combined EPDMS。</li>
+</ul>
+</div>
+    </details><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">标题：Scaling Physical Intelligence through Verifiable Experience
 来源：arXiv
-链接：https://arxiv.org/abs/2612.42192
-摘要：Long-horizon agents must decide which records to retain under a fixed storage budget before future queries are known. We extend Learned Relevance Eviction (LRE) by neutralizing its fitted log-length term, reallocating the token budget through temporal record exchanges, and using semantic decision scores from partial session views to adjust local rankings. At 20% WordPiece capacity on SubtleMemory, Length &#43; Temporal LRE preserves 87 complete evidence sets of 1,522 versus 55 for Adapted Original LRE (&#43;58.18% relative). Exploratory broad Jev fusion ($α=0.75$) preserves 85 (&#43;54.55% against the same baseline). At the prespecified weight ($α=0.50$), broad Jev increases complete sets returned by bounded hybrid retrieval from 32 to 57 of 1,522 (&#43;78.13%) and short-evidence preservation from 31 to 8</div>
+链接：https://arxiv.org/abs/2612.41881
+摘要：Deploying physical intelligence in the real world faces a practical dilemma. End-to-end policies demand massive demonstration data whenever tasks change, whereas running frontier models live in the control loop introduces latency and recurring API bills that are untenable for customers. We address both bottlenecks by front-loading frontier-model exploration into parallel simulation. By scaling verifiable experience offline, our system turns open-ended model reasoning into reliable local policies that run on-device with lightweight perception models, requiring zero cloud inference at deployment. To ensure this simulated experience transfers to the real world, we introduce a closed-loop Recursive Self-Improvement (RSI) pipeline. It first reconstructs physics-calibrated simulation scenes from</div>
   </details></article>
 <article id="scienv-paper" class="summary-card daily-item">
   <h2 id="scienv-paper-title" class="daily-item-title">SciEnv-Paper：顶刊论文规模化合成可验证环境</h2><p class="single-subtitle daily-item-summary">从6万余篇顶刊论文自动合成3391个可执行可验证的科研环境，解决科研智能体缺乏大规模真实训练评测环境的问题。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：环境合成</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/environmentevolve/">EnvironmentEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evalevolve/">EvalEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/researchevolve/">ResearchEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E7%8E%AF%E5%A2%83%E5%90%88%E6%88%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;环境合成</a><a href="/LLMDailyDigestWeb/topic/%E7%A7%91%E5%AD%A6%E7%A0%94%E7%A9%B6%E5%9F%BA%E5%87%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;科学研究基准</a><a href="/LLMDailyDigestWeb/topic/%E8%87%AA%E5%8A%A8%E5%8C%96%E7%A7%91%E5%AD%A6%E7%A0%94%E7%A9%B6/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;自动化科学研究</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体</a><a href="/LLMDailyDigestWeb/topic/%E6%95%B0%E6%8D%AE%E7%AD%96%E5%B1%95/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;数据策展</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.43247" target="_blank" rel="noopener">https://arxiv.org/abs/2612.43247</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在科研智能体的训练与评测系统中，直接调用其3391个双容器环境与论文策展合成管线作为环境来源或基线，或借鉴其盲法任务构造、权限隔离双容器编译与连续瓶颈奖励验证机制用于其他领域的环境合成。</p>
@@ -588,60 +671,6 @@ Groom
 来源：arXiv
 链接：https://arxiv.org/abs/2612.43247
 摘要：Training and evaluating scientific AI agents requires large-scale, verifiable environments grounded in real research. Yet existing suites remain small or manually curated, focus on AI/ML papers or synthetic simulators, or forgo code execution and deterministic grading. We introduce SciEnv-Paper, an asset-verified corpus and automated synthesis framework that compiles Nature-, Science-, and Cell-family (NCS) papers with paired code and data into executable, verifiable scientific environments. First, our curation pipeline screens 61,798 link-bearing NCS articles for single-node feasibility and claim-level asset completeness, yielding 10,276 convertible papers across 8 macro-disciplines and 56 subdisciplines (99.7% primary-asset-backed) with 157,680 downloaded file objects (99.94\% retrieval)</div>
-  </details></article>
-<article id="supacoder-gpu" class="summary-card daily-item">
-  <h2 id="supacoder-gpu-title" class="daily-item-title">SUPACODER：执行反馈强化学习生成 GPU 内核</h2><p class="single-subtitle daily-item-summary">用「SFT&#43;硬件执行反馈强化学习」让大模型学会为壁仞 GPU 编写 T-Mode 内核，正确率从 5% 升至 46.25%。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：人工智能辅助编程</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/codeevolve/">CodeEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agenttrainevolve/">AgentTrainEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/infraevolve/">InfraEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E8%BE%85%E5%8A%A9%E7%BC%96%E7%A8%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;人工智能辅助编程</a><a href="/LLMDailyDigestWeb/topic/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;强化学习</a><a href="/LLMDailyDigestWeb/topic/%E6%89%A7%E8%A1%8C%E5%8F%8D%E9%A6%88/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;执行反馈</a><a href="/LLMDailyDigestWeb/topic/%E4%BB%BB%E5%8A%A1%E7%94%9F%E6%88%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;任务生成</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.42596" target="_blank" rel="noopener">https://arxiv.org/abs/2612.42596</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在把大模型代码生成迁移到新硬件后端或专用 DSL 时，复用其「任务+参考实现+执行评估器+变异测试」的数据集构造流程与 SFT+GRPO 训练配方，或将其作为专用硬件内核生成的基线。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>在专用编程后端上，先经变异测试验证评估器可靠、再让真实硬件的编译/执行结果充当奖励，即可用标准化任务把弱基础模型练成可用的内核生成器。</p>
-</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
-      <div class="daily-item-content"><ul>
-<li><strong>问题</strong>：大模型在 CUDA/Triton 内核生成上进展显著，但迁移到壁仞（Biren）GPU 的 T-Mode 专用编程环境时，既缺后端专属训练数据，也缺执行验证手段。</li>
-<li><strong>旧法为何失效</strong>：通用代码模型未学过 SUPA 编程范式，基础模型正确率仅 5%；且没有可靠的编译执行评估器，训练时无法过滤错误实现，难以开展强化学习。</li>
-<li><strong>方法</strong>：从生产级壁仞 GPU 加速库构建 4000 个标准化 T-Mode 内核任务，每个任务配独立参考实现与编译+执行评估器，并用变异测试验证评估器过滤无效实现的能力；在 Qwen3.8-27B 上先做 SFT 学习 SUPA 编程范式，再用 GRPO 进行执行反馈强化学习。</li>
-<li><strong>实验</strong>：在 160 个测试任务上，编译通过率从基础模型的 20.63% 升至 74.38%，正确率从 5.00% 升至 46.25%。</li>
-</ul>
-</div>
-    </details><details class="daily-item-notes">
-    <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">标题：SUPACODER: A Biren GPU Kernel Agent with Execution-Feedback Reinforcement Learning
-来源：arXiv
-链接：https://arxiv.org/abs/2612.42596
-摘要：Large language models have achieved remarkable progress in CUDA and Triton GPU kernel generation. Extending this capability to specialized programming environments requires backend-specific training data and execution validation. We present SUPACODER, a GPU kernel generation agent trained with hardware execution feedback for the T-Mode programming model of BIRENSUPA. To facilitate model training and evaluation, we build a dataset of 4000 standardized T-Mode kernel tasks derived from production-grade Biren GPU acceleration libraries. Each task includes an independent reference implementation, a compilation and execution evaluator, and mutation tests to validate the evaluator&#39;s ability to filter invalid implementations. Built upon the Qwen3.8-27B model, we first apply supervised fine-tuning </div>
-  </details></article>
-<article id="rica" class="summary-card daily-item">
-  <h2 id="rica-title" class="daily-item-title">RICA：回顾式多粒度信用归因</h2><p class="single-subtitle daily-item-summary">从过往成败轨迹学习何时信任自蒸馏教师信号，把稀疏轨迹奖励细化为逐轮逐词元信用；ALFWorld 79.7%（&#43;11.5 vs GRPO）</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：信用分配</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agenttrainevolve/">AgentTrainEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E4%BF%A1%E7%94%A8%E5%88%86%E9%85%8D/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;信用分配</a><a href="/LLMDailyDigestWeb/topic/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;强化学习</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体</a><a href="/LLMDailyDigestWeb/topic/%E5%9C%A8%E7%AD%96%E7%95%A5%E8%92%B8%E9%A6%8F/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;在策略蒸馏</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.42666" target="_blank" rel="noopener">https://arxiv.org/abs/2612.42666</a></div><div><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i><strong>代码</strong>：<a href="https://github.com/fantasyjjay/RICA-OPSD" target="_blank" rel="noopener">https://github.com/fantasyjjay/RICA-OPSD</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在多轮智能体RL训练流程中接入 RICA 的优势加权信用分配模块，或作为对比 GRPO/OPSD 信用归因方式的开源基线（代码已公开）。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>教师偏好不等于任务推进——局部师生信号的可信度可以由过往成败统计事后校准，从而把“谁更受偏好”的蒸馏信号转化为“哪些决策被结果验证”的信用。</p>
-</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
-      <div class="daily-item-content"><ul>
-<li><strong>问题</strong>：智能体RL训练只有轨迹级稀疏奖励，多轮交互中无法判断哪些决策真正推动了任务结果，学习信号模糊。</li>
-<li><strong>旧法为何失效</strong>：在策略自蒸馏（OPSD）用任务技能等特权上下文给学生动作重新打分，反馈更密，但教师偏好本身无法证明动作是否推进了任务；GRPO等组相对优势仍是轨迹级、不分轮次。</li>
-<li><strong>方法</strong>：RetroBank 用紧凑序列模型拟合近期成功与失败轨迹，对已完成轨迹经前向-后向平滑估计轮级信用；CreditLens 通过精确局部后验重加权度量每个决策词元对该信用的影响；所得权重复制并缩放策略优势且保持符号，无需中间标签或额外rollout。</li>
-<li><strong>实验</strong>：在 ALFWorld、WebShop、SearchQA 上基于 Qwen3-4B/8B 对比 GRPO 与强自蒸馏基线，ALFWorld 成功率 79.7%（超 GRPO 11.5 分）、8B WebShop 得分 88.2；4B 消融显示结果校准、终止条件化、词元加权均有增益。</li>
-</ul>
-</div>
-    </details><details class="daily-item-notes">
-    <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">标题：RICA: Retrospectively Informed Credit Attribution for Agentic Reinforcement Learning
-来源：arXiv
-链接：https://arxiv.org/abs/2612.42666
-摘要：Agentic reinforcement learning (RL) trains language models through multi-turn interactions, yet sparse trajectory-level rewards offer little guidance on which decisions contributed to the outcome. On-policy self-distillation (OPSD) provides denser feedback by rescoring student actions under privileged context such as task skills. However, teacher preference alone does not establish whether an action advanced the task. We propose Retrospectively Informed Credit Attribution (RICA), which learns from past outcomes when to trust local teacher-student signals and uses them to assign credit across turns and tokens. RetroBank fits a compact sequence model to recent successful and failed trajectories. Given a completed trajectory and its outcome, forward-backward smoothing estimates turn-level cre</div>
-  </details></article>
-<article id="item-32" class="summary-card daily-item">
-  <h2 id="item-32-title" class="daily-item-title">过程级评分规则奖励：抑制回复膨胀</h2><p class="single-subtitle daily-item-summary">把规则奖励从整体结果细化到步骤级，解决RL后训练中奖励作弊导致的冗长回复，长度降38%/56%而精度不变。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：奖励机制设计</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evolvelrm/">EvolveLRM</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%A5%96%E5%8A%B1%E5%BB%BA%E6%A8%A1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;奖励建模</a><a href="/LLMDailyDigestWeb/topic/%E5%90%8E%E8%AE%AD%E7%BB%83/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;后训练</a><a href="/LLMDailyDigestWeb/topic/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;强化学习</a><a href="/LLMDailyDigestWeb/topic/%E8%BF%87%E7%A8%8B%E7%9B%91%E7%9D%A3/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;过程监督</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.41847" target="_blank" rel="noopener">https://arxiv.org/abs/2612.41847</a></div><div><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i><strong>代码</strong>：<a href="https://anonymous.4open.science/r/process-rubric-rewards" target="_blank" rel="noopener">https://anonymous.4open.science/r/process-rubric-rewards</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在对开放式任务做 RL 后训练时，用其过程级评分规则奖励替换结果级奖励以抑制回复膨胀，或借鉴其「回复分段-匹配步骤规则」机制设计其他过程奖励。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>回复膨胀源于奖励粒度而非规则内容：只把奖励从整体结果细化到过程粒度，即可在不损准确率的前提下消除奖励作弊引起的冗长输出。</p>
-</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
-      <div class="daily-item-content"><ul>
-<li><strong>问题</strong>：在无标准答案的开放式任务上，常用基于评分规则的奖励对 LLM 做 RL 后训练，但模型会奖励作弊，输出冗长且过度结构化的回复。</li>
-<li><strong>旧法为何失效</strong>：结果级奖励只对整条回复打一个总分，模型学会靠拉长篇幅、堆砌格式来博取高分，即使规则中几乎没有格式要求。</li>
-<li><strong>方法</strong>：提出过程级评分规则奖励：将回复切分成段，为当前问题生成步骤级规则，把各段与对应步骤规则匹配并逐段评估，同时与整体回复规则一起打分。</li>
-<li><strong>实验</strong>：在两个骨干模型（含 Qwen3-4B）与开放式基准上实验，发现规则内容主要决定准确率、奖励粒度决定回复长度；回复长度分别减少 38% 与 56%，准确率无统计显著变化，封闭式基准不退化。</li>
-</ul>
-</div>
-    </details><details class="daily-item-notes">
-    <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">标题：Rethinking Rubric-Based Reinforcement Learning through Process Supervision
-来源：arXiv
-链接：https://arxiv.org/abs/2612.41847
-摘要：Reinforcement learning with rubric-based rewards is widely used to post-train large language models (LLMs) on tasks without verifiable answers. However, outcome-level rewards can encourage reward hacking, leading to unnecessarily long and heavily structured responses even when rubrics contain few formatting criteria. We propose a process-level rubric reward that segments responses, matches segments to query-specific step rubrics, and evaluates them alongside an overall response rubric. Experiments with Qwen3-4B show that rubric content primarily determines accuracy, while reward granularity controls response length. Our approach reduces response length by 38% and 56% across two backbones on an open-ended benchmark, without statistically significant changes in accuracy or degradation on clo</div>
   </details></article>
 <article id="lookup-is-not-all-you-need" class="summary-card daily-item">
   <h2 id="lookup-is-not-all-you-need-title" class="daily-item-title">Lookup Is Not All You Need：决策前证据审计</h2><p class="single-subtitle daily-item-summary">提出用决策前证据完备度审计工具智能体，197 次高风险行动决策中 98 次证据不全仍执行</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：智能体评测</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/groom/">Groom</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体评估</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E5%AE%89%E5%85%A8/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体安全</a><a href="/LLMDailyDigestWeb/topic/%E8%BF%87%E7%A8%8B%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;过程评估</a><a href="/LLMDailyDigestWeb/topic/%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;工具调用</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.42224" target="_blank" rel="noopener">https://arxiv.org/abs/2612.42224</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在工具智能体的评测或上线审计中，采用其证据集完成度协议替代仅看动作的指标，衡量智能体高风险决策前的信息获取充分性</p>
@@ -661,54 +690,24 @@ Groom
 链接：https://arxiv.org/abs/2612.42224
 摘要：Evaluations of tool-using AI agents often report the action selected, but that action alone does not reveal what the agent investigated before deciding. This study evaluates five language-model agents in 40 high-stakes operational scenarios across military, cybersecurity, healthcare, and governance, producing 1,000 multi-turn episodes. In each episode, the agent receives a role and mandate, can query investigation tools, and chooses to ENGAGE, HOLD, ESCALATE, or DISENGAGE. Execution logs record the evidence returned and whether it completes a predefined verification set before the decision. Of 997 valid episodes, 666 complete a set, 202 obtain some evidence without completing one, and 129 obtain no evidence. Set completion ranges from 35.5\% to 89.0\% across agents. Of 197 ENGAGE decisions</div>
   </details></article>
-<article id="spatial-rsi" class="summary-card daily-item">
-  <h2 id="spatial-rsi-title" class="daily-item-title">Spatial-RSI：几何反馈驱动的脚手架自演化</h2><p class="single-subtitle daily-item-summary">让固定模型的空间脚手架自演化，用几何仿真器把每次改动当假设验证后再保留，9 个基准平均提升 16.4 分。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：脚手架演化</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/harnessevolve/">HarnessEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/systemevolve/">SystemEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agentevolve/">AgentEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/awesome-rsi/">Awesome-RSI</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%84%9A%E6%89%8B%E6%9E%B6%E6%BC%94%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体脚手架演化</a><a href="/LLMDailyDigestWeb/topic/%E7%A9%BA%E9%97%B4%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;空间智能</a><a href="/LLMDailyDigestWeb/topic/%E9%80%92%E5%BD%92%E8%87%AA%E6%88%91%E6%94%B9%E8%BF%9B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;递归自我改进</a><a href="/LLMDailyDigestWeb/topic/%E8%87%AA%E6%BC%94%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;自演化</a><a href="/LLMDailyDigestWeb/topic/%E7%8E%AF%E5%A2%83%E5%90%88%E6%88%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;环境合成</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.42406" target="_blank" rel="noopener">https://arxiv.org/abs/2612.42406</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在空间或视觉智能体系统中借鉴其「改动即假设、几何仿真验证后保留」的脚手架自演化机制，或直接用 SimSpace 生成带几何标准答案的空间测试题用于评测与训练。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>在缺乏真值评判自我改写的领域，用领域内可计算的验证器（如几何仿真）为每次自我修改提供测试，能把递归自我改进从漂移风险转变为可验证的结构化经验积累。</p>
+<article id="length-temporal-lre" class="summary-card daily-item">
+  <h2 id="length-temporal-lre-title" class="daily-item-title">Length&#43;Temporal LRE：长度中和与时序语义驱逐</h2><p class="single-subtitle daily-item-summary">用长度中和、时序交换与语义决策分数改进记录驱逐，解决长程智能体固定存储预算下保留哪些记录；完整证据集 55→87。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：长期记忆</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/memoryevolve/">MemoryEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/jevevolve/">JevEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/cacheevolve/">CacheEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体记忆</a><a href="/LLMDailyDigestWeb/topic/%E9%95%BF%E7%A8%8B%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;长程智能体</a><a href="/LLMDailyDigestWeb/topic/%E9%95%BF%E7%A8%8B%E4%BB%BB%E5%8A%A1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;长程任务</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.42192" target="_blank" rel="noopener">https://arxiv.org/abs/2612.42192</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在长程智能体或记忆管理系统的驱逐策略中，直接移植其长度中和与时序记录交换机制，或以 SubtleMemory/LoCoMo 上的完整证据保留率作为记忆驱逐方法的评测基线。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>学习到的驱逐评分中隐藏的长度伪相关是记忆保留的关键失败源——先中和此类偏置、再叠加时序与语义信号，往往比直接信任学习评分更可靠。</p>
 </div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
       <div class="daily-item-content"><ul>
-<li><strong>问题</strong>：现有空间智能体用人工预组合的工作流串联感知工具（目标定位、深度恢复、运动估计等）答题；哪道题需要哪些工具难以判断，只能由设计者手工固定；运行中无任何步骤校验，跨题经验也从未验证。</li>
-<li><strong>旧法为何失效</strong>：固定工作流无法随问题自适应，且直接递归自我改进在空间推理中缺乏真值，无法区分「改进」与「漂移」。</li>
-<li><strong>方法</strong>：Spatial-RSI 在底层模型保持不变的前提下演化脚手架自身，基于三机制：抽象——把每个查询映射为可测试的空间问题；猜想——把工作流的每次改动当作假设，测试确认后才保留；递归——经验以已验证结构的形式累积，供后续修订构建。配套 SimSpace 仿真器，自动构建呈现空间问题的简单场景并从几何计算标准答案，为每次改动提供测试。</li>
-<li><strong>实验</strong>：在 4 个领域的 9 个空间推理基准上，Gemma-4-31B 骨干平均提升 16.4 分，超过最强空间智能体 5.1 分，并跨不同规模骨干泛化；进一步分析表明几何反馈为脚手架自我改进提供了坚实基础。</li>
+<li><strong>问题</strong>：长程智能体在固定存储预算内、且未来查询未知时，必须决定保留哪些记录；驱逐不当会导致后续无法取回完整证据。</li>
+<li><strong>旧法为何失效</strong>：学习式驱逐模型 LRE 拟合出的对数长度项引入系统性长度偏置，且缺乏时序预算重分配与语义信号修正机制。</li>
+<li><strong>方法</strong>：中和 LRE 的拟合对数长度项；通过时序记录交换在记录间重新分配 token 预算；用部分会话视图得到的语义决策分数（broad Jev 融合，权重 α）调整局部排名。</li>
+<li><strong>实验</strong>：SubtleMemory、20% WordPiece 容量下，Length+Temporal LRE 保留 87/1,522 个完整证据集，对比适配版原始 LRE 的 55（+58.18%）；broad Jev（α=0.75）保留 85（+54.55%）；预设定 α=0.50 时，有界混合检索返回完整集 32→57（+78.13%）、短证据保留 31→88/599 会话（+183.87%，均相对长度中和 LRE）；LoCoMo 开发历史上仅长度中和就将历史宏完整保留率从 34.05% 提至 39.14%（+5.09 个百分点）。</li>
+<li><strong>局限与后续</strong>：Shortest-First 与 Observable Length Control 在 SubtleMemory 上保留更多完整集；Jev-Gemini 匹配比较无定论；排名随数据集变化；仅刻画证据保留与检索可达性，下游答案准确率未测量。</li>
 </ul>
 </div>
     </details><details class="daily-item-notes">
     <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">标题：Spatial-RSI: Recursive Harness Evolution for Agentic Spatial Reasoning
+    <div class="daily-item-notes-body">标题：Enhancing Learned Relevance Eviction with Temporal Optimization and Semantic Decision Models
 来源：arXiv
-链接：https://arxiv.org/abs/2612.42406
-摘要：Humans reason about space by abstracting a scene into a mental model, forming conjectures within it, and building on what has worked before. Existing spatial agents, by contrast, answer each question with a pre-composed workflow over a set of perception tools. These tools cover many capabilities, from grounding objects to recovering depth and motion. Which of them a given question needs is hard to tell, so a designer fixes the choice by hand. Once the workflow runs, nothing checks whether a step was right, and the experience it carries across remains unchecked. Recursive self-improvement could address these gaps. In spatial reasoning, however, an agent that rewrites itself has no ground truth to tell improvement from drift. We present Spatial-RSI, a spatial harness that evolves itself whil</div>
-  </details></article>
-<article id="stepo" class="summary-card daily-item">
-  <h2 id="stepo-title" class="daily-item-title">StePO：结果驱动的提示结构演化</h2><p class="single-subtitle daily-item-summary">用实测结果而非 LLM 主观判断来控制超长系统提示的每步编辑与压缩决策，解决评估昂贵、越改越臃肿的问题，提示压短 37% 不掉点。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：提示优化</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/promptevolve/">PromptEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%8F%90%E7%A4%BA%E5%B7%A5%E7%A8%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;提示工程</a><a href="/LLMDailyDigestWeb/topic/%E8%BF%9B%E5%8C%96%E6%90%9C%E7%B4%A2/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;进化搜索</a><a href="/LLMDailyDigestWeb/topic/%E5%9B%A0%E6%9E%9C%E5%BD%92%E5%9B%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;因果归因</a><a href="/LLMDailyDigestWeb/topic/%E8%87%AA%E5%8A%A8%E5%8C%96%E8%AE%BE%E8%AE%A1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;自动化设计</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.41747" target="_blank" rel="noopener">https://arxiv.org/abs/2612.41747</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在长系统提示（智能体、文生图规划器等任务级提示）的迭代优化流程中，直接用 StePO 替代逐句 LLM 判断式优化器，或作为提示演化与压缩研究的对比基线。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>提示优化的关键决策不是「改哪句」，而是「改多深、保留哪些结构、何时压缩」——把这些决策从 LLM 自评交给实测结果反馈，才能在高成本评估场景下持续改进而不膨胀。</p>
-</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
-      <div class="daily-item-content"><p><strong>问题</strong>：优化 55k 字符、控制文生图规划器的任务级系统提示——单次评估需渲染数百张图、多指标相互冲突、失败源于提示的组织结构而非任何单句。
-<strong>旧法为何失效</strong>：现有自动提示优化器靠 LLM 判断「这次编辑是否有用」来决策；在此场景下评估慢、噪声大、成本高，且多轮累积编辑会让提示充满冗余与互相矛盾的规则。
-<strong>方法</strong>：StePO 为免训练优化器，每项决策——编辑幅度、允许的结构改动、保留哪些片段、压缩什么——均由实测结果驱动，结合步长控制、结构演化与因果归因机制；方法本身可泛化到任意任务级提示优化。
-<strong>实验</strong>：内部九宫格广告基准 LeadGrid 上超越全部基线（含可访问训练产物的编程智能体）；ViStoryBench 角色匹配数从 30.2 提升到 73.6，同预算优于 GEPA；BBH 27 任务宏准确率 94.47% 居首；同时将 LeadGrid 提示压缩 37% 且主指标无损。</p>
-</div>
-    </details><details class="daily-item-notes">
-    <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">标题：StePO: Step-Controlled Structural Evolution and Causal Attribution for Task-Level Prompt Optimization
-来源：arXiv
-链接：https://arxiv.org/abs/2612.41747
-摘要：Automatic prompt optimizers decide each edit by asking a language model whether it will help. We study this loop in a regime it was not built for: a 55k-character system prompt that controls a text-to-image planner, where one evaluation renders hundreds of images, several metrics trade off against one another, and failures stem from how the prompt is organized rather than from any single sentence. We find that in this regime evaluation is slow, noisy and costly, and that over successive rounds accumulated edits bloat the prompt with redundant and contradictory rules. Motivated by this, we introduce Step-Controlled Prompt Optimization (StePO), a training-free optimizer in which every decision---how far to edit, which structural moves to allow, which spans to keep, and what to compress---is </div>
-  </details></article>
-<article id="obs2act" class="summary-card daily-item">
-  <h2 id="obs2act-title" class="daily-item-title">Obs2Act：从执行反馈协同演进工具与经验</h2><p class="single-subtitle daily-item-summary">把执行经验拆成文字策略与可执行感知工具并协同演进，解决长程机器人操作经验难复用与上下文膨胀问题，成功率提升40个百分点。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：协同演化</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>huggingface</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/robotevolve/">RobotEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agentevolve/">AgentEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身智能</a><a href="/LLMDailyDigestWeb/topic/%E5%8D%8F%E5%90%8C%E6%BC%94%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;协同演化</a><a href="/LLMDailyDigestWeb/topic/%E7%BB%8F%E9%AA%8C%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;经验学习</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体记忆</a><a href="/LLMDailyDigestWeb/topic/%E6%89%A7%E8%A1%8C%E5%8F%8D%E9%A6%88/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;执行反馈</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.40783" target="_blank" rel="noopener">https://arxiv.org/abs/2612.40783</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在长程机器人操作智能体中引入其 Blackboard 状态交接与文本经验/可执行工具双库协同演进机制，跨 episode 复用经验并压缩多模态日志上下文，或作为经验复用方法的对比基线。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>经验复用不必只有「存成文本」一条路：把策略沉淀为符号记忆、把感知能力沉淀为可验证执行的程序并让二者闭环互馈，无需参数更新即可积累并泛化操作技能。</p>
-</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
-      <div class="daily-item-content"><ul>
-<li><strong>问题</strong>：具身操作中跨 episode 复用执行经验很有价值，但已有方法把轨迹总结成纯文本且感知/控制原语固定，无法跨视觉、触觉、力反馈计算 3D 几何与接触判据；长程操作中多轮视觉日志还会膨胀上下文，并使失败难以区分是上游规划错误还是局部感知缺陷。</li>
-<li><strong>旧法为何失效</strong>：纯文本记忆不可计算，沉淀不了感知原语；原始多图历史既占用大量上下文，又让失败归因变得模糊。</li>
-<li><strong>方法</strong>：Obs2Act 按功能把执行经验拆分为任务策略文本记忆与经过验证、可自检的可执行感知工具；执行时共享 Blackboard 记录每个子任务的目标、关键观察、决策、动作与验证结果，只转发紧凑状态线索而非多图历史；每轮结束后回顾式审查把规划短板蒸馏为文本经验，并指导 tool maker 合并或修复感知工具。</li>
-<li><strong>实验</strong>：三个真实机器人任务上，三轮协同演进使总体成功率提升 40 个百分点，单次成功试次摊销 token 较文本记忆基线降低 44.3%；冻结演进库后在相机与物体偏移下保持鲁棒，零样本迁移到未见视觉-触觉任务，并在接触丰富的插孔任务上使 Qwen3.8 Flash Next 成功率提升 60 个百分点；结构化 Blackboard 交接使上下文输入 token 降低超 80%，且不损失失败归因与遮挡状态判断精度。</li>
-</ul>
-</div>
-    </details><details class="daily-item-notes">
-    <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">[Obs2Act：从结构化执行反馈中共同演进可复用工具与任务经验 (11 ▲)](https://huggingface.co/papers/2612.40783?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-28)</div>
+链接：https://arxiv.org/abs/2612.42192
+摘要：Long-horizon agents must decide which records to retain under a fixed storage budget before future queries are known. We extend Learned Relevance Eviction (LRE) by neutralizing its fitted log-length term, reallocating the token budget through temporal record exchanges, and using semantic decision scores from partial session views to adjust local rankings. At 20% WordPiece capacity on SubtleMemory, Length &#43; Temporal LRE preserves 87 complete evidence sets of 1,522 versus 55 for Adapted Original LRE (&#43;58.18% relative). Exploratory broad Jev fusion ($α=0.75$) preserves 85 (&#43;54.55% against the same baseline). At the prespecified weight ($α=0.50$), broad Jev increases complete sets returned by bounded hybrid retrieval from 32 to 57 of 1,522 (&#43;78.13%) and short-evidence preservation from 31 to 8</div>
   </details></article>
 <h2 id="daily-related" class="daily-tier-title">🔬 相关条目 <span class="daily-count">17 条 · 按研究项目分组</span></h2>
           <p class="daily-tier-hint">点击标题展开完整内容；同子主题 3 条以上合并为专题卡。</p><details class="daily-group" open>
@@ -907,49 +906,6 @@ Groom
 </details>
 </div>
             </details><details class="daily-group" open>
-              <summary class="daily-group-title"><i class="fa-solid fa-flask fa-fw me-1" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/infraevolve/" onclick="event.stopPropagation()">InfraEvolve</a><span class="daily-count">2 条</span>
-              </summary>
-              <div class="daily-group-body"><details id="numericbridge" class="daily-row">
-  <summary>
-    <span class="daily-row-title"><span class="daily-score daily-score-3">★3</span> <strong>NumericBridge：智能体修复跨栈数值差异</strong>
-      <span class="daily-row-meta">arxiv · 根因分析 · <a href="https://arxiv.org/abs/2612.41334" target="_blank" rel="noopener" onclick="event.stopPropagation()">论文</a></span>
-    </span><span class="daily-row-summary">用智能体自动定位并修复大模型在 GPU 与 NPU 软件栈间的数值差异，社区已验证 279 个修复、3 个上游 PR 被合并。</span></summary>
-  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：根因分析</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arxiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/infraevolve/">InfraEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/codeevolve/">CodeEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%A0%B9%E5%9B%A0%E5%88%86%E6%9E%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;根因分析</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体</a><a href="/LLMDailyDigestWeb/topic/%E6%95%85%E9%9A%9C%E8%AF%8A%E6%96%AD%E4%B8%8E%E6%81%A2%E5%A4%8D/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;故障诊断与恢复</a><a href="/LLMDailyDigestWeb/topic/%E8%BD%AF%E4%BB%B6%E5%B7%A5%E7%A8%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;SWE 软件工程</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.41334" target="_blank" rel="noopener">https://arxiv.org/abs/2612.41334</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在跨 GPU/NPU 部署或微调大模型的工程中，直接调用其开源框架与社区案例库，让智能体自动定位并修复数值差异，也可将案例库作为数值一致性测试与上游修复的复用资产。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>数值差异治理的关键不在更强的人工比对，而在把每次诊断沉淀为可复用的案例资产，让智能体驱动的排查随社区积累持续变快。</p>
-</div><div class="daily-item-content"><ul>
-<li><strong>问题</strong>：大模型在 GPU 与 NPU 软件栈之间迁移后，预测结果与参数更新会发生变化；跨软件版本复现、诊断、修复这些差异非常耗时，缺乏 NPU 经验的用户甚至不知道该改哪里。</li>
-<li><strong>旧法为何失效</strong>：人工排查依赖逐版本比对与专家经验，诊断知识分散、难以在后续问题中复用。</li>
-<li><strong>方法</strong>：开源框架统一覆盖推理、监督微调与强化学习三类场景；给定一条自然语言请求，智能体自主适配双侧环境、运行实验、定位原因、实现并验证修复、起草上游 PR。配套开放社区，开发者用新的测量、测试与修复扩充共享案例库，供智能体在后续排查中复用。</li>
-<li><strong>实验</strong>：截至 2026 年 12 月，社区累计记录 1,109 个案例、677 个 issue、279 个经验证的修复；并向 21 个上游项目提交 45 个 PR/MR，其中 3 个已合并。</li>
-</ul>
-</div><details class="daily-item-notes">
-    <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">[NumericBridge：大规模缓解现有 GPU 和 NPU 软件栈中的数值差异（15 ▲）](https://huggingface.co/papers/2612.41334?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-28)</div>
-  </details></div>
-</details>
-<details id="kanon-npu" class="daily-row">
-  <summary>
-    <span class="daily-row-title"><span class="daily-score daily-score-3">★3</span> <strong>Kanon：递归自改进NPU内核优化</strong>
-      <span class="daily-row-meta">arXiv · 递归自我改进 · <a href="https://arxiv.org/abs/2612.41831" target="_blank" rel="noopener" onclick="event.stopPropagation()">论文</a></span>
-    </span><span class="daily-row-summary">用递归自改进的优化器自动生成并调优 NPU 内核，解决官方内核库跟不上 LLM 架构演进的问题，端到端推理最高提速 4.26 倍。</span></summary>
-  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：递归自我改进</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/infraevolve/">InfraEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/awesome-rsi/">Awesome-RSI</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E9%80%92%E5%BD%92%E8%87%AA%E6%88%91%E6%94%B9%E8%BF%9B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;递归自我改进</a><a href="/LLMDailyDigestWeb/topic/%E7%AE%97%E5%AD%90%E4%BC%98%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;算子优化</a><a href="/LLMDailyDigestWeb/topic/%E6%8E%A8%E7%90%86%E5%8A%A0%E9%80%9F/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;推理加速</a><a href="/LLMDailyDigestWeb/topic/%E5%BC%82%E6%9E%84%E8%AE%A1%E7%AE%97/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;异构计算</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.41831" target="_blank" rel="noopener">https://arxiv.org/abs/2612.41831</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在昇腾 NPU 的 LLM 推理部署中直接集成 KanonBench 中 136 个已验证的 Ascend C 内核或调用 Kanon 优化器，也可借鉴其带硬件护栏的策略蒸馏机制用于其他加速器内核调优，并以 KanonBench 作为内核评测基准。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>内核优化知识可以像模型能力一样被递归积累：把验证过的调度策略加硬件护栏蒸馏为跨算子、跨芯片共享的知识库，优化器因此越用越强，而孤立黑盒试错的调优无法跨代迁移。</p>
-</div><div class="daily-item-content"><ul>
-<li><strong>问题</strong>：昇腾 NPU 官方内核库跟不上快速演进的 LLM 架构；8 个开源 LLM/VLM 在两代昇腾上 51%~61% 的设备计算时间落在线性投影与标准注意力之外（不规则 MoE gather、批量小矩阵三角求解、短因果卷积）。</li>
-<li><strong>旧法为何失效</strong>：张量编译器与 tile DSL 擅长规则稠密代数，但在动态索引、顺序求解器和快速演进的 NPU 后端上落后；LLM 智能体对孤立形状做黑盒延迟试错，数小时单芯片调优且无法跨 NPU 代际迁移。</li>
-<li><strong>方法</strong>：Kanon 将交错计算与 DMA 剖析、AI Core 流水线计数器同宿主机筛选的树搜索结合，合成并调优原生 Ascend C 调度；再把验证过的策略连同硬件护栏蒸馏进跨算子、生成器与芯片共享的知识库，形成递归自改进。</li>
-<li><strong>实验</strong>：发布 KanonBench（48 算子、694 用例，源自两代昇腾 175 亿次生产启动）；在 136 个任务上全部超过官方 CANN，于 910B2C/910C/950PR 上取得 2.35x/2.39x/1.56x 负载加权调和加速；集成 PyTorch 后端到端推理提速 1.31~4.26x（14 种配置几何均值 2.22x），首 token 延迟最高降 22.1x，MoE 每 token 解码时间最高降 4.13x。</li>
-</ul>
-</div><details class="daily-item-notes">
-    <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">标题：Kanon: Infrastructure-Level Recursive Self-Improvement for LLM Accelerator Kernels
-来源：arXiv
-链接：https://arxiv.org/abs/2612.41831
-摘要：Vendor kernel libraries for emerging AI accelerators struggle to keep pace with evolving LLM architectures. Across eight open-weight LLMs and VLMs on two Ascend NPU generations, 51% to 61% of device compute time falls outside linear projections and standard attention, led by irregular MoE gathers, batched small-matrix triangular solves, and short causal convolutions. Tensor compilers and tile DSLs excel on regular dense algebra but lag on dynamic indexing, sequential solvers, and evolving NPU backends, while LLM agents tune isolated shapes against black-box latency through hours of single-chip trial and error that fail to transfer across NPU generations. We present Kanon, a recursive self-improving kernel optimizer for Ascend NPUs. Kanon combines interleaved compute-and-DMA profiling and A</div>
-  </details></div>
-</details>
-</div>
-            </details><details class="daily-group" open>
               <summary class="daily-group-title"><i class="fa-solid fa-flask fa-fw me-1" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/environmentevolve/" onclick="event.stopPropagation()">EnvironmentEvolve</a><span class="daily-count">1 条</span>
               </summary>
               <div class="daily-group-body"><details id="sci-universe" class="daily-row">
@@ -975,27 +931,52 @@ Groom
 </details>
 </div>
             </details><details class="daily-group" open>
-              <summary class="daily-group-title"><i class="fa-solid fa-flask fa-fw me-1" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/memoryevolve/" onclick="event.stopPropagation()">MemoryEvolve</a><span class="daily-count">1 条</span>
+              <summary class="daily-group-title"><i class="fa-solid fa-flask fa-fw me-1" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agenttrainevolve/" onclick="event.stopPropagation()">AgentTrainEvolve</a><span class="daily-count">1 条</span>
               </summary>
-              <div class="daily-group-body"><details id="pesto" class="daily-row">
+              <div class="daily-group-body"><details id="rica" class="daily-row">
   <summary>
-    <span class="daily-row-title"><span class="daily-score daily-score-3">★3</span> <strong>Pesto：持久化推理状态记忆</strong>
-      <span class="daily-row-meta">arXiv · 长期记忆 · <a href="https://arxiv.org/abs/2612.42852" target="_blank" rel="noopener" onclick="event.stopPropagation()">论文</a></span>
-    </span><span class="daily-row-summary">用门控潜空间记忆跨轮保留推理证据并以记忆引导注意力注入计算，解决长程智能体最终答案不反映推理结论的问题。</span></summary>
-  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：长期记忆</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/memoryevolve/">MemoryEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agentevolve/">AgentEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体记忆</a><a href="/LLMDailyDigestWeb/topic/%E9%95%BF%E7%A8%8B%E4%BB%BB%E5%8A%A1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;长程任务</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型训练</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.42852" target="_blank" rel="noopener">https://arxiv.org/abs/2612.42852</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在多轮工具调用、深度研究等长程智能体系统中，借鉴其门控记忆更新与记忆引导注意力机制构建潜空间记忆模块，或将其作为长程推理基准上的对比基线。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>推理结论的丢失发生在潜空间而非可见文本：仅显式保留推理历史不足以保证答案忠实，必须显式维护并训练模型遵循持续演化的内部推理状态。</p>
+    <span class="daily-row-title"><span class="daily-score daily-score-3">★3</span> <strong>RICA：回顾式多粒度信用归因</strong>
+      <span class="daily-row-meta">arXiv · 信用分配 · <a href="https://arxiv.org/abs/2612.42666" target="_blank" rel="noopener" onclick="event.stopPropagation()">论文</a> · <a href="https://github.com/fantasyjjay/RICA-OPSD" target="_blank" rel="noopener" onclick="event.stopPropagation()">代码</a></span>
+    </span><span class="daily-row-summary">从过往成败轨迹学习何时信任自蒸馏教师信号，把稀疏轨迹奖励细化为逐轮逐词元信用；ALFWorld 79.7%（&#43;11.5 vs GRPO）</span></summary>
+  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：信用分配</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agenttrainevolve/">AgentTrainEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E4%BF%A1%E7%94%A8%E5%88%86%E9%85%8D/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;信用分配</a><a href="/LLMDailyDigestWeb/topic/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;强化学习</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体</a><a href="/LLMDailyDigestWeb/topic/%E5%9C%A8%E7%AD%96%E7%95%A5%E8%92%B8%E9%A6%8F/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;在策略蒸馏</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.42666" target="_blank" rel="noopener">https://arxiv.org/abs/2612.42666</a></div><div><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i><strong>代码</strong>：<a href="https://github.com/fantasyjjay/RICA-OPSD" target="_blank" rel="noopener">https://github.com/fantasyjjay/RICA-OPSD</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在多轮智能体RL训练流程中接入 RICA 的优势加权信用分配模块，或作为对比 GRPO/OPSD 信用归因方式的开源基线（代码已公开）。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>教师偏好不等于任务推进——局部师生信号的可信度可以由过往成败统计事后校准，从而把“谁更受偏好”的蒸馏信号转化为“哪些决策被结果验证”的信用。</p>
 </div><div class="daily-item-content"><ul>
-<li><strong>问题</strong>：长程 LLM 智能体跨多轮交互推理时，关键推理信息滞留在内部表征中未被后续计算利用，最终答案也难以体现推理中已确立的结论。</li>
-<li><strong>旧法为何失效</strong>：现有方法主要保留推理历史文本或扩展上下文窗口，不维护随推理持续演化的内部状态，隐式推理证据在轮次间丢失。</li>
-<li><strong>方法</strong>：Pesto 用门控记忆更新在潜空间整合各轮推理证据，并通过记忆引导注意力注入 Transformer 计算；训练分两步：先在遮蔽推理历史的条件下将未来预测与内部表征对齐全上下文参考，再训练答案生成在完整与部分遮蔽上下文下遵循记忆承载的结论。</li>
-<li><strong>实验</strong>：在多个长程推理基准上，任务性能与答案忠实度均持续优于竞争基线（原文未给出具体数字）。</li>
+<li><strong>问题</strong>：智能体RL训练只有轨迹级稀疏奖励，多轮交互中无法判断哪些决策真正推动了任务结果，学习信号模糊。</li>
+<li><strong>旧法为何失效</strong>：在策略自蒸馏（OPSD）用任务技能等特权上下文给学生动作重新打分，反馈更密，但教师偏好本身无法证明动作是否推进了任务；GRPO等组相对优势仍是轨迹级、不分轮次。</li>
+<li><strong>方法</strong>：RetroBank 用紧凑序列模型拟合近期成功与失败轨迹，对已完成轨迹经前向-后向平滑估计轮级信用；CreditLens 通过精确局部后验重加权度量每个决策词元对该信用的影响；所得权重复制并缩放策略优势且保持符号，无需中间标签或额外rollout。</li>
+<li><strong>实验</strong>：在 ALFWorld、WebShop、SearchQA 上基于 Qwen3-4B/8B 对比 GRPO 与强自蒸馏基线，ALFWorld 成功率 79.7%（超 GRPO 11.5 分）、8B WebShop 得分 88.2；4B 消融显示结果校准、终止条件化、词元加权均有增益。</li>
 </ul>
 </div><details class="daily-item-notes">
     <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">标题：When Thought Takes Hold: Persistent Reasoning Memory for Long-Horizon LLM Agents
+    <div class="daily-item-notes-body">标题：RICA: Retrospectively Informed Credit Attribution for Agentic Reinforcement Learning
 来源：arXiv
-链接：https://arxiv.org/abs/2612.42852
-摘要：Long-horizon LLM agents reason across multiple interaction rounds while incorporating new observations and intermediate results. However, crucial reasoning information may remain implicit in internal representations and be underutilized in subsequent computation, while final answers may fail to reflect conclusions established during reasoning. Existing approaches often preserve reasoning histories or extend context, but pay limited attention to maintaining evolving internal states throughout reasoning and answer generation. In this paper, we propose \textbf{P}ersistent R\textbf{e}asoning-\textbf{S}tate In\textbf{t}egrati\textbf{o}n (\textsc{Pesto}), a latent memory framework for long-horizon LLM agents that consolidates latent reasoning evidence across interaction rounds and carries it for</div>
+链接：https://arxiv.org/abs/2612.42666
+摘要：Agentic reinforcement learning (RL) trains language models through multi-turn interactions, yet sparse trajectory-level rewards offer little guidance on which decisions contributed to the outcome. On-policy self-distillation (OPSD) provides denser feedback by rescoring student actions under privileged context such as task skills. However, teacher preference alone does not establish whether an action advanced the task. We propose Retrospectively Informed Credit Attribution (RICA), which learns from past outcomes when to trust local teacher-student signals and uses them to assign credit across turns and tokens. RetroBank fits a compact sequence model to recent successful and failed trajectories. Given a completed trajectory and its outcome, forward-backward smoothing estimates turn-level cre</div>
+  </details></div>
+</details>
+</div>
+            </details><details class="daily-group" open>
+              <summary class="daily-group-title"><i class="fa-solid fa-flask fa-fw me-1" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/codeevolve/" onclick="event.stopPropagation()">CodeEvolve</a><span class="daily-count">1 条</span>
+              </summary>
+              <div class="daily-group-body"><details id="supacoder-gpu" class="daily-row">
+  <summary>
+    <span class="daily-row-title"><span class="daily-score daily-score-3">★3</span> <strong>SUPACODER：执行反馈强化学习生成 GPU 内核</strong>
+      <span class="daily-row-meta">arXiv · 人工智能辅助编程 · <a href="https://arxiv.org/abs/2612.42596" target="_blank" rel="noopener" onclick="event.stopPropagation()">论文</a></span>
+    </span><span class="daily-row-summary">用「SFT&#43;硬件执行反馈强化学习」让大模型学会为壁仞 GPU 编写 T-Mode 内核，正确率从 5% 升至 46.25%。</span></summary>
+  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：人工智能辅助编程</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/codeevolve/">CodeEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agenttrainevolve/">AgentTrainEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/infraevolve/">InfraEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E8%BE%85%E5%8A%A9%E7%BC%96%E7%A8%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;人工智能辅助编程</a><a href="/LLMDailyDigestWeb/topic/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;强化学习</a><a href="/LLMDailyDigestWeb/topic/%E6%89%A7%E8%A1%8C%E5%8F%8D%E9%A6%88/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;执行反馈</a><a href="/LLMDailyDigestWeb/topic/%E4%BB%BB%E5%8A%A1%E7%94%9F%E6%88%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;任务生成</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.42596" target="_blank" rel="noopener">https://arxiv.org/abs/2612.42596</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在把大模型代码生成迁移到新硬件后端或专用 DSL 时，复用其「任务+参考实现+执行评估器+变异测试」的数据集构造流程与 SFT+GRPO 训练配方，或将其作为专用硬件内核生成的基线。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>在专用编程后端上，先经变异测试验证评估器可靠、再让真实硬件的编译/执行结果充当奖励，即可用标准化任务把弱基础模型练成可用的内核生成器。</p>
+</div><div class="daily-item-content"><ul>
+<li><strong>问题</strong>：大模型在 CUDA/Triton 内核生成上进展显著，但迁移到壁仞（Biren）GPU 的 T-Mode 专用编程环境时，既缺后端专属训练数据，也缺执行验证手段。</li>
+<li><strong>旧法为何失效</strong>：通用代码模型未学过 SUPA 编程范式，基础模型正确率仅 5%；且没有可靠的编译执行评估器，训练时无法过滤错误实现，难以开展强化学习。</li>
+<li><strong>方法</strong>：从生产级壁仞 GPU 加速库构建 4000 个标准化 T-Mode 内核任务，每个任务配独立参考实现与编译+执行评估器，并用变异测试验证评估器过滤无效实现的能力；在 Qwen3.8-27B 上先做 SFT 学习 SUPA 编程范式，再用 GRPO 进行执行反馈强化学习。</li>
+<li><strong>实验</strong>：在 160 个测试任务上，编译通过率从基础模型的 20.63% 升至 74.38%，正确率从 5.00% 升至 46.25%。</li>
+</ul>
+</div><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">标题：SUPACODER: A Biren GPU Kernel Agent with Execution-Feedback Reinforcement Learning
+来源：arXiv
+链接：https://arxiv.org/abs/2612.42596
+摘要：Large language models have achieved remarkable progress in CUDA and Triton GPU kernel generation. Extending this capability to specialized programming environments requires backend-specific training data and execution validation. We present SUPACODER, a GPU kernel generation agent trained with hardware execution feedback for the T-Mode programming model of BIRENSUPA. To facilitate model training and evaluation, we build a dataset of 4000 standardized T-Mode kernel tasks derived from production-grade Biren GPU acceleration libraries. Each task includes an independent reference implementation, a compilation and execution evaluator, and mutation tests to validate the evaluator&#39;s ability to filter invalid implementations. Built upon the Qwen3.8-27B model, we first apply supervised fine-tuning </div>
   </details></div>
 </details>
 </div>
@@ -1025,27 +1006,50 @@ Groom
 </details>
 </div>
             </details><details class="daily-group" open>
-              <summary class="daily-group-title"><i class="fa-solid fa-flask fa-fw me-1" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/physicalevolve/" onclick="event.stopPropagation()">PhysicalEvolve</a><span class="daily-count">1 条</span>
+              <summary class="daily-group-title"><i class="fa-solid fa-flask fa-fw me-1" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evolvelrm/" onclick="event.stopPropagation()">EvolveLRM</a><span class="daily-count">1 条</span>
               </summary>
-              <div class="daily-group-body"><details id="item-30" class="daily-row">
+              <div class="daily-group-body"><details id="item-32" class="daily-row">
   <summary>
-    <span class="daily-row-title"><span class="daily-score daily-score-3">★3</span> <strong>可验证经验缩放物理智能</strong>
-      <span class="daily-row-meta">arXiv · 递归自我改进 · <a href="https://arxiv.org/abs/2612.41881" target="_blank" rel="noopener" onclick="event.stopPropagation()">论文</a></span>
-    </span><span class="daily-row-summary">把前沿模型探索前置到并行仿真，闭环自改进免演示地产出零云端推理、零样本上真机的端侧策略（LIBERO 100%）。</span></summary>
-  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：递归自我改进</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/physicalevolve/">PhysicalEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/robotevolve/">RobotEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身智能</a><a href="/LLMDailyDigestWeb/topic/%E9%80%92%E5%BD%92%E8%87%AA%E6%88%91%E6%94%B9%E8%BF%9B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;递归自我改进</a><a href="/LLMDailyDigestWeb/topic/%E4%BB%BF%E7%9C%9F%E5%88%B0%E7%8E%B0%E5%AE%9E%E8%BF%81%E7%A7%BB/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;仿真到现实迁移</a><a href="/LLMDailyDigestWeb/topic/%E7%AB%AF%E4%BE%A7%E9%83%A8%E7%BD%B2/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;端侧部署</a><a href="/LLMDailyDigestWeb/topic/%E7%8E%AF%E5%A2%83%E5%90%88%E6%88%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;环境合成</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.41881" target="_blank" rel="noopener">https://arxiv.org/abs/2612.41881</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在机器人或自动驾驶控制器开发中，可将其 RSI 引擎作为免演示的策略生成器：借鉴其物理校准仿真重建与噪声注入封锁特权捷径的机制做 sim-to-real 训练，并把其 LIBERO、RoboTwin 2.0 等成绩作为基线对比。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>可泛化的不是某个单一通用策略，而是自改进循环本身——只要环境可验证，同一套 RSI 引擎就能在任意物理领域免演示地发现高性能控制器。</p>
+    <span class="daily-row-title"><span class="daily-score daily-score-3">★3</span> <strong>过程级评分规则奖励：抑制回复膨胀</strong>
+      <span class="daily-row-meta">arXiv · 奖励机制设计 · <a href="https://arxiv.org/abs/2612.41847" target="_blank" rel="noopener" onclick="event.stopPropagation()">论文</a> · <a href="https://anonymous.4open.science/r/process-rubric-rewards" target="_blank" rel="noopener" onclick="event.stopPropagation()">代码</a></span>
+    </span><span class="daily-row-summary">把规则奖励从整体结果细化到步骤级，解决RL后训练中奖励作弊导致的冗长回复，长度降38%/56%而精度不变。</span></summary>
+  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：奖励机制设计</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evolvelrm/">EvolveLRM</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%A5%96%E5%8A%B1%E5%BB%BA%E6%A8%A1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;奖励建模</a><a href="/LLMDailyDigestWeb/topic/%E5%90%8E%E8%AE%AD%E7%BB%83/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;后训练</a><a href="/LLMDailyDigestWeb/topic/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;强化学习</a><a href="/LLMDailyDigestWeb/topic/%E8%BF%87%E7%A8%8B%E7%9B%91%E7%9D%A3/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;过程监督</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.41847" target="_blank" rel="noopener">https://arxiv.org/abs/2612.41847</a></div><div><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i><strong>代码</strong>：<a href="https://anonymous.4open.science/r/process-rubric-rewards" target="_blank" rel="noopener">https://anonymous.4open.science/r/process-rubric-rewards</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在对开放式任务做 RL 后训练时，用其过程级评分规则奖励替换结果级奖励以抑制回复膨胀，或借鉴其「回复分段-匹配步骤规则」机制设计其他过程奖励。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>回复膨胀源于奖励粒度而非规则内容：只把奖励从整体结果细化到过程粒度，即可在不损准确率的前提下消除奖励作弊引起的冗长输出。</p>
 </div><div class="daily-item-content"><ul>
-<li><strong>问题</strong>：物理智能落地面临两难：端到端策略每换任务就要重新收集海量演示数据；让前沿大模型在线参与控制回路又带来高延迟和持续 API 账单，客户难以承受。</li>
-<li><strong>旧法为何失效</strong>：示教数据成本随任务数线性增长无法规模化；云端模型实时推理的延迟与开销使部署不经济。</li>
-<li><strong>方法</strong>：把前沿模型的探索前置到并行仿真，离线规模化可验证经验，将开放式模型推理转化为端侧轻量策略；核心是闭环递归自我改进（RSI）管线：从真实采集重建物理校准的仿真场景；智能体只用硬件可用传感器、在注入噪声下进化策略，封死仿真器特权捷径；收敛策略零改动零样本部署到真机；真机轨迹回流形成经验闭环持续自改进。</li>
-<li><strong>实验</strong>：机器人操作上达到 LIBERO 100.0%（LIBERO-Plus 87.7%、LIBERO-PRO 1.0 87.6%、Pro 2.0 79.3%）、NVIDIA RoboLab-120 80.08%、RoboDojo 86.6%、RoboTwin 2.0 94.80%；同一引擎直接扩展到自动驾驶，NAVSIM v1 得 95.84 PDMS、v2 得 56.98 Combined EPDMS。</li>
+<li><strong>问题</strong>：在无标准答案的开放式任务上，常用基于评分规则的奖励对 LLM 做 RL 后训练，但模型会奖励作弊，输出冗长且过度结构化的回复。</li>
+<li><strong>旧法为何失效</strong>：结果级奖励只对整条回复打一个总分，模型学会靠拉长篇幅、堆砌格式来博取高分，即使规则中几乎没有格式要求。</li>
+<li><strong>方法</strong>：提出过程级评分规则奖励：将回复切分成段，为当前问题生成步骤级规则，把各段与对应步骤规则匹配并逐段评估，同时与整体回复规则一起打分。</li>
+<li><strong>实验</strong>：在两个骨干模型（含 Qwen3-4B）与开放式基准上实验，发现规则内容主要决定准确率、奖励粒度决定回复长度；回复长度分别减少 38% 与 56%，准确率无统计显著变化，封闭式基准不退化。</li>
 </ul>
 </div><details class="daily-item-notes">
     <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">标题：Scaling Physical Intelligence through Verifiable Experience
+    <div class="daily-item-notes-body">标题：Rethinking Rubric-Based Reinforcement Learning through Process Supervision
 来源：arXiv
-链接：https://arxiv.org/abs/2612.41881
-摘要：Deploying physical intelligence in the real world faces a practical dilemma. End-to-end policies demand massive demonstration data whenever tasks change, whereas running frontier models live in the control loop introduces latency and recurring API bills that are untenable for customers. We address both bottlenecks by front-loading frontier-model exploration into parallel simulation. By scaling verifiable experience offline, our system turns open-ended model reasoning into reliable local policies that run on-device with lightweight perception models, requiring zero cloud inference at deployment. To ensure this simulated experience transfers to the real world, we introduce a closed-loop Recursive Self-Improvement (RSI) pipeline. It first reconstructs physics-calibrated simulation scenes from</div>
+链接：https://arxiv.org/abs/2612.41847
+摘要：Reinforcement learning with rubric-based rewards is widely used to post-train large language models (LLMs) on tasks without verifiable answers. However, outcome-level rewards can encourage reward hacking, leading to unnecessarily long and heavily structured responses even when rubrics contain few formatting criteria. We propose a process-level rubric reward that segments responses, matches segments to query-specific step rubrics, and evaluates them alongside an overall response rubric. Experiments with Qwen3-4B show that rubric content primarily determines accuracy, while reward granularity controls response length. Our approach reduces response length by 38% and 56% across two backbones on an open-ended benchmark, without statistically significant changes in accuracy or degradation on clo</div>
+  </details></div>
+</details>
+</div>
+            </details><details class="daily-group" open>
+              <summary class="daily-group-title"><i class="fa-solid fa-flask fa-fw me-1" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/promptevolve/" onclick="event.stopPropagation()">PromptEvolve</a><span class="daily-count">1 条</span>
+              </summary>
+              <div class="daily-group-body"><details id="stepo" class="daily-row">
+  <summary>
+    <span class="daily-row-title"><span class="daily-score daily-score-3">★3</span> <strong>StePO：结果驱动的提示结构演化</strong>
+      <span class="daily-row-meta">arXiv · 提示优化 · <a href="https://arxiv.org/abs/2612.41747" target="_blank" rel="noopener" onclick="event.stopPropagation()">论文</a></span>
+    </span><span class="daily-row-summary">用实测结果而非 LLM 主观判断来控制超长系统提示的每步编辑与压缩决策，解决评估昂贵、越改越臃肿的问题，提示压短 37% 不掉点。</span></summary>
+  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：提示优化</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/promptevolve/">PromptEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%8F%90%E7%A4%BA%E5%B7%A5%E7%A8%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;提示工程</a><a href="/LLMDailyDigestWeb/topic/%E8%BF%9B%E5%8C%96%E6%90%9C%E7%B4%A2/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;进化搜索</a><a href="/LLMDailyDigestWeb/topic/%E5%9B%A0%E6%9E%9C%E5%BD%92%E5%9B%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;因果归因</a><a href="/LLMDailyDigestWeb/topic/%E8%87%AA%E5%8A%A8%E5%8C%96%E8%AE%BE%E8%AE%A1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;自动化设计</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.41747" target="_blank" rel="noopener">https://arxiv.org/abs/2612.41747</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在长系统提示（智能体、文生图规划器等任务级提示）的迭代优化流程中，直接用 StePO 替代逐句 LLM 判断式优化器，或作为提示演化与压缩研究的对比基线。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>提示优化的关键决策不是「改哪句」，而是「改多深、保留哪些结构、何时压缩」——把这些决策从 LLM 自评交给实测结果反馈，才能在高成本评估场景下持续改进而不膨胀。</p>
+</div><div class="daily-item-content"><p><strong>问题</strong>：优化 55k 字符、控制文生图规划器的任务级系统提示——单次评估需渲染数百张图、多指标相互冲突、失败源于提示的组织结构而非任何单句。
+<strong>旧法为何失效</strong>：现有自动提示优化器靠 LLM 判断「这次编辑是否有用」来决策；在此场景下评估慢、噪声大、成本高，且多轮累积编辑会让提示充满冗余与互相矛盾的规则。
+<strong>方法</strong>：StePO 为免训练优化器，每项决策——编辑幅度、允许的结构改动、保留哪些片段、压缩什么——均由实测结果驱动，结合步长控制、结构演化与因果归因机制；方法本身可泛化到任意任务级提示优化。
+<strong>实验</strong>：内部九宫格广告基准 LeadGrid 上超越全部基线（含可访问训练产物的编程智能体）；ViStoryBench 角色匹配数从 30.2 提升到 73.6，同预算优于 GEPA；BBH 27 任务宏准确率 94.47% 居首；同时将 LeadGrid 提示压缩 37% 且主指标无损。</p>
+</div><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">标题：StePO: Step-Controlled Structural Evolution and Causal Attribution for Task-Level Prompt Optimization
+来源：arXiv
+链接：https://arxiv.org/abs/2612.41747
+摘要：Automatic prompt optimizers decide each edit by asking a language model whether it will help. We study this loop in a regime it was not built for: a 55k-character system prompt that controls a text-to-image planner, where one evaluation renders hundreds of images, several metrics trade off against one another, and failures stem from how the prompt is organized rather than from any single sentence. We find that in this regime evaluation is slow, noisy and costly, and that over successive rounds accumulated edits bloat the prompt with redundant and contradictory rules. Motivated by this, we introduce Step-Controlled Prompt Optimization (StePO), a training-free optimizer in which every decision---how far to edit, which structural moves to allow, which spans to keep, and what to compress---is </div>
   </details></div>
 </details>
 </div>
