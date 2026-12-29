@@ -8,27 +8,123 @@
     <title>2026-12-29 科研追新 - LLM-DailyDigest · 大模型研究日报</title><meta name="author" content="LLM-DailyDigest">
 <meta name="author-link" content="https://github.com/dujh22/LLM-DailyDigest">
 <meta name="description" content="
-当日精选（由提交工具自动创建）。" /><meta name="keywords" content='LLM, 大模型, AI, 日报, 论文, 开源' />
+当日精选（由提交工具自动创建）。
+
+今日概览
+
+自进化方法
+
+可靠RSI综述：64 页综述用「改什么 × 谁来改」双轴给自我改进 Agent 分类并给出七阶段路线图；强调跨代变强必须实验验证，不能从一条上升曲线外推出无限加速。
+Obs2Act：机器人长任务的经验难复用、日志越堆越长；把经验拆成「文字策略」和「可执行的感知工具」两个库互相修订，成功率提升 40 个百分点。
+
+
+多智能体协作
+
+CoCoder：多个 Agent 并行写代码常在接口上对不上；先分析代码依赖、在耦合最弱处切分任务再分工，通过率 39.4%（对比 29.6%），快单 Agent 3.13 倍、省 42% 成本。
+
+
+记忆评测
+
+EgoSandbox：用可配置日程合成多天第一人称经历并自动出题做记忆基准；最好的方法也只有 43.4% 准确率——瓶颈不是忘事，而是分不清是哪天干的。
+
+
+视频生成部署
+
+UniVA-Skill：AI 视频达不到商业标准，问题多在流程而非模型；把制作知识做成技能库、关键步骤须人工审批才放行，简报达标从 11/16 升到 16/16。
+TRACER：量化能省显存但视频越生成越糊；按缓存对后续画面的影响分配校准预算，4 比特量化下省 59% 显存且画质保住。
+
+
+训练配方
+
+Basil 1B：扩散语言模型做推理的瓶颈在训练配方而非算力；用块扩散 &#43; 专家合并配方以少两三个数量级算力训出 1B 模型，性能匹敌大 8 倍模型。
+ASM：发现 Muon 优化器训练时权重越来越大、相当于偷偷调小步长；把更新量显式设为权重大小的固定比例，极低开销就稳定超过 Muon 及变体。
+
+
+机制发现
+
+潜意识痕迹承载特质含义：模型在无关输出里也「泄露性格」——偏爱哪种动物就写出更大的数字（相关系数 0.69），痕迹承载语义，可反读模型内在偏好。
+
+
+热点延伸：Uspace、Talk2Switch、SteerGen
+
+对当前研究的启发
+
+AgentEvolve
+
+迁移｜从 Obs2Act 把「文字策略 &#43; 可执行感知工具」双库协同演进用到技能沉淀环节：经验分别落为策略文本与可执行程序，执行结果双向修订两库。
+迁移｜从 UniVA-Skill 把「冻结提示的执行契约 &#43; 审批绑定放行」用到技能执行环节：高风险工具调用须审批通过与版本对齐才执行，防止错误版本进技能库。
+
+
+Awesome-RSI
+
+迁移｜从 可靠RSI综述 把「改进对象 × 反馈来源」双轴用到清单组织：给收录论文标注双轴位置与七阶段，用三条硬门槛（机制可改、跨代可继承、收益可验证）做筛选。
+
+
+MonitorEvolve
+
+延续｜可靠RSI综述 留下「污染经验跨版本传播」的问题：给自进化系统加版本追踪、执行回放与回滚，用注入篡改实验检验审计能否定位污染源头。
+
+
+RobotEvolve
+
+迁移｜从 Obs2Act 把 Blackboard 状态交接与双库机制用到长程操作任务：跨 episode 复用经验并压缩多模态日志，对比纯文本记忆的上下文长度与成功率。
+
+
+SwarmEvolve
+
+迁移｜从 CoCoder 把依赖图耦合感知切分用到群体任务分配：显式建任务依赖图、在耦合最弱处派 Agent，以接口出错率与总成本对比自由分工基线。
+
+
+CodeEvolve
+
+延续｜CoCoder 留下数千文件项目需分层递归拆分的问题：把依赖图层级映射为 Agent 层级递归分工，在大型仓库上对比平级切分的通过率与成本。
+
+
+MemoryEvolve
+
+延续｜EgoSandbox 留下「相似经历干扰而非遗忘是瓶颈」的问题：在证据完整保留时测记忆定位「哪天发生」的精度，对比时间索引与关系检索方案。
+
+
+EvalEvolve
+
+迁移｜从 EgoSandbox 把可配置日程组合 &#43; 自动生成问答用到基准合成：按要素组合批量造新经历与考题，低成本持续更新抗污染评测。
+
+
+CacheEvolve
+
+迁移｜从 TRACER 把「按缓存对未来块的影响分配校准预算」用到量化部署环节：用因果敏感度引导的两遍闭式 K/V 校准替代均匀重建误差最小化。
+
+
+NewModel
+
+迁移｜从 ASM 把「更新长度设为权重范数固定比例」用到 Muon 训练流程：直接替换优化器，对比 Muon 及变体在语言与视觉任务上的稳定性与终性能。
+
+
+
+" /><meta name="keywords" content='LLM, 大模型, AI, 日报, 论文, 开源' />
   <meta itemprop="name" content="2026-12-29 科研追新">
-  <meta itemprop="description" content="当日精选（由提交工具自动创建）。">
+  <meta itemprop="description" content="当日精选（由提交工具自动创建）。
+今日概览 自进化方法 可靠RSI综述：64 页综述用「改什么 × 谁来改」双轴给自我改进 Agent 分类并给出七阶段路线图；强调跨代变强必须实验验证，不能从一条上升曲线外推出无限加速。 Obs2Act：机器人长任务的经验难复用、日志越堆越长；把经验拆成「文字策略」和「可执行的感知工具」两个库互相修订，成功率提升 40 个百分点。 多智能体协作 CoCoder：多个 Agent 并行写代码常在接口上对不上；先分析代码依赖、在耦合最弱处切分任务再分工，通过率 39.4%（对比 29.6%），快单 Agent 3.13 倍、省 42% 成本。 记忆评测 EgoSandbox：用可配置日程合成多天第一人称经历并自动出题做记忆基准；最好的方法也只有 43.4% 准确率——瓶颈不是忘事，而是分不清是哪天干的。 视频生成部署 UniVA-Skill：AI 视频达不到商业标准，问题多在流程而非模型；把制作知识做成技能库、关键步骤须人工审批才放行，简报达标从 11/16 升到 16/16。 TRACER：量化能省显存但视频越生成越糊；按缓存对后续画面的影响分配校准预算，4 比特量化下省 59% 显存且画质保住。 训练配方 Basil 1B：扩散语言模型做推理的瓶颈在训练配方而非算力；用块扩散 &#43; 专家合并配方以少两三个数量级算力训出 1B 模型，性能匹敌大 8 倍模型。 ASM：发现 Muon 优化器训练时权重越来越大、相当于偷偷调小步长；把更新量显式设为权重大小的固定比例，极低开销就稳定超过 Muon 及变体。 机制发现 潜意识痕迹承载特质含义：模型在无关输出里也「泄露性格」——偏爱哪种动物就写出更大的数字（相关系数 0.69），痕迹承载语义，可反读模型内在偏好。 热点延伸：Uspace、Talk2Switch、SteerGen 对当前研究的启发 AgentEvolve 迁移｜从 Obs2Act 把「文字策略 &#43; 可执行感知工具」双库协同演进用到技能沉淀环节：经验分别落为策略文本与可执行程序，执行结果双向修订两库。 迁移｜从 UniVA-Skill 把「冻结提示的执行契约 &#43; 审批绑定放行」用到技能执行环节：高风险工具调用须审批通过与版本对齐才执行，防止错误版本进技能库。 Awesome-RSI 迁移｜从 可靠RSI综述 把「改进对象 × 反馈来源」双轴用到清单组织：给收录论文标注双轴位置与七阶段，用三条硬门槛（机制可改、跨代可继承、收益可验证）做筛选。 MonitorEvolve 延续｜可靠RSI综述 留下「污染经验跨版本传播」的问题：给自进化系统加版本追踪、执行回放与回滚，用注入篡改实验检验审计能否定位污染源头。 RobotEvolve 迁移｜从 Obs2Act 把 Blackboard 状态交接与双库机制用到长程操作任务：跨 episode 复用经验并压缩多模态日志，对比纯文本记忆的上下文长度与成功率。 SwarmEvolve 迁移｜从 CoCoder 把依赖图耦合感知切分用到群体任务分配：显式建任务依赖图、在耦合最弱处派 Agent，以接口出错率与总成本对比自由分工基线。 CodeEvolve 延续｜CoCoder 留下数千文件项目需分层递归拆分的问题：把依赖图层级映射为 Agent 层级递归分工，在大型仓库上对比平级切分的通过率与成本。 MemoryEvolve 延续｜EgoSandbox 留下「相似经历干扰而非遗忘是瓶颈」的问题：在证据完整保留时测记忆定位「哪天发生」的精度，对比时间索引与关系检索方案。 EvalEvolve 迁移｜从 EgoSandbox 把可配置日程组合 &#43; 自动生成问答用到基准合成：按要素组合批量造新经历与考题，低成本持续更新抗污染评测。 CacheEvolve 迁移｜从 TRACER 把「按缓存对未来块的影响分配校准预算」用到量化部署环节：用因果敏感度引导的两遍闭式 K/V 校准替代均匀重建误差最小化。 NewModel 迁移｜从 ASM 把「更新长度设为权重范数固定比例」用到 Muon 训练流程：直接替换优化器，对比 Muon 及变体在语言与视觉任务上的稳定性与终性能。">
   <meta itemprop="datePublished" content="2026-12-29T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-29T13:43:43+08:00">
-  <meta itemprop="wordCount" content="16">
+  <meta itemprop="dateModified" content="2026-12-29T13:45:54+08:00">
+  <meta itemprop="wordCount" content="1421">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/updates/2026-12-29/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="2026-12-29 科研追新">
-  <meta property="og:description" content="当日精选（由提交工具自动创建）。">
+  <meta property="og:description" content="当日精选（由提交工具自动创建）。
+今日概览 自进化方法 可靠RSI综述：64 页综述用「改什么 × 谁来改」双轴给自我改进 Agent 分类并给出七阶段路线图；强调跨代变强必须实验验证，不能从一条上升曲线外推出无限加速。 Obs2Act：机器人长任务的经验难复用、日志越堆越长；把经验拆成「文字策略」和「可执行的感知工具」两个库互相修订，成功率提升 40 个百分点。 多智能体协作 CoCoder：多个 Agent 并行写代码常在接口上对不上；先分析代码依赖、在耦合最弱处切分任务再分工，通过率 39.4%（对比 29.6%），快单 Agent 3.13 倍、省 42% 成本。 记忆评测 EgoSandbox：用可配置日程合成多天第一人称经历并自动出题做记忆基准；最好的方法也只有 43.4% 准确率——瓶颈不是忘事，而是分不清是哪天干的。 视频生成部署 UniVA-Skill：AI 视频达不到商业标准，问题多在流程而非模型；把制作知识做成技能库、关键步骤须人工审批才放行，简报达标从 11/16 升到 16/16。 TRACER：量化能省显存但视频越生成越糊；按缓存对后续画面的影响分配校准预算，4 比特量化下省 59% 显存且画质保住。 训练配方 Basil 1B：扩散语言模型做推理的瓶颈在训练配方而非算力；用块扩散 &#43; 专家合并配方以少两三个数量级算力训出 1B 模型，性能匹敌大 8 倍模型。 ASM：发现 Muon 优化器训练时权重越来越大、相当于偷偷调小步长；把更新量显式设为权重大小的固定比例，极低开销就稳定超过 Muon 及变体。 机制发现 潜意识痕迹承载特质含义：模型在无关输出里也「泄露性格」——偏爱哪种动物就写出更大的数字（相关系数 0.69），痕迹承载语义，可反读模型内在偏好。 热点延伸：Uspace、Talk2Switch、SteerGen 对当前研究的启发 AgentEvolve 迁移｜从 Obs2Act 把「文字策略 &#43; 可执行感知工具」双库协同演进用到技能沉淀环节：经验分别落为策略文本与可执行程序，执行结果双向修订两库。 迁移｜从 UniVA-Skill 把「冻结提示的执行契约 &#43; 审批绑定放行」用到技能执行环节：高风险工具调用须审批通过与版本对齐才执行，防止错误版本进技能库。 Awesome-RSI 迁移｜从 可靠RSI综述 把「改进对象 × 反馈来源」双轴用到清单组织：给收录论文标注双轴位置与七阶段，用三条硬门槛（机制可改、跨代可继承、收益可验证）做筛选。 MonitorEvolve 延续｜可靠RSI综述 留下「污染经验跨版本传播」的问题：给自进化系统加版本追踪、执行回放与回滚，用注入篡改实验检验审计能否定位污染源头。 RobotEvolve 迁移｜从 Obs2Act 把 Blackboard 状态交接与双库机制用到长程操作任务：跨 episode 复用经验并压缩多模态日志，对比纯文本记忆的上下文长度与成功率。 SwarmEvolve 迁移｜从 CoCoder 把依赖图耦合感知切分用到群体任务分配：显式建任务依赖图、在耦合最弱处派 Agent，以接口出错率与总成本对比自由分工基线。 CodeEvolve 延续｜CoCoder 留下数千文件项目需分层递归拆分的问题：把依赖图层级映射为 Agent 层级递归分工，在大型仓库上对比平级切分的通过率与成本。 MemoryEvolve 延续｜EgoSandbox 留下「相似经历干扰而非遗忘是瓶颈」的问题：在证据完整保留时测记忆定位「哪天发生」的精度，对比时间索引与关系检索方案。 EvalEvolve 迁移｜从 EgoSandbox 把可配置日程组合 &#43; 自动生成问答用到基准合成：按要素组合批量造新经历与考题，低成本持续更新抗污染评测。 CacheEvolve 迁移｜从 TRACER 把「按缓存对未来块的影响分配校准预算」用到量化部署环节：用因果敏感度引导的两遍闭式 K/V 校准替代均匀重建误差最小化。 NewModel 迁移｜从 ASM 把「更新长度设为权重范数固定比例」用到 Muon 训练流程：直接替换优化器，对比 Muon 及变体在语言与视觉任务上的稳定性与终性能。">
   <meta property="og:locale" content="zh_CN">
   <meta property="og:type" content="article">
     <meta property="article:section" content="updates">
     <meta property="article:published_time" content="2026-12-29T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-29T13:43:43+08:00">
+    <meta property="article:modified_time" content="2026-12-29T13:45:54+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://dujh22.github.io/images/logo.svg">
   <meta name="twitter:title" content="2026-12-29 科研追新">
-  <meta name="twitter:description" content="当日精选（由提交工具自动创建）。">
+  <meta name="twitter:description" content="当日精选（由提交工具自动创建）。
+今日概览 自进化方法 可靠RSI综述：64 页综述用「改什么 × 谁来改」双轴给自我改进 Agent 分类并给出七阶段路线图；强调跨代变强必须实验验证，不能从一条上升曲线外推出无限加速。 Obs2Act：机器人长任务的经验难复用、日志越堆越长；把经验拆成「文字策略」和「可执行的感知工具」两个库互相修订，成功率提升 40 个百分点。 多智能体协作 CoCoder：多个 Agent 并行写代码常在接口上对不上；先分析代码依赖、在耦合最弱处切分任务再分工，通过率 39.4%（对比 29.6%），快单 Agent 3.13 倍、省 42% 成本。 记忆评测 EgoSandbox：用可配置日程合成多天第一人称经历并自动出题做记忆基准；最好的方法也只有 43.4% 准确率——瓶颈不是忘事，而是分不清是哪天干的。 视频生成部署 UniVA-Skill：AI 视频达不到商业标准，问题多在流程而非模型；把制作知识做成技能库、关键步骤须人工审批才放行，简报达标从 11/16 升到 16/16。 TRACER：量化能省显存但视频越生成越糊；按缓存对后续画面的影响分配校准预算，4 比特量化下省 59% 显存且画质保住。 训练配方 Basil 1B：扩散语言模型做推理的瓶颈在训练配方而非算力；用块扩散 &#43; 专家合并配方以少两三个数量级算力训出 1B 模型，性能匹敌大 8 倍模型。 ASM：发现 Muon 优化器训练时权重越来越大、相当于偷偷调小步长；把更新量显式设为权重大小的固定比例，极低开销就稳定超过 Muon 及变体。 机制发现 潜意识痕迹承载特质含义：模型在无关输出里也「泄露性格」——偏爱哪种动物就写出更大的数字（相关系数 0.69），痕迹承载语义，可反读模型内在偏好。 热点延伸：Uspace、Talk2Switch、SteerGen 对当前研究的启发 AgentEvolve 迁移｜从 Obs2Act 把「文字策略 &#43; 可执行感知工具」双库协同演进用到技能沉淀环节：经验分别落为策略文本与可执行程序，执行结果双向修订两库。 迁移｜从 UniVA-Skill 把「冻结提示的执行契约 &#43; 审批绑定放行」用到技能执行环节：高风险工具调用须审批通过与版本对齐才执行，防止错误版本进技能库。 Awesome-RSI 迁移｜从 可靠RSI综述 把「改进对象 × 反馈来源」双轴用到清单组织：给收录论文标注双轴位置与七阶段，用三条硬门槛（机制可改、跨代可继承、收益可验证）做筛选。 MonitorEvolve 延续｜可靠RSI综述 留下「污染经验跨版本传播」的问题：给自进化系统加版本追踪、执行回放与回滚，用注入篡改实验检验审计能否定位污染源头。 RobotEvolve 迁移｜从 Obs2Act 把 Blackboard 状态交接与双库机制用到长程操作任务：跨 episode 复用经验并压缩多模态日志，对比纯文本记忆的上下文长度与成功率。 SwarmEvolve 迁移｜从 CoCoder 把依赖图耦合感知切分用到群体任务分配：显式建任务依赖图、在耦合最弱处派 Agent，以接口出错率与总成本对比自由分工基线。 CodeEvolve 延续｜CoCoder 留下数千文件项目需分层递归拆分的问题：把依赖图层级映射为 Agent 层级递归分工，在大型仓库上对比平级切分的通过率与成本。 MemoryEvolve 延续｜EgoSandbox 留下「相似经历干扰而非遗忘是瓶颈」的问题：在证据完整保留时测记忆定位「哪天发生」的精度，对比时间索引与关系检索方案。 EvalEvolve 迁移｜从 EgoSandbox 把可配置日程组合 &#43; 自动生成问答用到基准合成：按要素组合批量造新经历与考题，低成本持续更新抗污染评测。 CacheEvolve 迁移｜从 TRACER 把「按缓存对未来块的影响分配校准预算」用到量化部署环节：用因果敏感度引导的两遍闭式 K/V 校准替代均匀重建误差最小化。 NewModel 迁移｜从 ASM 把「更新长度设为权重范数固定比例」用到 Muon 训练流程：直接替换优化器，对比 Muon 及变体在语言与视觉任务上的稳定性与终性能。">
 <meta name="application-name" content="LLM-DailyDigest">
 <meta name="apple-mobile-web-app-title" content="LLM-DailyDigest"><meta name="theme-color" data-light="#ffffff" data-dark="#1a1b26" content="#ffffff"><meta name="msapplication-TileColor" content="#da532c"><link rel="icon" href="/LLMDailyDigestWeb/images/logo.svg"><link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"><link rel="mask-icon" href="/safari-pinned-tab.svg" color="#5bbad5"><link rel="canonical" href="https://dujh22.github.io/LLMDailyDigestWeb/updates/2026-12-29/" /><link rel="prev" href="https://dujh22.github.io/LLMDailyDigestWeb/updates/2026-12-28/" /><link rel="stylesheet" href="/LLMDailyDigestWeb/css/style.min.css"><link rel="preload" href="/LLMDailyDigestWeb/lib/fontawesome-free/all.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
     <noscript><link rel="stylesheet" href="/LLMDailyDigestWeb/lib/fontawesome-free/all.min.css"></noscript><link rel="preload" href="/LLMDailyDigestWeb/lib/animate/animate.min.css" as="style" onload="this.removeAttribute('onload');this.rel='stylesheet'">
@@ -41,8 +137,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/updates\/2026-12-29\/"
-    },"genre": "updates","wordcount":  16 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/updates\/2026-12-29\/","datePublished": "2026-12-29T00:00:00+08:00","dateModified": "2026-12-29T13:43:43+08:00","publisher": {
+    },"genre": "updates","wordcount":  1421 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/updates\/2026-12-29\/","datePublished": "2026-12-29T00:00:00+08:00","dateModified": "2026-12-29T13:45:54+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -214,7 +310,8 @@
   </div><nav aria-label="breadcrumb" class="breadcrumb-container">
     <ol class="breadcrumb"><li class="breadcrumb-item"><a href="/LLMDailyDigestWeb/" title="LLM-DailyDigest · 大模型研究日报">主页</a></li><li class="breadcrumb-item"><a href="/LLMDailyDigestWeb/updates/" title="Updates">Updates</a></li><li class="breadcrumb-item active" aria-current="page">2026-12-29 科研追新</li>
     </ol>
-  </nav><main class="container"><aside class="toc" id="toc-auto"></aside>
+  </nav><main class="container"><aside class="toc" id="toc-auto"><h2 class="toc-title">目录&nbsp;<i class="toc-icon fa-solid fa-angle-down fa-fw" aria-hidden="true"></i></h2>
+      <div class="toc-content" id="toc-content-auto"></div></aside>
 
   <aside class="aside-custom">
     </aside>
@@ -224,29 +321,136 @@
       </h1></div><div class="post-meta">
       <div class="post-meta-line"><span class="post-author"><a href="https://github.com/dujh22/LLM-DailyDigest" title="作者"target="_blank" rel="external nofollow noopener noreferrer author" class="author"><i class="fa-solid fa-user-circle" aria-hidden="true"></i>
     LLM-DailyDigest</a></span></div>
-      <div class="post-meta-line"><span title="发布于 2026-12-29 00:00:00"><i class="fa-regular fa-calendar-alt fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-29">2026-12-29</time></span>&nbsp;<span title="更新于 2026-12-29 13:43:43"><i class="fa-regular fa-edit fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-29">2026-12-29</time></span>&nbsp;<span title="16 字"><i class="fa-solid fa-pencil-alt fa-fw me-1" aria-hidden="true"></i>约 100 字</span>&nbsp;<span><i class="fa-regular fa-clock fa-fw me-1" aria-hidden="true"></i>预计阅读 1 分钟</span>&nbsp;</div>
-    </div><div
+      <div class="post-meta-line"><span title="发布于 2026-12-29 00:00:00"><i class="fa-regular fa-calendar-alt fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-29">2026-12-29</time></span>&nbsp;<span title="更新于 2026-12-29 13:45:54"><i class="fa-regular fa-edit fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-29">2026-12-29</time></span>&nbsp;<span title="1421 字"><i class="fa-solid fa-pencil-alt fa-fw me-1" aria-hidden="true"></i>约 1500 字</span>&nbsp;<span><i class="fa-regular fa-clock fa-fw me-1" aria-hidden="true"></i>预计阅读 3 分钟</span>&nbsp;</div>
+    </div><div class="details toc" id="toc-static" data-kept="false">
+        <div class="details-summary toc-title">
+          <span>目录</span><i class="details-icon fa-solid fa-angle-right" aria-hidden="true"></i></div>
+        <div class="details-content toc-content" id="toc-content-static"><nav id="TableOfContents">
+  <ul>
+    <li><a href="#今日概览">今日概览</a></li>
+    <li><a href="#对当前研究的启发">对当前研究的启发</a></li>
+  </ul>
+</nav></div>
+      </div><div
       class="content"
       id="content"
       
       
     ><blockquote>
 <p>当日精选（由提交工具自动创建）。</p></blockquote>
-</div><section class="daily-items"><article id="cocoder" class="summary-card daily-item">
-  <h2 id="cocoder-title" class="daily-item-title">CoCoder：耦合感知的多智能体任务划分</h2><p class="single-subtitle daily-item-summary">用依赖图显式分工替代主 Agent 隐式拆分，解决多智能体并行编码接口易出错的问题；CodeProjectEval 通过率 39.4% 对 Agent Teams 的 29.6%，快单 Agent 3.13 倍、省 42%。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：多智能体协作框架</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>机器之心</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/swarmevolve/">SwarmEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/codeevolve/">CodeEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%8D%8F%E4%BD%9C/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;多智能体协作</a><a href="/LLMDailyDigestWeb/topic/%E4%BB%BB%E5%8A%A1%E5%88%86%E9%85%8D/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;任务分配</a><a href="/LLMDailyDigestWeb/topic/%E4%BB%93%E5%BA%93%E7%BA%A7%E4%BB%A3%E7%A0%81%E7%94%9F%E6%88%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;仓库级代码生成</a><a href="/LLMDailyDigestWeb/topic/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E8%BE%85%E5%8A%A9%E7%BC%96%E7%A8%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;人工智能辅助编程</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://openreview.net/pdf?id=wYda526jWp" target="_blank" rel="noopener">https://openreview.net/pdf?id=wYda526jWp</a></div><div><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i><strong>代码</strong>：<a href="https://github.com/Flitternie/CoCoder" target="_blank" rel="noopener">https://github.com/Flitternie/CoCoder</a></div><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://mp.weixin.qq.com/s/o0-DFnfBd1abBnRz1ITGNQ" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/o0-DFnfBd1abBnRz1ITGNQ</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在多智能体代码生成系统中直接调用其开源代码，按依赖图对仓库级任务做耦合感知划分与调度，或作为与 Claude Code Agent Teams、单 Agent、激进并行对比的基线方法。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>多智能体并行是否划算不取决于派多少个 Agent，而取决于沿任务固有结构在耦合最弱处切分——显式的结构信息既减少接口出错，也能补偿小模型能力的不足。</p>
+<!-- daily-summary:start -->
+<h2 id="今日概览">今日概览</h2>
+<ul>
+<li><strong>自进化方法</strong>
+<ul>
+<li><a href="#rsi">可靠RSI综述</a>：64 页综述用「改什么 × 谁来改」双轴给自我改进 Agent 分类并给出七阶段路线图；强调跨代变强必须实验验证，不能从一条上升曲线外推出无限加速。</li>
+<li><a href="#obs2act">Obs2Act</a>：机器人长任务的经验难复用、日志越堆越长；把经验拆成「文字策略」和「可执行的感知工具」两个库互相修订，成功率提升 40 个百分点。</li>
+</ul>
+</li>
+<li><strong>多智能体协作</strong>
+<ul>
+<li><a href="#cocoder">CoCoder</a>：多个 Agent 并行写代码常在接口上对不上；先分析代码依赖、在耦合最弱处切分任务再分工，通过率 39.4%（对比 29.6%），快单 Agent 3.13 倍、省 42% 成本。</li>
+</ul>
+</li>
+<li><strong>记忆评测</strong>
+<ul>
+<li><a href="#egosandbox">EgoSandbox</a>：用可配置日程合成多天第一人称经历并自动出题做记忆基准；最好的方法也只有 43.4% 准确率——瓶颈不是忘事，而是分不清是哪天干的。</li>
+</ul>
+</li>
+<li><strong>视频生成部署</strong>
+<ul>
+<li><a href="#univa-skill">UniVA-Skill</a>：AI 视频达不到商业标准，问题多在流程而非模型；把制作知识做成技能库、关键步骤须人工审批才放行，简报达标从 11/16 升到 16/16。</li>
+<li><a href="#tracer">TRACER</a>：量化能省显存但视频越生成越糊；按缓存对后续画面的影响分配校准预算，4 比特量化下省 59% 显存且画质保住。</li>
+</ul>
+</li>
+<li><strong>训练配方</strong>
+<ul>
+<li><a href="#basil-1b">Basil 1B</a>：扩散语言模型做推理的瓶颈在训练配方而非算力；用块扩散 + 专家合并配方以少两三个数量级算力训出 1B 模型，性能匹敌大 8 倍模型。</li>
+<li><a href="#asm">ASM</a>：发现 Muon 优化器训练时权重越来越大、相当于偷偷调小步长；把更新量显式设为权重大小的固定比例，极低开销就稳定超过 Muon 及变体。</li>
+</ul>
+</li>
+<li><strong>机制发现</strong>
+<ul>
+<li><a href="#item-8">潜意识痕迹承载特质含义</a>：模型在无关输出里也「泄露性格」——偏爱哪种动物就写出更大的数字（相关系数 0.69），痕迹承载语义，可反读模型内在偏好。</li>
+</ul>
+</li>
+<li><strong>热点延伸</strong>：<a href="#uspace">Uspace</a>、<a href="#talk2switch">Talk2Switch</a>、<a href="#steergen">SteerGen</a></li>
+</ul>
+<h2 id="对当前研究的启发">对当前研究的启发</h2>
+<ul>
+<li><strong>AgentEvolve</strong>
+<ul>
+<li>迁移｜从 <a href="#obs2act">Obs2Act</a> 把「文字策略 + 可执行感知工具」双库协同演进用到技能沉淀环节：经验分别落为策略文本与可执行程序，执行结果双向修订两库。</li>
+<li>迁移｜从 <a href="#univa-skill">UniVA-Skill</a> 把「冻结提示的执行契约 + 审批绑定放行」用到技能执行环节：高风险工具调用须审批通过与版本对齐才执行，防止错误版本进技能库。</li>
+</ul>
+</li>
+<li><strong>Awesome-RSI</strong>
+<ul>
+<li>迁移｜从 <a href="#rsi">可靠RSI综述</a> 把「改进对象 × 反馈来源」双轴用到清单组织：给收录论文标注双轴位置与七阶段，用三条硬门槛（机制可改、跨代可继承、收益可验证）做筛选。</li>
+</ul>
+</li>
+<li><strong>MonitorEvolve</strong>
+<ul>
+<li>延续｜<a href="#rsi">可靠RSI综述</a> 留下「污染经验跨版本传播」的问题：给自进化系统加版本追踪、执行回放与回滚，用注入篡改实验检验审计能否定位污染源头。</li>
+</ul>
+</li>
+<li><strong>RobotEvolve</strong>
+<ul>
+<li>迁移｜从 <a href="#obs2act">Obs2Act</a> 把 Blackboard 状态交接与双库机制用到长程操作任务：跨 episode 复用经验并压缩多模态日志，对比纯文本记忆的上下文长度与成功率。</li>
+</ul>
+</li>
+<li><strong>SwarmEvolve</strong>
+<ul>
+<li>迁移｜从 <a href="#cocoder">CoCoder</a> 把依赖图耦合感知切分用到群体任务分配：显式建任务依赖图、在耦合最弱处派 Agent，以接口出错率与总成本对比自由分工基线。</li>
+</ul>
+</li>
+<li><strong>CodeEvolve</strong>
+<ul>
+<li>延续｜<a href="#cocoder">CoCoder</a> 留下数千文件项目需分层递归拆分的问题：把依赖图层级映射为 Agent 层级递归分工，在大型仓库上对比平级切分的通过率与成本。</li>
+</ul>
+</li>
+<li><strong>MemoryEvolve</strong>
+<ul>
+<li>延续｜<a href="#egosandbox">EgoSandbox</a> 留下「相似经历干扰而非遗忘是瓶颈」的问题：在证据完整保留时测记忆定位「哪天发生」的精度，对比时间索引与关系检索方案。</li>
+</ul>
+</li>
+<li><strong>EvalEvolve</strong>
+<ul>
+<li>迁移｜从 <a href="#egosandbox">EgoSandbox</a> 把可配置日程组合 + 自动生成问答用到基准合成：按要素组合批量造新经历与考题，低成本持续更新抗污染评测。</li>
+</ul>
+</li>
+<li><strong>CacheEvolve</strong>
+<ul>
+<li>迁移｜从 <a href="#tracer">TRACER</a> 把「按缓存对未来块的影响分配校准预算」用到量化部署环节：用因果敏感度引导的两遍闭式 K/V 校准替代均匀重建误差最小化。</li>
+</ul>
+</li>
+<li><strong>NewModel</strong>
+<ul>
+<li>迁移｜从 <a href="#asm">ASM</a> 把「更新长度设为权重范数固定比例」用到 Muon 训练流程：直接替换优化器，对比 Muon 及变体在语言与视觉任务上的稳定性与终性能。</li>
+</ul>
+</li>
+</ul>
+<!-- daily-summary:end -->
+</div><section class="daily-items daily-tiered">
+          <nav class="daily-nav">
+            <span class="daily-nav-label">共 12 条</span><a href="#daily-featured">⭐ 重点 9</a><a href="#daily-hot">🔥 热点 3</a><button type="button" class="daily-nav-btn" data-daily-toggle="open">全部展开</button>
+            <button type="button" class="daily-nav-btn" data-daily-toggle="close">全部收起</button>
+          </nav><h2 id="daily-featured" class="daily-tier-title">⭐ 重点条目 <span class="daily-count">9 条</span></h2>
+          <p class="daily-tier-hint">由当日整备时的 LLM 从全部条目中挑选，完整展开。</p><article id="rsi" class="summary-card daily-item">
+  <h2 id="rsi-title" class="daily-item-title">可靠RSI综述：改什么与谁来改双轴定位</h2><p class="single-subtitle daily-item-summary">吉大等64页综述用「改进对象×反馈来源」双轴为Agent自我改进绘制七阶段路线图，并给出RSI三条须经实验验证的硬门槛。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：递归自我改进</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>PaperAgent</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/awesome-rsi/">Awesome-RSI</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agentevolve/">AgentEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E9%80%92%E5%BD%92%E8%87%AA%E6%88%91%E6%94%B9%E8%BF%9B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;递归自我改进</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%84%9A%E6%89%8B%E6%9E%B6%E6%BC%94%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体脚手架演化</a><a href="/LLMDailyDigestWeb/topic/%E5%8D%8F%E5%90%8C%E6%BC%94%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;协同演化</a><a href="/LLMDailyDigestWeb/topic/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%8F%AF%E9%9D%A0%E6%80%A7/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;人工智能可靠性</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/pdf/2611.37168" target="_blank" rel="noopener">https://arxiv.org/pdf/2611.37168</a></div><div><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i><strong>代码</strong>：<a href="https://github.com/DEEP-JLU/Awesome-RSI" target="_blank" rel="noopener">https://github.com/DEEP-JLU/Awesome-RSI</a></div><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://mp.weixin.qq.com/s/LPqzoY07uvHSTb_M6Rkx8A" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/LPqzoY07uvHSTb_M6Rkx8A</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>构建或评估自进化Agent系统时，可用其双轴框架与七阶段路线图定位方法所处位置，按三步硬标准（机制可修改、跨代可继承、收益可验证）设计改进器，并沿用其评估协议（控制初始系统、任务暴露、保留状态与后续预算）做可靠对比。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>能力边界由改进对象与反馈机制而非迭代形式决定——更强的任务智能体不必然拥有更强的改进器，跨代变强必须实验验证，不能从一条上升的跑分曲线外推出无限加速。</p>
 </div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
       <div class="daily-item-content"><ul>
-<li><strong>问题</strong>：多智能体并行写代码时，分工由主 Agent 在推理中隐式决定，紧耦合文件被拆散后接口频繁交接易出错；Claude Code Agent Teams 在 CodeProjectEval 上快 2.26 倍但通过率仅 29.6%，低于单 Agent 的 34.0%。</li>
-<li><strong>旧法为何失效</strong>：分工判断藏在主 Agent 推理里，看不见也难复现；耦合紧的文件分给不同 Agent 后，接口细节像「传话游戏」，每交接一次就可能走样，被拆开的依赖越多出错越多。</li>
-<li><strong>方法</strong>：CoCoder 先让 LLM 读需求文档写出架构文档，构建带耦合权重的文件依赖图；被多数文件导入的「枢纽」文件单独成组，其余用社区发现算法 Infomap 按耦合聚类，紧耦合文件归同一 Agent；再按依赖拓扑调度，上游文件写完即可开工，最后主 Agent 编译并按可见测试修复。分工被形式化为并行提速与交接开销之间的计算-通信权衡优化目标。</li>
-<li><strong>实验</strong>：在 DevEval 与 CodeProjectEval 共 28 个真实项目上，用隐藏单元测试评分、每项目跑三次取均值。Claude Sonnet 4.6 下通过率 73.3%/39.4% 对 Agent Teams 的 60.0%/29.6%，速度最多快 1.41 倍、成本省 18%；GPT-5 Mini 下优势扩大到 14.0/17.8 个百分点，CoCoder+GPT-5 Mini（34.1%）追平单 Sonnet 4.6 Agent（34.0%）；依赖越密的项目收益越大。</li>
-<li><strong>局限与后续</strong>：数千文件的大型项目需分层递归拆分，图层级对应 Agent 层级；显式结构信息还可用于定位架构调整时受影响的模块与 Agent。</li>
+<li><strong>问题</strong>：RSI概念被泛化，各种会迭代的方法都被装进RSI；缺乏统一地图区分一次性优化技巧与可继承的系统能力，也缺乏判断「跨代变强」的可靠标准。</li>
+<li><strong>旧法为何失效</strong>：按迭代轮数或自我修正等单一维度分类，无法解释为何更强的任务Agent不必然带来更强的改进器；固定Benchmark只测单次任务表现，测不出跨任务复用收益与未来改进能力。</li>
+<li><strong>方法</strong>：用两条轴定位每种自我改进方法——改进对象（从输出扩展到模型、Harness、环境、直到改进器本身）与反馈来源（人工评价→环境执行结果→AI评审→评价规则自身进化）；沿改进范围整理出七个衔接阶段：输出优化、基础模型训练、Harness进化、环境构建、反馈自动化、Agent与环境协同进化、递归自我改进。RSI需三步同时成立：改进机制可被修改、新改进器被后代继承并实际执行、同起点同任务同预算下产生比旧改进器更好的后续收益。</li>
+<li><strong>实验</strong>：MetaRSI-v1在特定设置下第二轮改进为7.2对4.9分、五轮累计26.2对20.7，但边际收益递减；AIDE2三次对照终点约0.780对0.782，结果不确定——跨代变强不能从上升跑分曲线直接推断，更不能外推成无限加速。</li>
+<li><strong>局限与后续</strong>：评价器自身也在进化时，内部分数上升可能只是评价口径变化甚至出现钻空子，自动化反馈须搭配独立参照、可靠性审计与版本对照；被污染的经验可能进入记忆、技能和工具并跨版本传播，版本追踪、独立审计、执行回放与回滚应成为进化系统的基础设施。</li>
 </ul>
 </div>
     </details><details class="daily-item-notes">
     <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">SwarmEvolve｜Agent越多，写代码反而越差？CoCoder找到更优分工方式https://mp.weixin.qq.com/s/o0-DFnfBd1abBnRz1ITGNQ</div>
+    <div class="daily-item-notes-body">https://mp.weixin.qq.com/s/LPqzoY07uvHSTb_M6Rkx8A</div>
   </details></article>
 <article id="obs2act" class="summary-card daily-item">
   <h2 id="obs2act-title" class="daily-item-title">Obs2Act：从执行反馈协同演进工具与经验</h2><p class="single-subtitle daily-item-summary">把执行经验拆成文字策略与可执行感知工具并协同演进，解决长程机器人操作经验难复用与上下文膨胀问题，成功率提升40个百分点。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：协同演化</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>huggingface</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/robotevolve/">RobotEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agentevolve/">AgentEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身智能</a><a href="/LLMDailyDigestWeb/topic/%E5%8D%8F%E5%90%8C%E6%BC%94%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;协同演化</a><a href="/LLMDailyDigestWeb/topic/%E7%BB%8F%E9%AA%8C%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;经验学习</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体记忆</a><a href="/LLMDailyDigestWeb/topic/%E6%89%A7%E8%A1%8C%E5%8F%8D%E9%A6%88/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;执行反馈</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.40783" target="_blank" rel="noopener">https://arxiv.org/abs/2612.40783</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在长程机器人操作智能体中引入其 Blackboard 状态交接与文本经验/可执行工具双库协同演进机制，跨 episode 复用经验并压缩多模态日志上下文，或作为经验复用方法的对比基线。</p>
@@ -263,95 +467,21 @@
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">[Obs2Act：从结构化执行反馈中共同演进可复用工具与任务经验 (11 ▲)](https://huggingface.co/papers/2612.40783?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-28)</div>
   </details></article>
-<article id="uspace" class="summary-card daily-item">
-  <h2 id="uspace-title" class="daily-item-title">Uspace：统一流式空间推理与重建</h2><p class="single-subtitle daily-item-summary">用单个原生多模态大模型在视频流上同时做空间问答与逐帧深度/位姿重建，无需外接3D模块，VSI-Bench 达 74.2。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-1" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 1</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：三维重建</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>HuggingFace Papers</span>&nbsp;</p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E7%A9%BA%E9%97%B4%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;空间智能</a><a href="/LLMDailyDigestWeb/topic/%E5%A4%9A%E6%A8%A1%E6%80%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;多模态</a><a href="/LLMDailyDigestWeb/topic/%E6%97%B6%E5%BA%8F%E5%BB%BA%E6%A8%A1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;时序建模</a><a href="/LLMDailyDigestWeb/topic/%E8%A7%86%E9%A2%91%E7%90%86%E8%A7%A3/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;视频理解</a><a href="/LLMDailyDigestWeb/topic/%E8%A7%86%E8%A7%89%E6%8E%A8%E7%90%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;视觉推理</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.41456" target="_blank" rel="noopener">https://arxiv.org/abs/2612.41456</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在流式视频空间问答或在线 3D 重建系统中，直接调用 Uspace 作为统一的问答器与逐帧几何估计器，或借鉴 StreamLink 机制为视觉编码器补充跨帧时序建模。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>显式几何监督与空间语言推理可以共享同一组隐藏状态并互相促进——3D 重建不必是空间推理的外挂工具，将其内化为模型自身的预测头反而成为空间推理的有效归纳偏置。</p>
+<article id="cocoder" class="summary-card daily-item">
+  <h2 id="cocoder-title" class="daily-item-title">CoCoder：耦合感知的多智能体任务划分</h2><p class="single-subtitle daily-item-summary">用依赖图显式分工替代主 Agent 隐式拆分，解决多智能体并行编码接口易出错的问题；CodeProjectEval 通过率 39.4% 对 Agent Teams 的 29.6%，快单 Agent 3.13 倍、省 42%。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：多智能体协作框架</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>机器之心</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/swarmevolve/">SwarmEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/codeevolve/">CodeEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%A4%9A%E6%99%BA%E8%83%BD%E4%BD%93%E5%8D%8F%E4%BD%9C/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;多智能体协作</a><a href="/LLMDailyDigestWeb/topic/%E4%BB%BB%E5%8A%A1%E5%88%86%E9%85%8D/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;任务分配</a><a href="/LLMDailyDigestWeb/topic/%E4%BB%93%E5%BA%93%E7%BA%A7%E4%BB%A3%E7%A0%81%E7%94%9F%E6%88%90/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;仓库级代码生成</a><a href="/LLMDailyDigestWeb/topic/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E8%BE%85%E5%8A%A9%E7%BC%96%E7%A8%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;人工智能辅助编程</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://openreview.net/pdf?id=wYda526jWp" target="_blank" rel="noopener">https://openreview.net/pdf?id=wYda526jWp</a></div><div><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i><strong>代码</strong>：<a href="https://github.com/Flitternie/CoCoder" target="_blank" rel="noopener">https://github.com/Flitternie/CoCoder</a></div><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://mp.weixin.qq.com/s/o0-DFnfBd1abBnRz1ITGNQ" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/o0-DFnfBd1abBnRz1ITGNQ</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在多智能体代码生成系统中直接调用其开源代码，按依赖图对仓库级任务做耦合感知划分与调度，或作为与 Claude Code Agent Teams、单 Agent、激进并行对比的基线方法。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>多智能体并行是否划算不取决于派多少个 Agent，而取决于沿任务固有结构在耦合最弱处切分——显式的结构信息既减少接口出错，也能补偿小模型能力的不足。</p>
 </div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
       <div class="daily-item-content"><ul>
-<li><strong>问题</strong>：视频流上的空间问答需要理解几何，但现有方案割裂——3D 重建模型只恢复几何不做推理，而多模态大模型（MLLM）不输出或仅部分输出几何，或依赖外接 3D 模块。</li>
-<li><strong>旧法为何失效</strong>：分离式方案让几何与语言推理无法共享表征；且标准 ViT 逐帧独立编码、缺乏跨帧对应，难以支撑在线几何估计。</li>
-<li><strong>方法</strong>：提出原生 MLLM Uspace，在单次因果前向中由预测头直接从隐藏状态解码逐帧稠密深度与相机位姿，同时基于同一状态回答问题并决定何时响应；引入 StreamLink 在视觉编码器中加入早期时序建模，让每帧 token 进入 LLM 前先与过去帧关联；在几何与空间指令数据混合上训练，发现几何监督反过来提升空间推理。</li>
-<li><strong>实验</strong>：Uspace-4B 在 Co3Dv2 位姿上匹敌流式重建模型 CUT3R、在 KITTI 视频深度上超越它；同一权重在 VSI-Bench 达 74.2，为对比空间 MLLM 中最佳；Stream3D-Bench 回答时机准确率 96.1%；单 GPU 每帧约 33 ms。</li>
+<li><strong>问题</strong>：多智能体并行写代码时，分工由主 Agent 在推理中隐式决定，紧耦合文件被拆散后接口频繁交接易出错；Claude Code Agent Teams 在 CodeProjectEval 上快 2.26 倍但通过率仅 29.6%，低于单 Agent 的 34.0%。</li>
+<li><strong>旧法为何失效</strong>：分工判断藏在主 Agent 推理里，看不见也难复现；耦合紧的文件分给不同 Agent 后，接口细节像「传话游戏」，每交接一次就可能走样，被拆开的依赖越多出错越多。</li>
+<li><strong>方法</strong>：CoCoder 先让 LLM 读需求文档写出架构文档，构建带耦合权重的文件依赖图；被多数文件导入的「枢纽」文件单独成组，其余用社区发现算法 Infomap 按耦合聚类，紧耦合文件归同一 Agent；再按依赖拓扑调度，上游文件写完即可开工，最后主 Agent 编译并按可见测试修复。分工被形式化为并行提速与交接开销之间的计算-通信权衡优化目标。</li>
+<li><strong>实验</strong>：在 DevEval 与 CodeProjectEval 共 28 个真实项目上，用隐藏单元测试评分、每项目跑三次取均值。Claude Sonnet 4.6 下通过率 73.3%/39.4% 对 Agent Teams 的 60.0%/29.6%，速度最多快 1.41 倍、成本省 18%；GPT-5 Mini 下优势扩大到 14.0/17.8 个百分点，CoCoder+GPT-5 Mini（34.1%）追平单 Sonnet 4.6 Agent（34.0%）；依赖越密的项目收益越大。</li>
+<li><strong>局限与后续</strong>：数千文件的大型项目需分层递归拆分，图层级对应 Agent 层级；显式结构信息还可用于定位架构调整时受影响的模块与 Agent。</li>
 </ul>
 </div>
     </details><details class="daily-item-notes">
     <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">[一个原生多模态大语言模型，统一流式空间推理与重建（85 ▲）](https://huggingface.co/papers/2612.41456?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-28)</div>
-  </details></article>
-<article id="asm" class="summary-card daily-item">
-  <h2 id="asm-title" class="daily-item-title">ASM：显式调度取代隐式步长衰减</h2><p class="single-subtitle daily-item-summary">发现Muon训练中权重范数持续增长导致隐式步长衰减，提出ASM将更新长度显式设为权重范数的固定比例，以极低开销稳定超越Muon及变体。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：模型训练</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>huggingface</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newmodel/">NewModel</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E8%AE%AD%E7%BB%83%E7%AE%97%E6%B3%95/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;训练算法</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型训练</a><a href="/LLMDailyDigestWeb/topic/%E7%AE%97%E6%B3%95%E5%88%9B%E6%96%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;算法创新</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.34357" target="_blank" rel="noopener">https://arxiv.org/abs/2612.34357</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在任何使用 Muon 优化器训练语言或视觉模型的流程中直接替换为 ASM，或借鉴其按当前权重范数缩放更新长度、实现显式角度步长调度的机制改进其他优化器。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>优化器的有效步长并非只由学习率决定——权重范数增长本身就在充当隐式衰减调度器；把步长定义从绝对更新量转为相对权重的角度量并显式调度，才能让所有参数矩阵遵循统一的训练动态。</p>
-</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
-      <div class="daily-item-content"><ul>
-<li><strong>问题</strong>：Muon 正交化动量后，每次矩阵更新的范数由学习率和矩阵形状固定；但训练中权重范数持续增长而更新范数几乎不变，导致每次更新相对权重的移动比例不断缩小——作者称之为隐式步长衰减，其衰减速率由权重增长而非学习率调度决定。</li>
-<li><strong>旧法为何失效</strong>：常规学习率调度只控制更新范数，无法感知权重范数的增长，因此有效步长（角度步长）实际上被权重增长隐性主导，不同权重矩阵的衰减节奏也不一致。</li>
-<li><strong>方法</strong>：Angle-Scheduled Muon（ASM）保留 Muon 的正交化更新方向，将每次更新的长度设为当前权重范数的指定比例，使所有权重矩阵遵循同一显式角度步长调度；它是 Muon 的即插即用修改，仅增加范数计算，无需额外正交化或梯度评估。</li>
-<li><strong>实验</strong>：在语言建模和图像分类任务上，ASM 以有限开销持续优于 Muon 及近期 Muon 变体。</li>
-</ul>
-</div>
-    </details><details class="daily-item-notes">
-    <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">[角度调度 Muon：用显式调度取代隐式步长衰减（53 ▲）](https://huggingface.co/papers/2612.34357?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-28)</div>
-  </details></article>
-<article id="talk2switch" class="summary-card daily-item">
-  <h2 id="talk2switch-title" class="daily-item-title">Talk2Switch：语音驱动的非重置任务切换</h2><p class="single-subtitle daily-item-summary">用共享场景记忆的多智能体脚手架，让机器人不重置环境即可按语音切换任务，指令成功率提升63.83个百分点。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-1" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 1</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：具身规划</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face</span>&nbsp;</p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身智能</a><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身智能评估</a><a href="/LLMDailyDigestWeb/topic/%E4%BB%BB%E5%8A%A1%E8%A7%84%E5%88%92/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;任务规划</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%84%9A%E6%89%8B%E6%9E%B6/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体脚手架</a><a href="/LLMDailyDigestWeb/topic/%E4%BA%A4%E4%BA%92%E5%BC%8F%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;交互式评估</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.37610" target="_blank" rel="noopener">https://arxiv.org/abs/2612.37610</a></div><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://huggingface.co/papers/2612.37610" target="_blank" rel="noopener">https://huggingface.co/papers/2612.37610</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在语音交互机器人系统中，可借鉴 SHINE 的角色化多智能体分工与时间索引场景记忆机制实现非重置任务切换，或直接采用 Talk2Switch 基准及指令成功率、交互成功率指标评测 VLA 模型响应演化意图的能力。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>把用户改口视为与运动执行解耦的任务管理问题，并让所有智能体共享一份按时间索引的场景记忆以支撑非重置状态下的续规划，是应对演化用户意图的关键。</p>
-</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
-      <div class="daily-item-content"><ul>
-<li><strong>问题</strong>：用户在任务执行中途用语音修改目标时，机器人须从先前动作留下的环境状态继续规划并切换任务，而不能重置环境重来；此前缺乏评测这一能力的基准与指标。</li>
-<li><strong>旧法为何失效</strong>：现有 VLA 任务切换方法通常缺少语音交互；音频条件化机器人系统则难以兼顾交互历史与物理约束。</li>
-<li><strong>方法</strong>：提出 Talk2Switch 基准，含 LIBERO-Goal-Switch（非重置任务切换）与 Audio-Switch（语音交互）两套设置；定义指令成功率（新目标达成且满足全部执行约束）与交互成功率（正确的任务管理动作或语音应答）指标。提出 SHINE 脚手架：措辞、规划、验证、恢复四个智能体基于角色化提示词和共享的时间索引场景记忆引导 VLA 执行器；并用递归自改进（RSI）管线以失败反馈精炼示范采集，为执行器提供非重置切换的适配数据。</li>
-<li><strong>实验</strong>：微调 π₀.₅ 执行器后，SHINE 在 LIBERO-Goal-Switch 上将指令成功率较原版 π₀.₅ 绝对提升 63.83%；在 Audio-Switch 上将交互成功率较 ASR+Agent 基线绝对提升 41.19%。</li>
-</ul>
-</div>
-    </details><details class="daily-item-notes">
-    <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">[说、规划、切换：面向不断变化的用户意图的基准测试与交互式智能体框架（30 ▲）](https://huggingface.co/papers/2612.37610?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-28)</div>
-  </details></article>
-<article id="steergen" class="summary-card daily-item">
-  <h2 id="steergen-title" class="daily-item-title">SteerGen：时序数据逻辑纠偏护栏</h2><p class="single-subtitle daily-item-summary">护栏只拒绝不给修正指引，智能体常弃任务或重复犯错；用时序数据逻辑生成替代参数与前置动作等纠错反馈，完成率最高提升 18.4 个百分点。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-1" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 1</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：可信执行</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;</p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%8F%AF%E4%BF%A1%E6%89%A7%E8%A1%8C/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;可信执行</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体</a><a href="/LLMDailyDigestWeb/topic/%E8%A7%84%E5%88%99%E9%81%B5%E5%BE%AA/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;规则遵循</a><a href="/LLMDailyDigestWeb/topic/%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;工具调用</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.39241" target="_blank" rel="noopener">https://arxiv.org/abs/2612.39241</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在部署多轮工具调用的客服、预订类智能体时，可将 SteerGen 作为运行时策略护栏：用 WO-TDL 声明领域策略，在线拦截违规动作并返回替代参数、前置动作序列等可执行纠错反馈；也可作为护栏与合规监控的基线系统。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>护栏的价值不止于拦截：只要策略语言可判定「动作是否保留合规完成的可能」，拒绝本身就能附带一条可执行的前进路径，把合规约束从终止信号变成引导信号。</p>
-</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
-      <div class="daily-item-content"><ul>
-<li><strong>问题</strong>：LLM 智能体执行客服、预订等多轮工具调用任务时必须遵守领域策略；现有护栏预见不到动作的未来后果，且拒绝后几乎不给指导，模型缺乏纠错上下文，常导致放弃任务或重复犯错。</li>
-<li><strong>旧法为何失效</strong>：现有 guardrails 只标记或拒绝违规动作，不告诉模型如何修正，也难以判断一个动作是否会断送后续策略合规完成的可能。</li>
-<li><strong>方法</strong>：设计声明式策略语言 WO-TDL（write-once temporal data logic），表达动作顺序规则与动作间数据关系，核心观察是已认证身份、订单价格等关键事实在一次交易中保持不变；证明对每个 WO-TDL 策略都能判定「动作是否保留合规完成的可能性」，并预计算这些判定使在线监测高效；动作被拒绝时生成可行动反馈，包括替代参数、前置动作短序列、以及何时目标动作不可能的解释；进一步扩展到对抗性工具响应，判定无论环境选择何种响应、智能体能否保证合规结局。</li>
-<li><strong>实验</strong>：在 τ²-bench 和 MANTRA 上用前沿 GPT 模型和一个开源权重模型评测；任务完成准确率比最强基线最高提升 18.4 个百分点。</li>
-</ul>
-</div>
-    </details><details class="daily-item-notes">
-    <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">[别只标记错误，要为模型指明前进方向——SteerGen：利用数据时序策略引导 LLM 智能体（16 ▲）](https://huggingface.co/papers/2612.39241?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-28)</div>
-  </details></article>
-<article id="basil-1b" class="summary-card daily-item">
-  <h2 id="basil-1b-title" class="daily-item-title">Basil 1B：资源高效训练推理扩散语言模型</h2><p class="single-subtitle daily-item-summary">以块扩散&#43;专家合并的极省算力配方从零训练 1B 推理模型，性能媲美算力高 55~185 倍的 1.7B~8B 扩散模型</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：扩散模型</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newmodel/">NewModel</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%89%A9%E6%95%A3%E6%A8%A1%E5%9E%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;扩散模型</a><a href="/LLMDailyDigestWeb/topic/%E6%8E%A8%E7%90%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;推理</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型训练</a><a href="/LLMDailyDigestWeb/topic/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;强化学习</a><a href="/LLMDailyDigestWeb/topic/%E6%8E%A8%E7%90%86%E5%8A%A0%E9%80%9F/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;推理加速</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.37545" target="_blank" rel="noopener">https://arxiv.org/abs/2612.37545</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在单节点低算力预算下从零构建小型推理扩散模型时，可照论文给出的完整训练配方（数据混合、块扩散架构、重缩放专家合并、RL 后训练）复现，或将其作为 1B 级推理模型的低成本基线。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>扩散语言模型做推理的瓶颈在训练配方而非算力规模：块扩散结构、循环层与重缩放专家合并的精细设计，可用少两三个数量级的算力达到大 8 倍模型的同等推理水平。</p>
-</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
-      <div class="daily-item-content"><ul>
-<li><strong>问题</strong>：从零训练一个能做数学、代码、科学推理的扩散语言模型通常算力开销巨大，资源受限的团队难以负担。</li>
-<li><strong>旧法为何失效</strong>：文中对比的扩散模型所需算力远高于 Basil 全流程约 2×10^21 FLOPs 的预算量级。</li>
-<li><strong>方法</strong>：采用 32-token 块内均匀状态扩散、中间层循环的扩散 Transformer、去噪 pass 间自条件化；SFT 后用强化学习后训练，再训练三个领域专家并合并，每次合并更新做重缩放以保证不破坏模型；推理侧配合自投机解码器与专用推理引擎，一次前向提交多个 token。</li>
-<li><strong>实验</strong>：预训练与微调仅用约 89B token、1,500 H200 GPU 小时（单节点）；在四个推理基准上匹配用 55<del>185 倍算力训练的 1.7B</del>8B 扩散模型，并超越同尺寸自回归模型；单张 H200 最高精度下生成约 900 token/s，FP8 下超 1,400 token/s。论文公开了完整配方：训练数据混合、各阶段成本与各组件的作用。</li>
-</ul>
-</div>
-    </details><details class="daily-item-notes">
-    <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">[Basil 1B：以高效利用资源的训练方式构建推理扩散语言模型（11 ▲）](https://huggingface.co/papers/2612.37545?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-28)</div>
-  </details></article>
-<article id="item-8" class="summary-card daily-item">
-  <h2 id="item-8-title" class="daily-item-title">潜意识痕迹承载特质含义</h2><p class="single-subtitle daily-item-summary">证明模型在无关输出中留下的特质痕迹并非纯统计模式而是承载语义：爱更重的动物就写出更大的数字（r=0.69），可反读内在偏好。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：机制发现</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/%E6%9C%89%E8%B6%A3%E7%A0%94%E7%A9%B6/">有趣研究</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%8F%AF%E8%A7%A3%E9%87%8A%E6%80%A7/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;人工智能可解释性</a><a href="/LLMDailyDigestWeb/topic/%E8%A1%A8%E5%BE%81%E5%87%A0%E4%BD%95/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;表征几何</a><a href="/LLMDailyDigestWeb/topic/%E6%9C%BA%E5%88%B6%E5%8F%91%E7%8E%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;机制发现</a><a href="/LLMDailyDigestWeb/topic/%E8%A1%A8%E5%BE%81%E6%8E%A2%E6%B5%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;表征探测</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.40074" target="_blank" rel="noopener">https://arxiv.org/abs/2612.40074</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在模型审计与可解释性研究中，可用「让模型续写数字」这类无关任务探测其隐藏偏好/特质，并借鉴其大小轴定位与逐层归因（注意力头 vs MLP）方法追踪语义信息流。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>与特质看似无关的输出并非无语义噪声：特质含义按模型内部表征几何（大小/权重轴）组织，会以该输出符号系统允许的任何形式泄露出来。</p>
-</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
-      <div class="daily-item-content"><ul>
-<li><strong>问题</strong>：模型的隐藏特质会在看似无关的输出（如续写三位数）中留下痕迹，这些痕迹长期被视为与特质无语义关联的纯统计模式；它们是否承载特质本身的含义，关系到能否从行为读出模型的内在状态。</li>
-<li><strong>旧法为何失效</strong>：仅把痕迹描述为统计模式，既无法解释不同特质为何产生可区分的痕迹，也无法从痕迹中恢复出特质的语义内容。</li>
-<li><strong>方法</strong>：向 Qwen3-4B 与 Llama-3.2-3B 注入「爱 28 种动物之一」的设定，只要求续写三位数列表；再在词表表征中定位动物按体重排列的「大小轴」，发现动物句子把模型状态沿该轴移动，并在最后几层转向大数字——Qwen 中经由少数后期注意力头完成，Llama 中信号在中间层到达、由最后的 MLP 写入大部分。</li>
-<li><strong>实验</strong>：动物越重续写数字越大（与对数体重相关性 r=0.69 与 0.63）；不点名动物时，庞大事物抬高数字、微小事物压低数字，情绪、颜色、天气按温暖度与强度排序；训练写入权重的偏好只留下各动物的独特痕迹而无体重排序，说明该排序来自模型已有知识；同一特质在其他符号系统中呈现不同侧面——服装尺码呈从小到大序、DNA 样字符串按名字首字母排列。</li>
-</ul>
-</div>
-    </details><details class="daily-item-notes">
-    <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">[爱大象，就写更大的数字：潜意识痕迹承载特质的含义 (10 ▲)](https://huggingface.co/papers/2612.40074?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-28)</div>
+    <div class="daily-item-notes-body">SwarmEvolve｜Agent越多，写代码反而越差？CoCoder找到更优分工方式https://mp.weixin.qq.com/s/o0-DFnfBd1abBnRz1ITGNQ</div>
   </details></article>
 <article id="egosandbox" class="summary-card daily-item">
   <h2 id="egosandbox-title" class="daily-item-title">EgoSandbox：可组合日常经历的记忆基准</h2><p class="single-subtitle daily-item-summary">用可配置日程组合多日第一人称历史并自动生成问答对，构建 EgoDays 基准；最佳记忆方法仅 43.4% 准确率，难辨相似日子。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：记忆能力评测</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/evalevolve/">EvalEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/memoryevolve/">MemoryEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%AE%B0%E5%BF%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体记忆</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体评估</a><a href="/LLMDailyDigestWeb/topic/%E7%AC%AC%E4%B8%80%E4%BA%BA%E7%A7%B0%E8%A7%86%E8%A7%89/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;第一人称视觉</a><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身智能评估</a><a href="/LLMDailyDigestWeb/topic/%E5%A4%9A%E6%A8%A1%E6%80%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;多模态</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.32646" target="_blank" rel="noopener">https://arxiv.org/abs/2612.32646</a></div><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://huggingface.co/papers/2612.32646" target="_blank" rel="noopener">https://huggingface.co/papers/2612.32646</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在自我中心智能助理的记忆系统研发中，直接用 EgoSandbox 按可配置日程合成多日经历与问答数据，并以 EgoDays 作为评测记忆方法区分相似日常经历能力的基准。</p>
@@ -399,23 +529,133 @@
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">[TRACER：面向时间响应的校准方法，降低量化因果世界模型中的误差 (4 ▲)](https://huggingface.co/papers/2612.35525?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-28)</div>
   </details></article>
-<article id="rsi" class="summary-card daily-item">
-  <h2 id="rsi-title" class="daily-item-title">可靠RSI综述：改什么与谁来改双轴定位</h2><p class="single-subtitle daily-item-summary">吉大等64页综述用「改进对象×反馈来源」双轴为Agent自我改进绘制七阶段路线图，并给出RSI三条须经实验验证的硬门槛。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：递归自我改进</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>PaperAgent</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/awesome-rsi/">Awesome-RSI</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agentevolve/">AgentEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E9%80%92%E5%BD%92%E8%87%AA%E6%88%91%E6%94%B9%E8%BF%9B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;递归自我改进</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%84%9A%E6%89%8B%E6%9E%B6%E6%BC%94%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体脚手架演化</a><a href="/LLMDailyDigestWeb/topic/%E5%8D%8F%E5%90%8C%E6%BC%94%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;协同演化</a><a href="/LLMDailyDigestWeb/topic/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%8F%AF%E9%9D%A0%E6%80%A7/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;人工智能可靠性</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/pdf/2611.37168" target="_blank" rel="noopener">https://arxiv.org/pdf/2611.37168</a></div><div><i class="fa-brands fa-github fa-fw" aria-hidden="true"></i><strong>代码</strong>：<a href="https://github.com/DEEP-JLU/Awesome-RSI" target="_blank" rel="noopener">https://github.com/DEEP-JLU/Awesome-RSI</a></div><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://mp.weixin.qq.com/s/LPqzoY07uvHSTb_M6Rkx8A" target="_blank" rel="noopener">https://mp.weixin.qq.com/s/LPqzoY07uvHSTb_M6Rkx8A</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>构建或评估自进化Agent系统时，可用其双轴框架与七阶段路线图定位方法所处位置，按三步硬标准（机制可修改、跨代可继承、收益可验证）设计改进器，并沿用其评估协议（控制初始系统、任务暴露、保留状态与后续预算）做可靠对比。</p>
-</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>能力边界由改进对象与反馈机制而非迭代形式决定——更强的任务智能体不必然拥有更强的改进器，跨代变强必须实验验证，不能从一条上升的跑分曲线外推出无限加速。</p>
+<article id="basil-1b" class="summary-card daily-item">
+  <h2 id="basil-1b-title" class="daily-item-title">Basil 1B：资源高效训练推理扩散语言模型</h2><p class="single-subtitle daily-item-summary">以块扩散&#43;专家合并的极省算力配方从零训练 1B 推理模型，性能媲美算力高 55~185 倍的 1.7B~8B 扩散模型</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：扩散模型</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newmodel/">NewModel</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E6%89%A9%E6%95%A3%E6%A8%A1%E5%9E%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;扩散模型</a><a href="/LLMDailyDigestWeb/topic/%E6%8E%A8%E7%90%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;推理</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型训练</a><a href="/LLMDailyDigestWeb/topic/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;强化学习</a><a href="/LLMDailyDigestWeb/topic/%E6%8E%A8%E7%90%86%E5%8A%A0%E9%80%9F/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;推理加速</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.37545" target="_blank" rel="noopener">https://arxiv.org/abs/2612.37545</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在单节点低算力预算下从零构建小型推理扩散模型时，可照论文给出的完整训练配方（数据混合、块扩散架构、重缩放专家合并、RL 后训练）复现，或将其作为 1B 级推理模型的低成本基线。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>扩散语言模型做推理的瓶颈在训练配方而非算力规模：块扩散结构、循环层与重缩放专家合并的精细设计，可用少两三个数量级的算力达到大 8 倍模型的同等推理水平。</p>
 </div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
       <div class="daily-item-content"><ul>
-<li><strong>问题</strong>：RSI概念被泛化，各种会迭代的方法都被装进RSI；缺乏统一地图区分一次性优化技巧与可继承的系统能力，也缺乏判断「跨代变强」的可靠标准。</li>
-<li><strong>旧法为何失效</strong>：按迭代轮数或自我修正等单一维度分类，无法解释为何更强的任务Agent不必然带来更强的改进器；固定Benchmark只测单次任务表现，测不出跨任务复用收益与未来改进能力。</li>
-<li><strong>方法</strong>：用两条轴定位每种自我改进方法——改进对象（从输出扩展到模型、Harness、环境、直到改进器本身）与反馈来源（人工评价→环境执行结果→AI评审→评价规则自身进化）；沿改进范围整理出七个衔接阶段：输出优化、基础模型训练、Harness进化、环境构建、反馈自动化、Agent与环境协同进化、递归自我改进。RSI需三步同时成立：改进机制可被修改、新改进器被后代继承并实际执行、同起点同任务同预算下产生比旧改进器更好的后续收益。</li>
-<li><strong>实验</strong>：MetaRSI-v1在特定设置下第二轮改进为7.2对4.9分、五轮累计26.2对20.7，但边际收益递减；AIDE2三次对照终点约0.780对0.782，结果不确定——跨代变强不能从上升跑分曲线直接推断，更不能外推成无限加速。</li>
-<li><strong>局限与后续</strong>：评价器自身也在进化时，内部分数上升可能只是评价口径变化甚至出现钻空子，自动化反馈须搭配独立参照、可靠性审计与版本对照；被污染的经验可能进入记忆、技能和工具并跨版本传播，版本追踪、独立审计、执行回放与回滚应成为进化系统的基础设施。</li>
+<li><strong>问题</strong>：从零训练一个能做数学、代码、科学推理的扩散语言模型通常算力开销巨大，资源受限的团队难以负担。</li>
+<li><strong>旧法为何失效</strong>：文中对比的扩散模型所需算力远高于 Basil 全流程约 2×10^21 FLOPs 的预算量级。</li>
+<li><strong>方法</strong>：采用 32-token 块内均匀状态扩散、中间层循环的扩散 Transformer、去噪 pass 间自条件化；SFT 后用强化学习后训练，再训练三个领域专家并合并，每次合并更新做重缩放以保证不破坏模型；推理侧配合自投机解码器与专用推理引擎，一次前向提交多个 token。</li>
+<li><strong>实验</strong>：预训练与微调仅用约 89B token、1,500 H200 GPU 小时（单节点）；在四个推理基准上匹配用 55<del>185 倍算力训练的 1.7B</del>8B 扩散模型，并超越同尺寸自回归模型；单张 H200 最高精度下生成约 900 token/s，FP8 下超 1,400 token/s。论文公开了完整配方：训练数据混合、各阶段成本与各组件的作用。</li>
 </ul>
 </div>
     </details><details class="daily-item-notes">
     <summary>📝 原始笔记（逐字保留）</summary>
-    <div class="daily-item-notes-body">https://mp.weixin.qq.com/s/LPqzoY07uvHSTb_M6Rkx8A</div>
+    <div class="daily-item-notes-body">[Basil 1B：以高效利用资源的训练方式构建推理扩散语言模型（11 ▲）](https://huggingface.co/papers/2612.37545?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-28)</div>
   </details></article>
-</section></article></main><footer class="footer">
+<article id="asm" class="summary-card daily-item">
+  <h2 id="asm-title" class="daily-item-title">ASM：显式调度取代隐式步长衰减</h2><p class="single-subtitle daily-item-summary">发现Muon训练中权重范数持续增长导致隐式步长衰减，提出ASM将更新长度显式设为权重范数的固定比例，以极低开销稳定超越Muon及变体。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：模型训练</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>huggingface</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/newmodel/">NewModel</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E8%AE%AD%E7%BB%83%E7%AE%97%E6%B3%95/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;训练算法</a><a href="/LLMDailyDigestWeb/topic/%E6%A8%A1%E5%9E%8B%E8%AE%AD%E7%BB%83/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;模型训练</a><a href="/LLMDailyDigestWeb/topic/%E7%AE%97%E6%B3%95%E5%88%9B%E6%96%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;算法创新</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.34357" target="_blank" rel="noopener">https://arxiv.org/abs/2612.34357</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在任何使用 Muon 优化器训练语言或视觉模型的流程中直接替换为 ASM，或借鉴其按当前权重范数缩放更新长度、实现显式角度步长调度的机制改进其他优化器。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>优化器的有效步长并非只由学习率决定——权重范数增长本身就在充当隐式衰减调度器；把步长定义从绝对更新量转为相对权重的角度量并显式调度，才能让所有参数矩阵遵循统一的训练动态。</p>
+</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
+      <div class="daily-item-content"><ul>
+<li><strong>问题</strong>：Muon 正交化动量后，每次矩阵更新的范数由学习率和矩阵形状固定；但训练中权重范数持续增长而更新范数几乎不变，导致每次更新相对权重的移动比例不断缩小——作者称之为隐式步长衰减，其衰减速率由权重增长而非学习率调度决定。</li>
+<li><strong>旧法为何失效</strong>：常规学习率调度只控制更新范数，无法感知权重范数的增长，因此有效步长（角度步长）实际上被权重增长隐性主导，不同权重矩阵的衰减节奏也不一致。</li>
+<li><strong>方法</strong>：Angle-Scheduled Muon（ASM）保留 Muon 的正交化更新方向，将每次更新的长度设为当前权重范数的指定比例，使所有权重矩阵遵循同一显式角度步长调度；它是 Muon 的即插即用修改，仅增加范数计算，无需额外正交化或梯度评估。</li>
+<li><strong>实验</strong>：在语言建模和图像分类任务上，ASM 以有限开销持续优于 Muon 及近期 Muon 变体。</li>
+</ul>
+</div>
+    </details><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">[角度调度 Muon：用显式调度取代隐式步长衰减（53 ▲）](https://huggingface.co/papers/2612.34357?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-28)</div>
+  </details></article>
+<article id="item-8" class="summary-card daily-item">
+  <h2 id="item-8-title" class="daily-item-title">潜意识痕迹承载特质含义</h2><p class="single-subtitle daily-item-summary">证明模型在无关输出中留下的特质痕迹并非纯统计模式而是承载语义：爱更重的动物就写出更大的数字（r=0.69），可反读内在偏好。</p><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-2" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 2</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：机制发现</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/%E6%9C%89%E8%B6%A3%E7%A0%94%E7%A9%B6/">有趣研究</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD%E5%8F%AF%E8%A7%A3%E9%87%8A%E6%80%A7/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;人工智能可解释性</a><a href="/LLMDailyDigestWeb/topic/%E8%A1%A8%E5%BE%81%E5%87%A0%E4%BD%95/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;表征几何</a><a href="/LLMDailyDigestWeb/topic/%E6%9C%BA%E5%88%B6%E5%8F%91%E7%8E%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;机制发现</a><a href="/LLMDailyDigestWeb/topic/%E8%A1%A8%E5%BE%81%E6%8E%A2%E6%B5%8B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;表征探测</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.40074" target="_blank" rel="noopener">https://arxiv.org/abs/2612.40074</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在模型审计与可解释性研究中，可用「让模型续写数字」这类无关任务探测其隐藏偏好/特质，并借鉴其大小轴定位与逐层归因（注意力头 vs MLP）方法追踪语义信息流。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>与特质看似无关的输出并非无语义噪声：特质含义按模型内部表征几何（大小/权重轴）组织，会以该输出符号系统允许的任何形式泄露出来。</p>
+</div><details class="daily-item-content-fold"><summary>📄 详细内容</summary>
+      <div class="daily-item-content"><ul>
+<li><strong>问题</strong>：模型的隐藏特质会在看似无关的输出（如续写三位数）中留下痕迹，这些痕迹长期被视为与特质无语义关联的纯统计模式；它们是否承载特质本身的含义，关系到能否从行为读出模型的内在状态。</li>
+<li><strong>旧法为何失效</strong>：仅把痕迹描述为统计模式，既无法解释不同特质为何产生可区分的痕迹，也无法从痕迹中恢复出特质的语义内容。</li>
+<li><strong>方法</strong>：向 Qwen3-4B 与 Llama-3.2-3B 注入「爱 28 种动物之一」的设定，只要求续写三位数列表；再在词表表征中定位动物按体重排列的「大小轴」，发现动物句子把模型状态沿该轴移动，并在最后几层转向大数字——Qwen 中经由少数后期注意力头完成，Llama 中信号在中间层到达、由最后的 MLP 写入大部分。</li>
+<li><strong>实验</strong>：动物越重续写数字越大（与对数体重相关性 r=0.69 与 0.63）；不点名动物时，庞大事物抬高数字、微小事物压低数字，情绪、颜色、天气按温暖度与强度排序；训练写入权重的偏好只留下各动物的独特痕迹而无体重排序，说明该排序来自模型已有知识；同一特质在其他符号系统中呈现不同侧面——服装尺码呈从小到大序、DNA 样字符串按名字首字母排列。</li>
+</ul>
+</div>
+    </details><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">[爱大象，就写更大的数字：潜意识痕迹承载特质的含义 (10 ▲)](https://huggingface.co/papers/2612.40074?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-28)</div>
+  </details></article>
+<details class="daily-group daily-group-hot" id="daily-hot" open>
+            <summary class="daily-group-title"><h2 class="daily-tier-title">🔥 热点延伸 <span class="daily-count">3 条 · 当日热门但非主要研究方向，仍有启发</span></h2></summary>
+            <div class="daily-group-body">
+              <p class="daily-tier-hint">这些条目相关性判定为 0~1 分，是有意收录的当日热点；不进入重点与研究项目分组，点击标题展开。</p><details id="uspace" class="daily-row">
+  <summary>
+    <span class="daily-row-title"><span class="daily-score daily-score-1">★1</span> <strong>Uspace：统一流式空间推理与重建</strong>
+      <span class="daily-row-meta">HuggingFace Papers · 三维重建 · <a href="https://arxiv.org/abs/2612.41456" target="_blank" rel="noopener" onclick="event.stopPropagation()">论文</a></span>
+    </span><span class="daily-row-summary">用单个原生多模态大模型在视频流上同时做空间问答与逐帧深度/位姿重建，无需外接3D模块，VSI-Bench 达 74.2。</span></summary>
+  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-1" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 1</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：三维重建</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>HuggingFace Papers</span>&nbsp;</p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E7%A9%BA%E9%97%B4%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;空间智能</a><a href="/LLMDailyDigestWeb/topic/%E5%A4%9A%E6%A8%A1%E6%80%81/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;多模态</a><a href="/LLMDailyDigestWeb/topic/%E6%97%B6%E5%BA%8F%E5%BB%BA%E6%A8%A1/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;时序建模</a><a href="/LLMDailyDigestWeb/topic/%E8%A7%86%E9%A2%91%E7%90%86%E8%A7%A3/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;视频理解</a><a href="/LLMDailyDigestWeb/topic/%E8%A7%86%E8%A7%89%E6%8E%A8%E7%90%86/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;视觉推理</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.41456" target="_blank" rel="noopener">https://arxiv.org/abs/2612.41456</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在流式视频空间问答或在线 3D 重建系统中，直接调用 Uspace 作为统一的问答器与逐帧几何估计器，或借鉴 StreamLink 机制为视觉编码器补充跨帧时序建模。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>显式几何监督与空间语言推理可以共享同一组隐藏状态并互相促进——3D 重建不必是空间推理的外挂工具，将其内化为模型自身的预测头反而成为空间推理的有效归纳偏置。</p>
+</div><div class="daily-item-content"><ul>
+<li><strong>问题</strong>：视频流上的空间问答需要理解几何，但现有方案割裂——3D 重建模型只恢复几何不做推理，而多模态大模型（MLLM）不输出或仅部分输出几何，或依赖外接 3D 模块。</li>
+<li><strong>旧法为何失效</strong>：分离式方案让几何与语言推理无法共享表征；且标准 ViT 逐帧独立编码、缺乏跨帧对应，难以支撑在线几何估计。</li>
+<li><strong>方法</strong>：提出原生 MLLM Uspace，在单次因果前向中由预测头直接从隐藏状态解码逐帧稠密深度与相机位姿，同时基于同一状态回答问题并决定何时响应；引入 StreamLink 在视觉编码器中加入早期时序建模，让每帧 token 进入 LLM 前先与过去帧关联；在几何与空间指令数据混合上训练，发现几何监督反过来提升空间推理。</li>
+<li><strong>实验</strong>：Uspace-4B 在 Co3Dv2 位姿上匹敌流式重建模型 CUT3R、在 KITTI 视频深度上超越它；同一权重在 VSI-Bench 达 74.2，为对比空间 MLLM 中最佳；Stream3D-Bench 回答时机准确率 96.1%；单 GPU 每帧约 33 ms。</li>
+</ul>
+</div><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">[一个原生多模态大语言模型，统一流式空间推理与重建（85 ▲）](https://huggingface.co/papers/2612.41456?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-28)</div>
+  </details></div>
+</details>
+<details id="talk2switch" class="daily-row">
+  <summary>
+    <span class="daily-row-title"><span class="daily-score daily-score-1">★1</span> <strong>Talk2Switch：语音驱动的非重置任务切换</strong>
+      <span class="daily-row-meta">Hugging Face · 具身规划 · <a href="https://arxiv.org/abs/2612.37610" target="_blank" rel="noopener" onclick="event.stopPropagation()">论文</a> · <a href="https://huggingface.co/papers/2612.37610" target="_blank" rel="noopener" onclick="event.stopPropagation()">原文</a></span>
+    </span><span class="daily-row-summary">用共享场景记忆的多智能体脚手架，让机器人不重置环境即可按语音切换任务，指令成功率提升63.83个百分点。</span></summary>
+  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-1" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 1</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：具身规划</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face</span>&nbsp;</p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身智能</a><a href="/LLMDailyDigestWeb/topic/%E5%85%B7%E8%BA%AB%E6%99%BA%E8%83%BD%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;具身智能评估</a><a href="/LLMDailyDigestWeb/topic/%E4%BB%BB%E5%8A%A1%E8%A7%84%E5%88%92/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;任务规划</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93%E8%84%9A%E6%89%8B%E6%9E%B6/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体脚手架</a><a href="/LLMDailyDigestWeb/topic/%E4%BA%A4%E4%BA%92%E5%BC%8F%E8%AF%84%E4%BC%B0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;交互式评估</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.37610" target="_blank" rel="noopener">https://arxiv.org/abs/2612.37610</a></div><div><i class="fa-solid fa-link fa-fw" aria-hidden="true"></i><strong>原文</strong>：<a href="https://huggingface.co/papers/2612.37610" target="_blank" rel="noopener">https://huggingface.co/papers/2612.37610</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在语音交互机器人系统中，可借鉴 SHINE 的角色化多智能体分工与时间索引场景记忆机制实现非重置任务切换，或直接采用 Talk2Switch 基准及指令成功率、交互成功率指标评测 VLA 模型响应演化意图的能力。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>把用户改口视为与运动执行解耦的任务管理问题，并让所有智能体共享一份按时间索引的场景记忆以支撑非重置状态下的续规划，是应对演化用户意图的关键。</p>
+</div><div class="daily-item-content"><ul>
+<li><strong>问题</strong>：用户在任务执行中途用语音修改目标时，机器人须从先前动作留下的环境状态继续规划并切换任务，而不能重置环境重来；此前缺乏评测这一能力的基准与指标。</li>
+<li><strong>旧法为何失效</strong>：现有 VLA 任务切换方法通常缺少语音交互；音频条件化机器人系统则难以兼顾交互历史与物理约束。</li>
+<li><strong>方法</strong>：提出 Talk2Switch 基准，含 LIBERO-Goal-Switch（非重置任务切换）与 Audio-Switch（语音交互）两套设置；定义指令成功率（新目标达成且满足全部执行约束）与交互成功率（正确的任务管理动作或语音应答）指标。提出 SHINE 脚手架：措辞、规划、验证、恢复四个智能体基于角色化提示词和共享的时间索引场景记忆引导 VLA 执行器；并用递归自改进（RSI）管线以失败反馈精炼示范采集，为执行器提供非重置切换的适配数据。</li>
+<li><strong>实验</strong>：微调 π₀.₅ 执行器后，SHINE 在 LIBERO-Goal-Switch 上将指令成功率较原版 π₀.₅ 绝对提升 63.83%；在 Audio-Switch 上将交互成功率较 ASR+Agent 基线绝对提升 41.19%。</li>
+</ul>
+</div><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">[说、规划、切换：面向不断变化的用户意图的基准测试与交互式智能体框架（30 ▲）](https://huggingface.co/papers/2612.37610?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-28)</div>
+  </details></div>
+</details>
+<details id="steergen" class="daily-row">
+  <summary>
+    <span class="daily-row-title"><span class="daily-score daily-score-1">★1</span> <strong>SteerGen：时序数据逻辑纠偏护栏</strong>
+      <span class="daily-row-meta">Hugging Face Papers · 可信执行 · <a href="https://arxiv.org/abs/2612.39241" target="_blank" rel="noopener" onclick="event.stopPropagation()">论文</a></span>
+    </span><span class="daily-row-summary">护栏只拒绝不给修正指引，智能体常弃任务或重复犯错；用时序数据逻辑生成替代参数与前置动作等纠错反馈，完成率最高提升 18.4 个百分点。</span></summary>
+  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-1" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 1</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：可信执行</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>Hugging Face Papers</span>&nbsp;</p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E5%8F%AF%E4%BF%A1%E6%89%A7%E8%A1%8C/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;可信执行</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体</a><a href="/LLMDailyDigestWeb/topic/%E8%A7%84%E5%88%99%E9%81%B5%E5%BE%AA/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;规则遵循</a><a href="/LLMDailyDigestWeb/topic/%E5%B7%A5%E5%85%B7%E8%B0%83%E7%94%A8/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;工具调用</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.39241" target="_blank" rel="noopener">https://arxiv.org/abs/2612.39241</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在部署多轮工具调用的客服、预订类智能体时，可将 SteerGen 作为运行时策略护栏：用 WO-TDL 声明领域策略，在线拦截违规动作并返回替代参数、前置动作序列等可执行纠错反馈；也可作为护栏与合规监控的基线系统。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>护栏的价值不止于拦截：只要策略语言可判定「动作是否保留合规完成的可能」，拒绝本身就能附带一条可执行的前进路径，把合规约束从终止信号变成引导信号。</p>
+</div><div class="daily-item-content"><ul>
+<li><strong>问题</strong>：LLM 智能体执行客服、预订等多轮工具调用任务时必须遵守领域策略；现有护栏预见不到动作的未来后果，且拒绝后几乎不给指导，模型缺乏纠错上下文，常导致放弃任务或重复犯错。</li>
+<li><strong>旧法为何失效</strong>：现有 guardrails 只标记或拒绝违规动作，不告诉模型如何修正，也难以判断一个动作是否会断送后续策略合规完成的可能。</li>
+<li><strong>方法</strong>：设计声明式策略语言 WO-TDL（write-once temporal data logic），表达动作顺序规则与动作间数据关系，核心观察是已认证身份、订单价格等关键事实在一次交易中保持不变；证明对每个 WO-TDL 策略都能判定「动作是否保留合规完成的可能性」，并预计算这些判定使在线监测高效；动作被拒绝时生成可行动反馈，包括替代参数、前置动作短序列、以及何时目标动作不可能的解释；进一步扩展到对抗性工具响应，判定无论环境选择何种响应、智能体能否保证合规结局。</li>
+<li><strong>实验</strong>：在 τ²-bench 和 MANTRA 上用前沿 GPT 模型和一个开源权重模型评测；任务完成准确率比最强基线最高提升 18.4 个百分点。</li>
+</ul>
+</div><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">[别只标记错误，要为模型指明前进方向——SteerGen：利用数据时序策略引导 LLM 智能体（16 ▲）](https://huggingface.co/papers/2612.39241?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-28)</div>
+  </details></div>
+</details>
+</div>
+          </details></section>
+        <script>
+        (function(){
+          
+          function reveal(){
+            var h = location.hash.slice(1);
+            if(!h) return;
+            try{ h = decodeURIComponent(h); }catch(e){   }
+            var el = document.getElementById(h);
+            if(!el) return;
+            var p = el;
+            while(p){ if(p.tagName === 'DETAILS') p.open = true; p = p.parentElement; }
+            el.scrollIntoView({block:'start'});
+          }
+          window.addEventListener('hashchange', reveal);
+          if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', reveal); else reveal();
+          document.querySelectorAll('[data-daily-toggle]').forEach(function(b){
+            b.addEventListener('click', function(){
+              var open = b.getAttribute('data-daily-toggle') === 'open';
+              document.querySelectorAll('.daily-tiered details').forEach(function(d){ d.open = open; });
+            });
+          });
+        })();
+        </script></article></main><footer class="footer">
     <div class="footer-container"><div class="footer-line visitor order-5">
     <span id="busuanzi_container_site_uv" title="总访客数"><i class="fa-regular fa-user fa-fw" aria-hidden="true"></i>&nbsp;访客 <span id="busuanzi_value_site_uv"><i class="fa-solid fa-spinner fa-spin fa-fw" aria-hidden="true"></i></span>
     </span>

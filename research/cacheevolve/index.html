@@ -13,8 +13,8 @@
   <meta itemprop="name" content="CacheEvolve">
   <meta itemprop="description" content="CacheEvolve 研究方向：缓存自进化——让推理记忆从&#34;随长度线性膨胀&#34;转向&#34;固定预算下自适应取舍&#34;，并自动学习记住什么、压缩什么、丢弃什么。">
   <meta itemprop="datePublished" content="2026-10-21T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-26T16:15:41+08:00">
-  <meta itemprop="wordCount" content="9082">
+  <meta itemprop="dateModified" content="2026-12-29T13:45:54+08:00">
+  <meta itemprop="wordCount" content="9152">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/cacheevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="CacheEvolve">
@@ -23,7 +23,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-21T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-26T16:15:41+08:00">
+    <meta property="article:modified_time" content="2026-12-29T13:45:54+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -42,8 +42,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/cacheevolve\/"
-    },"genre": "research","wordcount":  9082 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/cacheevolve\/","datePublished": "2026-10-21T00:00:00+08:00","dateModified": "2026-12-26T16:15:41+08:00","publisher": {
+    },"genre": "research","wordcount":  9152 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/cacheevolve\/","datePublished": "2026-10-21T00:00:00+08:00","dateModified": "2026-12-29T13:45:54+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -337,8 +337,9 @@
 <li><a href="../../updates/2026-11-05/#seed">SEED：浅层编码生成深层记忆</a> · 2026-11-05</li>
 </ul>
 </li>
-<li><strong>状态演化感知量化</strong>：KV量化应按查询、RoPE几何、层与寿命混精，并以未来续写行为而非瞬时注意力校准；注意力汇点可学静态舍入偏移。低位收益须用原生链路和任务准确率核验。
+<li><strong>状态演化感知量化</strong>：KV量化应按查询、RoPE几何、层与寿命混精，并以未来续写行为而非瞬时注意力校准；量化误差经缓存被后续块反复查询、逐块复合，校准预算应按对未来的传播影响分配而非均匀压低单块重建误差。注意力汇点可学静态舍入偏移。低位收益须用原生链路和任务准确率核验。
 <ul>
+<li><a href="../../updates/2026-12-29/#tracer">TRACER：时间响应感知的量化校准</a> · 2026-12-29</li>
 <li><a href="../../updates/2026-12-18/#aod">AOD：续写感知缓存压缩</a> · 2026-12-18</li>
 <li><a href="../../updates/2026-12-15/#sinkround">SinkRound：注意力汇点学习舍入</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-15/#scaleshift">ScaleShift：块尺度移位解码加速</a> · 2026-12-15</li>
@@ -604,7 +605,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-19/closed-book-thinking-kv 2026-12-19/diffcontext 2026-12-19/duck 2026-12-19/duplexkv 2026-12-19/espa 2026-12-19/fastrebase 2026-12-19/inmem 2026-12-19/item-95 2026-12-19/kwen 2026-12-19/place 2026-12-19/prefix-cache-thrashing 2026-12-19/rnp 2026-12-19/skillzip-pro-max 2026-12-22/delta3r-delta 2026-12-22/halo 2026-12-22/item-48 2026-12-22/keywi-kv 2026-12-22/lintree 2026-12-22/rapid-20-kv 2026-12-22/stridekv-kv 2026-12-22/zipback-kv 2026-12-23/bridgechain 2026-12-24/duo-ntk-kv 2026-12-25/atp 2026-12-25/certified-escalation 2026-12-25/godwit-kv 2026-12-25/psa 2026-12-25/the-2kb-token-kv-2kb 2026-12-26/glass-box 2026-12-26/kvqsa 2026-12-26/manta 2026-12-26/mka 2026-12-26/qrae 2026-12-26/rankkv 2026-12-26/resink -->
+<!-- experience-seen: 2026-12-22/delta3r-delta 2026-12-22/halo 2026-12-22/item-48 2026-12-22/keywi-kv 2026-12-22/lintree 2026-12-22/rapid-20-kv 2026-12-22/stridekv-kv 2026-12-22/zipback-kv 2026-12-23/bridgechain 2026-12-24/duo-ntk-kv 2026-12-25/atp 2026-12-25/certified-escalation 2026-12-25/godwit-kv 2026-12-25/psa 2026-12-25/the-2kb-token-kv-2kb 2026-12-26/glass-box 2026-12-26/kvqsa 2026-12-26/manta 2026-12-26/mka 2026-12-26/qrae 2026-12-26/rankkv 2026-12-26/resink 2026-12-29/tracer -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
