@@ -111,7 +111,7 @@ Groom
   <meta itemprop="description" content="当日精选（由提交工具自动创建）。
 今日概览 递归自改进 可靠RSI综述：64页综述用「改进什么×谁来反馈」双轴给 Agent 自我改进方法定位并画出七阶段路线图，立下机制可改、收益跨代可继承、须实验验证三条硬门槛——跑分上升不等于真的代代变强。 Do Better Answers Make Better Learners?：在答案对错完全可判的合成世界里做对照实验：巩固自己已验证的结论能大幅泛化到新表述，但喂更好的答案并不会学得更快，瓶颈在巩固机制而非答案质量。 提示与脚手架 StePO：把「改哪句、改多深、何时压缩」的决策从模型自评换成实测结果反馈，超长系统提示压短 37% 不掉点，评估昂贵的场景也能持续改进不膨胀。 Spatial-RSI：空间任务没有标准答案可判自我改写的对错，就让每次脚手架改动先过几何仿真器验证再保留，冻结模型在 9 个基准平均涨 16.4 分。 评测审计 Edit还是Rerun：用四组对照实验拆穿反思式提示优化器的「从失败中学习」：仅重跑未改的程序就能复现至少 45% 的修复增益，触发修复大部分是重跑噪声。 Lookup Is Not All You Need：审计 197 次高风险工具调用决策，发现 98 次在证据不全时仍执行——只看动作的评测会掩盖决策前的信息缺口。 KV缓存压缩 PinForge-QuasiQuant：发现 KV 缓存量化的主要误差来自键通道的静态直流偏置而非分布形状，先减均值再旋转即可把误差降数百倍，2-bit 下省 7.4 倍显存仍保检索精度。 HAPC：不看问题就压缩缓存常留错内容；用五个通用探针问题的注意力暴露模型答题时会看哪里，20% 内存预算下问答准确率 80.4%→89.2%。 长期记忆 Engram：给智能体共享记忆加复用前验证与逐笔成本记账，33 次真实运行净省仅 2.2%，说明记忆复用大多入不敷出，只有具体、可验证、高价值的经验才值得存。 Length&#43;Temporal LRE：发现学习到的记忆淘汰评分里藏着「越长越留」的伪相关，先中和长度偏置再叠加时序与语义信号，固定预算下完整证据保留率 55→87。 科研环境 SciEnv-Paper：从 6 万余篇顶刊论文自动造出 3391 个可执行、可验证的科研环境，把「复现论文」本身变成可量化的奖励锚点，补上科研智能体缺真实环境的短板。 智能体训练 SUPACODER：先用变异测试确认评估器可靠，再让真实硬件的编译执行结果当奖励，把弱模型给壁仞 GPU 写内核的正确率从 5% 练到 46.25%。 RICA：多轮智能体强化学习里整条轨迹只有一个奖励、功劳算不清；用过往成败统计事后校准教师信号，把奖励细化到逐轮逐词元，ALFWorld 比 GRPO 高 11.5 分。 过程级评分规则奖励：发现 RL 后训练的回复膨胀源于奖励粒度而非规则内容，只把规则奖励从整体结果细化到步骤级，回复长度降 38%~56% 而准确率不变。 具身经验 Obs2Act：机器人长程操作经验难复用，把它拆成文字策略与可执行感知工具两个库并让二者协同演进，不更新参数即可跨次复用，成功率提升 40 个百分点。 热点延伸：Uspace、Talk2Switch、SteerGen、Skydive Duo 对当前研究的启发 CacheEvolve 迁移｜从 PinForge-QuasiQuant 把量化前逐通道减均值再旋转的预处理用到旋转量化流程：对比去偏前后的量化误差与长文档检索精度。 迁移｜从 HAPC 把五个探针问题的注意力信号用作保留信号：给查询无关压缩加即插即用校准层，固定内存预算对比多问题问答准确率。 MemoryEvolve 迁移｜从 Engram 把复用前判重与逐笔成本入账用到记忆层：每次复用记录检索审查开销与节省额，统计净收益为正的复用占比及其特征。 延续｜Length&#43;Temporal LRE 留下「仅测证据保留、未测下游答案」：在驱逐实验中补测问答准确率，检验完整证据保留率能否预测答对率。 Awesome-RSI 延续｜可靠RSI综述 留下「评价器自身进化时内部分数可能只是口径变化甚至钻空子」：给自进化评测加独立参照任务与版本对照，核对内外分数是否同步上升。 AgentTrainEvolve 迁移｜从 RICA 把按过往成败统计校准教师信号可信度的机制用到多轮 RL 信用分配：与 GRPO 回合级归因对比稀疏奖励任务的样本效率与成功率。 InfraEvolve 迁移｜从 SUPACODER 把「评估器先过变异测试、真实硬件执行结果当奖励」的配方用到算子与内核生成：先测评估器判错率再上 SFT&#43;GRPO。 EvolveLRM 迁移｜从 过程级评分规则奖励 把回复分段匹配步骤规则的奖励粒度用到 RL 后训练：对照结果级奖励统计回复长度与准确率，验证膨胀是否源于粒度。 PromptEvolve 迁移｜从 Edit还是Rerun 把四对照分解协议用到优化器评测：对每次修复先重跑原提示多次估计噪声与选择效应，再判读编辑净增益是否显著。 Groom 迁移｜从 Lookup Is Not All You Need 把决策前证据集完备度协议用到过程级评测：标注高风险决策前实际取得的证据，报告证据缺口率。">
   <meta itemprop="datePublished" content="2026-12-29T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-29T14:14:00+08:00">
+  <meta itemprop="dateModified" content="2026-12-29T14:28:13+08:00">
   <meta itemprop="wordCount" content="1825">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/updates/2026-12-29/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
@@ -122,7 +122,7 @@ Groom
   <meta property="og:type" content="article">
     <meta property="article:section" content="updates">
     <meta property="article:published_time" content="2026-12-29T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-29T14:14:00+08:00">
+    <meta property="article:modified_time" content="2026-12-29T14:28:13+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -143,7 +143,7 @@ Groom
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/updates\/2026-12-29\/"
     },"genre": "updates","wordcount":  1825 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/updates\/2026-12-29\/","datePublished": "2026-12-29T00:00:00+08:00","dateModified": "2026-12-29T14:14:00+08:00","publisher": {
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/updates\/2026-12-29\/","datePublished": "2026-12-29T00:00:00+08:00","dateModified": "2026-12-29T14:28:13+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -326,7 +326,7 @@ Groom
       </h1></div><div class="post-meta">
       <div class="post-meta-line"><span class="post-author"><a href="https://github.com/dujh22/LLM-DailyDigest" title="作者"target="_blank" rel="external nofollow noopener noreferrer author" class="author"><i class="fa-solid fa-user-circle" aria-hidden="true"></i>
     LLM-DailyDigest</a></span></div>
-      <div class="post-meta-line"><span title="发布于 2026-12-29 00:00:00"><i class="fa-regular fa-calendar-alt fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-29">2026-12-29</time></span>&nbsp;<span title="更新于 2026-12-29 14:14:00"><i class="fa-regular fa-edit fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-29">2026-12-29</time></span>&nbsp;<span class="daily-collect-window" title="本期推荐的采集时段：2026-12-28 16:02 ~ 2026-12-29 13:38（下一期默认从截止时间接续采集）"><i class="fa-solid fa-hourglass-half fa-fw me-1" aria-hidden="true"></i>采集 12-28 16:02 ~ 12-29 13:38
+      <div class="post-meta-line"><span title="发布于 2026-12-29 00:00:00"><i class="fa-regular fa-calendar-alt fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-29">2026-12-29</time></span>&nbsp;<span title="更新于 2026-12-29 14:28:13"><i class="fa-regular fa-edit fa-fw me-1" aria-hidden="true"></i><time datetime="2026-12-29">2026-12-29</time></span>&nbsp;<span class="daily-collect-window" title="本期推荐的采集时段：2026-12-28 16:02 ~ 2026-12-29 13:38（下一期默认从截止时间接续采集）"><i class="fa-solid fa-hourglass-half fa-fw me-1" aria-hidden="true"></i>采集 12-28 16:02 ~ 12-29 13:38
           </span>&nbsp;<span title="1825 字"><i class="fa-solid fa-pencil-alt fa-fw me-1" aria-hidden="true"></i>约 1900 字</span>&nbsp;<span><i class="fa-regular fa-clock fa-fw me-1" aria-hidden="true"></i>预计阅读 4 分钟</span>&nbsp;</div>
     </div><div class="details toc" id="toc-static" data-kept="false">
         <div class="details-summary toc-title">
@@ -444,7 +444,7 @@ Groom
 <!-- daily-summary:end -->
 </div><section class="daily-items daily-tiered">
           <nav class="daily-nav">
-            <span class="daily-nav-label">共 34 条</span><a href="#daily-featured">⭐ 重点 15</a><a href="#daily-related">🔬 相关 15</a><a href="#daily-hot">🔥 热点 4</a><button type="button" class="daily-nav-btn" data-daily-toggle="open">全部展开</button>
+            <span class="daily-nav-label">共 36 条</span><a href="#daily-featured">⭐ 重点 15</a><a href="#daily-related">🔬 相关 17</a><a href="#daily-hot">🔥 热点 4</a><button type="button" class="daily-nav-btn" data-daily-toggle="open">全部展开</button>
             <button type="button" class="daily-nav-btn" data-daily-toggle="close">全部收起</button>
           </nav><h2 id="daily-featured" class="daily-tier-title">⭐ 重点条目 <span class="daily-count">15 条</span></h2>
           <p class="daily-tier-hint">由当日整备时的 LLM 从全部条目中挑选，完整展开。</p><article id="rsi" class="summary-card daily-item">
@@ -710,7 +710,7 @@ Groom
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">[Obs2Act：从结构化执行反馈中共同演进可复用工具与任务经验 (11 ▲)](https://huggingface.co/papers/2612.40783?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-28)</div>
   </details></article>
-<h2 id="daily-related" class="daily-tier-title">🔬 相关条目 <span class="daily-count">15 条 · 按研究项目分组</span></h2>
+<h2 id="daily-related" class="daily-tier-title">🔬 相关条目 <span class="daily-count">17 条 · 按研究项目分组</span></h2>
           <p class="daily-tier-hint">点击标题展开完整内容；同子主题 3 条以上合并为专题卡。</p><details class="daily-group" open>
               <summary class="daily-group-title"><i class="fa-solid fa-flask fa-fw me-1" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/swarmevolve/" onclick="event.stopPropagation()">SwarmEvolve</a><span class="daily-count">1 条</span>
               </summary>
@@ -907,7 +907,7 @@ Groom
 </details>
 </div>
             </details><details class="daily-group" open>
-              <summary class="daily-group-title"><i class="fa-solid fa-flask fa-fw me-1" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/infraevolve/" onclick="event.stopPropagation()">InfraEvolve</a><span class="daily-count">1 条</span>
+              <summary class="daily-group-title"><i class="fa-solid fa-flask fa-fw me-1" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/infraevolve/" onclick="event.stopPropagation()">InfraEvolve</a><span class="daily-count">2 条</span>
               </summary>
               <div class="daily-group-body"><details id="numericbridge" class="daily-row">
   <summary>
@@ -925,6 +925,27 @@ Groom
 </div><details class="daily-item-notes">
     <summary>📝 原始笔记（逐字保留）</summary>
     <div class="daily-item-notes-body">[NumericBridge：大规模缓解现有 GPU 和 NPU 软件栈中的数值差异（15 ▲）](https://huggingface.co/papers/2612.41334?utm_source=digest-papers&amp;utm_medium=email&amp;utm_campaign=2026-12-28)</div>
+  </details></div>
+</details>
+<details id="kanon-npu" class="daily-row">
+  <summary>
+    <span class="daily-row-title"><span class="daily-score daily-score-3">★3</span> <strong>Kanon：递归自改进NPU内核优化</strong>
+      <span class="daily-row-meta">arXiv · 递归自我改进 · <a href="https://arxiv.org/abs/2612.41831" target="_blank" rel="noopener" onclick="event.stopPropagation()">论文</a></span>
+    </span><span class="daily-row-summary">用递归自改进的优化器自动生成并调优 NPU 内核，解决官方内核库跟不上 LLM 架构演进的问题，端到端推理最高提速 4.26 倍。</span></summary>
+  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：递归自我改进</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/infraevolve/">InfraEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/awesome-rsi/">Awesome-RSI</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E9%80%92%E5%BD%92%E8%87%AA%E6%88%91%E6%94%B9%E8%BF%9B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;递归自我改进</a><a href="/LLMDailyDigestWeb/topic/%E7%AE%97%E5%AD%90%E4%BC%98%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;算子优化</a><a href="/LLMDailyDigestWeb/topic/%E6%8E%A8%E7%90%86%E5%8A%A0%E9%80%9F/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;推理加速</a><a href="/LLMDailyDigestWeb/topic/%E5%BC%82%E6%9E%84%E8%AE%A1%E7%AE%97/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;异构计算</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.41831" target="_blank" rel="noopener">https://arxiv.org/abs/2612.41831</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在昇腾 NPU 的 LLM 推理部署中直接集成 KanonBench 中 136 个已验证的 Ascend C 内核或调用 Kanon 优化器，也可借鉴其带硬件护栏的策略蒸馏机制用于其他加速器内核调优，并以 KanonBench 作为内核评测基准。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>内核优化知识可以像模型能力一样被递归积累：把验证过的调度策略加硬件护栏蒸馏为跨算子、跨芯片共享的知识库，优化器因此越用越强，而孤立黑盒试错的调优无法跨代迁移。</p>
+</div><div class="daily-item-content"><ul>
+<li><strong>问题</strong>：昇腾 NPU 官方内核库跟不上快速演进的 LLM 架构；8 个开源 LLM/VLM 在两代昇腾上 51%~61% 的设备计算时间落在线性投影与标准注意力之外（不规则 MoE gather、批量小矩阵三角求解、短因果卷积）。</li>
+<li><strong>旧法为何失效</strong>：张量编译器与 tile DSL 擅长规则稠密代数，但在动态索引、顺序求解器和快速演进的 NPU 后端上落后；LLM 智能体对孤立形状做黑盒延迟试错，数小时单芯片调优且无法跨 NPU 代际迁移。</li>
+<li><strong>方法</strong>：Kanon 将交错计算与 DMA 剖析、AI Core 流水线计数器同宿主机筛选的树搜索结合，合成并调优原生 Ascend C 调度；再把验证过的策略连同硬件护栏蒸馏进跨算子、生成器与芯片共享的知识库，形成递归自改进。</li>
+<li><strong>实验</strong>：发布 KanonBench（48 算子、694 用例，源自两代昇腾 175 亿次生产启动）；在 136 个任务上全部超过官方 CANN，于 910B2C/910C/950PR 上取得 2.35x/2.39x/1.56x 负载加权调和加速；集成 PyTorch 后端到端推理提速 1.31~4.26x（14 种配置几何均值 2.22x），首 token 延迟最高降 22.1x，MoE 每 token 解码时间最高降 4.13x。</li>
+</ul>
+</div><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">标题：Kanon: Infrastructure-Level Recursive Self-Improvement for LLM Accelerator Kernels
+来源：arXiv
+链接：https://arxiv.org/abs/2612.41831
+摘要：Vendor kernel libraries for emerging AI accelerators struggle to keep pace with evolving LLM architectures. Across eight open-weight LLMs and VLMs on two Ascend NPU generations, 51% to 61% of device compute time falls outside linear projections and standard attention, led by irregular MoE gathers, batched small-matrix triangular solves, and short causal convolutions. Tensor compilers and tile DSLs excel on regular dense algebra but lag on dynamic indexing, sequential solvers, and evolving NPU backends, while LLM agents tune isolated shapes against black-box latency through hours of single-chip trial and error that fail to transfer across NPU generations. We present Kanon, a recursive self-improving kernel optimizer for Ascend NPUs. Kanon combines interleaved compute-and-DMA profiling and A</div>
   </details></div>
 </details>
 </div>
@@ -1050,6 +1071,31 @@ Groom
 来源：arXiv
 链接：https://arxiv.org/abs/2612.41495
 摘要：Improving a text-to-SQL model requires researchers to identify promising methods, test them within a compute budget, and revise their plans as evidence accumulates. Can LLM agents make these decisions effectively? We introduce AutoResearch-SQL to study this process from literature review through model evaluation. We evaluate proposals from 13 LLMs and compare six agents that train Gemma 4 12B under a budget of 384 GPU-hours per run. We measure training gains on BIRD-dev by comparing each tuned model with its base under the same inference procedure. Three findings emerge. First, proposal quality alone is an unreliable guide to training outcomes. Under fixed plans, the two highest-rated proposals both yield models that underperform their baselines. Second, training gains are more consistent </div>
+  </details></div>
+</details>
+</div>
+            </details><details class="daily-group" open>
+              <summary class="daily-group-title"><i class="fa-solid fa-flask fa-fw me-1" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agentevolve/" onclick="event.stopPropagation()">AgentEvolve</a><span class="daily-count">1 条</span>
+              </summary>
+              <div class="daily-group-body"><details id="dr-scout" class="daily-row">
+  <summary>
+    <span class="daily-row-title"><span class="daily-score daily-score-3">★3</span> <strong>Dr. Scout：从失败回溯学改搜方向</strong>
+      <span class="daily-row-meta">arXiv · 智能体自进化 · <a href="https://arxiv.org/abs/2612.42089" target="_blank" rel="noopener" onclick="event.stopPropagation()">论文</a></span>
+    </span><span class="daily-row-summary">让搜索智能体失败后回溯搜索历史、一次提出多个替代查询并分头探索，从纠正中学到下一步搜哪里，比 Dr. Free 平均高 2.0 分。</span></summary>
+  <div class="daily-row-body"><p class="post-meta-line daily-item-meta"><span class="daily-score daily-score-3" title="推荐判定相关性分（3 重点 / 2 相关 / 1 弱相关）">★ 3</span>&nbsp;<span><i class="fa-solid fa-layer-group fa-fw me-1" aria-hidden="true"></i>子主题：智能体自进化</span>&nbsp;<span><i class="fa-solid fa-rss fa-fw me-1" aria-hidden="true"></i>arXiv</span>&nbsp;<span class="post-research">&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agentevolve/">AgentEvolve</a>&nbsp;<i class="fa-solid fa-flask fa-fw" aria-hidden="true"></i><a href="/LLMDailyDigestWeb/research/agenttrainevolve/">AgentTrainEvolve</a></span></p><p class="post-topics daily-item-topics"><a href="/LLMDailyDigestWeb/topic/%E8%87%AA%E6%BC%94%E5%8C%96/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;自演化</a><a href="/LLMDailyDigestWeb/topic/%E6%99%BA%E8%83%BD%E4%BD%93/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;智能体</a><a href="/LLMDailyDigestWeb/topic/%E5%BC%BA%E5%8C%96%E5%AD%A6%E4%B9%A0/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;强化学习</a><a href="/LLMDailyDigestWeb/topic/%E5%A4%9A%E8%B7%B3%E9%97%AE%E7%AD%94/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;多跳问答</a><a href="/LLMDailyDigestWeb/topic/%E8%87%AA%E6%88%91%E6%94%B9%E8%BF%9B/"><i class="fa-solid fa-tag fa-fw" aria-hidden="true"></i>&nbsp;自我改进</a></p><div class="daily-item-resources"><div><i class="fa-solid fa-file-lines fa-fw" aria-hidden="true"></i><strong>论文</strong>：<a href="https://arxiv.org/abs/2612.42089" target="_blank" rel="noopener">https://arxiv.org/abs/2612.42089</a></div></div><div class="daily-item-purpose"><strong>用途</strong><p>在自进化搜索/检索智能体系统中，借鉴其 scouting 回溯分支机制与「监督从被修订轮开始」的做法，或将其作为自进化搜索智能体的对比基线。</p>
+</div><div class="daily-item-purpose daily-item-insight"><strong>启示</strong><p>求解器自身的失败不只可用于决定练什么问题，还能直接转化为「下一步搜哪里」的教学信号——从纠正中学习可超越同等算力的纯强化学习。</p>
+</div><div class="daily-item-content"><ul>
+<li><strong>问题</strong>：自进化搜索智能体能自产训练问题、常用求解器的失败决定「问什么」，却很少教它「下一步该搜哪里」。</li>
+<li><strong>旧法为何失效</strong>：已有自进化方法（如 Dr. Free）只用失败决定提问内容，未把失败转化为改搜方向的监督信号；且构造训练问题往往依赖知识图谱或训练过的提问器。</li>
+<li><strong>方法</strong>：Dr. Scout 直接从原始维基文本构造问题，无需知识图谱与提问器，用强化学习训练求解器自找证据；失败时执行 scouting——回到搜索历史，一次提出多个替代查询，各自在隔离分支中探索；成功分支产生无需教师的示范，监督从被修订的那一轮开始；正确与错误分支还共同训练一个测试时使用的验证器。</li>
+<li><strong>实验</strong>：在 4 个共享骨干上，贪心版 Dr. Scout 平均比 Dr. Free 高 2.0 个精确匹配点，增益集中于多跳问题；从纠正中学习可超越同等量强化学习单独带来的准确率提升；测试时验证器决定复查哪些问题、返回哪些答案，在全部 6 个骨干上平均再增 2.4 点。</li>
+</ul>
+</div><details class="daily-item-notes">
+    <summary>📝 原始笔记（逐字保留）</summary>
+    <div class="daily-item-notes-body">标题：Dr. Scout: Teaching Self-Evolving Search Agents Where to Search Next
+来源：arXiv
+链接：https://arxiv.org/abs/2612.42089
+摘要：Self-evolving search agents generate their own training questions and often use a solver&#39;s failures to decide what to ask, but seldom to teach it where to search next. We introduce Dr. Scout, a self-evolving framework in which one reference answer supervises many follow-up searches. It constructs questions directly from raw Wikipedia text without a knowledge graph or trained proposer, and trains the solver with reinforcement learning to find its own evidence. When an attempt fails, the solver uses scouting: it returns to its search history, proposes several alternative queries in one pass, and explores each in an isolated branch. Successful branches yield teacher-free demonstrations whose supervision begins at the revised turn. Correct and incorrect branches also train a verifier for use a</div>
   </details></div>
 </details>
 </div>
