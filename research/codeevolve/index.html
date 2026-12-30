@@ -16,8 +16,8 @@
   <meta itemprop="description" content="CodeEvolve 研究方向：代码自进化——以代码为载体的自进化：进化式程序搜索与算法发现、自改进编码 Agent、以及软件工程 Agent 的自训练闭环。
 研究范畴 代码自进化（code self-evolution）把&#34;代码&#34;同时视为自进化的对象与手段：一方面，LLM 驱动的进化式程序搜索（FunSearch、AlphaEvolve、ShinkaEvolve、OpenEvolve、CodeEvolve）在可自动验证的问题上发现新算法与更优实现；另一方面，编码 Agent 可以修改自身的脚手架与工具（Self-Improving Coding Agent、Darwin Gödel Machine、Live-SWE-agent），形成&#34;写代码的 Agent 改进写代码的 Agent&#34;的递归闭环；再一方面，软件工程 Agent 的训练数据与环境本身也在自动生成与规模化（SWE-smith、SWE-Gym、R2E-Gym、SWE-RL 从开源演化历史学习）。本方向涵盖：自调试与自修复、流程工程（AlphaCodium）、进化式代码优化与算法发现、自改进编码 Agent 的档案与择优策略、可验证奖励下的代码 RL、以及软件工程环境的程序化合成。代码天然具备可执行、可测试、可度量的特点，是自进化闭环最易闭合也最易被作弊的领域，社区关注的核心问题包括：测试用例被&#34;针对性通过&#34;而非真正正确、进化出的代码可读性与可维护性、自修改 Agent 的安全边界，以及从竞赛题到真实仓库级任务的泛化。">
   <meta itemprop="datePublished" content="2026-10-18T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-30T11:23:54+08:00">
-  <meta itemprop="wordCount" content="8990">
+  <meta itemprop="dateModified" content="2026-12-30T12:28:06+08:00">
+  <meta itemprop="wordCount" content="9165">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/codeevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="CodeEvolve">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-18T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-30T11:23:54+08:00">
+    <meta property="article:modified_time" content="2026-12-30T12:28:06+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/codeevolve\/"
-    },"genre": "research","wordcount":  8990 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/codeevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-30T11:23:54+08:00","publisher": {
+    },"genre": "research","wordcount":  9165 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/codeevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-30T12:28:06+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -342,9 +342,10 @@
 <li><a href="../../updates/2026-11-03/#item-39">不可能代码，评分几乎不变：代码评判模型复现实验</a> · 2026-11-03</li>
 </ul>
 </li>
-<li><strong>目标硬件闭环</strong>：性能搜索与内核训练须闭环到目标硬件：执行反馈可当奖励，评估器先过变异测试，按方差分配复测；评测须在固定时间预算下度量持续提速——通过率相同的智能体最终性能悬殊，功能正确后报跨形状门槛覆盖率、硬件能力、语义契约与成本，不只报加速比。
+<li><strong>目标硬件闭环</strong>：专家精心优化的算法实现仍普遍留有成倍提速空间；性能搜索与内核训练须闭环到目标硬件：执行反馈可当奖励，评估器先过变异测试，按方差分配复测；评测须在固定时间预算下度量持续提速——通过率相同的智能体最终性能悬殊，功能正确后报跨形状门槛覆盖率、硬件能力、语义契约与成本，不只报加速比。
 <ul>
 <li><a href="../../updates/2026-12-30/#c2a-kernel-bench">C2A-Kernel-Bench：跨架构内核持续演进评测</a> · 2026-12-30</li>
+<li><a href="../../updates/2026-12-30/#algoeng">AlgoEng：专家优化代码再加速评测</a> · 2026-12-30</li>
 <li><a href="../../updates/2026-12-29/#supacoder-gpu">SUPACODER：执行反馈强化学习生成 GPU 内核</a> · 2026-12-29</li>
 <li><a href="../../updates/2026-12-17/#seed">SEED：执行证据引导的预取器进化</a> · 2026-12-17</li>
 <li><a href="../../updates/2026-12-15/#marlin">Marlin：变异成本感知采样</a> · 2026-12-15</li>
@@ -373,6 +374,7 @@
 </li>
 <li><strong>脚手架共同演化</strong>：不要只搜索最终代码；将工具、工作流和干预策略纳入可修改脚手架，用成败轨迹锚定修改。脚手架优劣随模型与预算度量改变，单点比较结论不可迁移，选对常胜过升级模型；选改与确证分离数据防胜者诅咒。
 <ul>
+<li><a href="../../updates/2026-12-30/#reelvolve">Reelvolve：代码视频智能体递归自进化</a> · 2026-12-30</li>
 <li><a href="../../updates/2026-12-24/#item-40">搜索脚手架何时重要：模型与预算双维评测</a> · 2026-12-24</li>
 <li><a href="../../updates/2026-12-22/#rsi-kernel">RSI-Kernel：经验蒸馏式优化器自改进</a> · 2026-12-22</li>
 <li><a href="../../updates/2026-12-22/#musea">MUSEA：多智能体自进化算法合成</a> · 2026-12-22</li>
@@ -465,8 +467,9 @@
 <li><a href="../../updates/2026-11-03/#seaflow">SeaFlow：基于语义任务分解的自演化智能体工作流</a> · 2026-11-03</li>
 </ul>
 </li>
-<li><strong>执行轨迹自训练</strong>：执行反馈应沉淀为可复用决策单元：从高价值检查点分支，以多实现估计中间想法质量，并保留可执行局部成果与历史最佳解。失败程序可投影为已验证见证。
+<li><strong>执行轨迹自训练</strong>：执行反馈应沉淀为可复用决策单元：从高价值检查点分支，以多实现估计中间想法质量，并保留可执行局部成果与历史最佳解；续训起点本身是搜索决策，按进度从档案选历史状态分支续训，最新未必最优。失败程序可投影为已验证见证。
 <ul>
+<li><a href="../../updates/2026-12-30/#past">PAST：测试时复用历史策略状态</a> · 2026-12-30</li>
 <li><a href="../../updates/2026-12-19/#codeverifier">CodeVerifier：生成式代码状态验证</a> · 2026-12-19</li>
 <li><a href="../../updates/2026-12-17/#stir">STIR：状态引导式轨迹修复</a> · 2026-12-17</li>
 <li><a href="../../updates/2026-12-15/#rescue">RESCUE：执行认证式事后重标</a> · 2026-12-15</li>
@@ -501,8 +504,9 @@
 <li><a href="../../updates/2026-11-06/#item-94">编程智能体能否在持续演化中避免遗忘？</a> · 2026-11-06</li>
 </ul>
 </li>
-<li><strong>真实长程环境</strong>：评测与自训练环境应覆盖状态化、多步骤、资源受限且上下文不完整的端到端任务；用真实记录或结构指标分级构建，并随当前策略校准难度，在未见实例检验迁移。
+<li><strong>真实长程环境</strong>：评测与自训练环境应覆盖状态化、多步骤、资源受限且上下文不完整的端到端任务；用真实记录或结构指标分级构建，并随当前策略校准难度，在未见实例检验迁移；求解与评判角色互换可零成本派生对偶任务，联合训练优于单侧。
 <ul>
+<li><a href="../../updates/2026-12-30/#swe-flip">SWE-Flip：补丁测试角色互换派生测试任务</a> · 2026-12-30</li>
 <li><a href="../../updates/2026-12-17/#physagentgym">PhysAgentGym：物理定律自动验真</a> · 2026-12-17</li>
 <li><a href="../../updates/2026-12-15/#claude-code-eval-builder-bug">Claude Code /eval-builder：历史Bug驱动审查评测</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-11/#openfrognano">OpenFrogNano：循环强化学习训练编码智能体</a> · 2026-12-11</li>
@@ -624,7 +628,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-24/dcb 2026-12-24/feedback-is-not-a-free-lunch 2026-12-24/item-40 2026-12-24/item-47 2026-12-24/simon 2026-12-29/cocoder 2026-12-29/numericbridge 2026-12-29/supacoder-gpu 2026-12-30/c2a-kernel-bench -->
+<!-- experience-seen: 2026-12-24/dcb 2026-12-24/feedback-is-not-a-free-lunch 2026-12-24/item-40 2026-12-24/item-47 2026-12-24/simon 2026-12-29/cocoder 2026-12-29/numericbridge 2026-12-29/supacoder-gpu 2026-12-30/algoeng 2026-12-30/c2a-kernel-bench 2026-12-30/past 2026-12-30/reelvolve 2026-12-30/swe-flip -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>

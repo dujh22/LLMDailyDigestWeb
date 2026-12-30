@@ -13,8 +13,8 @@
   <meta itemprop="name" content="CacheEvolve">
   <meta itemprop="description" content="CacheEvolve 研究方向：缓存自进化——让推理记忆从&#34;随长度线性膨胀&#34;转向&#34;固定预算下自适应取舍&#34;，并自动学习记住什么、压缩什么、丢弃什么。">
   <meta itemprop="datePublished" content="2026-10-21T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-29T14:26:00+08:00">
-  <meta itemprop="wordCount" content="9390">
+  <meta itemprop="dateModified" content="2026-12-30T12:28:06+08:00">
+  <meta itemprop="wordCount" content="9612">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/cacheevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="CacheEvolve">
@@ -23,7 +23,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-21T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-29T14:26:00+08:00">
+    <meta property="article:modified_time" content="2026-12-30T12:28:06+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -42,8 +42,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/cacheevolve\/"
-    },"genre": "research","wordcount":  9390 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/cacheevolve\/","datePublished": "2026-10-21T00:00:00+08:00","dateModified": "2026-12-29T14:26:00+08:00","publisher": {
+    },"genre": "research","wordcount":  9612 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/cacheevolve\/","datePublished": "2026-10-21T00:00:00+08:00","dateModified": "2026-12-30T12:28:06+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -272,6 +272,7 @@
 <ol>
 <li><strong>混合记忆分工</strong>：长上下文用滑窗保局部、快慢循环承载全局，以结构锚点或内容记忆补检索；须防局部捷径，以因果干预和服务测量核验恒定记忆收益。树路由解耦容量与延迟，跨层状态须可重置。
 <ul>
+<li><a href="../../updates/2026-12-30/#quadscan">QuadScan：四叉前缀树替代全局注意力</a> · 2026-12-30</li>
 <li><a href="../../updates/2026-12-22/#delta3r-delta">Delta3R：面向流式三维重建的Delta记忆</a> · 2026-12-22</li>
 <li><a href="../../updates/2026-12-19/#kwen">Kwen：后训练模型定长递归化</a> · 2026-12-19</li>
 <li><a href="../../updates/2026-12-19/#item-95">混合语言模型：注意力与循环态记忆分工</a> · 2026-12-19</li>
@@ -403,8 +404,10 @@
 <li><a href="../../updates/2026-11-06/#cisa">CISA：用分块索引稀疏注意力改造稠密注意力模型</a> · 2026-11-06</li>
 </ul>
 </li>
-<li><strong>自适应压缩决策</strong>：按输入的信息需求、未来因果贡献和衰减重频分配预算，各层保留量可免训练地由预填充注意力统计给出，勿用预设常数；压缩额度可在最小充分分配约束下随内容信息量连续调节，免训练驱逐若只靠单一代理指标贪心淘汰会造成好坏两极分化，多准则重排并保留宿主最小注意力份额可免训练逆转。未知查询用通用探针问题的注意力、隐藏状态或归因代理前瞻，勿以文档重建类代理目标定保留；检索片段也可按注意力熵免训练过滤、无需重写。误删可在线换回，流式注意力LSE自带重建信号。风险须校准漂移并计入成本。
+<li><strong>自适应压缩决策</strong>：按输入的信息需求、未来因果贡献和衰减重频分配预算，各层保留量可免训练地由预填充注意力统计给出，勿用预设常数；压缩额度可在最小充分分配约束下随内容信息量连续调节，免训练驱逐若只靠单一代理指标贪心淘汰会造成好坏两极分化，多准则重排并保留宿主最小注意力份额可免训练逆转。未知查询用通用探针问题的注意力、隐藏状态或归因代理前瞻，勿以文档重建类代理目标定保留；检索片段也可按注意力熵免训练过滤、无需重写。误删可在线换回，流式注意力LSE自带重建信号；淘汰分数只含页内键、不含查询与未来信息时在线贪心即等价事后最优，零拷贝即时回收、无需可逆。风险须校准漂移并计入成本；任务分数不随缓存预算单调，每请求预算可作留出数据上校准的统计风险控制、按单一临界分数逼近Oracle路由。
 <ul>
+<li><a href="../../updates/2026-12-30/#evictonce-kv">EvictOnce：一次定终身的KV页淘汰</a> · 2026-12-30</li>
+<li><a href="../../updates/2026-12-30/#brace-kv">BRACE-KV：风险控制式缓存预算选择</a> · 2026-12-30</li>
 <li><a href="../../updates/2026-12-29/#hapc-kv">HAPC：探针注意力校准KV缓存压缩</a> · 2026-12-29</li>
 <li><a href="../../updates/2026-12-26/#rankkv">RankKV：多准则重排修复马太分化</a> · 2026-12-26</li>
 <li><a href="../../updates/2026-12-26/#qrae">QRAE：注意力熵式在线上下文压缩</a> · 2026-12-26</li>
@@ -530,8 +533,9 @@
 <li><a href="../../updates/2026-11-06/#arcbench">ARCBench：智能体上下文压缩后的规则遵循评测</a> · 2026-11-06</li>
 </ul>
 </li>
-<li><strong>缓存复用与准入</strong>：缓存复用先验证字节、位置与上下文兼容性，并核算命中、重建与重写成本。并发须以全未命中处理能力为准入边界，越界会触发命中自毁式抖动。显存预算可在权重与KV间互换，焚权重的不可逆性使最优调度可精确求解，但仅在批量服务下可焚预算与上下文显存相当时成立。
+<li><strong>缓存复用与准入</strong>：缓存复用先验证字节、位置与上下文兼容性，并核算命中、重建与重写成本。并发须以全未命中处理能力为准入边界，越界会触发命中自毁式抖动。显存预算可在权重与KV间互换，焚权重的不可逆性使最优调度可精确求解，但仅在批量服务下可焚预算与上下文显存相当时成立。共享服务中缓存占用本身构成内容侧信道，页数仅依赖长度才不泄露身份。
 <ul>
+<li><a href="../../updates/2026-12-30/#evictonce-kv">EvictOnce：一次定终身的KV页淘汰</a> · 2026-12-30</li>
 <li><a href="../../updates/2026-12-25/#godwit-kv">Godwit：推理中焚权重换KV缓存</a> · 2026-12-25</li>
 <li><a href="../../updates/2026-12-19/#skillzip-pro-max">SkillZip Pro MAX：缓存感知技能压缩</a> · 2026-12-19</li>
 <li><a href="../../updates/2026-12-19/#prefix-cache-thrashing">Prefix-Cache Thrashing：并发准入抑制缓存抖动</a> · 2026-12-19</li>
@@ -609,7 +613,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-22/delta3r-delta 2026-12-22/halo 2026-12-22/item-48 2026-12-22/keywi-kv 2026-12-22/lintree 2026-12-22/rapid-20-kv 2026-12-22/stridekv-kv 2026-12-22/zipback-kv 2026-12-23/bridgechain 2026-12-24/duo-ntk-kv 2026-12-25/atp 2026-12-25/certified-escalation 2026-12-25/godwit-kv 2026-12-25/psa 2026-12-25/the-2kb-token-kv-2kb 2026-12-26/glass-box 2026-12-26/kvqsa 2026-12-26/manta 2026-12-26/mka 2026-12-26/qrae 2026-12-26/rankkv 2026-12-26/resink 2026-12-29/hapc-kv 2026-12-29/item-15 2026-12-29/length-temporal-lre 2026-12-29/pinforge-quasiquant-kv 2026-12-29/tracer -->
+<!-- experience-seen: 2026-12-23/bridgechain 2026-12-24/duo-ntk-kv 2026-12-25/atp 2026-12-25/certified-escalation 2026-12-25/godwit-kv 2026-12-25/psa 2026-12-25/the-2kb-token-kv-2kb 2026-12-26/glass-box 2026-12-26/kvqsa 2026-12-26/manta 2026-12-26/mka 2026-12-26/qrae 2026-12-26/rankkv 2026-12-26/resink 2026-12-29/hapc-kv 2026-12-29/item-15 2026-12-29/length-temporal-lre 2026-12-29/pinforge-quasiquant-kv 2026-12-29/tracer 2026-12-30/brace-kv 2026-12-30/evictonce-kv 2026-12-30/quadscan -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>

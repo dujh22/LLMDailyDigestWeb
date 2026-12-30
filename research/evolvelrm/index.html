@@ -16,8 +16,8 @@
   <meta itemprop="description" content="EvolveLRM 研究方向：大推理模型（LRM）的自我进化——通过 RL / 自我博弈等让推理模型持续提升。
 研究范畴 大推理模型（Large Reasoning Model, LRM）的自我进化，聚焦于通过强化学习 / 自我博弈 / 过程奖励 / 树搜索等范式，让&#34;System 2&#34;式长链推理模型在推理质量上持续提升。本方向涵盖：RL 后训练、自我博弈、过程 / 结果奖励、搜索增强训练、长思维链与推理时计算。社区关注的核心问题包括：RL 训练带来的能力提升能否泛化到分布外任务、奖励稀疏 / 奖励作弊与&#34;伪推理&#34;如何识别与缓解、探索—利用的平衡与思维链忠实度（faithfulness），以及训练效率与推理时算力的权衡。">
   <meta itemprop="datePublished" content="2026-08-07T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-30T11:31:06+08:00">
-  <meta itemprop="wordCount" content="7281">
+  <meta itemprop="dateModified" content="2026-12-30T12:28:06+08:00">
+  <meta itemprop="wordCount" content="7396">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/evolvelrm/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="EvolveLRM">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-08-07T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-30T11:31:06+08:00">
+    <meta property="article:modified_time" content="2026-12-30T12:28:06+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/evolvelrm\/"
-    },"genre": "research","wordcount":  7281 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/evolvelrm\/","datePublished": "2026-08-07T00:00:00+08:00","dateModified": "2026-12-30T11:31:06+08:00","publisher": {
+    },"genre": "research","wordcount":  7396 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/evolvelrm\/","datePublished": "2026-08-07T00:00:00+08:00","dateModified": "2026-12-30T12:28:06+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -396,8 +396,9 @@
 <li><a href="../../updates/2026-10-29/#rlvr-2">视频 RLVR 中的捷径放大与感知不确定性坍缩</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>泛化须测策略与溯源</strong>：后训练改进须先确认基线确有目标失效模式；再跨提示、新题、结构与预算评测，并对语料、错误位置和长度等干扰条件匹配，用盲猜基线、配对检验和多评判器区分搜索收益、忠实度与能力扩展。
+<li><strong>泛化须测策略与溯源</strong>：后训练改进须先确认基线确有目标失效模式；再跨提示、新题、结构与预算评测，并对语料、错误位置和长度等干扰条件匹配，用盲猜基线、配对检验和多评判器区分搜索收益、忠实度与能力扩展；超参与检查点应在留出集上选、报告最终检查点，防测试集选点掩盖训练后期退化。
 <ul>
+<li><a href="../../updates/2026-12-30/#item-63">在策略自蒸馏：KL逐点裁剪与训练后期漂移</a> · 2026-12-30</li>
 <li><a href="../../updates/2026-12-19/#curse-of-corpus">Curse of Corpus：条件匹配首错评测</a> · 2026-12-19</li>
 <li><a href="../../updates/2026-12-16/#videogym">VideoGym：七级视频推理泛化评测</a> · 2026-12-16</li>
 <li><a href="../../updates/2026-12-16/#prof-grpo">PROF-GRPO：过程一致性过滤诊断</a> · 2026-12-16</li>
@@ -420,8 +421,9 @@
 <li><a href="../../updates/2026-11-06/#rlvr-2">RLVR 推理策略并非都能泛化：可控方程求解案例</a> · 2026-11-06</li>
 </ul>
 </li>
-<li><strong>后训练防漂移放大</strong>：RL、递归蒸馏或轨迹复用会遗忘、固错、失稳或过度自动化思考；序贯遗忘常源于跨任务熵梯度对齐，把策略梯度对熵梯度正交投影即可阻断；自蒸馏崩塌亦可源于师生思维模式语义鸿沟，按学生模式选忠实轨迹即修复、对齐后SFT足矣；其余漂移须任务感知自回放。
+<li><strong>后训练防漂移放大</strong>：RL、递归蒸馏或轨迹复用会遗忘、固错、失稳或过度自动化思考；序贯遗忘源于跨任务熵梯度对齐，熵正交投影可阻断；自蒸馏崩塌可源于师生模式语义鸿沟或逐点KL裁剪反转训练信号等实现细节，前者按学生模式选忠实轨迹、对齐后SFT足矣，后者调小学习率止损；其余漂移须任务感知自回放。
 <ul>
+<li><a href="../../updates/2026-12-30/#item-63">在策略自蒸馏：KL逐点裁剪与训练后期漂移</a> · 2026-12-30</li>
 <li><a href="../../updates/2026-12-26/#jupiter">Jupiter：思维模式评审式自蒸馏</a> · 2026-12-26</li>
 <li><a href="../../updates/2026-12-22/#l-ipg">L-IPG：熵正交投影防跨任务坍缩</a> · 2026-12-22</li>
 <li><a href="../../updates/2026-12-15/#tasr">TASR：任务感知自回放</a> · 2026-12-15</li>
@@ -492,8 +494,9 @@
 <li><a href="../../updates/2026-11-06/#item-32">验证器引导的自一致性：不完美生成器与验证器下的测试时推理</a> · 2026-11-06</li>
 </ul>
 </li>
-<li><strong>推理预算动态停止</strong>：固定长度删失会把成本约束内化为能力边界；应按净纠错价值或答案分布稳定性动态停止，且仅对成功轨迹施加长度成本。辩论与续写收益须配对审计，不以共识代替正确性。
+<li><strong>推理预算动态停止</strong>：固定长度删失会把成本约束内化为能力边界；应按净纠错价值或答案分布稳定性动态停止，长度成本只施于成功轨迹，失败侧改用只出不进的单向概率投影削冗长且不奖弃答。
 <ul>
+<li><a href="../../updates/2026-12-30/#caps">CAPS：失败概率只出不进的长度塑形</a> · 2026-12-30</li>
 <li><a href="../../updates/2026-12-17/#skipstop">SkipStop：无验证器自蒸馏早停</a> · 2026-12-17</li>
 <li><a href="../../updates/2026-12-17/#item-95">仅惩罚正确答案的长度塑形</a> · 2026-12-17</li>
 <li><a href="../../updates/2026-12-16/#mad">MAD：验证感知的选择性辩论</a> · 2026-12-16</li>
@@ -586,7 +589,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-23/r-orch 2026-12-24/bpo 2026-12-25/ace 2026-12-25/confucius4-t3po 2026-12-26/jupiter 2026-12-26/pass-k 2026-12-27/anthropic-model-8-14-rsi 2026-12-28/rl-rlhf-kimi-k3 2026-12-29/item-32 2026-12-30/flint -->
+<!-- experience-seen: 2026-12-23/r-orch 2026-12-24/bpo 2026-12-25/ace 2026-12-25/confucius4-t3po 2026-12-26/jupiter 2026-12-26/pass-k 2026-12-27/anthropic-model-8-14-rsi 2026-12-28/rl-rlhf-kimi-k3 2026-12-29/item-32 2026-12-30/caps 2026-12-30/flint 2026-12-30/item-63 -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
