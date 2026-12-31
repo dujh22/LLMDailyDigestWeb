@@ -16,8 +16,8 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
   <meta itemprop="description" content="AgentTrainEvolve 研究方向：Agent 训练侧自进化——通过多轮 Agentic RL、自博弈与自生成课程，让 Agent 的参数在与环境交互中持续进化。
 研究范畴 Agent 训练侧自进化（training-time agent self-evolution）关注如何把 Agent 在环境中的交互经验稳定地转化为参数更新：从早期的轨迹蒸馏 / 指令微调（AgentTuning），走向多轮、长程、带工具调用的 Agentic 强化学习，再到由 Agent 自己提出任务、构造课程、合成经验并自我博弈的零数据训练范式（Absolute Zero、SPIRAL、WebRL 的自进化在线课程）。本方向涵盖：面向 Agent 的 RL 训练框架与基础设施（verl、SkyRL、rLLM、Agent Lightning）、多轮交互下的信用分配与回合级奖励、自博弈与对抗式课程生成、经验合成与模拟环境放大（DreamGym 类）、训练-评测环境生态（AgentGym），以及 Agent RL 中的自进化动力学诊断（RAGEN 揭示的&#34;回声陷阱&#34;等失败模式）。社区关注的核心问题包括：长程稀疏奖励下训练是否稳定、自生成任务的难度与多样性如何自适应、训练出的能力能否跨环境迁移、以及 Agent RL 的算力与环境吞吐瓶颈如何突破。">
   <meta itemprop="datePublished" content="2026-10-18T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-30T12:28:06+08:00">
-  <meta itemprop="wordCount" content="10795">
+  <meta itemprop="dateModified" content="2026-12-31T14:38:12+08:00">
+  <meta itemprop="wordCount" content="10831">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/agenttrainevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="AgentTrainEvolve">
@@ -27,7 +27,7 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-18T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-30T12:28:06+08:00">
+    <meta property="article:modified_time" content="2026-12-31T14:38:12+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/agenttrainevolve\/"
-    },"genre": "research","wordcount":  10795 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/agenttrainevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-30T12:28:06+08:00","publisher": {
+    },"genre": "research","wordcount":  10831 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/agenttrainevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-31T14:38:12+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -383,8 +383,9 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
 <li><a href="../../updates/2026-10-29/#envsched-rollout">EnvSched：面向高效 Rollout 的环境感知智能体强化学习调度</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>采样复用与版本隔离</strong>：采样加速可复用检查点、共享续程与KV状态，或让弱模型提议、目标策略采纳。跨历史须验状态等价，跨引擎以局部数值契约固定语义；回放随阶段切换，异步单轨迹保持策略一致。
+<li><strong>状态复用与版本隔离</strong>：采样与训练皆可复用KV：采样另复用检查点、续程，或弱模型提议、目标策略采纳；训练在稀疏监督下共享KV读取、只更新监督位。跨历史须验状态等价，跨引擎以数值契约定语义，异步单轨迹保策略一致。
 <ul>
+<li><a href="../../updates/2026-12-31/#lossslice">LossSlice：解耦上下文访问与词元更新</a> · 2026-12-31</li>
 <li><a href="../../updates/2026-12-24/#egas">EGAS：经验池引导动作选择</a> · 2026-12-24</li>
 <li><a href="../../updates/2026-12-19/#isoexec">IsoExec：契约式确定性执行</a> · 2026-12-19</li>
 <li><a href="../../updates/2026-12-18/#saki-rl">SAKI-RL：提议验证解耦采样</a> · 2026-12-18</li>
@@ -718,7 +719,7 @@ Agent 训练侧自进化（training-time agent self-evolution）关注如何把 
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-23/r-orch 2026-12-24/aurorua 2026-12-24/egas 2026-12-24/focalrl 2026-12-24/learning-to-surpass 2026-12-24/vivid 2026-12-25/ace 2026-12-25/cdup 2026-12-25/learning-at-the-frontier 2026-12-25/s1bylsense-s1 2026-12-25/tracecraft 2026-12-26/brit 2026-12-26/finbace 2026-12-26/gear 2026-12-26/item-23 2026-12-26/posttrainbench-pro 2026-12-26/rsi-galaxy 2026-12-28/rl-rlhf-kimi-k3 2026-12-29/dr-scout 2026-12-29/rica 2026-12-29/supacoder-gpu 2026-12-30/chronicle 2026-12-30/memdist 2026-12-30/reascent 2026-12-30/speedcua 2026-12-30/swe-flip 2026-12-30/switchpoint 2026-12-30/tam -->
+<!-- experience-seen: 2026-12-24/aurorua 2026-12-24/egas 2026-12-24/focalrl 2026-12-24/learning-to-surpass 2026-12-24/vivid 2026-12-25/ace 2026-12-25/cdup 2026-12-25/learning-at-the-frontier 2026-12-25/s1bylsense-s1 2026-12-25/tracecraft 2026-12-26/brit 2026-12-26/finbace 2026-12-26/gear 2026-12-26/item-23 2026-12-26/posttrainbench-pro 2026-12-26/rsi-galaxy 2026-12-28/rl-rlhf-kimi-k3 2026-12-29/dr-scout 2026-12-29/rica 2026-12-29/supacoder-gpu 2026-12-30/chronicle 2026-12-30/memdist 2026-12-30/reascent 2026-12-30/speedcua 2026-12-30/swe-flip 2026-12-30/switchpoint 2026-12-30/tam 2026-12-31/lossslice -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>

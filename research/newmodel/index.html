@@ -16,8 +16,8 @@
   <meta itemprop="description" content="NewModel 研究方向：新模型——基础模型新版本、新架构与新训练范式的跟踪与剖析，关注&#34;模型本身变了什么&#34;，而非某个自进化机制。
 研究范畴 新模型（new model watch）是本站的横向跟踪方向，与各 *Evolve 方向互补：*Evolve 关心&#34;如何让模型自己变强&#34;的方法论，NewModel 关心&#34;新发布的模型在架构、数据、训练配方与能力边界上到底改了什么&#34;。本方向涵盖：开源与闭源基础模型的新版本（通用 / 推理 / 多模态 / 小尺寸端侧）、注意力与序列建模架构创新（线性注意力、稀疏注意力、混合 Mamba-Transformer、循环记忆层）、MoE 稀疏化与专家路由设计、训练配方与优化器（数据配比、课程、Muon 类二阶优化、长上下文训练）、推理模型的后训练范式（RLVR、可验证奖励、测试时扩展），以及扩散语言模型等非自回归路线的进展。社区关注的核心问题包括：新架构的收益能否在同等算力下复现、benchmark 分数与真实能力之间的落差、开源权重与训练细节披露的不对称、模型谱系与蒸馏关系难以追溯，以及新模型发布节奏下如何做有效的横向对比而非简单刷榜。">
   <meta itemprop="datePublished" content="2026-10-21T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-30T12:28:06+08:00">
-  <meta itemprop="wordCount" content="10223">
+  <meta itemprop="dateModified" content="2026-12-31T14:38:12+08:00">
+  <meta itemprop="wordCount" content="10364">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/newmodel/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="NewModel">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-21T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-30T12:28:06+08:00">
+    <meta property="article:modified_time" content="2026-12-31T14:38:12+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/newmodel\/"
-    },"genre": "research","wordcount":  10223 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/newmodel\/","datePublished": "2026-10-21T00:00:00+08:00","dateModified": "2026-12-30T12:28:06+08:00","publisher": {
+    },"genre": "research","wordcount":  10364 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/newmodel\/","datePublished": "2026-10-21T00:00:00+08:00","dateModified": "2026-12-31T14:38:12+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -369,8 +369,9 @@
 <li><a href="../../updates/2026-10-29/#personal-agent-ling-3-1-flash-1019">蚂蚁百灵开源面向 Personal Agent 的 Ling-3.1-flash-1019</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>动态分配推理计算</strong>：低延迟模型按输入、词元、步骤或任务时长动态分配计算，并行独立工具调用。流式须分测首包延迟与流畅度；长任务拆为前台与异步后台；全双工以统一因果时间轴对齐听、说、委派，胜过逐模块提速。
+<li><strong>动态分配推理计算</strong>：低延迟模型按输入、词元、步骤或任务时长动态分配计算，并行独立工具调用。流式分测首包延迟与流畅度，长任务拆前台与异步后台。全双工须在训练期原生对齐听、说、思、行于统一因果时间轴，胜过语音壳+后台模型拼装与逐模块提速，免实时模态拖累图文推理。
 <ul>
+<li><a href="../../updates/2026-12-31/#minicpm-o-5-5">MiniCPM-o 5.5：端侧原生全双工智能体</a> · 2026-12-31</li>
 <li><a href="../../updates/2026-12-30/#llada3-0-live">LLaDA3.0-Live：全双工语音对话与任务委派</a> · 2026-12-30</li>
 <li><a href="../../updates/2026-12-19/#livoice-simul">LIVoice-Simul：读写决策式流式语音翻译</a> · 2026-12-19</li>
 <li><a href="../../updates/2026-12-15/#streamjit">StreamJIT：双工推理提前备答</a> · 2026-12-15</li>
@@ -403,8 +404,9 @@
 <li><a href="../../updates/2026-10-29/#gui-jepa-gui">GUI-JEPA：基于候选条件潜变量的移动端 GUI 智能体快速动作策略</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>训练配方分步验证</strong>：规模训练联动容量、数据难度、学习率与通信，早期检查点预测轨迹。数据配比由任务证据校准，离散梯度保留前向结构，信用分配覆盖交互延迟后果；后训练、脚手架与安全同栈。
+<li><strong>训练配方分步验证</strong>：规模训练联动容量、数据难度、学习率与通信，早期检查点预测轨迹。数据配比由任务证据校准，离散梯度保留前向结构，信用分配覆盖交互延迟后果；后训练、脚手架与安全同栈，运营策略遵循须内建运行系统与执行框架而非提示词。
 <ul>
+<li><a href="../../updates/2026-12-31/#hyperclova-x-omni">HyperCLOVA X OMNI：面向真实服务的可控多模态智能体</a> · 2026-12-31</li>
 <li><a href="../../updates/2026-12-29/#basil-1b">Basil 1B：资源高效训练推理扩散语言模型</a> · 2026-12-29</li>
 <li><a href="../../updates/2026-12-29/#asm">ASM：显式调度取代隐式步长衰减</a> · 2026-12-29</li>
 <li><a href="../../updates/2026-12-25/#agent-venus-moe">Agent-Venus：能力与安全协同的内生安全 MoE 智能体</a> · 2026-12-25</li>
@@ -598,8 +600,9 @@
 <li><a href="../../updates/2026-10-29/#gui-jepa-gui">GUI-JEPA：基于候选条件潜变量的移动端 GUI 智能体快速动作策略</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>成果宣称分级采信</strong>：厂商宣称、行为相似或未收敛实验不足以判定能力边界、权重继承或机制；能力边界可能来自厂商设限。复测任务与成本；架构归因固定压缩率；机器验证只保逻辑链，题面须另审。
+<li><strong>成果宣称分级采信</strong>：厂商宣称、行为相似或未收敛实验不足以判定能力边界、权重继承或机制；能力边界可能来自厂商设限。基准分越过能力门槛即失去对真实任务的预测力，须复测任务与成本；架构归因固定压缩率；机器验证只保逻辑链，题面须另审。
 <ul>
+<li><a href="../../updates/2026-12-31/#hyperclova-x-omni">HyperCLOVA X OMNI：面向真实服务的可控多模态智能体</a> · 2026-12-31</li>
 <li><a href="../../updates/2026-12-27/#openai-bsd">OpenAI强BSD猜想证明：合成算术上同调局部绕道</a> · 2026-12-27</li>
 <li><a href="../../updates/2026-12-22/#claude-5-6">Claude 5.6：编程登顶与空间智能跃升</a> · 2026-12-22</li>
 <li><a href="../../updates/2026-12-18/#ark">Ark：保留折叠式路由记忆</a> · 2026-12-18</li>
@@ -695,7 +698,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-24/glm-5-4 2026-12-24/loop-rsi 2026-12-24/nested-moe 2026-12-24/sensenova-decision-4b 2026-12-25/agent-venus-moe 2026-12-25/glm-5-4 2026-12-26/llava-onevision-2-5 2026-12-26/mka 2026-12-27/openai-bsd 2026-12-29/apus-reflex4-10m 2026-12-29/asm 2026-12-29/basil-1b 2026-12-29/skydive-duo 2026-12-30/llada3-0-live 2026-12-30/quadscan 2026-12-30/seedworld -->
+<!-- experience-seen: 2026-12-24/glm-5-4 2026-12-24/loop-rsi 2026-12-24/nested-moe 2026-12-24/sensenova-decision-4b 2026-12-25/agent-venus-moe 2026-12-25/glm-5-4 2026-12-26/llava-onevision-2-5 2026-12-26/mka 2026-12-27/openai-bsd 2026-12-29/apus-reflex4-10m 2026-12-29/asm 2026-12-29/basil-1b 2026-12-29/skydive-duo 2026-12-30/llada3-0-live 2026-12-30/quadscan 2026-12-30/seedworld 2026-12-31/hyperclova-x-omni 2026-12-31/minicpm-o-5-5 -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架 / 模型权重</strong></p>
