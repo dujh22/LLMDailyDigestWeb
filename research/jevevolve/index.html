@@ -16,8 +16,8 @@
   <meta itemprop="description" content="JevEvolve 研究方向：快决策模型自进化——以 Jev 为代表的低延迟结构化判断 / 决策模型，及其在智能体中&#34;快决策—慢思考&#34;分工的持续进化。
 研究范畴 快决策模型（Jev-style fast decision models）不生成开放式文本，而是对有限候选（动作、选项、路由目标）直接返回评分或概率，把单次决策压到百毫秒乃至几十毫秒级、成本压到普通推理调用的百分之一以下。本方向关注这类模型自身及其使用方式的自进化：如何从智能体交互日志中持续校准判断质量、如何自动学习&#34;哪些决策交给快模型、哪些升级到慢思考推理模型&#34;的路由边界、如何在动作选择 / 工具路由 / 上下文压缩 / 风险检查 / 结果评判等高频环节嵌入并迭代。社区关注的核心问题包括：跳过自回归 Decode、直接利用 Prefill 隐状态打分的推理脚手架设计，快决策与实时环境闭环（观察—决策—执行）的时延预算分配，以及&#34;不生成候选外内容&#34;与&#34;判断正确&#34;之间的评估鸿沟。">
   <meta itemprop="datePublished" content="2026-09-24T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-30T12:28:06+08:00">
-  <meta itemprop="wordCount" content="8044">
+  <meta itemprop="dateModified" content="2026-12-31T15:26:02+08:00">
+  <meta itemprop="wordCount" content="8115">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/jevevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="JevEvolve">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-09-24T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-30T12:28:06+08:00">
+    <meta property="article:modified_time" content="2026-12-31T15:26:02+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/jevevolve\/"
-    },"genre": "research","wordcount":  8044 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/jevevolve\/","datePublished": "2026-09-24T00:00:00+08:00","dateModified": "2026-12-30T12:28:06+08:00","publisher": {
+    },"genre": "research","wordcount":  8115 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/jevevolve\/","datePublished": "2026-09-24T00:00:00+08:00","dateModified": "2026-12-31T15:26:02+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -338,8 +338,10 @@
 <li><a href="../../updates/2026-10-30/#glance">Glance：生成器即重排器</a> · 2026-10-30</li>
 </ul>
 </li>
-<li><strong>轻量读出与蒸馏</strong>：冻结或复用骨干时训练轻量读出、接口或蒸馏软分布；标签稀缺时仅重校准分数可胜过微调。数值读出须约束推理一致性；跨格式、生成者及模态接入须验证证据可读性与空间对应。
+<li><strong>轻量读出与蒸馏</strong>：冻结或复用骨干时训练轻量读出或蒸馏软分布；答案与动作意图在解码前隐状态中已编码可读。标签稀缺时仅重校准可胜过微调；读出须验证一致性、跨模态证据可读性与空间对应。
 <ul>
+<li><a href="../../updates/2026-12-31/#premo-vlm">PreMo：从冻结VLM直读运动轨迹</a> · 2026-12-31</li>
+<li><a href="../../updates/2026-12-31/#pear">PEAR：生成前从隐藏状态读出答案</a> · 2026-12-31</li>
 <li><a href="../../updates/2026-12-29/#apus-reflex4-10m">APUS-Reflex4-10M：零思维链双通路决策架构</a> · 2026-12-29</li>
 <li><a href="../../updates/2026-12-25/#sdd">SDD：自推理蒸馏为单遍决策</a> · 2026-12-25</li>
 <li><a href="../../updates/2026-12-24/#translate-and-refit">Translate and Refit：冻结模型重校准选项分数</a> · 2026-12-24</li>
@@ -398,8 +400,9 @@
 <li><a href="../../updates/2026-10-29/#item-65">决策模型作为幻觉检测评判器</a> · 2026-10-29</li>
 </ul>
 </li>
-<li><strong>按需路由与程序搜索</strong>：路由前先审计互补性、宿主能力与工作流，确认增益非评测噪声且可在线预测；升级看答案置信度，按净收益在风险、覆盖与预算下更新。切换可细到每轮，共享执行历史即保连贯。
+<li><strong>按需路由与程序搜索</strong>：路由前先审计互补性、宿主能力与工作流，确认增益非评测噪声且可在线预测；升级看答案置信度与动作可逆性，不可逆动作交慢层复核。切换可细到每轮，共享执行历史即保连贯。
 <ul>
+<li><a href="../../updates/2026-12-31/#rasc">RASC：可逆性感知推测级联</a> · 2026-12-31</li>
 <li><a href="../../updates/2026-12-30/#glotcrawl-60">GlotCrawl-60：决策模型驱动的低资源语言爬取</a> · 2026-12-30</li>
 <li><a href="../../updates/2026-12-24/#workx">WorkX：按复杂度路由端云模型</a> · 2026-12-24</li>
 <li><a href="../../updates/2026-12-17/#why-llm-routing-is-hard">Why LLM Routing Is Hard：专精增益三重校验</a> · 2026-12-17</li>
@@ -446,6 +449,7 @@
 </li>
 <li><strong>异步分层控制</strong>：快层持续运行，按可修正性异步选慢层指导或接管并保留局部轨迹、蒸馏干预；漂移定向恢复、停滞硬预算兜底。全双工可解耦免训练；分工亦可共享奖励自博弈内化，免阻塞编排。
 <ul>
+<li><a href="../../updates/2026-12-31/#rasc">RASC：可逆性感知推测级联</a> · 2026-12-31</li>
 <li><a href="../../updates/2026-12-30/#speedcua">SpeedCUA：非对称自博弈实时操作</a> · 2026-12-30</li>
 <li><a href="../../updates/2026-12-24/#miniskydive">MiniSkydive：免训练全双工实时桌面智能体</a> · 2026-12-24</li>
 <li><a href="../../updates/2026-12-18/#cobir">COBIR：反事实干预模式路由</a> · 2026-12-18</li>
@@ -609,7 +613,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-23/jev 2026-12-24/af-jev 2026-12-24/miniskydive 2026-12-24/safejev 2026-12-24/sensenova-decision-4b 2026-12-24/translate-and-refit 2026-12-24/workx 2026-12-25/itr 2026-12-25/sdd 2026-12-26/decibel 2026-12-26/s1skills 2026-12-29/apus-reflex4-10m 2026-12-29/length-temporal-lre 2026-12-30/decision-assistants 2026-12-30/glotcrawl-60 2026-12-30/jev 2026-12-30/speedcua -->
+<!-- experience-seen: 2026-12-24/af-jev 2026-12-24/miniskydive 2026-12-24/safejev 2026-12-24/sensenova-decision-4b 2026-12-24/translate-and-refit 2026-12-24/workx 2026-12-25/itr 2026-12-25/sdd 2026-12-26/decibel 2026-12-26/s1skills 2026-12-29/apus-reflex4-10m 2026-12-29/length-temporal-lre 2026-12-30/decision-assistants 2026-12-30/glotcrawl-60 2026-12-30/jev 2026-12-30/speedcua 2026-12-31/pear 2026-12-31/premo-vlm 2026-12-31/rasc -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>

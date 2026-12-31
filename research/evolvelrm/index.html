@@ -16,8 +16,8 @@
   <meta itemprop="description" content="EvolveLRM 研究方向：大推理模型（LRM）的自我进化——通过 RL / 自我博弈等让推理模型持续提升。
 研究范畴 大推理模型（Large Reasoning Model, LRM）的自我进化，聚焦于通过强化学习 / 自我博弈 / 过程奖励 / 树搜索等范式，让&#34;System 2&#34;式长链推理模型在推理质量上持续提升。本方向涵盖：RL 后训练、自我博弈、过程 / 结果奖励、搜索增强训练、长思维链与推理时计算。社区关注的核心问题包括：RL 训练带来的能力提升能否泛化到分布外任务、奖励稀疏 / 奖励作弊与&#34;伪推理&#34;如何识别与缓解、探索—利用的平衡与思维链忠实度（faithfulness），以及训练效率与推理时算力的权衡。">
   <meta itemprop="datePublished" content="2026-08-07T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-31T14:38:12+08:00">
-  <meta itemprop="wordCount" content="7519">
+  <meta itemprop="dateModified" content="2026-12-31T15:26:02+08:00">
+  <meta itemprop="wordCount" content="7621">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/evolvelrm/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="EvolveLRM">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-08-07T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-31T14:38:12+08:00">
+    <meta property="article:modified_time" content="2026-12-31T15:26:02+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/evolvelrm\/"
-    },"genre": "research","wordcount":  7519 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/evolvelrm\/","datePublished": "2026-08-07T00:00:00+08:00","dateModified": "2026-12-31T14:38:12+08:00","publisher": {
+    },"genre": "research","wordcount":  7621 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/evolvelrm\/","datePublished": "2026-08-07T00:00:00+08:00","dateModified": "2026-12-31T15:26:02+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -276,9 +276,10 @@
 <h2 id="研究经验">研究经验</h2>
 <!-- research-experience:start｜随日报整备自动更新：每条经验是面向整个研究社区的洞察或方法论，后附支撑它的具体工作。可人工修订，下次自动更新会在此基础上增量合并 -->
 <ol>
-<li><strong>稀疏奖励先破零</strong>：困难题若正确行为未跨过可观测阈值，RLVR便无有效信号；先确认策略类可承载目标计算，再从失败轨迹重构局部目标或用相容轨迹制造成功事件并逐步撤除辅助；稀疏终局奖励亦可整体换成自身采样轨迹的逐词自监督（在策略自蒸馏已成社区主线信号源）。
+<li><strong>稀疏奖励先破零</strong>：困难题若正确行为未跨过可观测阈值，RLVR便无有效信号；先确认策略类可承载目标计算，再从失败轨迹重构局部目标或用相容轨迹制造成功事件并逐步撤除辅助；稀疏终局奖励或缺失真值可整体换成自身信号——在策略自蒸馏逐词自监督，或深思模式自证对错把验证算力编译进权重，零标签可反超真值监督。
 <ul>
 <li><a href="../../updates/2026-12-31/#rlvr-top10">RLVR高引Top10：在策略自蒸馏成新主线</a> · 2026-12-31</li>
+<li><a href="../../updates/2026-12-31/#c2w">C2W：把深思验证编译进权重</a> · 2026-12-31</li>
 <li><a href="../../updates/2026-12-18/#forge">FORGE：失败轨迹引导式推理探索</a> · 2026-12-18</li>
 <li><a href="../../updates/2026-12-15/#mo3">MO3：奖励触发式专家监督</a> · 2026-12-15</li>
 <li><a href="../../updates/2026-12-15/#apex">APEX：离策略引导与在策略探索平衡</a> · 2026-12-15</li>
@@ -532,8 +533,9 @@
 <li><a href="../../updates/2026-10-30/#latentweave">LatentWeave：面向多模态推理的测试时潜变量优化</a> · 2026-10-30</li>
 </ul>
 </li>
-<li><strong>信用分配分层细化</strong>：长链信用粒度不得超过估值器在同分辨率下的保真度；应按依赖结构和风险位置对齐可验证中间状态。自生或内部几何信号须以独立优势估计和错误检测校验。
+<li><strong>信用分配分层细化</strong>：长链信用粒度不得超过估值器在同分辨率下的保真度；应按依赖结构和风险位置对齐可验证中间状态——结果奖励的隐式过程信用本就集中在上游推进推导的步骤、末段token监督近乎冗余。自生或内部几何信号须以独立优势估计和错误检测校验。
 <ul>
+<li><a href="../../updates/2026-12-31/#sutra-rlvr">SUTRA：RLVR 实为强化上游可靠推理</a> · 2026-12-31</li>
 <li><a href="../../updates/2026-12-18/#vdra">VDRA：价值分散引导的推演分配</a> · 2026-12-18</li>
 <li><a href="../../updates/2026-12-17/#fidelity-resolution-principle">Fidelity-Resolution Principle：信用粒度匹配估值保真度</a> · 2026-12-17</li>
 <li><a href="../../updates/2026-12-17/#ca-val">CA-VAL：自生信用信号评测</a> · 2026-12-17</li>
@@ -591,7 +593,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-24/bpo 2026-12-25/ace 2026-12-25/confucius4-t3po 2026-12-26/jupiter 2026-12-26/pass-k 2026-12-27/anthropic-model-8-14-rsi 2026-12-28/rl-rlhf-kimi-k3 2026-12-29/item-32 2026-12-30/caps 2026-12-30/flint 2026-12-30/item-63 2026-12-31/forgetrain-ai 2026-12-31/rlvr-top10 -->
+<!-- experience-seen: 2026-12-24/bpo 2026-12-25/ace 2026-12-25/confucius4-t3po 2026-12-26/jupiter 2026-12-26/pass-k 2026-12-27/anthropic-model-8-14-rsi 2026-12-28/rl-rlhf-kimi-k3 2026-12-29/item-32 2026-12-30/caps 2026-12-30/flint 2026-12-30/item-63 2026-12-31/c2w 2026-12-31/forgetrain-ai 2026-12-31/rlvr-top10 2026-12-31/sutra-rlvr -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>

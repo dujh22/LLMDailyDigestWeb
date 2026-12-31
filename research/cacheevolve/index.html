@@ -13,8 +13,8 @@
   <meta itemprop="name" content="CacheEvolve">
   <meta itemprop="description" content="CacheEvolve 研究方向：缓存自进化——让推理记忆从&#34;随长度线性膨胀&#34;转向&#34;固定预算下自适应取舍&#34;，并自动学习记住什么、压缩什么、丢弃什么。">
   <meta itemprop="datePublished" content="2026-10-21T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-30T12:39:25+08:00">
-  <meta itemprop="wordCount" content="9689">
+  <meta itemprop="dateModified" content="2026-12-31T15:26:02+08:00">
+  <meta itemprop="wordCount" content="9843">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/cacheevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="CacheEvolve">
@@ -23,7 +23,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-21T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-30T12:39:25+08:00">
+    <meta property="article:modified_time" content="2026-12-31T15:26:02+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -42,8 +42,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/cacheevolve\/"
-    },"genre": "research","wordcount":  9689 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/cacheevolve\/","datePublished": "2026-10-21T00:00:00+08:00","dateModified": "2026-12-30T12:39:25+08:00","publisher": {
+    },"genre": "research","wordcount":  9843 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/cacheevolve\/","datePublished": "2026-10-21T00:00:00+08:00","dateModified": "2026-12-31T15:26:02+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -457,8 +457,9 @@
 <li><a href="../../updates/2026-11-03/#earlyselectkv-kv">EarlySelectKV：跨层查询代理实现前瞻式 KV 选择</a> · 2026-11-03</li>
 </ul>
 </li>
-<li><strong>淘汰门控防退化</strong>：可学习淘汰若只接冻结模型的下一词元或延迟任务损失，易信用稀疏；应按角色条件化，并用整段回复判决、稠密教师、弱重构或局部续写一致性提供信号。学习驱逐评分暗藏长度伪相关会误留误删，先中和偏置、再叠时序与语义信号方稳。
+<li><strong>淘汰门控防退化</strong>：可学习淘汰若只接冻结模型的下一词元或延迟任务损失，易信用稀疏；应按角色条件化，并用整段回复判决、稠密教师、弱重构、局部续写一致性或事后任务支持度成对监督提供信号——最佳保留规则随数据流漂移、无跨流稳定的固定规则，事后支持度可离线度量并蒸馏为随流自适应的在线保留策略。学习驱逐评分暗藏长度伪相关会误留误删，先中和偏置、再叠时序与语义信号方稳。
 <ul>
+<li><a href="../../updates/2026-12-31/#savor">SAVOR：事后成对监督的在线记忆保留</a> · 2026-12-31</li>
 <li><a href="../../updates/2026-12-29/#length-temporal-lre">Length+Temporal LRE：长度中和与时序语义驱逐</a> · 2026-12-29</li>
 <li><a href="../../updates/2026-12-19/#duplexkv">DuplexKV：判决调优缓存淘汰</a> · 2026-12-19</li>
 <li><a href="../../updates/2026-12-03/#anchor">ANCHOR：重构锚定式缓存压缩</a> · 2026-12-03</li>
@@ -468,8 +469,9 @@
 <li><a href="../../updates/2026-11-08/#kv-cache">KV Cache 淘汰的门控机制</a> · 2026-11-08</li>
 </ul>
 </li>
-<li><strong>层头稀疏配置</strong>：稀疏预算应随词元、层、头和阶段动态配置，头预算按功能分工：稀疏检索头集中保KV、平滑流头压为参数算子，一刀切静态压缩在逐字召回必崩；关键层保留全局通路；用位置重映射和高熵刷新修复失效头；查询稀疏可免重训后装——外挂轻量头配秒级无标注蒸馏即可挂上冻结骨干且近无损。提速须匹配GPU计算、通信及分层存储：相邻解码步查询所选KV高度重合，检索可降为周期性全批对齐而非逐查询触发，兼顾精度与批量扩展；相邻层注意力分数分布也相似，可在查询到来前预测键重要性并预取，把访存移出关键路径、借主机内存撑长上下文；写回防重算、无损压缩可搭逐出路径空闲，并训练访问模式以掩护慢存储。
+<li><strong>层头稀疏配置</strong>：稀疏预算应随词元、层、头和阶段动态配置，头预算按功能分工：稀疏检索头集中保KV、平滑流头压为参数算子，一刀切静态压缩在逐字召回必崩；关键层保留全局通路；用位置重映射和高熵刷新修复失效头；查询稀疏可免重训后装——外挂轻量头配秒级无标注蒸馏即可挂上冻结骨干且近无损。提速须匹配GPU计算、通信及分层存储，分块粒度宜循输入结构自带的语义边界（如网页DOM）、并让打分单元与硬件取回单元对齐方能落地提速：相邻解码步查询所选KV高度重合，检索可降为周期性全批对齐而非逐查询触发，兼顾精度与批量扩展；相邻层注意力分数分布也相似，可在查询到来前预测键重要性并预取，把访存移出关键路径、借主机内存撑长上下文；写回防重算、无损压缩可搭逐出路径空闲，并训练访问模式以掩护慢存储。
 <ul>
+<li><a href="../../updates/2026-12-31/#browsa">BrowSA：语义边界感知的稀疏注意力</a> · 2026-12-31</li>
 <li><a href="../../updates/2026-12-26/#kvqsa">KVQSA：免重训加装查询稀疏注意力</a> · 2026-12-26</li>
 <li><a href="../../updates/2026-12-25/#psa">PSA：查询前预测键重要性</a> · 2026-12-25</li>
 <li><a href="../../updates/2026-12-24/#duo-ntk-kv">Duo-NTK：双域分工式KV记忆压缩</a> · 2026-12-24</li>
@@ -614,7 +616,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-23/bridgechain 2026-12-24/duo-ntk-kv 2026-12-25/atp 2026-12-25/certified-escalation 2026-12-25/godwit-kv 2026-12-25/psa 2026-12-25/the-2kb-token-kv-2kb 2026-12-26/glass-box 2026-12-26/kvqsa 2026-12-26/manta 2026-12-26/mka 2026-12-26/qrae 2026-12-26/rankkv 2026-12-26/resink 2026-12-29/hapc-kv 2026-12-29/item-15 2026-12-29/length-temporal-lre 2026-12-29/pinforge-quasiquant-kv 2026-12-29/tracer 2026-12-30/brace-kv 2026-12-30/evictonce-kv 2026-12-30/forecast 2026-12-30/quadscan -->
+<!-- experience-seen: 2026-12-24/duo-ntk-kv 2026-12-25/atp 2026-12-25/certified-escalation 2026-12-25/godwit-kv 2026-12-25/psa 2026-12-25/the-2kb-token-kv-2kb 2026-12-26/glass-box 2026-12-26/kvqsa 2026-12-26/manta 2026-12-26/mka 2026-12-26/qrae 2026-12-26/rankkv 2026-12-26/resink 2026-12-29/hapc-kv 2026-12-29/item-15 2026-12-29/length-temporal-lre 2026-12-29/pinforge-quasiquant-kv 2026-12-29/tracer 2026-12-30/brace-kv 2026-12-30/evictonce-kv 2026-12-30/forecast 2026-12-30/quadscan 2026-12-31/browsa 2026-12-31/savor -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>

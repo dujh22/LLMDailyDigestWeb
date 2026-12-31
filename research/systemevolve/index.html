@@ -16,8 +16,8 @@
   <meta itemprop="description" content="SystemEvolve 研究方向：AI 系统级自进化——不止改模型权重，而是让 Agent 系统的架构、工作流、工具链与自身代码成为被进化的对象。
 研究范畴 系统级自进化（system-level self-evolution）把优化对象从单个模型扩展到整个 AI 系统：Agent 的编排结构、工作流图、提示与工具配置、运行时 harness，乃至系统自身的源代码，都可以由系统自己提出修改、实验验证并择优保留，形成达尔文-哥德尔机式的开放式演化。本方向涵盖：自动化 Agent 系统设计（ADAS / AFlow 类元搜索）、以文本或执行轨迹为&#34;梯度&#34;的生成式优化（TextGrad / Trace / DSPy）、自指式递归自改进框架（Gödel Agent、Darwin Gödel Machine）、程序进化型发现系统（AlphaEvolve / ShinkaEvolve / OpenEvolve），以及系统演化的档案管理、分支选择与回滚机制。社区关注的核心问题包括：系统级改动的搜索空间巨大且不可微，如何高效评估与择优；进化出的系统是否只在基准上过拟合；自修改系统的可解释性、可审计性与安全边界；以及如何让&#34;改进改进机制本身&#34;的元层也被纳入闭环而不失控。">
   <meta itemprop="datePublished" content="2026-10-18T00:00:00+08:00">
-  <meta itemprop="dateModified" content="2026-12-30T12:28:06+08:00">
-  <meta itemprop="wordCount" content="14970">
+  <meta itemprop="dateModified" content="2026-12-31T15:26:02+08:00">
+  <meta itemprop="wordCount" content="15044">
   <meta itemprop="image" content="https://dujh22.github.io/images/logo.svg"><meta property="og:url" content="https://dujh22.github.io/LLMDailyDigestWeb/research/systemevolve/">
   <meta property="og:site_name" content="LLM-DailyDigest · 大模型研究日报">
   <meta property="og:title" content="SystemEvolve">
@@ -27,7 +27,7 @@
   <meta property="og:type" content="article">
     <meta property="article:section" content="research">
     <meta property="article:published_time" content="2026-10-18T00:00:00+08:00">
-    <meta property="article:modified_time" content="2026-12-30T12:28:06+08:00">
+    <meta property="article:modified_time" content="2026-12-31T15:26:02+08:00">
     <meta property="og:image" content="https://dujh22.github.io/images/logo.svg">
 
   <meta name="twitter:card" content="summary_large_image">
@@ -47,8 +47,8 @@
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/systemevolve\/"
-    },"genre": "research","wordcount":  14970 ,
-    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/systemevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-30T12:28:06+08:00","publisher": {
+    },"genre": "research","wordcount":  15044 ,
+    "url": "https:\/\/dujh22.github.io\/LLMDailyDigestWeb\/research\/systemevolve\/","datePublished": "2026-10-18T00:00:00+08:00","dateModified": "2026-12-31T15:26:02+08:00","publisher": {
       "@type": "Organization",
       "name": ""},"author": {
         "@type": "Person",
@@ -333,6 +333,7 @@
 </li>
 <li><strong>优化器同步进化</strong>：不要只搜索任务工作流；将提议、反馈、脚手架、修改范围乃至改进者权重纳入进化，范围按能力边界解冻，改进能力比领域专长更可迁移。反馈有噪时学习器与信号共校准；短程难辨超参用跨运行扫描。
 <ul>
+<li><a href="../../updates/2026-12-31/#looped-rsi">Looped-RSI：种群级周期性整合自改进</a> · 2026-12-31</li>
 <li><a href="../../updates/2026-12-30/#seams">SEAMS：自适应修改范围的脚手架自进化</a> · 2026-12-30</li>
 <li><a href="../../updates/2026-12-30/#constant-share">Constant Share：恒定份额自我改进停止规则</a> · 2026-12-30</li>
 <li><a href="../../updates/2026-12-25/#multivac-rsi">Multivac-RSI：统一循环门控的通用递归自改进</a> · 2026-12-25</li>
@@ -394,6 +395,7 @@
 </li>
 <li><strong>执行反馈闭环</strong>：代码与基础设施进化以真实端到端执行、硬件与领域约束为适应度，勿信代理基准；无真值时用域内仿真器逐次验证改动；扩大搜索前须扩展防博弈测量吞吐，进步者亦能扭曲测量。
 <ul>
+<li><a href="../../updates/2026-12-31/#llm-mip">LLM 进化 MIP 求解器搜索规则</a> · 2026-12-31</li>
 <li><a href="../../updates/2026-12-29/#spatial-rsi">Spatial-RSI：几何反馈驱动的脚手架自演化</a> · 2026-12-29</li>
 <li><a href="../../updates/2026-12-24/#lightspeed">Lightspeed：可信反馈驱动的内核优化</a> · 2026-12-24</li>
 <li><a href="../../updates/2026-12-23/#artisan">ARTISAN：专家差异驱动的内核优化知识获取</a> · 2026-12-23</li>
@@ -476,6 +478,7 @@
 </li>
 <li><strong>验证随搜索加严</strong>：搜索预算越大，指标漏洞、胜者诅咒与遗忘越易放大；选择与确证须用不同数据，以同起点同预算基线与密封留出分别审计系统与改进机制，经跨环境迁移和旧任务回归后晋升。
 <ul>
+<li><a href="../../updates/2026-12-31/#evimap">EviMap：实测证据驱动的智能体外壳自改进</a> · 2026-12-31</li>
 <li><a href="../../updates/2026-12-26/#rsibench">RSIBench：智能体自改进脚手架评测</a> · 2026-12-26</li>
 <li><a href="../../updates/2026-12-24/#lightspeed">Lightspeed：可信反馈驱动的内核优化</a> · 2026-12-24</li>
 <li><a href="../../updates/2026-12-23/#iclr-2027-296">ICLR 2027 自进化趋势：296 篇论文六维拆解</a> · 2026-12-23</li>
@@ -741,6 +744,7 @@
 </li>
 <li><strong>代码化工作流</strong>：将成功轨迹编译为带条件与类型契约的工作流，仅把不可预定环节留给模型；权重拼接、剪枝亦编译化而非试错；规范与实现解耦，经验跨环境复用；常规按风险验证，在线演化在稳定接口逐项检查。
 <ul>
+<li><a href="../../updates/2026-12-31/#llm-mip">LLM 进化 MIP 求解器搜索规则</a> · 2026-12-31</li>
 <li><a href="../../updates/2026-12-30/#wsp-compiler">wsp-compiler：确定性权重空间编译</a> · 2026-12-30</li>
 <li><a href="../../updates/2026-12-30/#decorum">Decorum：演化可执行通信规则</a> · 2026-12-30</li>
 <li><a href="../../updates/2026-12-22/#rhe">RHE：行为量表驱动的脚手架自演化</a> · 2026-12-22</li>
@@ -913,7 +917,7 @@
 </ul>
 </li>
 </ol>
-<!-- experience-seen: 2026-12-23/artisan 2026-12-23/iclr-2027-296 2026-12-23/leah 2026-12-24/lightspeed 2026-12-24/magos 2026-12-24/procevo 2026-12-25/item-21 2026-12-25/multivac-rsi 2026-12-26/rsi-galaxy 2026-12-26/rsibench 2026-12-29/spatial-rsi 2026-12-30/aforts 2026-12-30/cadence 2026-12-30/constant-share 2026-12-30/decorum 2026-12-30/seams 2026-12-30/wsp-compiler -->
+<!-- experience-seen: 2026-12-24/lightspeed 2026-12-24/magos 2026-12-24/procevo 2026-12-25/item-21 2026-12-25/multivac-rsi 2026-12-26/rsi-galaxy 2026-12-26/rsibench 2026-12-29/spatial-rsi 2026-12-30/aforts 2026-12-30/cadence 2026-12-30/constant-share 2026-12-30/decorum 2026-12-30/seams 2026-12-30/wsp-compiler 2026-12-31/evimap 2026-12-31/llm-mip 2026-12-31/looped-rsi -->
 <!-- research-experience:end -->
 <h2 id="相关工作">相关工作</h2>
 <p><strong>代码 / 框架</strong></p>
